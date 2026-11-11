@@ -56,7 +56,7 @@ window.goTo=function(name){
 function isTown(){return document.getElementById('screen-town').classList.contains('active');}
 function render(){
  player.style.left=position.x+'px';player.style.top=position.y+'px';
- const x=frame*80,y=(frame===0&&!hold.size?0:ROW[direction])*90;
+ const x=frame*80,y=(frame===0&&!hold.size?0:ROW[direction])*80;
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  const door=ENTRIES.map(e=>({e,dist:Math.hypot(position.x+34-(e.x+137),position.y+64-(e.y+238))})).sort((a,b)=>a.dist-b.dist)[0];
  nearby=door.dist<115?door.e:null;
