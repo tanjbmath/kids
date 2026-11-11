@@ -33,7 +33,7 @@ repeating-linear-gradient(90deg,#91c87e 0 82px,#8dc277 82px 164px)}
 .town-prop{position:absolute;pointer-events:none;z-index:0;font-size:48px;filter:drop-shadow(0 5px 1px #4c76334d)}
 .town-player{position:absolute;z-index:3;width:68px;height:72px;pointer-events:none;background-image:url('../assets/forest-town/characters/fox-walk.svg');background-repeat:no-repeat;background-size:284px 296px;will-change:left,top,background-position;filter:drop-shadow(0 5px 3px #2d523b80)}
 .town-player-label{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);font-size:12px;padding:2px 6px;border-radius:8px;background:#fff5d9;color:#5d402e;font-weight:900;white-space:nowrap}
-.town-pad{position:absolute;z-index:6;bottom:16px;left:14px;width:164px;height:164px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr;gap:4px;padding:8px;background:#263d38b8;border:2px solid #ffffff8a;border-radius:50%;user-select:none;touch-action:none}
+.town-pad{position:absolute;z-index:6;bottom:16px;left:14px;width:164px;height:164px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;padding:8px;background:#263d38b8;border:2px solid #ffffff8a;border-radius:50%;user-select:none;touch-action:none}
 .town-pad button{border:1px solid #ffffff8c;color:white;background:#517867e8;border-radius:14px;font-size:22px;font-weight:900;touch-action:none}
 .town-pad button:active,.town-pad button.pressed{background:#f6cc76;color:#4e3524}
 .town-pad .up{grid-column:2;grid-row:1}.town-pad .left{grid-column:1;grid-row:2}.town-pad .right{grid-column:3;grid-row:2}.town-pad .down{grid-column:2;grid-row:3}
@@ -51,3 +51,6 @@ repeating-linear-gradient(90deg,#91c87e 0 82px,#8dc277 82px 164px)}
   .town-status{top:58px}
 }
 @media(prefers-reduced-motion:reduce){.town-building .town-door-hint{transition:none}}
+
+/* Let the explorable town use the desktop viewport rather than the game-card width. */
+.app:has(#screen-town.active){max-width:1100px}
