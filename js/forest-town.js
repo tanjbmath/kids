@@ -15,7 +15,7 @@ const player=document.getElementById('town-player');
 const status=document.getElementById('town-status');
 if(!world||!viewport||!player)return;
 let visited=false,position={x:580,y:735},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0;
-const ROW={down:0,left:1,right:2,up:3};
+const ROW={idle:0,down:1,up:2,left:3,right:4};
 const MAX_X=1092,MAX_Y=760;
 for(const item of ENTRIES){
   const button=document.createElement('button');
@@ -44,7 +44,7 @@ window.goTo=function(name){
 function isTown(){return document.getElementById('screen-town').classList.contains('active');}
 function render(){
  player.style.left=position.x+'px';player.style.top=position.y+'px';
- const x=(12+frame*85)*.8,y=(12+ROW[direction]*90)*.8;
+ const x=frame*80,y=(frame===0&&!hold.size?0:ROW[direction])*90;
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  const door=ENTRIES.map(e=>({e,dist:Math.hypot(position.x+34-(e.x+137),position.y+64-(e.y+238))})).sort((a,b)=>a.dist-b.dist)[0];
  nearby=door.dist<115?door.e:null;
