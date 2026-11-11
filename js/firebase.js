@@ -1,13 +1,13 @@
 
 (function(){
   const firebaseConfig = {
-    apiKey: "AIzaSyBVp4pMtwgx5PEsuZQU_ftDXHGCKKHTOoY",
-    authDomain: "word-adventure-tanjb.firebaseapp.com",
-    projectId: "word-adventure-tanjb",
-    storageBucket: "word-adventure-tanjb.firebasestorage.app",
-    messagingSenderId: "535552104578",
-    appId: "1:535552104578:web:5cff72047941e19e743c9b",
-    measurementId: "G-NR5ETQV0CS"
+    apiKey: "AIzaSyD--M6etSSgCCXInbNmifuP3VwfPe2y2g8",
+    authDomain: "word-adventure-123.firebaseapp.com",
+    projectId: "word-adventure-123",
+    storageBucket: "word-adventure-123.firebasestorage.app",
+    messagingSenderId: "229129841190",
+    appId: "1:229129841190:web:6936c4171514749683d4e7",
+    measurementId: "G-BXMV8H6ZS3"
   };
   const ADMIN_EMAIL = "jansencastella2@gmail.com";
   const RECENT_PROFILES_KEY = "wa-recent-google-profiles";
