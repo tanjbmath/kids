@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 340" role="img" aria-label="Word Detective forest town building">
+<g stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="190" cy="312" rx="169" ry="18" fill="#5d8b4e" opacity=".4"/>
+<path d="M38 284q-20-30 7-60q-5-31 25-39q26-23 48 4h157q35-27 58 3q28 18 14 43q22 27-9 52z" fill="#4b8b58"/>
+<path d="M58 154h264v143H58z" fill="#7698ba" stroke="#654534" stroke-width="9"/>
+<path d="M77 148L190 45L303 148z" fill="#456a96" stroke="#604235" stroke-width="12"/>
+<path d="M58 148q130-34 264 0" fill="none" stroke="#f3bb79" stroke-width="8"/>
+<rect x="88" y="192" width="52" height="60" rx="13" fill="#ffe39a" stroke="#6b4939" stroke-width="9"/>
+<path d="M114 195v54M91 226h45" stroke="#8a5d40" stroke-width="5"/>
+<rect x="242" y="192" width="52" height="60" rx="13" fill="#ffe39a" stroke="#6b4939" stroke-width="9"/>
+<path d="M268 195v54M245 226h45" stroke="#8a5d40" stroke-width="5"/>
+<path d="M161 299v-65q0-29 29-29t29 29v65z" fill="#82523b" stroke="#503526" stroke-width="10"/>
+<circle cx="205" cy="265" r="4" fill="#ffce77"/>
+<path d="M149 301h83l10 15h-103z" fill="#ccb18a" stroke="#7e674d" stroke-width="5"/>
+<path d="M188 59l34 13v27q-6 26-34 38q-28-12-34-38V72z" fill="#f9cf65" stroke="#4c668f" stroke-width="8"/><path d="M188 75l7 14l16 2l-12 11l3 15l-14-8l-14 8l3-15l-12-11l16-2z" fill="#fff2cc"/>
+<rect x="98" y="137" width="184" height="47" rx="20" fill="#f8e4b8" stroke="#704930" stroke-width="8"/>
+<text x="190" y="166" text-anchor="middle" font-size="22" font-family="Arial,sans-serif" font-weight="900" fill="#4c3326">Word Detective</text>
+<g fill="#ffda83"><circle cx="71" cy="293" r="7"/><circle cx="81" cy="303" r="7"/><circle cx="301" cy="296" r="7"/></g>
+<g fill="#f7eebd"><circle cx="60" cy="290" r="4"/><circle cx="312" cy="302" r="4"/></g>
+</g></svg>
