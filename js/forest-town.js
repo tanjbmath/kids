@@ -22,7 +22,7 @@ for(const item of ENTRIES){
   button.type='button';button.className='town-building';
   button.style.left=item.x+'px';button.style.top=item.y+'px';
   button.setAttribute('aria-label','Enter '+item.label);
-  button.innerHTML='<img src="assets/forest-town/buildings/'+item.id+'.svg" alt="'+item.label+' building" draggable="false"><span class="town-door-hint">Enter '+item.label+'</span>';
+  button.innerHTML='<img src="assets/forest-town/buildings/'+item.id+'.png" alt="'+item.label+' building" draggable="false"><span class="town-door-hint">Enter '+item.label+'</span>';
   button.addEventListener('click',()=>enter(item));world.appendChild(button);item.element=button;
 }
 // Environment props use the illustrated PNG asset pack, not emoji placeholders.
