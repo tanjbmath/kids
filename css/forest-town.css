@@ -54,3 +54,16 @@ repeating-linear-gradient(90deg,#91c87e 0 82px,#8dc277 82px 164px)}
 
 /* Let the explorable town use the desktop viewport rather than the game-card width. */
 .app:has(#screen-town.active){max-width:1100px}
+
+/* Match the original detailed illustrated forest-town sprite pack. */
+.town-world{
+  background-color:#8fc579;
+  background-image:url('../assets/forest-town/tiles/grass.png');
+  background-size:94px 94px;
+  background-repeat:repeat;
+}
+.town-path{background-image:url('../assets/forest-town/tiles/dirt.png');background-size:92px 90px;background-repeat:repeat;box-shadow:inset 0 0 0 3px #e5d4ae;}
+.town-path.horizontal,.town-path.bottom{background-image:url('../assets/forest-town/tiles/cobblestone.png');background-size:92px 94px;}
+.town-prop{display:block;object-fit:contain;font-size:0;pointer-events:none;user-select:none;}
+.town-player{image-rendering:auto;}
+.town-building img{image-rendering:auto;}
