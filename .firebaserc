@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "word-adventure-123": {
+      "hosting": {
+        "ministep": [
+          "ministep"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
