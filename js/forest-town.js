@@ -25,12 +25,24 @@ for(const item of ENTRIES){
   button.innerHTML='<img src="assets/forest-town/buildings/'+item.id+'.svg" alt="'+item.label+' building" draggable="false"><span class="town-door-hint">Enter '+item.label+'</span>';
   button.addEventListener('click',()=>enter(item));world.appendChild(button);item.element=button;
 }
+// Environment props use the illustrated PNG asset pack, not emoji placeholders.
 const props=[
- ['🌳',0,140],['🌲',1100,140],['🌳',20,565],['🌲',1090,560],['🌸',385,320],
- ['🌼',740,320],['🌿',380,635],['🌿',745,635],['🍄',315,695],['🍄',820,700],
- ['🌲',25,780],['🌳',1075,775],['🪵',340,775],['🌻',795,780]
+ ['oak-tree',0,105,150,205],['pine-tree',1045,95,122,170],
+ ['oak-tree',0,525,130,185],['pine-tree',1040,525,120,170],
+ ['flower-bush',360,301,78,76],['flower-bush',740,301,78,76],
+ ['flower-bush',340,625,85,83],['flower-bush',760,620,85,83],
+ ['mushrooms',325,690,72,69],['mushrooms',820,690,72,69],
+ ['pine-tree',8,707,115,155],['oak-tree',1030,700,135,187],
+ ['wooden-sign',380,745,64,100],['bench',720,758,104,77],
+ ['lamp-post',392,400,72,158],['lamp-post',753,400,72,158]
 ];
-for(const [symbol,x,y] of props){const el=document.createElement('span');el.className='town-prop';el.textContent=symbol;el.style.left=x+'px';el.style.top=y+'px';world.appendChild(el);}
+for(const [name,x,y,width,height] of props){
+ const el=document.createElement('img');
+ el.className='town-prop';el.alt='';el.setAttribute('aria-hidden','true');
+ el.src='assets/forest-town/props/'+name+'.png';el.draggable=false;
+ Object.assign(el.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
+ world.appendChild(el);
+}
 world.appendChild(player);
 const nativeGoTo=window.goTo;
 if(typeof nativeGoTo!=='function')return;
