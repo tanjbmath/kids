@@ -27,7 +27,7 @@ for(const item of ENTRIES){
 }
 // Environment props use the illustrated PNG asset pack, not emoji placeholders.
 const props=[
- ['oak-tree',0,105,150,205],['pine-tree',1045,95,122,170],
+ ['pine-tree',10,95,125,175],['pine-tree',1045,95,122,170],
  ['oak-tree',0,525,130,185],['pine-tree',1040,525,120,170],
  ['flower-bush',360,301,78,76],['flower-bush',740,301,78,76],
  ['flower-bush',340,625,85,83],['flower-bush',760,620,85,83],
