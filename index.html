@@ -10,6 +10,16 @@
 <link rel="stylesheet" href="css/forest-town.css">
 
 
+<style>
+  body:has(#screen-town.active) > .sound-toggle-btn { display: none; }
+  .town-home-controls { display: flex; align-items: center; gap: 4px; }
+  .town-home-controls .sound-toggle-btn {
+    position: static;
+    width: auto;
+    height: auto;
+    box-shadow: none;
+  }
+</style>
 </head>
 <body>
 <button class="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle sound">🔊</button>
@@ -32,7 +42,10 @@
   <section class="screen" id="screen-town">
     <div class="town-shell">
       <div class="town-topbar">
-        <button type="button" onclick="forestTownHome()">⌂ Home</button>
+        <div class="town-home-controls">
+          <button type="button" class="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle sound">🔊</button>
+          <button type="button" onclick="forestTownHome()">⌂ Home</button>
+        </div>
         <strong>🌲 Foxwood Village</strong>
         <div>
           <button type="button" onclick="openStudentPanel()">👤 Account</button>
