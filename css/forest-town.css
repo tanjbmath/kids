@@ -12,10 +12,18 @@
 .forest-landing .landing-profile{background:#fff9e5;border:2px solid #5d8f69;border-radius:14px;padding:9px 15px;align-self:center;font-weight:900;cursor:pointer}
 #screen-town.active{position:fixed;inset:0;max-width:none;animation:none}
 #screen-town .town-shell{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:#456a3a}
-.town-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 9px max(9px,env(safe-area-inset-left));background:#e8f5d8;flex-wrap:wrap}
+.town-topbar{
+  position:relative;z-index:5;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 9px max(9px,env(safe-area-inset-left));
+  background:#e8f5d8;flex-wrap:wrap;
+}
 .town-topbar strong{font:900 19px 'Baloo 2',sans-serif;color:#426038}
-.town-topbar button{background:#fff;border:2px solid #77996d;border-radius:14px;padding:8px 12px;font-weight:900;color:#304e38}
-.town-viewport{--village-art:url('../assets/forest-town/foxwood-village.jpg');position:relative;flex:1;min-height:0;overflow:hidden;outline:none;touch-action:none;background:#456a3a}
+.town-topbar > div{display:flex;align-items:center;gap:6px}
+.town-topbar button{
+  min-width:44px;min-height:44px;white-space:nowrap;
+  background:#fff;border:2px solid #77996d;border-radius:14px;padding:6px 10px;font-weight:900;color:#304e38;
+}
+.town-viewport{--village-art:url('../assets/forest-town/foxwood-village.jpg');position:relative;order:1;flex:1;min-height:0;overflow:hidden;outline:none;touch-action:none;background:#456a3a}
 .town-viewport::before{content:'';position:absolute;inset:-20px;background:var(--village-art) center/cover;filter:blur(18px) brightness(.68);pointer-events:none}
 .town-world{position:absolute;left:0;top:0;width:1200px;height:800px;isolation:isolate;transform-origin:top left;background:#81af57 var(--village-art) center/100% 100% no-repeat}
 .town-building{position:absolute;z-index:1;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -29,12 +37,18 @@
 .town-pad button:active,.town-pad button.pressed{background:#f6cc76;color:#4e3524}
 .town-pad .up{grid-column:2;grid-row:1}.town-pad .left{grid-column:1;grid-row:2}.town-pad .right{grid-column:3;grid-row:2}.town-pad .down{grid-column:2;grid-row:3}
 .town-interact{position:absolute;z-index:6;bottom:max(48px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));width:108px;min-height:68px;padding:8px;border-radius:20px;border:3px solid #724d28;background:#ffda83;color:#644424;font-weight:900;box-shadow:0 5px 0 #7e633c}
-.town-status{position:absolute;z-index:6;top:66px;left:50%;transform:translateX(-50%);max-width:calc(100% - 20px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#294a34;background:#fff5ddee;border:2px solid #7d966a;border-radius:12px;font-size:13px;font-weight:900;padding:6px 12px;pointer-events:none}
+.town-status{
+  flex:none;align-self:center;text-align:center;overflow-wrap:anywhere;
+  margin:4px max(9px,env(safe-area-inset-right)) 6px max(9px,env(safe-area-inset-left));
+  color:#294a34;background:#fff5ddee;border:2px solid #7d966a;border-radius:12px;
+  font-size:13px;font-weight:900;padding:4px 10px;pointer-events:none;
+}
 @media(max-width:600px){
-  .town-topbar{gap:4px}.town-topbar strong{font-size:16px}
-  .town-topbar button{font-size:12px;padding:6px 8px}
+  .town-topbar{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+  .town-topbar strong{grid-column:1 / -1;grid-row:1;text-align:center;font-size:16px}
+  .town-topbar > div:last-child{justify-self:end}
+  .town-topbar button{font-size:12px;padding-inline:8px}
   .town-pad{width:148px;height:148px}
   .town-interact{width:98px;right:max(12px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}
-  .town-status{top:58px}
 }
 @media(prefers-reduced-motion:reduce){.town-building .town-door-hint{transition:none}}
