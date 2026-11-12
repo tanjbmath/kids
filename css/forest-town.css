@@ -1,4 +1,3 @@
-
 /* Forest Town navigation: scoped to new landing and exploration screens. */
 #screen-welcome.forest-landing{min-height:min(820px,94dvh);display:none;flex-direction:column;justify-content:center;gap:22px;padding:32px 18px;text-align:center;background:radial-gradient(ellipse at 50% 20%,#d8f8bd 0%,#b5e7bd 45%,#80be91 100%);border-radius:22px;}
 #screen-welcome.forest-landing.active{display:flex}
@@ -11,59 +10,31 @@
 .forest-landing-actions button{border:3px solid #4d7948;border-radius:20px;background:#fff9e5;padding:14px 23px;font-weight:900;font-size:17px;box-shadow:0 5px 0 #3d6d4f}
 .forest-landing-actions .primary{background:#ffcf76;color:#5b3a22}
 .forest-landing .landing-profile{background:#fff9e5;border:2px solid #5d8f69;border-radius:14px;padding:9px 15px;align-self:center;font-weight:900;cursor:pointer}
-#screen-town{padding:10px 0 20px;max-width:none}
-#screen-town .town-shell{position:relative;max-width:1100px;margin:auto;border:5px solid #7d5c38;border-radius:18px;overflow:hidden;background:#80b96d;box-shadow:0 8px 24px #1d3f3040}
-.town-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;background:#e8f5d8;flex-wrap:wrap}
+#screen-town.active{position:fixed;inset:0;max-width:none;animation:none}
+#screen-town .town-shell{position:relative;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden;background:#456a3a}
+.town-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(9px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 9px max(9px,env(safe-area-inset-left));background:#e8f5d8;flex-wrap:wrap}
 .town-topbar strong{font:900 19px 'Baloo 2',sans-serif;color:#426038}
 .town-topbar button{background:#fff;border:2px solid #77996d;border-radius:14px;padding:8px 12px;font-weight:900;color:#304e38}
-.town-viewport{width:100%;height:clamp(420px,75dvh,650px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;position:relative;outline:none;touch-action:pan-x pan-y}
-.town-world{position:relative;width:1160px;height:840px;overflow:hidden;isolation:isolate;background:
-radial-gradient(circle at 16% 25%,#a8cf80 0 2px,transparent 3px) 0 0/34px 34px,
-radial-gradient(circle at 60% 65%,#f6f5c2 0 2px,transparent 3px) 0 0/59px 51px,
-repeating-linear-gradient(90deg,#91c87e 0 82px,#8dc277 82px 164px)}
-.town-path{position:absolute;z-index:0;background:#dbc49b;border:7px solid #c4a57a;box-shadow:inset 0 0 0 3px #e5d4ae;border-radius:30px;pointer-events:none}
-.town-path.vertical{top:255px;bottom:-30px;left:548px;width:74px}
-.town-path.horizontal{top:340px;left:-25px;right:-25px;height:80px}
-.town-path.bottom{top:650px;left:90px;right:90px;height:78px}
-.town-building{position:absolute;z-index:1;width:275px;height:245px;background:transparent;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 9px 5px #4d773c65)}
-.town-building img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.town-viewport{--village-art:url('../assets/forest-town/foxwood-village.jpg');position:relative;flex:1;min-height:0;overflow:hidden;outline:none;touch-action:none;background:#456a3a}
+.town-viewport::before{content:'';position:absolute;inset:-20px;background:var(--village-art) center/cover;filter:blur(18px) brightness(.68);pointer-events:none}
+.town-world{position:absolute;left:0;top:0;width:1200px;height:800px;isolation:isolate;transform-origin:top left;background:#81af57 var(--village-art) center/100% 100% no-repeat}
+.town-building{position:absolute;z-index:1;background:transparent;border:0;padding:0;cursor:pointer;touch-action:manipulation}
 .town-building:focus-visible,.town-building:hover{outline:3px solid #f9f2a1;outline-offset:4px;border-radius:20px}
 .town-building .town-door-hint{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:900;border-radius:10px;background:#fff4c8;padding:4px 8px;color:#694b32;opacity:0;transition:opacity .2s}
 .town-building:hover .town-door-hint,.town-building:focus-visible .town-door-hint{opacity:1}
-.town-prop{position:absolute;pointer-events:none;z-index:0;font-size:48px;filter:drop-shadow(0 5px 1px #4c76334d)}
 .town-player{position:absolute;z-index:3;width:80px;height:80px;pointer-events:none;background-image:url('../assets/forest-town/characters/fox%20sprite.png');background-repeat:no-repeat;background-size:320px 400px;image-rendering:auto;will-change:left,top,background-position;filter:drop-shadow(0 5px 3px #2d523b80)}
 .town-player-label{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,-100%);font-size:12px;padding:2px 6px;border-radius:8px;background:#fff5d9;color:#5d402e;font-weight:900;white-space:nowrap}
-.town-pad{position:absolute;z-index:6;bottom:16px;left:14px;width:164px;height:164px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;padding:8px;background:#263d38b8;border:2px solid #ffffff8a;border-radius:50%;user-select:none;touch-action:none}
+.town-pad{position:absolute;z-index:6;bottom:max(16px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));width:164px;height:164px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px;padding:8px;background:#263d38b8;border:2px solid #ffffff8a;border-radius:50%;user-select:none;touch-action:none}
 .town-pad button{border:1px solid #ffffff8c;color:white;background:#517867e8;border-radius:14px;font-size:22px;font-weight:900;touch-action:none}
 .town-pad button:active,.town-pad button.pressed{background:#f6cc76;color:#4e3524}
 .town-pad .up{grid-column:2;grid-row:1}.town-pad .left{grid-column:1;grid-row:2}.town-pad .right{grid-column:3;grid-row:2}.town-pad .down{grid-column:2;grid-row:3}
-.town-interact{position:absolute;z-index:6;bottom:48px;right:18px;width:108px;min-height:68px;padding:8px;border-radius:20px;border:3px solid #724d28;background:#ffda83;color:#644424;font-weight:900;box-shadow:0 5px 0 #7e633c}
+.town-interact{position:absolute;z-index:6;bottom:max(48px,env(safe-area-inset-bottom));right:max(18px,env(safe-area-inset-right));width:108px;min-height:68px;padding:8px;border-radius:20px;border:3px solid #724d28;background:#ffda83;color:#644424;font-weight:900;box-shadow:0 5px 0 #7e633c}
 .town-status{position:absolute;z-index:6;top:66px;left:50%;transform:translateX(-50%);max-width:calc(100% - 20px);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;color:#294a34;background:#fff5ddee;border:2px solid #7d966a;border-radius:12px;font-size:13px;font-weight:900;padding:6px 12px;pointer-events:none}
-.town-controls-note{font-size:13px;text-align:center;color:#355642;margin:8px 10px 0;font-weight:800}
 @media(max-width:600px){
-  #screen-town{padding:0}
-  #screen-town .town-shell{border-radius:0;border-width:2px}
   .town-topbar{gap:4px}.town-topbar strong{font-size:16px}
   .town-topbar button{font-size:12px;padding:6px 8px}
-  .town-viewport{height:calc(100dvh - 134px);min-height:350px}
   .town-pad{width:148px;height:148px}
-  .town-interact{width:98px;right:12px;bottom:45px}
+  .town-interact{width:98px;right:max(12px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom))}
   .town-status{top:58px}
 }
 @media(prefers-reduced-motion:reduce){.town-building .town-door-hint{transition:none}}
-
-/* Let the explorable town use the desktop viewport rather than the game-card width. */
-.app:has(#screen-town.active){max-width:1100px}
-
-/* Match the original detailed illustrated forest-town sprite pack. */
-.town-world{
-  background-color:#8fc579;
-  background-image:url('../assets/forest-town/tiles/grass.png');
-  background-size:94px 94px;
-  background-repeat:repeat;
-}
-.town-path{background-image:url('../assets/forest-town/tiles/dirt.png');background-size:92px 90px;background-repeat:repeat;box-shadow:inset 0 0 0 3px #e5d4ae;}
-.town-path.horizontal,.town-path.bottom{background-image:url('../assets/forest-town/tiles/cobblestone.png');background-size:92px 94px;}
-.town-prop{display:block;object-fit:contain;font-size:0;pointer-events:none;user-select:none;}
-.town-player{image-rendering:auto;}
-.town-building img{image-rendering:auto;}
