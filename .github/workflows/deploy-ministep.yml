@@ -27,7 +27,7 @@ jobs:
           rm -rf public
           mkdir -p public
           cp index.html style.css public/
-          cp -R js assets public/
+          cp -R js css assets public/
 
       - name: Verify website
         run: |
@@ -37,6 +37,9 @@ jobs:
           test -s public/js/app.js
           test -s public/js/firebase.js
           test -s public/js/mascot.js
+          test -s public/js/forest-town.js
+          test -s public/css/forest-town.css
+          test -s public/assets/forest-town/foxwood-village.jpg
           test -s public/assets/ministep_adventure_logo.png
           grep -q 'word-adventure-123' public/js/firebase.js
 
