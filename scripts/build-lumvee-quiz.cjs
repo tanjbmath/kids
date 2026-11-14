@@ -1,0 +1,48 @@
+/* Build the Lumvee quiz view from MiniSTEP's current HTML and app, not a fork. */
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "..");
+const outputDir = path.resolve(process.argv[2] || path.join(root, "public"));
+const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
+const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
+const bridge = fs.readFileSync(path.join(root, "js/lumvee-bridge.js"), "utf8");
+for (const handler of ["goTo", "showResults", "showVocabResults", "showDetectiveResults"]) {
+  if (!new RegExp("function\\s+" + handler + "\\s*\\(").test(app)) {
+    throw new Error("MiniSTEP changed the Lumvee quiz integration contract: " + handler);
+  }
+}
+if (!bridge.includes("lumvee-learning-house")) {
+  throw new Error("Missing Lumvee message channel");
+}
+const scriptTag = '<script src="js/app.js"></script>';
+if (!source.includes(scriptTag)) throw new Error("MiniSTEP app script location changed");
+const noAccountServices = [
+  '<script src="js/forest-town.js"></script>',
+  '<script src="js/firebase.js"></script>',
+  '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
+  '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>',
+  '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>'
+];
+let html = source;
+for (const tag of noAccountServices) {
+  if (!html.includes(tag)) throw new Error("MiniSTEP embed build script contract changed: " + tag);
+  html = html.replace(tag, "");
+}
+html = html.replace(scriptTag, `<script>
+/* Lumvee manages player accounts and scores. Do not connect to MiniSTEP Firestore. */
+window.WAStudent = {beginAttempt(){}, recordAttempt(){}};
+</script>
+${scriptTag}
+<script src="js/lumvee-bridge.js"></script>`);
+html = html.replace("<body>", '<body class="lumvee-quiz-embed">');
+for (const id of [
+  "screen-language", "screen-vocab-base", "screen-detective-language", "screen-results"
+]) {
+  if (!html.includes('id="' + id + '"')) throw new Error("Missing quiz screen: " + id);
+}
+fs.mkdirSync(outputDir, {recursive:true});
+const output = path.join(outputDir, "lumvee-quiz.html");
+fs.writeFileSync(output, html);
+console.log("Built MiniSTEP-backed Lumvee quizzes at " + output);
