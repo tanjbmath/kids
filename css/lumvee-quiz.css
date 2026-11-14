@@ -172,4 +172,7 @@
   .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .sentence-target {
     grid-column: 1 / -1;
   }
+  .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .feedback-line { grid-row: 4; }
+  .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .btn-row { grid-row: 5; }
+  .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .sentence-trans { grid-row: 6; }
 }
