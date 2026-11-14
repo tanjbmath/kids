@@ -145,10 +145,15 @@
 }
 
 @media (min-width: 650px) and (max-height: 460px) {
+  .lumvee-quiz-embed .app { padding-block: 2px 5px; }
+  .lumvee-quiz-embed .card { padding-block: 6px; }
+  .lumvee-quiz-embed > .sound-toggle-btn { top: 5px; }
+  .lumvee-quiz-embed .word-bank { margin-block: 2px; }
+  .lumvee-quiz-embed .btn-row { margin-top: 4px; }
   .lumvee-quiz-embed :is(#screen-game, #screen-detective-game) .card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4px 10px;
+    gap: 2px 10px;
     align-items: center;
   }
   .lumvee-quiz-embed :is(#screen-game, #screen-detective-game) .card > :not(.sentence-target, .detective-word-row, .word-bank) {
