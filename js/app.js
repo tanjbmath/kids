@@ -6512,7 +6512,9 @@ function selectVocabTile(side, idx){
     updateVocabTopBar();
     if(state.matchedCount>=state.vocabPairs.length){
       if(!state.vocabBonusActive){
-        state.vocabBonusEligible = state.vocabScore > 45;
+        const inLumveeEntry = document.getElementById("quest-reward") &&
+          new URLSearchParams(window.location.search).get("entry") === "1";
+        state.vocabBonusEligible = Boolean(inLumveeEntry) || state.vocabScore > 45;
       } else {
         state.vocabBonusDone = true;
         state.vocabBonusActive = false;

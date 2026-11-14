@@ -41,9 +41,9 @@
     const validScore = typeof score === "number" && Number.isFinite(score) && score >= 0 && score <= 100;
     const qualified = completed === true && validScore && score >= 90;
     if (entryMode) {
-      rewardLine.textContent = qualified
-        ? "You can enter Lumvee now!"
-        : "Finish all 10 questions and score 90/100 or higher to enter Lumvee.";
+      rewardLine.textContent = completed === true && validScore
+        ? "Check your play time in Lumvee."
+        : "Finish all 10 questions to earn play time in Lumvee.";
       report({type:"entry-result",tier,score:validScore ? score : null,completed:completed===true});
     } else if (qualified) {
       rewardLine.textContent = "Checking your Lumvee gold reward…";
