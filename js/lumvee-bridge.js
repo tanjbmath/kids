@@ -1,0 +1,93 @@
+/* MiniSTEP quiz bridge: original MiniSTEP games run unchanged inside Lumvee. */
+(() => {
+  "use strict";
+  const params = new URLSearchParams(window.location.search);
+  const game = params.get("game");
+  const entryMode = params.get("entry") === "1";
+  const startScreens = Object.freeze({
+    "sentence-builder": "language",
+    "word-match": "vocab-base",
+    "word-detective": "detective-language"
+  });
+  if (!Object.hasOwn(startScreens, game)) return;
+
+  const channel = "lumvee-learning-house";
+  const report = (payload) => {
+    if (window.parent !== window) {
+      window.parent.postMessage({...payload, channel}, "*");
+    }
+  };
+  // The embed has no MiniSTEP account or Firebase: Lumvee owns all rewards.
+  const oldGoTo = window.goTo;
+  if (typeof oldGoTo !== "function") throw new Error("MiniSTEP goTo integration missing");
+  window.goTo = function(name, ...args) {
+    if (name === "welcome") {
+      report({type: "close"});
+      return;
+    }
+    return oldGoTo.call(this, name, ...args);
+  };
+
+  const rewardLine = document.createElement("p");
+  rewardLine.id = "quest-reward";
+  rewardLine.setAttribute("role", "status");
+  rewardLine.style.cssText = "text-align:center;font-weight:800;margin:14px 8px;line-height:1.5;";
+  const resultsCard = document.querySelector("#screen-results .card");
+  if (!resultsCard) throw new Error("MiniSTEP results screen integration missing");
+  resultsCard.appendChild(rewardLine);
+
+  function reportRun(mode, tier, score, completed) {
+    if (game !== mode) return;
+    const validScore = typeof score === "number" && Number.isFinite(score) && score >= 0 && score <= 100;
+    const qualified = completed === true && validScore && score >= 90;
+    if (entryMode) {
+      rewardLine.textContent = qualified
+        ? "You can enter Lumvee now!"
+        : "Finish all 10 questions and score 90/100 or higher to enter Lumvee.";
+      report({type:"entry-result",tier,score:validScore ? score : null,completed:completed===true});
+    } else if (qualified) {
+      rewardLine.textContent = "Checking your Lumvee gold reward…";
+      report({type:"qualified",tier,score,completed:true});
+    } else {
+      rewardLine.textContent = "Finish all 10 questions and score at least 90/100 to earn Lumvee gold.";
+    }
+  }
+
+  function wrap(name, mode, getRun) {
+    const original = window[name];
+    if (typeof original !== "function") throw new Error("MiniSTEP " + name + " integration missing");
+    window[name] = function(...args) {
+      // Capture before the native result handler switches screens.
+      const run = getRun();
+      const result = original.apply(this, args);
+      reportRun(mode, run.tier, run.score, run.completed);
+      return result;
+    };
+  }
+  wrap("showResults", "sentence-builder", () => ({
+    tier: String(state.level),
+    score: state.score,
+    completed: state.questions.length === 10 && state.qIndex === 10
+  }));
+  wrap("showVocabResults", "word-match", () => ({
+    tier: "standard",
+    score: state.vocabScore,
+    completed: state.vocabPairs.length === 10 && state.vocabBonusDone === true &&
+      state.matchedCount === 10
+  }));
+  wrap("showDetectiveResults", "word-detective", () => ({
+    tier: state.detectiveLang === "zh" ? "easy" : state.detectiveDifficulty,
+    score: state.detectiveScore,
+    completed: state.detectiveQuestions.length === 10 && state.detectiveIndex === 10
+  }));
+  window.addEventListener("message", (event) => {
+    if (entryMode || event.source !== window.parent || event.data?.channel !== channel) return;
+    const gold = event.data?.gold;
+    if (!Number.isSafeInteger(gold) || gold < 0) return;
+    rewardLine.textContent = gold > 0
+      ? `Great score! You earned ${gold} gold in Lumvee.`
+      : "Great score! You already earned the gold for this difficulty.";
+  });
+  window.goTo(startScreens[game]);
+  report({type:"ready"});
+})();
