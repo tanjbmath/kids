@@ -105,10 +105,10 @@
   font-size: 1.0625rem;
   line-height: 1.2;
 }
-.lumvee-quiz-embed .card:has(.btn-row .btn.green:not([style*="display: none"])) .btn-row .btn:disabled {
+.lumvee-quiz-embed .card:has(.btn-row .btn.green:not([style*="none"])) .btn-row .btn:disabled {
   display: none;
 }
-.lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="display: none"])) :is(.word-bank, #hint-line) {
+.lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) :is(.word-bank, #hint-line) {
   display: none;
 }
 
@@ -169,7 +169,7 @@
   .lumvee-quiz-embed :is(.sentence-target, .detective-word-row) { grid-column: 1; }
   .lumvee-quiz-embed .word-bank { grid-column: 2; }
   .lumvee-quiz-embed :is(#hint-line, #detective-hint-area) { grid-row: 4; }
-  .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="display: none"])) .sentence-target {
+  .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .sentence-target {
     grid-column: 1 / -1;
   }
 }
