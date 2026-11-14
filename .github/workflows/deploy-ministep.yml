@@ -28,6 +28,9 @@ jobs:
           mkdir -p public
           cp index.html style.css public/
           cp -R js css assets public/
+          node scripts/build-lumvee-quiz.cjs public
+          node --check js/lumvee-bridge.js
+          node --test tests/lumvee-embed.test.cjs
 
       - name: Verify website
         run: |
@@ -35,6 +38,8 @@ jobs:
           test -s public/index.html
           test -s public/style.css
           test -s public/js/app.js
+          test -s public/js/lumvee-bridge.js
+          test -s public/lumvee-quiz.html
           test -s public/js/firebase.js
           test -s public/js/mascot.js
           test -s public/js/forest-town.js
