@@ -52,6 +52,9 @@ test("embed view remains generated from current MiniSTEP assets, without Firebas
       assert.ok(html.includes('id="' + id + '"'));
     assert.ok(html.includes('js/app.js'));
     assert.ok(html.includes('js/lumvee-bridge.js'));
+    assert.ok(html.includes('css/lumvee-quiz.css?'));
+    assert.ok(html.indexOf('href="style.css"') < html.indexOf('css/lumvee-quiz.css?'));
+    assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('css/lumvee-quiz.css'));
     assert.ok(html.includes('window.WAStudent = {beginAttempt(){}, recordAttempt(){}}'));
     assert.ok(!html.includes('src="js/firebase.js"'));
     assert.ok(!html.includes('src="js/forest-town.js"'));
