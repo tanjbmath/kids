@@ -1,0 +1,115 @@
+/* Regression contract for MiniSTEP's Lumvee-only embedded quiz. */
+"use strict";
+const {test} = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const {execFileSync} = require("node:child_process");
+const root = path.resolve(__dirname, "..");
+const bridge = fs.readFileSync(path.join(root, "js/lumvee-bridge.js"), "utf8");
+
+function embedded(game, entry, overrides={}) {
+  const sent = [], screens = [], listeners = [];
+  const resultCard = {appendChild(node) {this.reward = node;}};
+  const parent = {postMessage(data){sent.push(data);}};
+  const state = {
+    level:2, score:95, questions:Array(10).fill({}), qIndex:10,
+    vocabScore:95, vocabPairs:Array(10).fill({}), matchedCount:10, vocabBonusDone:true,
+    detectiveLang:"en", detectiveDifficulty:"hard", detectiveScore:95,
+    detectiveQuestions:Array(10).fill({}), detectiveIndex:10,
+    ...overrides
+  };
+  const win = {
+    parent, location:{search:`?game=${game}${entry ? "&entry=1" : ""}`},
+    goTo(name){screens.push(name);},
+    showResults(){screens.push("sentence-result");},
+    showVocabResults(){screens.push("vocab-result");},
+    showDetectiveResults(){screens.push("detective-result");},
+    addEventListener(_name, fn){listeners.push(fn);}
+  };
+  const document = {
+    querySelector(selector){
+      assert.equal(selector, "#screen-results .card");
+      return resultCard;
+    },
+    createElement(tag){
+      assert.equal(tag, "p");
+      return {id:"",style:{},setAttribute(){},textContent:""};
+    }
+  };
+  vm.runInNewContext(bridge, {window:win,document,state,URLSearchParams});
+  return {win,state,sent,screens,dialog:resultCard.reward,parent,
+    receive(data){for(const fn of listeners)fn({source:parent,data});}};
+}
+
+test("embed view remains generated from current MiniSTEP assets, without Firebase", () => {
+  const temp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "ministep-embed-"));
+  try {
+    execFileSync(process.execPath, [path.join(root,"scripts/build-lumvee-quiz.cjs"),temp]);
+    const html = fs.readFileSync(path.join(temp,"lumvee-quiz.html"),"utf8");
+    for(const id of ["screen-language","screen-vocab-base","screen-detective-language","screen-results"])
+      assert.ok(html.includes('id="' + id + '"'));
+    assert.ok(html.includes('js/app.js'));
+    assert.ok(html.includes('js/lumvee-bridge.js'));
+    assert.ok(html.includes('window.WAStudent = {beginAttempt(){}, recordAttempt(){}}'));
+    assert.ok(!html.includes('src="js/firebase.js"'));
+    assert.ok(!html.includes('src="js/forest-town.js"'));
+    assert.ok(!html.includes('firebase-app-compat.js'));
+    assert.ok(html.indexOf('window.WAStudent = ') < html.indexOf('<script src="js/app.js">'));
+  } finally {
+    fs.rmSync(temp, {recursive:true,force:true});
+  }
+});
+
+test("MiniSTEP sentence scores report correct Lumvee tier with complete run",()=>{
+  const p=embedded("sentence-builder",false);
+  assert.equal(p.screens[0],"language");
+  assert.equal(p.sent[0].type,"ready");
+  p.win.showResults();
+  const message=p.sent.at(-1);
+  assert.equal(message.type,"qualified");
+  assert.equal(message.tier,"2");
+  assert.equal(message.score,95);
+  p.receive({channel:"lumvee-learning-house",gold:160});
+  assert.match(p.dialog.textContent,/160 gold/);
+});
+
+test("entry reports incomplete scores without unlocking Lumvee",()=>{
+  const p=embedded("sentence-builder",true,{qIndex:3});
+  p.win.showResults();
+  const message=p.sent.at(-1);
+  assert.equal(message.type,"entry-result");
+  assert.equal(message.completed,false);
+  assert.match(p.dialog.textContent,/Finish all 10/);
+});
+
+test("word match only qualifies after full bonus round",()=>{
+  const p=embedded("word-match",false,{vocabBonusDone:false});
+  assert.equal(p.screens[0],"vocab-base");
+  p.win.showVocabResults();
+  assert.equal(p.sent.length,1); // ready only
+  p.state.vocabBonusDone=true;
+  p.win.showVocabResults();
+  assert.equal(p.sent.at(-1).type,"qualified");
+  assert.equal(p.sent.at(-1).tier,"standard");
+});
+
+test("word detective uses Chinese easy tier; quitting early never qualifies",()=>{
+  const p=embedded("word-detective",true,{
+    detectiveLang:"zh",detectiveDifficulty:"hard",detectiveIndex:5
+  });
+  p.win.showDetectiveResults();
+  assert.equal(p.sent.at(-1).tier,"easy");
+  assert.equal(p.sent.at(-1).completed,false);
+  p.state.detectiveIndex=10;
+  p.win.showDetectiveResults();
+  assert.equal(p.sent.at(-1).completed,true);
+});
+
+test("embed home closes the Lumvee frame rather than opening MiniSTEP sign-in",()=>{
+  const p=embedded("word-match",false);
+  p.win.goTo("welcome");
+  assert.equal(p.sent.at(-1).type,"close");
+  assert.equal(p.screens.includes("welcome"),false);
+});
