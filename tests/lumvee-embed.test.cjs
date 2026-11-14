@@ -113,3 +113,12 @@ test("embed home closes the Lumvee frame rather than opening MiniSTEP sign-in",(
   assert.equal(p.sent.at(-1).type,"close");
   assert.equal(p.screens.includes("welcome"),false);
 });
+
+test("the Lumvee entry gate receives completed scores of 50 without applying the gold cutoff",()=>{
+  const p=embedded("sentence-builder",true,{score:50});
+  p.win.showResults();
+  assert.equal(p.sent.at(-1).score,50);
+  assert.equal(p.sent.at(-1).completed,true);
+  assert.equal(p.sent.at(-1).type,"entry-result");
+  assert.match(p.dialog.textContent,/Check your play time/);
+});
