@@ -10,7 +10,7 @@ const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const bridge = fs.readFileSync(path.join(root, "js/lumvee-bridge.js"), "utf8");
 const layoutPath = "css/lumvee-quiz.css";
 fs.accessSync(path.join(root, layoutPath), fs.constants.R_OK);
-for (const handler of ["goTo", "showResults", "showVocabResults", "showDetectiveResults"]) {
+for (const handler of ["goTo", "showResults", "showFillBlankResults", "showVocabResults", "showDetectiveResults"]) {
   if (!new RegExp("function\\s+" + handler + "\\s*\\(").test(app)) {
     throw new Error("MiniSTEP changed the Lumvee quiz integration contract: " + handler);
   }
