@@ -69,6 +69,15 @@
     score: state.score,
     completed: state.questions.length === 10 && state.qIndex === 10
   }));
+  if (entryMode) {
+    // Fill in the Blank is reached through Sentence Builder's mode selector.
+    // Both difficulty modes count for entry, but not learning-house gold.
+    wrap("showFillBlankResults", "sentence-builder", () => ({
+      tier: String(state.fillBlankCount),
+      score: state.fillBlankScore,
+      completed: state.fillBlankQuestions.length === 10 && state.fillBlankIndex === 10
+    }));
+  }
   wrap("showVocabResults", "word-match", () => ({
     tier: "standard",
     score: state.vocabScore,
