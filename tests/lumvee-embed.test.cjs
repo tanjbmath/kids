@@ -15,6 +15,8 @@ function embedded(game, entry, overrides={}) {
   const parent = {postMessage(data){sent.push(data);}};
   const state = {
     level:2, score:95, questions:Array(10).fill({}), qIndex:10,
+    fillBlankCount:1, fillBlankScore:95, fillBlankQuestions:Array(10).fill({}),
+    fillBlankIndex:10,
     vocabScore:95, vocabPairs:Array(10).fill({}), matchedCount:10, vocabBonusDone:true,
     detectiveLang:"en", detectiveDifficulty:"hard", detectiveScore:95,
     detectiveQuestions:Array(10).fill({}), detectiveIndex:10,
@@ -24,6 +26,7 @@ function embedded(game, entry, overrides={}) {
     parent, location:{search:`?game=${game}${entry ? "&entry=1" : ""}`},
     goTo(name){screens.push(name);},
     showResults(){screens.push("sentence-result");},
+    showFillBlankResults(){screens.push("fillblank-result");},
     showVocabResults(){screens.push("vocab-result");},
     showDetectiveResults(){screens.push("detective-result");},
     addEventListener(_name, fn){listeners.push(fn);}
@@ -85,6 +88,35 @@ test("entry reports incomplete scores without unlocking Lumvee",()=>{
   assert.equal(message.type,"entry-result");
   assert.equal(message.completed,false);
   assert.match(p.dialog.textContent,/Finish all 10/);
+});
+
+test("Fill in the Blank modes grant Lumvee entry only for completed runs scoring at least 50",()=>{
+  for(const mode of [1,2]){
+    for(const [score,progress,allowed] of [
+      [49,10,false],[50,10,true],[100,10,true],[100,9,false]
+    ]){
+      const p=embedded("sentence-builder",true,{
+        fillBlankCount:mode,fillBlankScore:score,fillBlankIndex:progress
+      });
+      p.win.showFillBlankResults();
+      assert.ok(p.screens.includes("fillblank-result"));
+      const message=p.sent.at(-1);
+      assert.equal(message.type,"entry-result");
+      assert.equal(message.tier,String(mode));
+      assert.equal(message.score,score);
+      assert.equal(message.completed,progress===10);
+      assert.equal(message.completed&&message.score>=50,allowed);
+      assert.match(p.dialog.textContent,
+        progress===10 ? /Check your play time/ : /Finish all 10/);
+    }
+  }
+});
+
+test("Fill in the Blank does not award Sentence Builder learning-house gold",()=>{
+  const p=embedded("sentence-builder",false);
+  p.win.showFillBlankResults();
+  assert.ok(p.screens.includes("fillblank-result"));
+  assert.equal(p.sent.length,1); // ready, no qualified result
 });
 
 test("word match only qualifies after full bonus round",()=>{
