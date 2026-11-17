@@ -14,6 +14,7 @@ function embedded(game, entry, overrides={}) {
   const resultCard = {appendChild(node) {this.reward = node;}};
   const parent = {postMessage(data){sent.push(data);}};
   const state = {
+    lang:"en", baseLang:"en", targetLang:"ms",
     level:2, score:95, questions:Array(10).fill({}), qIndex:10,
     fillBlankCount:1, fillBlankScore:95, fillBlankQuestions:Array(10).fill({}),
     fillBlankIndex:10,
@@ -156,4 +157,30 @@ test("the Lumvee entry gate receives completed scores of 50 without applying the
   assert.equal(p.sent.at(-1).completed,true);
   assert.equal(p.sent.at(-1).type,"entry-result");
   assert.match(p.dialog.textContent,/Check your play time/);
+});
+
+// Language metadata is entry-only. Lumvee derives difficulty from its trusted quiz tier.
+test("entry language follows the studied language in every supported quiz",()=>{
+  for(const [game,overrides,finish,expected] of [
+    ["sentence-builder",{lang:"zh"}, "showResults","zh"],
+    ["sentence-builder",{lang:"ms",fillBlankCount:2}, "showFillBlankResults","ms"],
+    ["word-match",{baseLang:"en",targetLang:"zh"}, "showVocabResults","zh"],
+    ["word-detective",{detectiveLang:"ms",detectiveDifficulty:"medium"},"showDetectiveResults","ms"],
+    ["word-detective",{detectiveLang:"zh",detectiveDifficulty:"hard"},"showDetectiveResults","zh"]
+  ]){
+    const p=embedded(game,true,overrides);
+    p.win[finish]();
+    const message=p.sent.at(-1);
+    assert.equal(message.type,"entry-result");
+    assert.equal(message.language,expected);
+    assert.equal(message.completed,true);
+    if(game==="word-detective" && expected==="zh")assert.equal(message.tier,"easy");
+  }
+});
+
+test("gold award messages retain their original schema and threshold",()=>{
+  const p=embedded("sentence-builder",false,{lang:"zh",score:95});
+  p.win.showResults();
+  assert.equal(p.sent.at(-1).type,"qualified");
+  assert.equal(Object.hasOwn(p.sent.at(-1),"language"),false);
 });
