@@ -36,7 +36,7 @@
   if (!resultsCard) throw new Error("MiniSTEP results screen integration missing");
   resultsCard.appendChild(rewardLine);
 
-  function reportRun(mode, tier, score, completed) {
+  function reportRun(mode, tier, score, completed, language) {
     if (game !== mode) return;
     const validScore = typeof score === "number" && Number.isFinite(score) && score >= 0 && score <= 100;
     const qualified = completed === true && validScore && score >= 90;
@@ -44,7 +44,7 @@
       rewardLine.textContent = completed === true && validScore
         ? "Check your play time in Lumvee."
         : "Finish all 10 questions to earn play time in Lumvee.";
-      report({type:"entry-result",tier,score:validScore ? score : null,completed:completed===true});
+      report({type:"entry-result",tier,score:validScore ? score : null,completed:completed===true,language});
     } else if (qualified) {
       rewardLine.textContent = "Checking your Lumvee gold reward…";
       report({type:"qualified",tier,score,completed:true});
@@ -60,12 +60,13 @@
       // Capture before the native result handler switches screens.
       const run = getRun();
       const result = original.apply(this, args);
-      reportRun(mode, run.tier, run.score, run.completed);
+      reportRun(mode, run.tier, run.score, run.completed, run.language);
       return result;
     };
   }
   wrap("showResults", "sentence-builder", () => ({
     tier: String(state.level),
+    language: state.lang,
     score: state.score,
     completed: state.questions.length === 10 && state.qIndex === 10
   }));
@@ -74,18 +75,22 @@
     // Both difficulty modes count for entry, but not learning-house gold.
     wrap("showFillBlankResults", "sentence-builder", () => ({
       tier: String(state.fillBlankCount),
+      language: state.lang,
       score: state.fillBlankScore,
       completed: state.fillBlankQuestions.length === 10 && state.fillBlankIndex === 10
     }));
   }
   wrap("showVocabResults", "word-match", () => ({
     tier: "standard",
+    // Word Match teaches the selected target language, not the prompt language.
+    language: state.targetLang,
     score: state.vocabScore,
     completed: state.vocabPairs.length === 10 && state.vocabBonusDone === true &&
       state.matchedCount === 10
   }));
   wrap("showDetectiveResults", "word-detective", () => ({
     tier: state.detectiveLang === "zh" ? "easy" : state.detectiveDifficulty,
+    language: state.detectiveLang,
     score: state.detectiveScore,
     completed: state.detectiveQuestions.length === 10 && state.detectiveIndex === 10
   }));
