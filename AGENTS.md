@@ -18,7 +18,10 @@ deployment workflow must fail rather than publish a broken embed.
 
 The Lumvee embed is intentionally **not logged into MiniSTEP**, does not load
 MiniSTEP Firebase scripts, and must not read/write MiniSTEP student accounts
-or progress. It sends only score, tier and run-completion messages to Lumvee.
+or progress. Entry quiz results also report the selected learning language;
+Lumvee derives difficulty from the existing game/tier identifier and applies its
+50/100 playtime threshold. Learning-house gold messages keep the original
+score/tier/completion contract.
 Lumvee alone validates and awards its own gold; the threshold remains a
 completed 10-question run scoring at least 90/100. Preserve Lumvee's
 once-per-difficulty awards and app-entry gate. The separate MiniSTEP
