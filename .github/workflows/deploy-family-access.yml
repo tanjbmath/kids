@@ -33,6 +33,10 @@ jobs:
         with:
           workload_identity_provider: projects/229129841190/locations/global/workloadIdentityPools/github-ministep/providers/github-kids
           service_account: github-ministep-deploy@word-adventure-123.iam.gserviceaccount.com
+      - name: Verify deployment account can list project functions
+        run: >
+          gcloud functions list --v2 --regions=- --project=word-adventure-123
+          --limit=1 --format=none --quiet
       - name: Release the parent directory, access settings and reading library
         run: >
           npx --yes firebase-tools@latest deploy --project word-adventure-123
