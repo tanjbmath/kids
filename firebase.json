@@ -10,5 +10,12 @@
       "**/.*",
       "**/node_modules/**"
     ]
-  }
+  },
+  "functions": [
+    {
+      "source": "commerce",
+      "codebase": "reading",
+      "runtime": "nodejs22"
+    }
+  ]
 }

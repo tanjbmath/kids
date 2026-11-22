@@ -703,3 +703,24 @@
   .lk-brand{flex:0 1 auto;width:min(100%,360px);}
   .lk-header-pills{align-self:flex-end;max-width:100%;flex-wrap:wrap;}
 }
+
+.mathquiz-scenario { white-space: pre-line; }
+
+.reading-card { line-height: 1.65; }
+.reading-card [hidden] { display: none !important; }
+.reading-card h2 small { display: block; font-size: 1rem; }
+.reading-card select { font: inherit; margin: .5rem; padding: .3rem .7rem; }
+.reading-choices { display: grid; gap: .55rem; margin: 1rem 0; }
+.reading-choices button { white-space: normal; height: auto; text-align: start; }
+.reading-card details { border-top: 1px solid #d5cbb8; padding-top: .8rem; }
+.reading-card summary { cursor: pointer; font-weight: 800; }
+#reading-text { text-align: start; font-size: 1.15rem; }
+#reading-feedback { min-height: 1.5em; }
+
+#wa-town-account { max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wa-home-account, #wa-children button, #wa-welcome-name { overflow-wrap: anywhere; max-width: 100%; }
+#wa-profile-status:empty { display: none; }
+
+.wa-access-card { border-top:1px solid #e2dcf3; padding:12px 0; overflow-wrap:anywhere; }
+.wa-access-card p { margin:4px 0 8px; }
+.wa-access-card select { padding:9px; max-width:100%; margin-right:8px; font:inherit; }

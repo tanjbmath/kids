@@ -2326,37 +2326,37 @@ const MATH_QUESTION_BANK = [
     id: 40,
     topic: "理财与RM货币",
     year: 3,
-    scenario_zh: "一件玩具售价 RM5.66，小华付了 RM6.00。",
+    scenario_zh: "一件玩具售价 RM5.65，小华付了 RM6.00。",
     question_zh: "收银员应该找回多少钱？",
-    options: ["RM0.54", "RM5.66", "RM0.84", "RM0.34"],
+    options: ["RM0.54", "RM5.65", "RM0.84", "RM0.35"],
     correct_index: 3,
-    explanation_zh: "RM6.00 - RM5.66 = RM0.34。找钱 = 付的钱 - 商品的价钱。"
+    explanation_zh: "RM6.00 - RM5.65 = RM0.35。找钱 = 付的钱 - 商品的价钱。"
   },
   {
     id: 41,
     topic: "理财与RM货币",
     year: 3,
-    scenario_zh: "一件玩具售价 RM5.12，小华付了 RM7.00。",
+    scenario_zh: "一件玩具售价 RM5.10，小华付了 RM7.00。",
     question_zh: "收银员应该找回多少钱？",
-    options: ["RM5.12", "RM1.88", "RM1.38", "RM2.38"],
+    options: ["RM5.10", "RM1.90", "RM1.38", "RM2.38"],
     correct_index: 1,
-    explanation_zh: "RM7.00 - RM5.12 = RM1.88。找钱 = 付的钱 - 商品的价钱。"
+    explanation_zh: "RM7.00 - RM5.10 = RM1.90。找钱 = 付的钱 - 商品的价钱。"
   },
   {
     id: 42,
     topic: "理财与RM货币",
     year: 3,
-    scenario_zh: "一件玩具售价 RM8.39，小华付了 RM11.00。",
+    scenario_zh: "一件玩具售价 RM8.40，小华付了 RM11.00。",
     question_zh: "收银员应该找回多少钱？",
-    options: ["RM2.11", "RM3.11", "RM8.39", "RM2.61"],
+    options: ["RM2.11", "RM3.11", "RM8.40", "RM2.60"],
     correct_index: 3,
-    explanation_zh: "RM11.00 - RM8.39 = RM2.61。找钱 = 付的钱 - 商品的价钱。"
+    explanation_zh: "RM11.00 - RM8.40 = RM2.60。找钱 = 付的钱 - 商品的价钱。"
   },
   {
     id: 43,
     topic: "理财与RM货币",
     year: 2,
-    scenario_zh: "小华的储蓄罐里有 6 个 RM1 硬币。",
+    scenario_zh: "小华的储蓄罐里有 6 张 RM1 纸币。",
     question_zh: "RM6 等于多少仙？",
     options: ["60仙", "106仙", "6000仙", "600仙"],
     correct_index: 3,
@@ -2585,7 +2585,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 66,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一条绳子长 2 米。",
     question_zh: "这条绳子的长度等于多少厘米？",
     options: ["200 cm", "102 cm", "2000 cm", "20 cm"],
@@ -2595,7 +2595,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 67,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "教室的黑板长 4 米。",
     question_zh: "黑板的长度等于多少厘米？",
     options: ["4000 cm", "40 cm", "400 cm", "104 cm"],
@@ -2605,7 +2605,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 68,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一条跑道长 900 厘米。",
     question_zh: "这条跑道的长度等于多少米？",
     options: ["8 m", "9 m", "10 m", "90 m"],
@@ -2615,7 +2615,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 69,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一袋米重 2 千克。",
     question_zh: "这袋米的重量等于多少克？",
     options: ["1002 g", "2000 g", "200 g", "20000 g"],
@@ -2625,7 +2625,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 70,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "妈妈买了一包面粉，重量是 1 千克。",
     question_zh: "这包面粉的重量等于多少克？",
     options: ["10000 g", "100 g", "1000 g", "1001 g"],
@@ -2635,7 +2635,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 71,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一箱苹果重 3000 克。",
     question_zh: "这箱苹果的重量等于多少千克？",
     options: ["3 kg", "4 kg", "2 kg", "30 kg"],
@@ -2645,7 +2645,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 72,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "水箱里装了 9 公升的水。",
     question_zh: "水箱里的水等于多少毫升？",
     options: ["900 mL", "1009 mL", "90000 mL", "9000 mL"],
@@ -2655,7 +2655,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 73,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一桶油有 3 公升。",
     question_zh: "这桶油等于多少毫升？",
     options: ["1003 mL", "30000 mL", "300 mL", "3000 mL"],
@@ -2665,7 +2665,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 74,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一瓶牛奶有 2 L，小明喝了 400 mL。",
     question_zh: "瓶子里还剩下多少 mL 的牛奶？",
     options: ["2000 mL", "1500 mL", "1700 mL", "1600 mL"],
@@ -2675,7 +2675,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 75,
     topic: "度量衡",
-    year: 1,
+    year: 2,
     scenario_zh: "一条绳子长 77 cm，另一条绳子长 60 cm。",
     question_zh: "把两条绳子连接起来，一共有多长？",
     options: ["132 cm", "17 cm", "142 cm", "137 cm"],
@@ -2685,7 +2685,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 76,
     topic: "度量衡",
-    year: 1,
+    year: 2,
     scenario_zh: "一个西瓜重 4 kg，另一个西瓜重 5 kg。",
     question_zh: "哪一个西瓜比较重？",
     options: ["5 kg 的西瓜比较重", "4 kg 的西瓜比较重", "无法比较", "两个西瓜一样重"],
@@ -2705,7 +2705,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 78,
     topic: "度量衡",
-    year: 1,
+    year: 2,
     scenario_zh: "小美要测量一颗苹果的重量，也要测量一辆汽车的重量。",
     question_zh: "测量一颗苹果的重量，最适合用哪一个单位？",
     options: ["厘米 (cm)", "克 (g)", "公升 (L)", "千克 (kg)"],
@@ -2715,7 +2715,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 79,
     topic: "度量衡",
-    year: 1,
+    year: 2,
     scenario_zh: "小健要装一杯水，也要装满一个大水桶。",
     question_zh: "装一杯水，最适合用哪一个单位来量？",
     options: ["毫升 (mL)", "米 (m)", "克 (g)", "公升 (L)"],
@@ -2758,7 +2758,7 @@ const MATH_QUESTION_BANK = [
     year: 1,
     scenario_zh: "圆形是一种没有角的图形。",
     question_zh: "以下哪一个是圆形的特征？",
-    options: ["没有边和角", "有3个角", "有4条边", "有6条边"],
+    options: ["没有直边，也没有角", "有3个角", "有4条边", "有6条边"],
     correct_index: 0,
     explanation_zh: "圆形是弯曲的曲线组成的，没有直的边，也没有角。"
   },
@@ -3007,18 +3007,18 @@ const MATH_QUESTION_BANK = [
     id: 108,
     topic: "理财与RM货币",
     year: 3,
-    scenario_zh: "一件玩具售价 RM2.46，小华付了 RM5.00。",
+    scenario_zh: "一件玩具售价 RM2.45，小华付了 RM5.00。",
     question_zh: "收银员应该找回多少钱？",
-    options: ["RM2.46", "RM2.04", "RM2.54", "RM3.04"],
+    options: ["RM2.45", "RM2.04", "RM2.55", "RM3.04"],
     correct_index: 2,
-    explanation_zh: "RM5.00 - RM2.46 = RM2.54。找钱 = 付的钱 - 商品的价钱。"
+    explanation_zh: "RM5.00 - RM2.45 = RM2.55。找钱 = 付的钱 - 商品的价钱。"
   },
   {
     id: 109,
     topic: "理财与RM货币",
     year: 2,
-    scenario_zh: "小健存了 8 个 RM1 硬币在储蓄罐里。",
-    question_zh: "这些硬币一共等于多少仙？",
+    scenario_zh: "小健存了 8 张 RM1 纸币在储蓄罐里。",
+    question_zh: "这些纸币一共等于多少仙？",
     options: ["8000仙", "80仙", "800仙", "108仙"],
     correct_index: 2,
     explanation_zh: "RM1 = 100仙，所以 RM8 = 8 × 100 = 800仙。"
@@ -3076,7 +3076,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 115,
     topic: "度量衡",
-    year: 2,
+    year: 3,
     scenario_zh: "一包糖的重量是 1000 克。",
     question_zh: "这包糖的重量等于多少千克？",
     options: ["1 kg", "10 kg", "2 kg", "0 kg"],
@@ -3086,7 +3086,7 @@ const MATH_QUESTION_BANK = [
   {
     id: 116,
     topic: "度量衡",
-    year: 1,
+    year: 2,
     scenario_zh: "一条绳子长 29 cm，另一条绳子长 53 cm。",
     question_zh: "把两条绳子连接起来，一共有多长？",
     options: ["82 cm", "87 cm", "24 cm", "77 cm"],
@@ -3221,8 +3221,8 @@ const MATH_QUESTION_BANK = [
     scenario_zh: "数字 65 需要四舍五入到最接近的十位数。",
     question_zh: "65 四舍五入后是多少？",
     options: ["60", "50", "70", "65"],
-    correct_index: 0,
-    explanation_zh: "看个位数字来决定四舍五入：65 最接近的十位数是 60。"
+    correct_index: 2,
+    explanation_zh: "65 的个位是 5，近似至十位时要进一，得到 70。"
   },
   {
     id: 130,
@@ -3378,11 +3378,11 @@ const MATH_QUESTION_BANK = [
     id: 145,
     topic: "理财与RM货币",
     year: 3,
-    scenario_zh: "小健买了一份午餐，价钱是 RM5.77，他付了一张 RM10 的纸币。",
+    scenario_zh: "小健买了一份午餐，价钱是 RM5.75，他付了一张 RM10 的纸币。",
     question_zh: "收银员应该找回多少钱？",
-    options: ["RM3.23", "RM4.23", "RM4.73", "RM5.23"],
+    options: ["RM3.23", "RM4.25", "RM4.73", "RM5.23"],
     correct_index: 1,
-    explanation_zh: "RM10.00 - RM5.77 = RM4.23。付的钱减去商品价钱就是找回的钱。"
+    explanation_zh: "RM10.00 - RM5.75 = RM4.25。付的钱减去商品价钱就是找回的钱。"
   },
   {
     id: 146,
@@ -3478,11 +3478,11 @@ const MATH_QUESTION_BANK = [
     id: 155,
     topic: "度量衡",
     year: 1,
-    scenario_zh: "小美在比较 纸张 和 石头 的重量。",
+    scenario_zh: "小美把一张纸和一块石头分别放在天平的两端。放石头的一端沉了下去。",
     question_zh: "哪一个比较重？",
     options: ["石头", "纸张", "一样重", "无法比较"],
     correct_index: 0,
-    explanation_zh: "石头比纸张重得多。"
+    explanation_zh: "天平向石头那一端倾斜，表示这块石头比这张纸重。"
   },
   {
     id: 156,
@@ -3578,7 +3578,7 @@ const MATH_QUESTION_BANK = [
     id: 165,
     topic: "形状与空间",
     year: 2,
-    scenario_zh: "下图是一个图形：一个圆形放在一个正方形的上面。",
+    scenario_zh: "一个圆形放在一个正方形的上面。",
     question_zh: "这两个图形中，哪一个图形有角？",
     options: ["两个都没有角", "两个都有角", "正方形", "圆形"],
     correct_index: 2,
@@ -3836,11 +3836,11 @@ const MATH_QUESTION_BANK = [
   },
   {
     id: 196, topic: "分数、小数与百分比", year: 3, difficulty: "基础",
-    scenario_zh: "小美有 12.50 元，买文具用了 3.75 元。",
+    scenario_zh: "小美有 12.50 令吉，买文具用了 3.75 令吉。",
     question_zh: "她还剩下多少钱？",
-    options: ["8.75 元", "9.25 元", "9.75 元", "10.25 元"],
+    options: ["8.75 令吉", "9.25 令吉", "9.75 令吉", "10.25 令吉"],
     correct_index: 0,
-    explanation_zh: "12.50 - 3.75 = 8.75 元。"
+    explanation_zh: "12.50 - 3.75 = 8.75 令吉。"
   },
   {
     id: 197, topic: "分数、小数与百分比", year: 3, difficulty: "中等",
@@ -3873,7 +3873,12 @@ const MATH_QUESTION_BANK = [
     options: ["1.3 升", "1.5 升", "1.8 升", "2.3 升"],
     correct_index: 2,
     explanation_zh: "25% = 1/4，2 升的 1/4 是 0.5 升。2 - 0.5 + 0.3 = 1.8 升。"
-  }
+  },
+  {"id": 201, "topic": "度量衡", "year": 1, "scenario_zh": "美玲用同样大的回形针量书本的长度。她把回形针首尾相接，刚好排了 6 枚。", "question_zh": "这本书有多长？", "options": ["6 枚回形针长", "5 枚回形针长", "7 枚回形针长", "12 枚回形针长"], "correct_index": 0, "explanation_zh": "从头到尾刚好排了 6 枚，所以书长相当于 6 枚回形针。"},
+  {"id": 202, "topic": "度量衡", "year": 1, "scenario_zh": "用同一个小杯量水。红壶能装满 5 杯，蓝壶能装满 8 杯。", "question_zh": "哪一个水壶能装更多水？", "options": ["红壶", "蓝壶", "两个一样多", "两个都只能装一杯"], "correct_index": 1, "explanation_zh": "每杯一样多，8 杯比 5 杯多，所以蓝壶能装更多水。"},
+  {"id": 203, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ● 代表一票。\n木瓜　●●●\n香蕉　●●●●●\n西瓜　●●", "question_zh": "哪一种水果得到最多票？", "options": ["木瓜", "西瓜", "香蕉", "三种一样多"], "correct_index": 2, "explanation_zh": "香蕉有 5 个记号，木瓜有 3 个，西瓜有 2 个。5 票最多。"},
+  {"id": 204, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ★ 代表一本书。\n小仪　★★\n小康　★★★★", "question_zh": "两人一共读了几本书？", "options": ["2 本", "3 本", "4 本", "6 本"], "correct_index": 3, "explanation_zh": "数出两行的星星，2 + 4 = 6。"},
+  {"id": 205, "topic": "度量衡", "year": 1, "scenario_zh": "用同样的积木量两支铅笔。红笔长 7 块积木，蓝笔长 4 块积木。", "question_zh": "红笔比蓝笔长多少块积木？", "options": ["3 块", "4 块", "7 块", "11 块"], "correct_index": 0, "explanation_zh": "用同一种积木量，7 − 4 = 3。"}
 ];
 
 
@@ -4996,7 +5001,7 @@ const STORY_BANK = {
       id:"ENG001", title:"A Day at School", standard:1, difficulty:1,
       theme:"School", grammar_focus:"Noun",
       learning_objective:"Identify common nouns in simple sentences.",
-      story:"Ravi and Mei Ling go to ____1____ every morning. They carry a ____2____ and a pencil case. Their ____3____ smiles and greets the class. At recess, they play with a ____4____ in the field. After school, they walk home with their ____5____.",
+      story:"Ravi and Mei Ling go to ____1____ every morning. They carry a ____2____ and a pencil case. Their ____3____ smiles and greets the class. At recess, they play with a ____4____ in the field. After school, Mei Ling sees her mum at the gate and runs to her ____5____.",
       word_bank:["teacher","book","bag","friend","school","ball","canteen","mother"],
       answers:{"1":"school","2":"bag","3":"teacher","4":"ball","5":"mother"},
       explanations:{
@@ -5960,7 +5965,7 @@ const STORY_BANK = {
 };
 
 /* ---------------- RINGGIT SHOP DATA ---------------- */
-const MONEY = [{"label": "10 sen", "value": 0.1, "type": "coin"}, {"label": "20 sen", "value": 0.2, "type": "coin"}, {"label": "50 sen", "value": 0.5, "type": "coin"}, {"label": "RM1", "value": 1.0, "type": "note"}, {"label": "RM2", "value": 2.0, "type": "note"}, {"label": "RM5", "value": 5.0, "type": "note"}, {"label": "RM10", "value": 10.0, "type": "note"}, {"label": "RM20", "value": 20.0, "type": "note"}];
+const MONEY = [{"label": "5 sen", "value": 0.05, "type": "coin"}, {"label": "10 sen", "value": 0.1, "type": "coin"}, {"label": "20 sen", "value": 0.2, "type": "coin"}, {"label": "50 sen", "value": 0.5, "type": "coin"}, {"label": "RM1", "value": 1.0, "type": "note"}, {"label": "RM5", "value": 5.0, "type": "note"}, {"label": "RM10", "value": 10.0, "type": "note"}, {"label": "RM20", "value": 20.0, "type": "note"}];
 
 const RINGGIT_THEMES = {
   "Breakfast": {
@@ -6357,7 +6362,15 @@ function speakTileWord(pair){
 }
 function startVocabGame(){
   const sourceBank = state.vocabDictationMode ? WORD_BANK.filter(e=>e.dictation) : WORD_BANK;
-  const pool = shuffle(sourceBank).slice(0, Math.min(10, sourceBank.length));
+  const usedBase = new Set(), usedTarget = new Set(), pool = [];
+  for(const entry of shuffle(sourceBank)){
+    const base = entry[state.baseLang], target = entry[state.targetLang];
+    if(usedBase.has(base) || usedTarget.has(target)) continue;
+    pool.push(entry);
+    usedBase.add(base);
+    usedTarget.add(target);
+    if(pool.length === 10) break;
+  }
   state.vocabPairs = pool;
   state.leftTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.baseLang], matched:false})));
   state.rightTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.targetLang], matched:false})));
@@ -7471,17 +7484,9 @@ function pickMathYear(year){
 function renderMathInstructions(){
   const isZh = state.mathLang === "zh";
   document.getElementById("math-instr-title").textContent = isZh ? "游戏玩法" : "How to play";
-  const hasCuratedZhBank = isZh && [2,3].includes(state.mathYear);
-  document.getElementById("math-instr-text").textContent = hasCuratedZhBank
-    ? "这里有10道为二至三年级准备的数学应用题。仔细阅读题目，输入你的答案，然后点击检查。每题有两次机会。"
-    : isZh
-      ? "Pip 会为你实时想出一道全新的数学应用题！仔细阅读题目，输入你的答案，然后点击检查。每题有两次机会。"
-      : "Pip will think up a brand-new math word problem for you in real time! Read carefully, type your answer, then check. You get 2 tries per question.";
-  document.getElementById("math-instr-note").textContent = hasCuratedZhBank
-    ? "⭐ 每次游戏都会随机排列这10道题目。"
-    : isZh
-      ? "💡 这个功能需要在 Claude.ai 里打开才能实时生成题目。"
-      : "💡 This feature needs to be running inside Claude.ai to generate live questions.";
+  document.getElementById("math-instr-text").textContent = isZh
+    ? "阅读十道应用题，输入数字作答。每题有两次机会。"
+    : "Solve ten word problems. Enter a number for each answer. You have two tries per question.";
   document.getElementById("btn-start-math").textContent = isZh ? "⭐ 开始游戏！" : "⭐ Let's Play!";
 }
 
@@ -7491,84 +7496,65 @@ function startMathGame(){
   state.mathWrongCount = 0;
   state.mathScore = 0;
   state.mathTotalStars = 0;
-  // Standard 2–3 Chinese math sessions use the curated 应用题 bank.
-  state.mathQuestionQueue = (state.mathLang === "zh" && [2,3].includes(state.mathYear))
-    ? shuffle(MATH_ZH_Y2_Y3_BANK).slice(0, state.mathTotalQuestions)
-    : [];
+  state.mathQuestionQueue = makeWordProblemRound(state.mathYear, state.mathLang);
   goTo("math-game");
   requestMathQuestion();
 }
 
-async function callClaudeForMathQuestion(year, lang){
-  const promptEn = "You are a Malaysian primary school math teacher creating a KSSR-aligned math word problem for a Year " + year + " student. " +
-    "Create ONE short, fun, age-appropriate word problem. Use a Malaysian context (local names, Ringgit currency, familiar settings) where relevant. " +
-    "Vary the topic across addition, subtraction, multiplication, division, money, fractions, time, or measurement, picking one suited to Year " + year + " difficulty. " +
-    "Respond with ONLY a raw JSON object and nothing else (no markdown, no code fences, no text outside the JSON), in exactly this format: " +
-    "{\"scenario\":\"1-2 sentence setup\",\"question\":\"the question being asked\",\"answer\":<number>,\"explanation\":\"a short 1-2 sentence explanation of how to solve it\"}. " +
-    "The \"answer\" field must be a plain number (integer or decimal), not a string.";
-
-  const promptZh = "你是一名马来西亚小学数学老师，正在为" + year + "年级学生出一道符合KSSR课程的数学应用题。" +
-    "请创作一道简短、有趣、适合该年级程度的应用题，可以使用马来西亚的情境（本地人名、令吉货币、熟悉的场景）。" +
-    "题目类型可包括：加法、减法、乘法、除法、金钱、分数、时间或测量，请挑选一个适合" + year + "年级难度的类型。" +
-    "请只回复一个纯JSON对象，不要有其他文字（不要markdown、不要代码框、不要额外说明），格式如下：" +
-    "{\"scenario\":\"一两句话的情境设定\",\"question\":\"要回答的问题\",\"answer\":<数字>,\"explanation\":\"一两句简短解释如何解题\"}。" +
-    "\"answer\" 字段必须是纯数字（整数或小数），不能是字符串。";
-
-  const prompt = lang === "zh" ? promptZh : promptEn;
-
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-6",
-      max_tokens: 500,
-      messages: [{ role: "user", content: prompt }]
-    })
+// Each bilingual template shares one calculation. A round varies both the context and the numbers.
+function makeWordProblemRound(year, lang){
+  const zh = lang === "zh";
+  const scale = [0, 1, 5, 25, 100, 250, 500][year];
+  const rand = max => 1 + Math.floor(Math.random() * max);
+  const units = shuffle(Array.from({length: 10}, (_, i) => i + 1));
+  const questions = units.map((offset, i) => {
+    const a = (10 + offset) * scale, b = rand(8) * scale;
+    const problem = (en, cn, ask, askZh, answer, explanation) =>
+      ({scenario:zh ? cn : en, question:zh ? askZh : ask, answer, explanation});
+    if(year >= 4 && i % 5 === 2){
+      if(year === 4){
+        const parts = [1,2,3][offset % 3];
+        return problem(`A garden is divided into four equal beds. Vegetables grow in ${parts} of them.`,
+          `菜园平均分成四块，其中${parts}块种了蔬菜。`, "What percentage of the garden grows vegetables? Enter the number.",
+          "种蔬菜的部分占菜园的百分之几？只输入数字。", parts*25, `${parts}/4 × 100% = ${parts*25}%`);
+      }
+      if(year === 5){
+        const hours = offset/4;
+        return problem(`A group spends ${hours} hours preparing a class exhibition.`, `一组同学用了${hours}小时准备班级展览。`,
+          "How many minutes is that?", "这段时间是多少分钟？", hours*60, `${hours} × 60 = ${hours*60}`);
+      }
+      return problem(`A drink has 2 parts juice to 3 parts water. A jug contains ${offset*250} mL of the mixture.`,
+        `果汁和水按 2 比 3 调配。一壶调好的饮料共有${offset*250}毫升。`, "How many millilitres of juice are in the jug?",
+        "壶里有多少毫升果汁？", offset*100, `${offset*250} ÷ (2 + 3) × 2 = ${offset*100}`);
+    }
+    switch(i % 5){
+      case 0: return problem(`The library has ${a} storybooks. A family donates ${b} more.`, `图书馆有${a}本故事书。一个家庭捐了${b}本。`,
+        "How many storybooks are there now?", "现在共有多少本故事书？", a+b, `${a} + ${b} = ${a+b}`);
+      case 1: return problem(`Mei has ${a} seeds. She plants ${b}.`, `美美有${a}颗种子，种下了${b}颗。`,
+        "How many seeds are left?", "还剩下多少颗种子？", a-b, `${a} − ${b} = ${a-b}`);
+      case 2: return problem(`The red team collects ${a} cans. The blue team collects ${b}.`, `红队收集了${a}个空罐，蓝队收集了${b}个。`,
+        "How many more cans does the red team collect?", "红队比蓝队多收集多少个空罐？", a-b, `${a} − ${b} = ${a-b}`);
+      case 3: {
+        const groups = year === 1 ? 2 : rand(4)+1, each = year === 2 ? Math.min(10,offset) : a;
+        return problem(`There are ${groups} trays with ${each} buns on each tray.`, `桌上有${groups}盘面包，每盘有${each}个。`,
+          "How many buns are there altogether?", "一共有多少个面包？", groups*each, year===1 ? `${each} + ${each} = ${2*each}` : `${groups} × ${each} = ${groups*each}`);
+      }
+      default: return problem(`A bus has ${a} passengers. At the stop, ${b} get off and 3 get on.`, `巴士上有${a}人。到站后，${b}人下车，3人上车。`,
+        "How many passengers are on the bus now?", "现在车上有多少名乘客？", a-b+3, `${a} − ${b} + 3 = ${a-b+3}`);
+    }
   });
-
-  if(!response.ok){
-    throw new Error("API request failed: " + response.status);
+  if(zh && (year === 2 || year === 3)){
+    const curated = MATH_ZH_Y2_Y3_BANK.filter((_, i) => ([0,2,4,7].includes(i) ? 2 : 3) === year);
+    questions.splice(0, curated.length, ...curated);
   }
-
-  const data = await response.json();
-  const text = data.content.map(c=>c.text||"").join("");
-  const clean = text.replace(/```json|```/g,"").trim();
-  const parsed = JSON.parse(clean);
-
-  if(typeof parsed.answer !== "number" || !parsed.scenario || !parsed.question){
-    throw new Error("Malformed response");
-  }
-  return parsed;
+  return shuffle(questions);
 }
 
-async function requestMathQuestion(){
-  const isZh = state.mathLang === "zh";
+function requestMathQuestion(){
+  const q = state.mathQuestionQueue[state.mathIndex];
   state.mathAttempts = 0;
   state.mathResolved = false;
-  state.mathCurrentQuestion = null;
-
-  // Serve the curated Chinese Standard 2–3 word problems first.
-  if(state.mathQuestionQueue && state.mathQuestionQueue.length){
-    const q = state.mathQuestionQueue.shift();
-    state.mathCurrentQuestion = q;
-    document.getElementById("math-counter").textContent = "Q " + (state.mathIndex+1) + "/" + state.mathTotalQuestions;
-    document.getElementById("math-progress-fill").style.width = ((state.mathIndex)/state.mathTotalQuestions*100)+"%";
-    document.getElementById("math-score-pill").textContent = "🏅 " + state.mathScore + "/100";
-    document.getElementById("math-feedback-line").textContent = "";
-    document.getElementById("math-feedback-line").className = "feedback-line";
-    document.getElementById("btn-math-next").style.display = "none";
-    document.getElementById("math-answer-input").value = "";
-    document.getElementById("math-error-wrap").style.display = "none";
-    document.getElementById("math-loading-wrap").style.display = "none";
-    document.getElementById("math-question-wrap").style.display = "";
-    document.getElementById("math-scenario").textContent = q.scenario;
-    document.getElementById("math-question").textContent = q.question;
-    document.getElementById("btn-math-check").disabled = false;
-    document.getElementById("math-answer-input").disabled = false;
-    document.getElementById("math-answer-input").focus();
-    return;
-  }
-
+  state.mathCurrentQuestion = q;
   document.getElementById("math-counter").textContent = "Q " + (state.mathIndex+1) + "/" + state.mathTotalQuestions;
   document.getElementById("math-progress-fill").style.width = ((state.mathIndex)/state.mathTotalQuestions*100)+"%";
   document.getElementById("math-score-pill").textContent = "🏅 " + state.mathScore + "/100";
@@ -7576,29 +7562,11 @@ async function requestMathQuestion(){
   document.getElementById("math-feedback-line").className = "feedback-line";
   document.getElementById("btn-math-next").style.display = "none";
   document.getElementById("math-answer-input").value = "";
-
-  document.getElementById("math-question-wrap").style.display = "none";
-  document.getElementById("math-error-wrap").style.display = "none";
-  document.getElementById("math-loading-wrap").style.display = "";
-  document.getElementById("math-loading-text").textContent = isZh ? "🤔 Pip 正在想一道题目..." : "🤔 Pip is thinking of a question...";
-
-  try{
-    const q = await callClaudeForMathQuestion(state.mathYear, state.mathLang);
-    state.mathCurrentQuestion = q;
-    document.getElementById("math-loading-wrap").style.display = "none";
-    document.getElementById("math-question-wrap").style.display = "";
-    document.getElementById("math-scenario").textContent = q.scenario;
-    document.getElementById("math-question").textContent = q.question;
-    document.getElementById("btn-math-check").disabled = false;
-    document.getElementById("math-answer-input").disabled = false;
-    document.getElementById("math-answer-input").focus();
-  } catch(err){
-    document.getElementById("math-loading-wrap").style.display = "none";
-    document.getElementById("math-error-wrap").style.display = "";
-    document.getElementById("math-error-text").textContent = isZh
-      ? "😅 Pip 暂时想不出题目。请确认这个游戏是在 Claude.ai 里打开的，然后再试一次！"
-      : "😅 Pip couldn't come up with a question right now. Make sure this is open inside Claude.ai, then try again!";
-  }
+  document.getElementById("math-scenario").textContent = q.scenario;
+  document.getElementById("math-question").textContent = q.question;
+  document.getElementById("btn-math-check").disabled = false;
+  document.getElementById("math-answer-input").disabled = false;
+  document.getElementById("math-answer-input").focus();
 }
 
 function checkMathAnswer(){
@@ -8710,14 +8678,24 @@ function renderMathQuizYearGrid(){
     <div class="choice-card" onclick="pickMathQuizYear('all')"><span class="emoji">🎯</span>综合挑战</div>
   `;
 }
-function pickMathQuizYear(year){ state.mathQuizYear = year; goTo("mathquiz-instructions"); }
+function mathQuizPool(year, topic = ""){
+  return MATH_QUESTION_BANK.filter(q => (year === "all" || q.year === Number(year)) && (!topic || q.topic === topic));
+}
+function pickMathQuizYear(year){
+  state.mathQuizYear = year;
+  const selector = document.getElementById("mathquiz-topic");
+  selector.replaceChildren(new Option("综合练习", ""));
+  const pool = mathQuizPool(year);
+  for(const topic of new Set(pool.map(q => q.topic))){
+    const count = Math.min(10, pool.filter(q => q.topic === topic).length);
+    selector.add(new Option(topic + "（" + count + "题）", topic));
+  }
+  goTo("mathquiz-instructions");
+}
 
 function startMathQuizGame(){
-  const pool = state.mathQuizYear === "all"
-    ? MATH_QUESTION_BANK
-    : MATH_QUESTION_BANK.filter(q => q.year === parseInt(state.mathQuizYear, 10));
-  const source = pool.length >= 10 ? pool : MATH_QUESTION_BANK;
-  const chosen = shuffle(source).slice(0, 10);
+  const pool = mathQuizPool(state.mathQuizYear, document.getElementById("mathquiz-topic").value);
+  const chosen = shuffle(pool).slice(0, 10);
   // Deep-copy each question and shuffle its options (keeping correct_index in sync)
   state.mathQuizQuestions = chosen.map(q => {
     const optionIdxs = [0,1,2,3];

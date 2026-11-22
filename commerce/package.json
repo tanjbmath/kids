@@ -1,0 +1,14 @@
+{
+  "name": "ministep-reading-commerce",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.0.0",
+    "stripe": "^23.2.0"
+  }
+}

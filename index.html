@@ -32,8 +32,9 @@
     <h1>Welcome to Foxwood Village!</h1>
     <p>Learn through adventures in our little forest town. Sign in to save your progress, or wander around first.</p>
     <div class="forest-landing-actions">
-      <button type="button" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
+      <button type="button" id="wa-home-account" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
       <button type="button" onclick="forestTownStart()">🦊 Wander Around</button>
+      <button type="button" onclick="openReading()">华文阅读 · Try a story</button>
     </div>
     <button class="landing-profile" type="button" onclick="openLeaderboardPanel()">🏆 Leaderboard</button>
   </section>
@@ -48,7 +49,7 @@
         </div>
         <strong>🌲 Foxwood Village</strong>
         <div>
-          <button type="button" onclick="openStudentPanel()">👤 Account</button>
+          <button id="wa-town-account" type="button" onclick="openStudentPanel()">👤 Account</button>
           <button type="button" onclick="openLeaderboardPanel()">🏆</button>
         </div>
       </div>
@@ -65,6 +66,32 @@
         <button type="button" class="down" data-move="down" aria-label="Move down">▼</button>
       </div>
       <button type="button" class="town-interact" onclick="forestTownInteract()">✨ Interact</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-reading">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <div class="card reading-card">
+      <h2>华文阅读 <small>SJKC Years 1–3</small></h2>
+      <div id="reading-library">
+        <p>每篇短文有两道理解题。选一个年级，免费试读。</p>
+        <label for="reading-year">选择年级</label>
+        <select id="reading-year"><option value="1">一年级</option><option value="2">二年级</option><option value="3">三年级</option></select>
+        <div id="reading-stories" class="reading-choices"></div>
+        <details id="reading-parent"><summary>For parents · 家长专区</summary>
+          <p>Try one story per year for free. The one-time pack adds nine Chinese passages, three per year, with answer explanations. One parent purchase covers up to four child profiles across devices.</p>
+          <button class="btn secondary" id="reading-restore">Check account / Restore purchase</button>
+          <button class="btn green" id="reading-buy" hidden>View one-time price at checkout</button>
+        </details>
+        <p id="reading-status" role="status"></p>
+      </div>
+      <div id="reading-exercise" hidden lang="zh-Hans">
+        <h3 id="reading-title"></h3><p id="reading-text"></p>
+        <p id="reading-prompt"></p><div id="reading-answers" class="reading-choices"></div>
+        <p id="reading-feedback" aria-live="polite"></p>
+        <button class="btn green" id="reading-next" hidden>下一题</button>
+        <button class="btn secondary" id="reading-back">返回书架</button>
+      </div>
     </div>
   </section>
 
@@ -251,6 +278,7 @@
       <h2 style="text-align:center;">选择年级</h2>
       <p class="tagline">挑选你想挑战的数学题目！</p>
       <div class="choice-grid" id="mathquiz-year-grid" style="grid-template-columns:1fr 1fr;"></div>
+      <div class="btn-row"><button class="btn secondary" onclick="goTo('math-language')">Word problems · 数学应用题</button></div>
     </div>
   </section>
 
@@ -260,7 +288,8 @@
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">游戏玩法</h2>
-      <p class="tagline">读一读情境和问题，然后点击正确的答案。每题最多可以尝试几次哦！</p>
+      <p class="tagline">读一读情境和问题，然后点击正确的答案。</p>
+      <label for="mathquiz-topic">练习课题</label> <select id="mathquiz-topic"></select>
       <div class="btn-row">
         <button class="btn green" id="btn-start-mathquiz" onclick="startMathQuizGame()">⭐ 开始游戏！</button>
       </div>
@@ -376,6 +405,7 @@
       <h2 style="text-align:center;">Choose your language</h2>
       <p class="tagline">Pick the language you want to play in.</p>
       <div class="choice-grid" id="story-language-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+      <div class="btn-row"><button class="btn secondary" onclick="openReading()">华文阅读 · Reading comprehension</button></div>
     </div>
   </section>
 
@@ -565,7 +595,6 @@
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="math-instr-title">How to play</h2>
       <p class="tagline" id="math-instr-text"></p>
-      <p class="tagline" id="math-instr-note" style="font-size:12px; color:#8b84b8;"></p>
       <div class="btn-row">
         <button class="btn green" id="btn-start-math" onclick="startMathGame()">⭐ Let's Play!</button>
       </div>
@@ -583,18 +612,7 @@
       </div>
       <div class="mascot-wrap"><img class="mascot" id="mascot-math" src="assets/fox/fox-math-quiz.png" data-base-src="assets/fox/fox-math-quiz.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
 
-      <div id="math-loading-wrap" style="display:none; text-align:center;">
-        <div class="speech" id="math-loading-text">🤔 Pip is thinking of a question...</div>
-      </div>
-
-      <div id="math-error-wrap" style="display:none; text-align:center;">
-        <div class="science-explain" id="math-error-text" style="text-align:center;"></div>
-        <div class="btn-row">
-          <button class="btn sun" onclick="requestMathQuestion()">🔄 Try Again</button>
-        </div>
-      </div>
-
-      <div id="math-question-wrap" style="display:none;">
+      <div id="math-question-wrap">
         <div class="science-scenario" id="math-scenario"></div>
         <div class="science-question" id="math-question"></div>
         <div style="text-align:center; margin:14px 0;">
@@ -661,7 +679,7 @@
     <div id="wa-profile-status" class="wa-status" aria-live="polite"></div>
 
     <section id="wa-signin-view">
-      <p class="wa-muted">Sign in with Google to save your games and play on any device.</p>
+      <p class="wa-muted">Sign in with a parent’s Google account. Up to four children can share purchases and keep their own progress.</p>
       <div class="wa-actions"><button class="wa-action" type="button" id="wa-google-signin">Sign in with Google</button></div>
     </section>
 
@@ -671,24 +689,54 @@
       <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-leaderboard-back">Back</button></div>
     </section>
 
+    <section id="wa-family-view" style="display:none">
+      <h3>Who’s playing?</h3>
+      <p id="wa-child-count" class="wa-muted"></p>
+      <div id="wa-children" class="wa-actions"></div>
+      <div class="wa-actions">
+        <button class="wa-action secondary" id="wa-add-child" type="button">Add child</button>
+        <button class="wa-action secondary" id="wa-family-refresh" type="button">Refresh profiles</button>
+        <button class="wa-action secondary" id="wa-family-access" type="button" hidden>Manage family access</button>
+        <button class="wa-action secondary" id="wa-open-admin" type="button" hidden>Admin area</button>
+        <button class="wa-action secondary" id="wa-family-logout" type="button">Sign out parent</button>
+      </div>
+    </section>
+
     <section id="wa-nickname-view" style="display:none">
-      <p class="wa-muted">Welcome! Choose the nickname you want to see in MiniSTEP.</p>
-      <div class="wa-field"><label for="wa-nickname">Your nickname</label><input id="wa-nickname" maxlength="30" autocomplete="nickname" placeholder="e.g. Clever Fox"></div>
-      <div class="wa-actions"><button class="wa-action" type="button" id="wa-save-nickname">Save nickname</button><button class="wa-action secondary" type="button" id="wa-google-logout-setup">Use another Google account</button></div>
+      <p class="wa-muted">Choose a nickname for this child. Other players can see it on the public leaderboard. Use a nickname instead of your full name.</p>
+      <div class="wa-field"><label for="wa-nickname">Child’s nickname</label><input id="wa-nickname" maxlength="30" autocomplete="nickname" placeholder="e.g. Clever Fox"></div>
+      <div class="wa-actions"><button class="wa-action" type="button" id="wa-save-nickname">Create child profile</button><button class="wa-action secondary" type="button" id="wa-cancel-add">Back to family</button></div>
     </section>
 
     <section id="wa-dashboard-view" style="display:none">
-      <p id="wa-welcome-name" class="wa-muted"></p><label for="wa-profile-switch" class="wa-muted">Switch profile</label><select id="wa-profile-switch" class="wa-profile-switch" aria-label="Switch Google profile"></select>
+      <p id="wa-welcome-name" class="wa-muted"></p><div class="wa-actions"><button class="wa-action" type="button" id="wa-play-child">Play as this child</button><button class="wa-action secondary" type="button" id="wa-switch-child">Switch / add child</button></div>
       <div class="wa-stats"><div class="wa-stat"><strong id="wa-level">1</strong><span>LEVEL</span></div><div class="wa-stat"><strong id="wa-xp">0</strong><span>TOTAL XP</span></div><div class="wa-stat"><strong id="wa-attempts">0</strong><span>ATTEMPTS</span></div></div>
       <div class="wa-section-title">🏅 Achievements</div><div id="wa-badges" class="wa-badge-row"></div>
       <div class="wa-section-title">🎮 Game progress</div><div id="wa-game-stats"></div>
       <div class="wa-section-title">🏆 Leaderboard · Levels</div><div id="wa-leaderboard"></div><div class="wa-section-title">🕘 Recent attempts</div><div id="wa-recent-attempts"></div>
-      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-refresh-dashboard">Refresh progress</button><button class="wa-action danger" type="button" id="wa-google-logout">Log out</button></div>
+      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-dashboard-access" hidden>Manage family access</button><button class="wa-action secondary" type="button" id="wa-refresh-dashboard">Refresh progress</button><button class="wa-action danger" type="button" id="wa-google-logout">Log out</button></div>
+    </section>
+
+    <section id="wa-access-view" style="display:none">
+      <h3>Manage family access</h3>
+      <p class="wa-muted">The reading pack is shared by up to four children. Follow purchase gives full access to families with an active purchase.</p>
+      <form id="wa-access-form" class="wa-field">
+        <label for="wa-access-email">Find a parent by exact Google email</label>
+        <input id="wa-access-email" type="email" maxlength="320" autocomplete="off">
+        <div class="wa-actions">
+          <button class="wa-action" type="submit">Search</button>
+          <button class="wa-action secondary" id="wa-access-all" type="button">Show all</button>
+          <button class="wa-action secondary" id="wa-access-back" type="button">My family</button>
+        </div>
+      </form>
+      <p id="wa-access-message" class="wa-muted" role="status"></p>
+      <div id="wa-access-rows"></div>
+      <button class="wa-action secondary" id="wa-access-more" type="button" hidden>More accounts</button>
     </section>
 
     <section id="wa-admin-view" style="display:none">
       <p class="wa-muted">Admin area — signed in as the approved Google account.</p>
-      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-admin-refresh">Refresh profiles</button><button class="wa-action danger" type="button" id="wa-admin-logout">Log out</button></div>
+      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-admin-family">My family</button><button class="wa-action secondary" type="button" id="wa-admin-refresh">Refresh profiles</button><button class="wa-action danger" type="button" id="wa-admin-logout">Log out</button></div>
       <div id="wa-admin-profiles" class="wa-profile-list"></div>
     </section>
   </div>
@@ -698,6 +746,9 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/family-access.js"></script>
 <script src="js/firebase.js"></script>
+<script src="js/reading-samples.js"></script>
+<script src="js/reading.js"></script>
 </body>
 </html>
