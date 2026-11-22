@@ -32,6 +32,7 @@ jobs:
         working-directory: commerce
         run: |
           npm pkg set main=family.js
+          echo 'READING_SALES_OPEN=false' > .env.word-adventure-123
           node -e "const assert = require('node:assert/strict'); assert.deepEqual(Object.keys(require('.')).sort(), ['familyAccessList','familyAccessSet','readingLibrary']);"
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
