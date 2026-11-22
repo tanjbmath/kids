@@ -21,13 +21,16 @@ if (!bridge.includes("lumvee-learning-house")) {
 const scriptTag = '<script src="js/app.js"></script>';
 if (!source.includes(scriptTag)) throw new Error("MiniSTEP app script location changed");
 const noAccountServices = [
+  '<script src="js/reading-samples.js"></script>',
+  '<script src="js/reading.js"></script>',
   '<script src="js/forest-town.js"></script>',
   '<script src="js/firebase.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>'
 ];
-let html = source;
+let html = source.replace(/  <section class="screen" id="screen-reading">[\s\S]*?<\/section>/, "")
+  .replace(/^.*onclick="openReading\(\)".*$/gm, "");
 for (const tag of noAccountServices) {
   if (!html.includes(tag)) throw new Error("MiniSTEP embed build script contract changed: " + tag);
   html = html.replace(tag, "");

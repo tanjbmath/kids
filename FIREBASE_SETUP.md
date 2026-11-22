@@ -1,3 +1,5 @@
+> Archived setup-branch notes. The active MiniSTEP site uses Google sign-in and Firebase project `word-adventure-123`. For the current purchase architecture and launch settings, see [the release audit](docs/curriculum-and-release.md).
+
 # Word Adventure Firebase backend (setup branch)
 
 This branch adds a Firebase backend scaffold and corrects Word Match scoring. It is not ready to publish until the Firebase web config and App Check settings are added to the client.
