@@ -82,8 +82,8 @@
           <p>Try one story per year for free. The one-time pack adds nine Chinese passages, three per year, with answer explanations. One parent purchase covers up to four child profiles across devices.</p>
           <button class="btn secondary" id="reading-restore">Check account / Restore purchase</button>
           <button class="btn green" id="reading-buy" hidden>View one-time price at checkout</button>
-          <p id="reading-status" role="status"></p>
         </details>
+        <p id="reading-status" role="status"></p>
       </div>
       <div id="reading-exercise" hidden lang="zh-Hans">
         <h3 id="reading-title"></h3><p id="reading-text"></p>
@@ -696,6 +696,7 @@
       <div class="wa-actions">
         <button class="wa-action secondary" id="wa-add-child" type="button">Add child</button>
         <button class="wa-action secondary" id="wa-family-refresh" type="button">Refresh profiles</button>
+        <button class="wa-action secondary" id="wa-family-access" type="button" hidden>Manage family access</button>
         <button class="wa-action secondary" id="wa-open-admin" type="button" hidden>Admin area</button>
         <button class="wa-action secondary" id="wa-family-logout" type="button">Sign out parent</button>
       </div>
@@ -713,7 +714,24 @@
       <div class="wa-section-title">🏅 Achievements</div><div id="wa-badges" class="wa-badge-row"></div>
       <div class="wa-section-title">🎮 Game progress</div><div id="wa-game-stats"></div>
       <div class="wa-section-title">🏆 Leaderboard · Levels</div><div id="wa-leaderboard"></div><div class="wa-section-title">🕘 Recent attempts</div><div id="wa-recent-attempts"></div>
-      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-refresh-dashboard">Refresh progress</button><button class="wa-action danger" type="button" id="wa-google-logout">Log out</button></div>
+      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-dashboard-access" hidden>Manage family access</button><button class="wa-action secondary" type="button" id="wa-refresh-dashboard">Refresh progress</button><button class="wa-action danger" type="button" id="wa-google-logout">Log out</button></div>
+    </section>
+
+    <section id="wa-access-view" style="display:none">
+      <h3>Manage family access</h3>
+      <p class="wa-muted">The reading pack is shared by up to four children. Follow purchase gives full access to families with an active purchase.</p>
+      <form id="wa-access-form" class="wa-field">
+        <label for="wa-access-email">Find a parent by exact Google email</label>
+        <input id="wa-access-email" type="email" maxlength="320" autocomplete="off">
+        <div class="wa-actions">
+          <button class="wa-action" type="submit">Search</button>
+          <button class="wa-action secondary" id="wa-access-all" type="button">Show all</button>
+          <button class="wa-action secondary" id="wa-access-back" type="button">My family</button>
+        </div>
+      </form>
+      <p id="wa-access-message" class="wa-muted" role="status"></p>
+      <div id="wa-access-rows"></div>
+      <button class="wa-action secondary" id="wa-access-more" type="button" hidden>More accounts</button>
     </section>
 
     <section id="wa-admin-view" style="display:none">
@@ -728,6 +746,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/family-access.js"></script>
 <script src="js/firebase.js"></script>
 <script src="js/reading-samples.js"></script>
 <script src="js/reading.js"></script>

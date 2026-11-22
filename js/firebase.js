@@ -45,7 +45,8 @@
     return db.collection("leaderboard").doc(number === "1" ? uid : uid + "~" + number);
   }
   function show(view){
-    for(const id of ["signin","leaderboard","nickname","dashboard","admin","family"]){
+    if(view !== "access") window.MiniSTEPAccess.clear();
+    for(const id of ["signin","leaderboard","nickname","dashboard","admin","family","access"]){
       $("wa-"+id+"-view").style.display = id === view ? "" : "none";
     }
   }
@@ -261,6 +262,7 @@
       status("Choose a child to save progress, or sign out to play as a guest.");
       return;
     }
+    if($("wa-access-view").style.display !== "none") show("family");
     $("wa-profile-modal").classList.remove("open");
   };
   $("wa-leaderboard-back").onclick=window.openStudentPanel;
@@ -277,6 +279,16 @@
     if($("screen-welcome").classList.contains("active")) window.forestTownStart();
   };
   $("wa-refresh-dashboard").onclick=()=>refreshDashboard();
+  function manageAccess(){
+    if(!window.MiniSTEPAccess.canManage(user)) return;
+    ++revision;
+    status("");
+    show("access");
+    window.MiniSTEPAccess.open(user);
+  }
+  $("wa-family-access").onclick=manageAccess;
+  $("wa-dashboard-access").onclick=manageAccess;
+  $("wa-access-back").onclick=()=>loadFamily();
   $("wa-open-admin").onclick=()=>{if(isAdmin()){++revision;show("admin");refreshAdmin();}};
   $("wa-admin-family").onclick=()=>loadFamily();
   $("wa-admin-refresh").onclick=refreshAdmin;
@@ -293,6 +305,8 @@
     auth.onAuthStateChanged(next=>{
       ++revision;
       $("wa-admin-profiles").replaceChildren();
+      for(const id of ["wa-family-access","wa-dashboard-access"])
+        $(id).hidden=!window.MiniSTEPAccess.canManage(next);
       user=next; slot=null; profile=null; attempt=null; creationId=null; roster=new Map();
       status(""); updateProfileButton(); show("signin");
       if(user) loadFamily(true);

@@ -2,6 +2,8 @@
 const {randomUUID} = require("node:crypto");
 const Stripe = require("stripe");
 const {initializeApp} = require("firebase-admin/app");
+const {getAuth} = require("firebase-admin/auth");
+const {owner, accessState, listParents, setAccess} = require("./access");
 const {getFirestore} = require("firebase-admin/firestore");
 const {onCall, onRequest, HttpsError} = require("firebase-functions/v2/https");
 const {defineSecret, defineString, defineBoolean} = require("firebase-functions/params");
@@ -13,22 +15,28 @@ const db = getFirestore();
 const region = "asia-southeast1";
 const apiKey = defineSecret("READING_STRIPE_KEY");
 const signingKey = defineSecret("READING_WEBHOOK_SECRET");
-const priceId = defineString("READING_PRICE_ID");
+const priceId = defineString("READING_PRICE_ID", {default:""});
 const live = defineBoolean("READING_LIVE_MODE", {default:false});
 const sales = defineBoolean("READING_SALES_OPEN", {default:false});
 const site = "https://ministep.web.app";
 const options = {region, maxInstances:5, cors:[site, "https://ministep.firebaseapp.com"]};
 
-function owner(request){
-  if(request.auth?.token.firebase?.sign_in_provider !== "google.com" || !request.auth.token.email_verified)
-    throw new HttpsError("unauthenticated", "Sign in with your Google account.");
-  return request.auth.uid;
-}
 const grantRef = uid => db.collection("readingEntitlements").doc(uid);
+exports.familyAccessList = onCall(options, req => listParents(req, getAuth(), db));
+exports.familyAccessSet = onCall(options, req => setAccess(req, getAuth(), db));
+
 exports.readingLibrary = onCall(options, async request => {
   const uid = owner(request);
-  const owned = ((await grantRef(uid).get()).get("grants") || 0) > 0;
-  return {owned, salesOpen:sales.value(), passages:owned ? passages : []};
+  const access = accessState((await grantRef(uid).get()).data());
+  const id = request.data?.storyId;
+  if(id !== undefined){
+    if(!access.full) throw new HttpsError("permission-denied", "This family has trial access.");
+    if(!Number.isInteger(id) || id < 0 || id >= passages.length)
+      throw new HttpsError("invalid-argument", "Choose a story from the reading shelf.");
+    return {story:passages[id]};
+  }
+  return {owned:access.full, salesOpen:sales.value() && access.mode !== "trial",
+    passages:access.full ? passages.map(({title, year}, storyId) => ({title, year, storyId})) : []};
 });
 
 exports.readingCheckout = onCall({...options, secrets:[apiKey]}, async request => {
@@ -41,7 +49,9 @@ exports.readingCheckout = onCall({...options, secrets:[apiKey]}, async request =
   const ref = db.collection("readingCheckouts").doc(uid);
   const reservation = await db.runTransaction(async tx => {
     const [grant, pending] = await tx.getAll(grantRef(uid), ref);
-    if(grant.get("grants") > 0) throw new HttpsError("already-exists", "Your pack is already unlocked.");
+    const access = accessState(grant.data());
+    if(access.mode === "trial") throw new HttpsError("permission-denied", "Checkout is unavailable for this family.");
+    if(access.full) throw new HttpsError("already-exists", "Your pack is already unlocked.");
     const old = pending.data(), now = Date.now();
     // Stripe sessions default to 24h. Share one immutable request across devices and retries.
     if(old && old.until > now) return old;

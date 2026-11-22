@@ -720,3 +720,7 @@
 #wa-town-account { max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #wa-home-account, #wa-children button, #wa-welcome-name { overflow-wrap: anywhere; max-width: 100%; }
 #wa-profile-status:empty { display: none; }
+
+.wa-access-card { border-top:1px solid #e2dcf3; padding:12px 0; overflow-wrap:anywhere; }
+.wa-access-card p { margin:4px 0 8px; }
+.wa-access-card select { padding:9px; max-width:100%; margin-right:8px; font:inherit; }

@@ -1,14 +1,12 @@
-/* Standalone MiniSTEP only. Enable the backend after the three functions are deployed. */
 (() => {
-  const backendEnabled = false;
-  const endpoint = "https://asia-southeast1-word-adventure-123.cloudfunctions.net/";
+  const {call} = window.MiniSTEPAccess;
   const $ = id => document.getElementById("reading-" + id);
   let pack = [], story = null, index = 0, correct = 0, answered = false, revision = 0;
-  let buyer = null, busy = false;
+  let buyer = null, busy = false, selection = 0;
   const account = () => window.firebase?.apps?.length ? firebase.auth().currentUser : null;
 
   function shelf(){
-    story = null;
+    selection++; story = null;
     $("exercise").hidden = true;
     $("library").hidden = false;
     const list = $("stories");
@@ -18,7 +16,7 @@
       const button = document.createElement("button");
       button.className = "btn secondary";
       button.textContent = (READING_SAMPLES.includes(passage) ? "免费试读 · " : "") + passage.title;
-      button.onclick = () => begin(passage);
+      button.onclick = () => openStory(passage);
       list.append(button);
     }
   }
@@ -61,33 +59,43 @@
     }
   }
 
-  async function call(name, user){
-    const token = await user.getIdToken();
-    const response = await fetch(endpoint + name, {method:"POST", headers:{
-      "Content-Type":"application/json", Authorization:"Bearer " + token}, body:JSON.stringify({data:{}})});
-    const data = await response.json();
-    if(!response.ok) throw new Error(data.error?.message || "Please try again.");
-    return data.result ?? data.data;
+  async function openStory(passage){
+    const choice = ++selection;
+    if(passage.storyId === undefined){ begin(passage); return; }
+    const user = account();
+    if(!user) return;
+    const current = revision;
+    $("status").textContent = "Opening story…";
+    try {
+      const data = await call("readingLibrary", user, {storyId:passage.storyId});
+      if(current !== revision || choice !== selection || user.uid !== account()?.uid) return;
+      $("status").textContent = "";
+      begin(data.story);
+    } catch(error){
+      if(current !== revision || choice !== selection) return;
+      if(error.code === "PERMISSION_DENIED"){ pack = []; shelf(); }
+      $("status").textContent = error.message || "Could not open this story.";
+    }
   }
 
   function resetAccount(){
     revision++; pack = []; buyer = null; busy = false;
+    for(const id of ["title","text","prompt","feedback","answers"]) $(id).replaceChildren();
     $("buy").hidden = true;
     $("buy").disabled = false;
     $("restore").disabled = false;
-    $("status").textContent = backendEnabled ? "" : "Free samples are available. Sales have not opened.";
+    $("status").textContent = "Free samples are available.";
     shelf();
   }
 
   async function parentAction(checkout){
     const user = account();
-    if(!backendEnabled){ $("status").textContent = "Free samples are available. Sales have not opened."; return; }
     if(!user){ $("status").textContent = "Sign in, then select Restore purchase."; window.openStudentPanel(); return; }
     if(busy) return;
     busy = true;
     const request = revision;
     $("restore").disabled = $("buy").disabled = true;
-    $("status").textContent = checkout ? "Opening checkout…" : "Checking your purchase…";
+    $("status").textContent = checkout ? "Opening checkout…" : "Checking family access…";
     try {
       const data = await call(checkout ? "readingCheckout" : "readingLibrary", user);
       if(request !== revision || account()?.uid !== user.uid) return;
@@ -100,11 +108,11 @@
         buyer = data.owned ? null : user.uid;
         $("buy").hidden = data.owned || !data.salesOpen;
         $("status").textContent = data.owned ? "Unlocked. Choose a story above." :
-          (data.salesOpen ? "No purchase found for this account. If you just paid, use Restore purchase again in a moment." : "Sales have not opened.");
-        shelf();
+          (data.salesOpen ? "Trial access. If you just paid, check access again in a moment." : "Trial access. Free samples are available.");
+        if(!story) shelf();
       }
     } catch(error){
-      if(request === revision) $("status").textContent = error.message || "Could not connect. Please try again.";
+      if(request === revision) $("status").textContent = checkout ? error.message : "Could not check family access. You can play the free samples and try again later.";
     } finally {
       if(request === revision){
         busy = false; $("restore").disabled = $("buy").disabled = false;
@@ -112,19 +120,20 @@
     }
   }
 
-  window.openReading = () => { window.goTo("reading"); shelf(); };
+  window.openReading = () => { window.goTo("reading"); pack = []; shelf(); if(account()) parentAction(false); };
   $("year").onchange = shelf;
   $("back").onclick = shelf;
   $("next").onclick = () => { if(answered && story && index+1 < story.questions.length){ index++; question(); } };
   $("restore").onclick = () => parentAction(false);
   $("buy").onclick = () => { if(buyer && buyer === account()?.uid) parentAction(true); };
-  $("restore").hidden = !backendEnabled;
   resetAccount();
   let lastUid = account()?.uid || null;
   if(window.firebase?.apps?.length) firebase.auth().onAuthStateChanged(user => {
     const uid = user?.uid || null;
-    if(uid !== lastUid) resetAccount();
+    if(uid === lastUid) return;
     lastUid = uid;
+    resetAccount();
+    if(uid && document.getElementById("screen-reading").classList.contains("active")) parentAction(false);
   });
   const returning = new URLSearchParams(location.search).get("reading");
   if(returning === "return" || returning === "cancel"){

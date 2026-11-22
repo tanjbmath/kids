@@ -47,7 +47,7 @@ async function applyPayment(db, change){
     if(delta){
       const account = db.collection("readingEntitlements").doc(next.uid);
       const grants = (await tx.get(account)).get("grants") || 0;
-      tx.set(account, {grants:Math.max(0, grants + delta)});
+      tx.set(account, {grants:Math.max(0, grants + delta)}, {merge:true});
     }
     tx.set(payment, next);
   });
