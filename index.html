@@ -32,7 +32,7 @@
     <h1>Welcome to Foxwood Village!</h1>
     <p>Learn through adventures in our little forest town. Sign in to save your progress, or wander around first.</p>
     <div class="forest-landing-actions">
-      <button type="button" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
+      <button type="button" id="wa-home-account" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
       <button type="button" onclick="forestTownStart()">🦊 Wander Around</button>
       <button type="button" onclick="openReading()">华文阅读 · Try a story</button>
     </div>
@@ -49,7 +49,7 @@
         </div>
         <strong>🌲 Foxwood Village</strong>
         <div>
-          <button type="button" onclick="openStudentPanel()">👤 Account</button>
+          <button id="wa-town-account" type="button" onclick="openStudentPanel()">👤 Account</button>
           <button type="button" onclick="openLeaderboardPanel()">🏆</button>
         </div>
       </div>
@@ -79,7 +79,7 @@
         <select id="reading-year"><option value="1">一年级</option><option value="2">二年级</option><option value="3">三年级</option></select>
         <div id="reading-stories" class="reading-choices"></div>
         <details id="reading-parent"><summary>For parents · 家长专区</summary>
-          <p>Try one story per year for free. The one-time pack adds nine Chinese passages, three per year, with answer explanations. Access follows the purchasing Google account across devices.</p>
+          <p>Try one story per year for free. The one-time pack adds nine Chinese passages, three per year, with answer explanations. One parent purchase covers up to four child profiles across devices.</p>
           <button class="btn secondary" id="reading-restore">Check account / Restore purchase</button>
           <button class="btn green" id="reading-buy" hidden>View one-time price at checkout</button>
           <p id="reading-status" role="status"></p>
@@ -679,7 +679,7 @@
     <div id="wa-profile-status" class="wa-status" aria-live="polite"></div>
 
     <section id="wa-signin-view">
-      <p class="wa-muted">Sign in with Google to save your games and play on any device.</p>
+      <p class="wa-muted">Sign in with a parent’s Google account. Up to four children can share purchases and keep their own progress.</p>
       <div class="wa-actions"><button class="wa-action" type="button" id="wa-google-signin">Sign in with Google</button></div>
     </section>
 
@@ -689,14 +689,26 @@
       <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-leaderboard-back">Back</button></div>
     </section>
 
+    <section id="wa-family-view" style="display:none">
+      <h3>Who’s playing?</h3>
+      <p id="wa-child-count" class="wa-muted"></p>
+      <div id="wa-children" class="wa-actions"></div>
+      <div class="wa-actions">
+        <button class="wa-action secondary" id="wa-add-child" type="button">Add child</button>
+        <button class="wa-action secondary" id="wa-family-refresh" type="button">Refresh profiles</button>
+        <button class="wa-action secondary" id="wa-open-admin" type="button" hidden>Admin area</button>
+        <button class="wa-action secondary" id="wa-family-logout" type="button">Sign out parent</button>
+      </div>
+    </section>
+
     <section id="wa-nickname-view" style="display:none">
-      <p class="wa-muted">Choose a nickname for MiniSTEP. Other players can see it on the public leaderboard. Use a nickname instead of your full name.</p>
-      <div class="wa-field"><label for="wa-nickname">Your nickname</label><input id="wa-nickname" maxlength="30" autocomplete="nickname" placeholder="e.g. Clever Fox"></div>
-      <div class="wa-actions"><button class="wa-action" type="button" id="wa-save-nickname">Save nickname</button><button class="wa-action secondary" type="button" id="wa-google-logout-setup">Use another Google account</button></div>
+      <p class="wa-muted">Choose a nickname for this child. Other players can see it on the public leaderboard. Use a nickname instead of your full name.</p>
+      <div class="wa-field"><label for="wa-nickname">Child’s nickname</label><input id="wa-nickname" maxlength="30" autocomplete="nickname" placeholder="e.g. Clever Fox"></div>
+      <div class="wa-actions"><button class="wa-action" type="button" id="wa-save-nickname">Create child profile</button><button class="wa-action secondary" type="button" id="wa-cancel-add">Back to family</button></div>
     </section>
 
     <section id="wa-dashboard-view" style="display:none">
-      <p id="wa-welcome-name" class="wa-muted"></p><label for="wa-profile-switch" class="wa-muted">Switch profile</label><select id="wa-profile-switch" class="wa-profile-switch" aria-label="Switch Google profile"></select>
+      <p id="wa-welcome-name" class="wa-muted"></p><div class="wa-actions"><button class="wa-action" type="button" id="wa-play-child">Play as this child</button><button class="wa-action secondary" type="button" id="wa-switch-child">Switch / add child</button></div>
       <div class="wa-stats"><div class="wa-stat"><strong id="wa-level">1</strong><span>LEVEL</span></div><div class="wa-stat"><strong id="wa-xp">0</strong><span>TOTAL XP</span></div><div class="wa-stat"><strong id="wa-attempts">0</strong><span>ATTEMPTS</span></div></div>
       <div class="wa-section-title">🏅 Achievements</div><div id="wa-badges" class="wa-badge-row"></div>
       <div class="wa-section-title">🎮 Game progress</div><div id="wa-game-stats"></div>
@@ -706,7 +718,7 @@
 
     <section id="wa-admin-view" style="display:none">
       <p class="wa-muted">Admin area — signed in as the approved Google account.</p>
-      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-admin-refresh">Refresh profiles</button><button class="wa-action danger" type="button" id="wa-admin-logout">Log out</button></div>
+      <div class="wa-actions"><button class="wa-action secondary" type="button" id="wa-admin-family">My family</button><button class="wa-action secondary" type="button" id="wa-admin-refresh">Refresh profiles</button><button class="wa-action danger" type="button" id="wa-admin-logout">Log out</button></div>
       <div id="wa-admin-profiles" class="wa-profile-list"></div>
     </section>
   </div>

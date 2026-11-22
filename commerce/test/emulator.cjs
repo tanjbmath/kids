@@ -70,3 +70,34 @@ test("Firestore rules accept the normal leaderboard update and restrict private 
   assert.equal((await write("readingEntitlements/"+uid,{grants:{integerValue:"1"}})).status,403);
   assert.equal((await fetch(base+"/readingPayments/example",{headers})).status,403);
 });
+
+test("family profile rules allow four slot documents, keep progress private and bind sibling leaderboard writes", async()=>{
+  const uid="family-"+randomUUID(), other="family-"+randomUUID();
+  const project="demo-ministep";
+  const path="projects/"+project+"/databases/(default)/documents";
+  const api="http://"+process.env.FIRESTORE_EMULATOR_HOST+"/v1/"+path;
+  function headers(parent){
+    const now=Math.floor(Date.now()/1000);
+    const encode=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
+    const jwt=encode({alg:"none",typ:"JWT"})+"."+encode({iss:"https://securetoken.google.com/"+project,
+      aud:project,sub:parent,user_id:parent,iat:now,exp:now+3600,email_verified:true,firebase:{sign_in_provider:"google.com"}})+".";
+    return {Authorization:"Bearer "+jwt,"Content-Type":"application/json"};
+  }
+  const score={displayName:{stringValue:"Fox"},totalXp:{integerValue:"0"},totalAttempts:{integerValue:"0"}};
+  const write=(parent,docs)=>fetch(api+":commit",{method:"POST",headers:headers(parent),
+    body:JSON.stringify({writes:docs.map(([key,fields])=>({update:{name:path+"/"+key,fields},
+      updateTransforms:[{fieldPath:"updatedAt",setToServerValue:"REQUEST_TIME"}]}))})});
+  const root="students/"+uid, sibling=root+"/children/";
+  assert.equal((await write(uid,[[root,score],["leaderboard/"+uid,score]])).status,200);
+  for(const slot of ["2","3","4"]){
+    assert.equal((await write(uid,[[sibling+slot,score],["leaderboard/"+uid+"~"+slot,score]])).status,200);
+    assert.equal((await write(uid,[[sibling+slot+"/attempts/first",{score:{integerValue:"20"}}]])).status,200);
+  }
+  for(const slot of ["1","5","other"]){
+    assert.equal((await write(uid,[[sibling+slot,score]])).status,403);
+    assert.equal((await write(uid,[["leaderboard/"+uid+"~"+slot,score]])).status,403);
+  }
+  assert.equal((await fetch(api+"/"+sibling+"2/attempts/first",{headers:headers(other)})).status,403);
+  assert.equal((await write(other,[[sibling+"2",score]])).status,403);
+  assert.equal((await write(other,[["leaderboard/"+uid+"~2",score]])).status,403);
+});

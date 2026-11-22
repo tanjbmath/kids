@@ -16,6 +16,14 @@ service cloud.firestore {
     function activeOwner(studentId) {
       return isOwner(studentId) && !exists(/databases/$(database)/documents/blockedStudents/$(studentId));
     }
+    function siblingSlot(slot) {
+      return slot in ['2', '3', '4'];
+    }
+    function ownsSiblingScore(id, slot) {
+      let uid = request.auth.uid;
+      return id == uid + '~' + slot && activeOwner(uid)
+        && getAfter(/databases/$(database)/documents/students/$(uid)/children/$(slot)).data.displayName is string;
+    }
     function publicScore() {
       let d = request.resource.data;
       return d.keys().hasOnly(['displayName','totalXp','totalAttempts','updatedAt'])
@@ -30,6 +38,20 @@ service cloud.firestore {
       allow update: if isAdmin() || activeOwner(studentId);
       allow delete: if isAdmin();
 
+      match /children/{slot} {
+        allow read: if isAdmin() || isOwner(studentId);
+        allow create, update: if siblingSlot(slot) && activeOwner(studentId)
+          && getAfter(/databases/$(database)/documents/students/$(studentId)).data.displayName is string;
+        allow delete: if isAdmin();
+
+        match /attempts/{attemptId} {
+          allow read: if isAdmin() || isOwner(studentId);
+          allow create, update: if siblingSlot(slot) && activeOwner(studentId)
+            && exists(/databases/$(database)/documents/students/$(studentId)/children/$(slot));
+          allow delete: if isAdmin();
+        }
+      }
+
       match /attempts/{attemptId} {
         allow read: if isAdmin() || isOwner(studentId);
         allow write: if isAdmin() || activeOwner(studentId);
@@ -39,7 +61,8 @@ service cloud.firestore {
     // Public leaderboard contains only nickname and game totals, never email addresses.
     match /leaderboard/{studentId} {
       allow read: if true;
-      allow create, update: if activeOwner(studentId) && publicScore();
+      allow create, update: if signedIn() && publicScore() && (activeOwner(studentId)
+        || ownsSiblingScore(studentId, '2') || ownsSiblingScore(studentId, '3') || ownsSiblingScore(studentId, '4'));
       allow delete: if isAdmin();
     }
 

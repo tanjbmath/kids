@@ -716,3 +716,7 @@
 .reading-card summary { cursor: pointer; font-weight: 800; }
 #reading-text { text-align: start; font-size: 1.15rem; }
 #reading-feedback { min-height: 1.5em; }
+
+#wa-town-account { max-width: 11ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#wa-home-account, #wa-children button, #wa-welcome-name { overflow-wrap: anywhere; max-width: 100%; }
+#wa-profile-status:empty { display: none; }
