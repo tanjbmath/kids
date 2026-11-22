@@ -28,6 +28,11 @@ jobs:
         run: |
           npm ci --prefix commerce
           node --test commerce/test/access.test.cjs
+      - name: Select the family-only Functions entry point
+        working-directory: commerce
+        run: |
+          npm pkg set main=family.js
+          node -e "const assert = require('node:assert/strict'); assert.deepEqual(Object.keys(require('.')).sort(), ['familyAccessList','familyAccessSet','readingLibrary']);"
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v3
         with:
@@ -42,3 +47,13 @@ jobs:
           npx --yes firebase-tools@latest deploy --project word-adventure-123
           --only functions:reading:familyAccessList,functions:reading:familyAccessSet,functions:reading:readingLibrary
           --non-interactive
+      - name: Verify the deployed services require a signed-in parent
+        run: |
+          for endpoint in familyAccessList familyAccessSet readingLibrary; do
+            status=$(curl -sS -o response.json -w '%{http_code}' --max-time 60 \
+              -H 'Content-Type: application/json' --data '{"data":{}}' \
+              "https://asia-southeast1-word-adventure-123.cloudfunctions.net/$endpoint")
+            test "$status" = 401
+            jq -e '.error.status == "UNAUTHENTICATED"' response.json >/dev/null
+            echo "$endpoint verified"
+          done
