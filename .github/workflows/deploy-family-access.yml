@@ -1,0 +1,40 @@
+name: Deploy MiniSTEP family access
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/deploy-family-access.yml
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: ministep-family-access-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install and test family functions
+        run: |
+          npm ci --prefix commerce
+          node --test commerce/test/access.test.cjs
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/229129841190/locations/global/workloadIdentityPools/github-ministep/providers/github-kids
+          service_account: github-ministep-deploy@word-adventure-123.iam.gserviceaccount.com
+      - name: Release the parent directory, access settings and reading library
+        run: >
+          npx --yes firebase-tools@latest deploy --project word-adventure-123
+          --only functions:reading:familyAccessList,functions:reading:familyAccessSet,functions:reading:readingLibrary
+          --non-interactive
