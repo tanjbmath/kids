@@ -43,14 +43,14 @@ test("every plot stays inside the world and has a reachable entrance",()=>{
  assert.match(source,/if\(name==='welcome' && visited\)name='town'/);
 });
 test("terrain has no baked-in buildings and the rendered village covers the viewport",()=>{
- const svg=read("assets/forest-town/foxwood-village-terrain.svg");
+ const image=fs.readFileSync(path.join(root,"assets/forest-town/foxwood-village-painted-terrain.webp"));
  const css=read("css/forest-town.css");
  const html=read("index.html");
- assert.ok(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'));
- assert.ok(svg.includes('width="2200" height="1600"'));
- assert.ok(svg.includes('data:image/png;base64,'));
- assert.ok(!svg.includes('word-match.png')&&!svg.includes('sentence-builder.png'));
- assert.match(css,/foxwood-village-terrain\.svg/);
+ assert.equal(image.subarray(0,4).toString(),"RIFF","terrain must be a WebP file");
+ assert.equal(image.subarray(8,12).toString(),"WEBP");
+ assert.ok(image.length>100000 && image.length<600000,"optimized terrain should be detailed but mobile-friendly");
+ assert.match(css,/foxwood-village-painted-terrain\.webp/);
+ assert.ok(!css.includes("foxwood-village-terrain.svg"),"do not load old tiled terrain");
  assert.match(css,/height:100dvh/);
  assert.match(css,/background-size:320px 400px/);
  assert.match(css,/town-building-art/);
