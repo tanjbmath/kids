@@ -318,26 +318,8 @@
   </section>
 
   <!-- VOCAB: BASE LANGUAGE SELECT -->
-  <!-- VOCAB: MODE SELECT -->
-  <section class="screen" id="screen-vocab-mode">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;">Choose a Mode</h2>
-      <p class="tagline">Match everyday words, or practise spelling tricky ones!</p>
-      <div class="choice-grid" style="grid-template-columns:1fr 1fr;">
-        <div class="choice-card" onclick="pickVocabMode(false)">
-          <span class="emoji">🔤</span>Word<br>Match
-        </div>
-        <div class="choice-card" onclick="pickVocabMode(true)">
-          <span class="emoji">✏️</span>听写<br>Spelling / Ejaan
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="screen" id="screen-vocab-base">
-    <button class="icon-btn home-btn" onclick="goTo('vocab-mode')" aria-label="Back">⬅</button>
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Back">⬅</button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-base-heading">Which language do you know best?</h2>
@@ -381,7 +363,6 @@
       </div>
       <div class="mascot-wrap"><img class="mascot" id="mascot-vocab" src="assets/fox/fox-word-match.png" data-base-src="assets/fox/fox-word-match.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <div class="speech" id="vocab-speech">Tap a word, then tap its match!</div>
-      <div id="vocab-dictation-banner" class="hint-line" style="display:none; text-align:center; background:#EFE9FF; border:2px dashed #8E7BFF; border-radius:14px; padding:8px 12px; margin-bottom:10px; font-weight:800; color:#4b3a9e;">✏️ 听写 Spelling / Ejaan Mode</div>
       <div id="vocab-bonus-banner" class="hint-line" style="display:none; text-align:center; background:#FFF3D6; border:2px dashed #E8A33D; border-radius:14px; padding:8px 12px; margin-bottom:10px; font-weight:800; color:#8a5a12;"></div>
       <div class="vocab-grid" id="vocab-grid-wrap">
         <div class="vocab-col" id="vocab-col-left"></div>
