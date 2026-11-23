@@ -47,6 +47,8 @@ test("six buildings display padded illustrated assets without cut-off image edge
    assert.match(artwork,/mask id="foundationFade"/);
    assert.match(artwork,/x="22" y="9" width="386" height="266"/);
    assert.ok((artwork.match(/data:image\/png;base64,/g)||[]).length>=3,filename);
+   assert.match(artwork,/id="foundation-flower"/,"reuse the existing painted flowers");
+   assert.equal((artwork.match(/<use href="#foundation-flower"/g)||[]).length,2,"both foundation gaps are illustrated");
    assert.ok(fs.existsSync(path.join(base,p.asset)),"the editable original remains");
  }
 });
@@ -85,6 +87,8 @@ test("future sign text is anchored to the two signboard planks",()=>{
  assert.ok(!css.includes("town-coming-label"));
  assert.match(css, /\.town-building\{[^}]*overflow:visible/);
  assert.match(css, /object-position:center bottom/);
+ assert.match(css,/\.town-sign\{[^}]*width:194px;height:302px;transform:translateY\(-58px\)/,"sign remains readable without covering the next plot");
+ assert.match(css,/\.town-sign-word\{[^}]*font:900 31px\/1/,"signboard text is legible on phones");
 });
 test("wide and short desktop camera prefers complete house rows",()=>{
  // Evaluate the actual camera helper in isolation, with the same plot metadata.
