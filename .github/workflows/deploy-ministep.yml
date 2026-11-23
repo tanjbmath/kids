@@ -47,6 +47,7 @@ jobs:
           test -s public/assets/forest-town/foxwood-village.jpg
           test -s public/assets/forest-town/foxwood-village-painted-terrain.webp
           test -s public/assets/forest-town/props/wooden-sign.png
+          test -s public/assets/forest-town/props/wooden-sign-flowered.svg
           test -s public/assets/forest-town/buildings/word-match.png
           test -s public/assets/forest-town/buildings/sentence-builder-grounded.svg
           test -s public/assets/forest-town/buildings/word-match-grounded.svg

@@ -35,7 +35,7 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign.png'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg'
     // Keep the original transparent PNGs as editable sources; display the
     // padded, feather-grounded versions so roofs and foundations are intact.
     : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-grounded.svg');

@@ -21,9 +21,9 @@
 .town-building-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 5px #264e2e75);pointer-events:none;user-select:none}
 .town-building:focus-visible,.town-building:hover{outline:4px solid #fff0a7;outline-offset:4px;border-radius:32px}
 /* Original sign has two distinct wooden arrows: words sit on their own planks. */
-.town-sign{position:relative;display:block;flex:none;width:140px;height:218px;pointer-events:none;filter:drop-shadow(0 8px 6px #23492a7d)}
+.town-sign{position:relative;display:block;flex:none;width:182px;height:244px;pointer-events:none;filter:drop-shadow(0 8px 6px #23492a7d)}
 .town-future .town-sign .town-building-art{display:block;width:100%;height:100%;object-fit:fill;filter:none}
-.town-sign-word{position:absolute;left:50%;transform:translate(-50%,-50%);display:block;width:108px;text-align:center;white-space:nowrap;font:900 17px/1 'Baloo 2',sans-serif;color:#53331e;text-shadow:0 1px 0 #ffe3a1;pointer-events:none}
+.town-sign-word{position:absolute;left:50%;transform:translate(-50%,-50%);display:block;width:154px;text-align:center;white-space:nowrap;font:900 29px/1 'Baloo 2',sans-serif;color:#452a18;text-shadow:0 2px 0 #ffe3a1,0 0 1px #291409;pointer-events:none}
 .town-sign-word--top{top:38%}
 .town-sign-word--bottom{top:61%}
 .town-door-hint{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font:900 17px/1.1 'Baloo 2',sans-serif;border-radius:12px;background:#fff4c8;padding:8px 11px;color:#694b32;box-shadow:0 3px 0 #68492e88;opacity:0;transition:opacity .15s}
