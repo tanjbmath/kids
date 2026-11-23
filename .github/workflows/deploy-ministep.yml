@@ -48,6 +48,12 @@ jobs:
           test -s public/assets/forest-town/foxwood-village-painted-terrain.webp
           test -s public/assets/forest-town/props/wooden-sign.png
           test -s public/assets/forest-town/buildings/word-match.png
+          test -s public/assets/forest-town/buildings/sentence-builder-grounded.svg
+          test -s public/assets/forest-town/buildings/word-match-grounded.svg
+          test -s public/assets/forest-town/buildings/story-blanks-grounded.svg
+          test -s public/assets/forest-town/buildings/ringgit-shop-grounded.svg
+          test -s public/assets/forest-town/buildings/word-detective-grounded.svg
+          test -s public/assets/forest-town/buildings/math-quiz-grounded.svg
           test -s public/assets/ministep_adventure_logo.png
           grep -q 'word-adventure-123' public/js/firebase.js
 
