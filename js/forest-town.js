@@ -23,6 +23,9 @@ const player=document.getElementById('town-player');
 const status=document.getElementById('town-status');
 if(!world||!viewport||!player)return;
 let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0,notice=null,noticeUntil=0;
+const joystick={x:0,y:0,pointerId:null};
+const joystickBase=document.getElementById('town-joystick');
+const joystickThumb=document.getElementById('town-joystick-thumb');
 const ROW={idle:0,down:1,up:2,left:3,right:4};
 for(const item of PLOTS){
   const button=document.createElement('button');
@@ -36,9 +39,9 @@ for(const item of PLOTS){
   picture.draggable=false;
   picture.src=item.kind==='future'
     ? 'assets/forest-town/props/wooden-sign-flowered.svg'
-    // Keep the original transparent PNGs as editable sources; display the
-    // padded, feather-grounded versions so roofs and foundations are intact.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-grounded.svg')+'?v=foxwood-20261123-b';
+    // Display complete independently generated and optimized illustrations.
+    // Keep original PNG files untouched as rollback assets.
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261123-c';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -78,7 +81,7 @@ window.goTo=function(name){
 function isTown(){return document.getElementById('screen-town').classList.contains('active');}
 function render(){
  player.style.left=position.x+'px';player.style.top=position.y+'px';
- const x=frame*80,y=(frame===0&&!hold.size?0:ROW[direction])*80;
+ const x=frame*80,y=(frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction])*80;
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  let distance=86;
  nearby=null;
@@ -160,9 +163,14 @@ function tick(now){
  if(hold.has('right'))dx++;
  if(hold.has('up'))dy--;
  if(hold.has('down'))dy++;
- const moving=dx!==0||dy!==0;
+ // The touch joystick takes priority while actively dragged. Keep proportional
+ // speed and full 360-degree movement without faster diagonal travel.
+ if(joystick.pointerId!==null){dx=joystick.x;dy=joystick.y;}
+ const length=Math.hypot(dx,dy);
+ const moving=length>.001;
  if(moving){
-  const speed=3.0*elapsed/16.67/Math.hypot(dx,dy);dx*=speed;dy*=speed;
+  const speed=3.0*elapsed/16.67/Math.max(1,length);
+  dx*=speed;dy*=speed;
   direction=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');
   if(!collide(position.x+dx,position.y))position.x+=dx;
   if(!collide(position.x,position.y+dy))position.y+=dy;
@@ -172,8 +180,8 @@ function tick(now){
  if(moving)updateCamera();
  request=requestAnimationFrame(tick);
 }
-function start(){visited=true;active=true;hold.clear();last=0;viewport.focus({preventScroll:true});updateCamera();cancelAnimationFrame(request);request=requestAnimationFrame(tick);}
-function stop(){active=false;hold.clear();cancelAnimationFrame(request);document.querySelectorAll('.town-pad button').forEach(b=>b.classList.remove('pressed'));}
+function start(){visited=true;active=true;hold.clear();resetJoystick();last=0;viewport.focus({preventScroll:true});updateCamera();cancelAnimationFrame(request);request=requestAnimationFrame(tick);}
+function stop(){active=false;hold.clear();resetJoystick();cancelAnimationFrame(request);}
 function enter(item){
  if(!isTown())return;
  if(item.kind==='future'){
@@ -200,13 +208,47 @@ document.addEventListener('keyup',e=>{
  const keys={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'};
  const dir=keys[e.key]||keys[e.key.toLowerCase?.()];if(dir)hold.delete(dir);
 });
-document.querySelectorAll('.town-pad [data-move]').forEach(button=>{
- const dir=button.dataset.move;
- const release=e=>{hold.delete(dir);button.classList.remove('pressed');try{if(button.hasPointerCapture(e.pointerId))button.releasePointerCapture(e.pointerId);}catch(_){}};
- button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);hold.add(dir);button.classList.add('pressed');});
- button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',()=>{hold.delete(dir);button.classList.remove('pressed')});
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)hold.clear();});
-window.addEventListener('blur',()=>hold.clear());
+// Pointer-captured analogue movement, so the thumb continues tracking outside
+// the circle and always springs back on release, cancellation or lost focus.
+function resetJoystick(){
+ joystick.x=0;joystick.y=0;joystick.pointerId=null;
+ if(joystickBase)joystickBase.classList.remove('active');
+ if(joystickThumb)joystickThumb.style.transform='translate3d(0,0,0)';
+}
+function moveJoystick(e){
+ if(!joystickBase||!joystickThumb||e.pointerId!==joystick.pointerId)return;
+ const bounds=joystickBase.getBoundingClientRect();
+ const radius=Math.max(1,(Math.min(bounds.width,bounds.height)-joystickThumb.offsetWidth)/2-4);
+ let x=(e.clientX-(bounds.left+bounds.width/2))/radius;
+ let y=(e.clientY-(bounds.top+bounds.height/2))/radius;
+ const length=Math.hypot(x,y);
+ if(length>1){x/=length;y/=length;}
+ // Small central dead zone stops subtle drifting after fingers settle.
+ const strength=Math.hypot(x,y);
+ if(strength<.12){x=0;y=0;}
+ joystick.x=x;joystick.y=y;
+ joystickThumb.style.transform=`translate3d(${x*radius}px,${y*radius}px,0)`;
+}
+if(joystickBase&&joystickThumb){
+ joystickBase.addEventListener('pointerdown',e=>{
+  if(!isTown()||joystick.pointerId!==null)return;
+  e.preventDefault();
+  joystick.pointerId=e.pointerId;
+  joystickBase.setPointerCapture(e.pointerId);
+  joystickBase.classList.add('active');
+  moveJoystick(e);
+ });
+ joystickBase.addEventListener('pointermove',e=>{if(e.pointerId===joystick.pointerId){e.preventDefault();moveJoystick(e);}});
+ const release=e=>{
+  if(e.pointerId!==joystick.pointerId)return;
+  resetJoystick();
+  if(joystickBase.hasPointerCapture(e.pointerId))joystickBase.releasePointerCapture(e.pointerId);
+ };
+ joystickBase.addEventListener('pointerup',release);
+ joystickBase.addEventListener('pointercancel',release);
+ joystickBase.addEventListener('lostpointercapture',e=>{if(e.pointerId===joystick.pointerId)resetJoystick();});
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hold.clear();resetJoystick();}});
+window.addEventListener('blur',()=>{hold.clear();resetJoystick();});
 render();
 })();

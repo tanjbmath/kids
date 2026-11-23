@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="css/forest-town.css?v=foxwood-20261123-b">
+<link rel="stylesheet" href="css/forest-town.css?v=foxwood-20261123-c">
 
 
 <style>
@@ -59,11 +59,10 @@
         </div>
       </div>
       <div class="town-status" id="town-status" role="status" aria-live="off">Explore the village!</div>
-      <div class="town-pad" aria-label="Movement controller">
-        <button type="button" class="up" data-move="up" aria-label="Move up">▲</button>
-        <button type="button" class="left" data-move="left" aria-label="Move left">◀</button>
-        <button type="button" class="right" data-move="right" aria-label="Move right">▶</button>
-        <button type="button" class="down" data-move="down" aria-label="Move down">▼</button>
+      <div class="town-joystick" id="town-joystick" role="group" aria-label="Virtual movement joystick. Drag in any direction to move the fox.">
+        <div class="town-joystick-track" aria-hidden="true">
+          <div class="town-joystick-thumb" id="town-joystick-thumb"></div>
+        </div>
       </div>
       <button type="button" class="town-interact" onclick="forestTownInteract()">✨ Interact</button>
     </div>
@@ -644,7 +643,7 @@
 </div>
 
 <script src="js/app.js"></script>
-<script src="js/forest-town.js?v=foxwood-20261123-b"></script>
+<script src="js/forest-town.js?v=foxwood-20261123-c"></script>
 
 <script src="js/mascot.js"></script>
 

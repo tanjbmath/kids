@@ -41,10 +41,19 @@ Keep all six existing illustrated building PNGs, the four independent
 layers. The terrain itself must not contain houses, signs, characters or text. Future plots use a separately layered illustrated wooden sign with hand-painted flower-bush detail and readable DOM labels; preserve that separation.
 Any new building should reuse an empty plot through the PLOTS configuration,
 without rebuilding the terrain.
-Keep illustrated building assets fully visible with transparent margins and
-natural ground transitions; the current displayed `*-grounded.svg` assets
-wrap original PNGs with a soft base and existing illustrated flowers to hide
-flat cropped edges. Do not replace detailed buildings with CSS rectangles. Verify visual alignment, camera framing,
-keyboard/touch movement and all existing game destinations across desktop and
-mobile. Preserve the Lumvee embedded quiz independence described above.
-When changing Foxwood art or the forest-town script/styles, bump the `?v=` query in `index.html` and on the grounded building image URLs in `js/forest-town.js`. HTML uses Firebase Hosting `must-revalidate` headers so repeat visits receive new versioned references. The Lumvee build must dynamically omit the versioned `forest-town.js` script to preserve embed isolation; leave quiz scoring and shared-bank content untouched.
+Use the **six fully illustrated transparent `*-complete.webp` sprites** to render the
+existing houses. These independent, purpose-generated assets have complete roofs,
+trees, signs, doors, steps, gardens and generous transparent margins. The original
+PNGs and old `*-grounded.svg` wrappers are retained **for rollback only** and
+must not be used for live display. Do not substitute CSS-drawn geometric houses.
+Keep the assets optimized for phones (currently 512×336 pixels, ~47–53 KB each).
+Verify visual alignment, camera framing, all destinations and on-screen joystick
+movement across desktop and mobile; preserve keyboard arrow/WASD controls.
+The mobile movement controller is one continuous, pointer-captured analogue
+joystick with a deadzone, diagonal movement and automatic recentering; it is not
+a set of four directional buttons. Preserve the Lumvee quiz independence above.
+When changing Foxwood art or the forest-town script/styles, bump the `?v=` query
+in `index.html` and on the WebP building URLs in `js/forest-town.js`.
+HTML uses Firebase Hosting `must-revalidate` headers. The Lumvee build must
+dynamically omit the versioned `forest-town.js` script to preserve quiz isolation;
+leave quiz scoring and shared-bank content untouched.
