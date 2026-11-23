@@ -1,35 +1,57 @@
 /* MiniSTEP Forest Town navigation. Does not change any game implementation. */
 (function(){
 'use strict';
-const WORLD_WIDTH=1200, WORLD_HEIGHT=800;
+const WORLD_WIDTH=2200, WORLD_HEIGHT=1600;
 const PLAYER_SIZE=80, FOOT_X=34, FOOT_Y=65;
-const ENTRIES=[
- {target:'language',label:'Sentence Builder',x:141,y:55,width:265,height:246,doorX:282,doorY:301},
- {target:'vocab-base',label:'Word Match',x:460,y:63,width:279,height:237,doorX:602,doorY:300},
- {target:'story-language',label:'Story Blanks',x:789,y:60,width:274,height:241,doorX:927,doorY:301},
- {target:'ringgit-role',label:'Ringgit Shop',x:145,y:359,width:256,height:231,doorX:266,doorY:590},
- {target:'detective-language',label:'Word Detective',x:451,y:363,width:296,height:225,doorX:599,doorY:588},
- {target:'mathquiz-year',label:'Math Quiz',x:784,y:359,width:289,height:232,doorX:926,doorY:591}
+// Plot coordinates align with the clearings painted into foxwood-village-terrain.svg.
+// Future plots can be activated by giving them an asset and an existing game target.
+const PLOTS=[
+ {id:'future-left-north',kind:'future',label:'Coming Soon',x:260,y:60,width:370,height:244,doorX:445,doorY:312},
+ {id:'sentence-builder',kind:'building',target:'language',label:'Sentence Builder',asset:'sentence-builder.png',x:260,y:360,width:370,height:244,doorX:445,doorY:612},
+ {id:'word-match',kind:'building',target:'vocab-base',label:'Word Match',asset:'word-match.png',x:260,y:660,width:370,height:244,doorX:445,doorY:912},
+ {id:'ringgit-shop',kind:'building',target:'ringgit-role',label:'Ringgit Shop',asset:'ringgit-shop.png',x:260,y:960,width:370,height:244,doorX:445,doorY:1212},
+ {id:'future-left-south',kind:'future',label:'Coming Soon',x:260,y:1260,width:370,height:244,doorX:445,doorY:1512},
+ {id:'future-right-north',kind:'future',label:'Coming Soon',x:1570,y:60,width:370,height:244,doorX:1755,doorY:312},
+ {id:'story-blanks',kind:'building',target:'story-language',label:'Story Blanks',asset:'story-blanks.png',x:1570,y:360,width:370,height:244,doorX:1755,doorY:612},
+ {id:'word-detective',kind:'building',target:'detective-language',label:'Word Detective',asset:'word-detective.png',x:1570,y:660,width:370,height:244,doorX:1755,doorY:912},
+ {id:'math-quiz',kind:'building',target:'mathquiz-year',label:'Math Quiz',asset:'math-quiz.png',x:1570,y:960,width:370,height:244,doorX:1755,doorY:1212},
+ {id:'future-right-south',kind:'future',label:'Coming Soon',x:1570,y:1260,width:370,height:244,doorX:1755,doorY:1512}
 ];
 const world=document.getElementById('town-world');
 const viewport=document.getElementById('town-viewport');
 const player=document.getElementById('town-player');
 const status=document.getElementById('town-status');
 if(!world||!viewport||!player)return;
-let visited=false,position={x:568,y:636},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0;
+let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0,notice=null,noticeUntil=0;
 const ROW={idle:0,down:1,up:2,left:3,right:4};
-for(const item of ENTRIES){
+for(const item of PLOTS){
   const button=document.createElement('button');
-  button.type='button';button.className='town-building';
+  button.type='button';
+  button.className='town-building'+(item.kind==='future'?' town-future':'');
   Object.assign(button.style,{left:item.x+'px',top:item.y+'px',width:item.width+'px',height:item.height+'px'});
-  button.setAttribute('aria-label','Enter '+item.label);
+  button.setAttribute('aria-label',item.kind==='future'?'Coming Soon plot':'Enter '+item.label);
+  const picture=document.createElement('img');
+  picture.className='town-building-art';
+  picture.alt='';
+  picture.draggable=false;
+  picture.src=item.kind==='future'
+    ? 'assets/forest-town/props/wooden-sign.png'
+    : 'assets/forest-town/buildings/'+item.asset;
+  button.appendChild(picture);
+  if(item.kind==='future'){
+    const signText=document.createElement('span');
+    signText.className='town-coming-label';
+    signText.textContent='Coming Soon';
+    button.appendChild(signText);
+  }
   const hint=document.createElement('span');
   hint.className='town-door-hint';
-  hint.textContent='Enter '+item.label;
+  hint.textContent=item.kind==='future'?'More adventures are coming':'Enter '+item.label;
   hint.setAttribute('aria-hidden','true');
   button.appendChild(hint);
   button.addEventListener('focus',()=>updateCamera(item.doorX,item.doorY));
-  button.addEventListener('click',()=>enter(item));world.appendChild(button);
+  button.addEventListener('click',()=>enter(item));
+  world.appendChild(button);
 }
 world.appendChild(player);
 const nativeGoTo=window.goTo;
@@ -48,23 +70,27 @@ function render(){
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  let distance=86;
  nearby=null;
- for(const entry of ENTRIES){
+ for(const entry of PLOTS){
   const dy=position.y+FOOT_Y-entry.doorY;
   const doorDistance=Math.hypot(position.x+FOOT_X-entry.doorX,dy);
   if(dy>=-4&&doorDistance<distance){nearby=entry;distance=doorDistance;}
  }
- status.textContent=nearby?'Press Enter / Interact: '+nearby.label:'Explore the village! Walk to a building entrance.';
+ const prompt=nearby
+  ? (nearby.kind==='future'?'Coming Soon — new adventures will open here!':'Press Enter / Interact: '+nearby.label)
+  : 'Explore Foxwood Village! Follow the paths to a building.';
+ status.textContent=notice && Date.now()<noticeUntil?notice:prompt;
 }
 function collide(x,y){
  const cx=x+FOOT_X,foot=y+FOOT_Y;
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
- return ENTRIES.some(e=>cx>e.x+20&&cx<e.x+e.width-20&&foot>e.y+22&&foot<e.doorY-4);
+ return PLOTS.some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
 }
 function updateCamera(x=position.x+FOOT_X,y=position.y+FOOT_Y){
  const width=viewport.clientWidth,height=viewport.clientHeight;
  if(!width||!height)return;
- const fit=Math.min(width/WORLD_WIDTH,height/WORLD_HEIGHT);
- const scale=width<height?Math.max(fit,Math.min(.8,height/WORLD_HEIGHT)):fit;
+ // Cover the entire viewport, including widescreen desktops and portrait phones.
+ // The camera pans within world bounds instead of letterboxing the town.
+ const scale=Math.max(width/WORLD_WIDTH,height/WORLD_HEIGHT);
  const offset=(view,worldSize,focus)=>{
   const scaled=worldSize*scale;
   return scaled<=view?(view-scaled)/2:Math.min(0,Math.max(view-scaled,view/2-focus*scale));
@@ -96,7 +122,17 @@ function tick(now){
 }
 function start(){visited=true;active=true;hold.clear();last=0;viewport.focus({preventScroll:true});updateCamera();cancelAnimationFrame(request);request=requestAnimationFrame(tick);}
 function stop(){active=false;hold.clear();cancelAnimationFrame(request);document.querySelectorAll('.town-pad button').forEach(b=>b.classList.remove('pressed'));}
-function enter(item){if(!isTown())return;stop();window.goTo(item.target);}
+function enter(item){
+ if(!isTown())return;
+ if(item.kind==='future'){
+   notice='Coming soon! More MiniSTEP adventures will open here.';
+   noticeUntil=Date.now()+3500;
+   status.textContent=notice;
+   return;
+ }
+ stop();
+ window.goTo(item.target);
+}
 window.forestTownInteract=function(){if(isTown()&&nearby)enter(nearby);else if(isTown())status.textContent='Walk closer to a building entrance.';};
 window.forestTownStart=function(){window.goTo('town');};
 window.forestTownHome=function(){stop();visited=false;nativeGoTo('welcome');};
