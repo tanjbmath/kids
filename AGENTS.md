@@ -47,3 +47,4 @@ wrap original PNGs with a soft base and existing illustrated flowers to hide
 flat cropped edges. Do not replace detailed buildings with CSS rectangles. Verify visual alignment, camera framing,
 keyboard/touch movement and all existing game destinations across desktop and
 mobile. Preserve the Lumvee embedded quiz independence described above.
+When changing Foxwood art or the forest-town script/styles, bump the `?v=` query in `index.html` and on the grounded building image URLs in `js/forest-town.js`. HTML uses Firebase Hosting `must-revalidate` headers so repeat visits receive new versioned references. The Lumvee build must dynamically omit the versioned `forest-town.js` script to preserve embed isolation; leave quiz scoring and shared-bank content untouched.
