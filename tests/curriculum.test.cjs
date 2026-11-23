@@ -41,6 +41,21 @@ test("sentence, vocabulary and cloze bank integrity in all three languages", () 
     }
   }
 });
+test("Word Match keeps formerly dictation-only vocabulary in the unified bank", () => {
+  const html=read("index.html");
+  const source=read("js/app.js");
+  const town=read("js/forest-town.js");
+  assert.ok(!html.includes('screen-vocab-mode'));
+  assert.ok(!html.includes('vocab-dictation-banner'));
+  assert.ok(!source.includes('vocabDictationMode'));
+  assert.match(source, /for\(const entry of shuffle\(WORD_BANK\)\)/);
+  assert.match(town, /target:'vocab-base',label:'Word Match'/);
+  assert.ok(app.WORD_BANK.length >= 871);
+  for(const word of app.WORD_BANK) assert.ok(!Object.hasOwn(word, 'dictation'));
+  for(const chinese of ['鸡冠花', '草绳', '分秒必争', '珍惜']) {
+    assert.ok(app.WORD_BANK.some(word => word.zh === chinese), chinese);
+  }
+});
 test("three free stories and nine distinct private stories have evidence and one keyed answer each", () => {
   const demo=vm.runInNewContext(read("js/reading-samples.js")+";READING_SAMPLES");
   const pack=JSON.parse(read("commerce/passages.json"));
