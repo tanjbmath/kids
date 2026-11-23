@@ -56,3 +56,37 @@ test("terrain has no baked-in buildings and the rendered village covers the view
  assert.match(css,/town-building-art/);
  assert.match(html,/id="town-world"/);
 });
+
+test("future sign text is anchored to the two signboard planks",()=>{
+ const css=read("css/forest-town.css");
+ assert.match(source, /sign\.className='town-sign'/);
+ assert.match(source, /\[\['Coming','top'\],\['Soon','bottom'\]\]/);
+ assert.match(css, /\.town-sign-word--top\{top:38%\}/);
+ assert.match(css, /\.town-sign-word--bottom\{top:61%\}/);
+ assert.ok(!source.includes("town-coming-label"));
+ assert.ok(!css.includes("town-coming-label"));
+ assert.match(css, /\.town-building\{[^}]*overflow:visible/);
+ assert.match(css, /object-position:center bottom/);
+});
+test("wide and short desktop camera prefers complete house rows",()=>{
+ // Evaluate the actual camera helper in isolation, with the same plot metadata.
+ const fn=source.match(/function chooseVerticalFraming\([\s\S]*?\n\}/);
+ assert.ok(fn,"framing helper is available");
+ const frame=vm.runInNewContext(
+   "const WORLD_HEIGHT=1600; const PLOTS="+match[1]+"; "+fn[0]+"; chooseVerticalFraming"
+ );
+ const viewHeight=650/(1800/2200);
+ const top=frame(viewHeight,750);
+ assert.ok(top>=319&&top<=330,"upper boundary should fall between rows, not through roofs: "+top);
+ assert.ok(top+viewHeight>1099&&top+viewHeight<1120,
+   "lower boundary should fall between rows, not through buildings: "+(top+viewHeight));
+ const upper=frame(viewHeight,370);
+ assert.ok(upper<=75&&upper+viewHeight>=834,"top three rows should fit when the fox is north");
+});
+test("portrait camera reserves space for controls and still supports all plots",()=>{
+ assert.match(source,/width<=650&&height>width/);
+ assert.match(source,/\(height-150\)\/WORLD_HEIGHT/);
+ assert.match(source,/Math\.max\(width\/WORLD_WIDTH,height\/WORLD_HEIGHT\)/);
+ assert.match(source,/chooseVerticalFraming\(heightInWorld,y\)/);
+ assert.match(read("css/forest-town.css"),/transition:transform 160ms ease-out/);
+});
