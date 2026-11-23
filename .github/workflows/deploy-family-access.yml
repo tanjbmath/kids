@@ -6,6 +6,9 @@ on:
     branches: [main]
     paths:
       - .github/workflows/deploy-family-access.yml
+      - commerce/access.js
+      - commerce/family.js
+      - commerce/config.js
 
 permissions:
   contents: read
@@ -39,13 +42,6 @@ jobs:
         with:
           workload_identity_provider: projects/229129841190/locations/global/workloadIdentityPools/github-ministep/providers/github-kids
           service_account: github-ministep-deploy@word-adventure-123.iam.gserviceaccount.com
-      - name: Check recent directory errors without printing account data
-        run: |
-          filter='resource.type="cloud_run_revision" AND resource.labels.service_name="familyaccesslist" AND severity>=ERROR'
-          for signal in 'auth/insufficient-permission' 'firebaseauth.users.get' 'PERMISSION_DENIED' 'auth/internal-error'; do
-            match=$(gcloud logging read "$filter AND SEARCH(\"$signal\")" --project=word-adventure-123 --freshness=24h --limit=1 --format='value(timestamp)') || { echo "Runtime log query unavailable"; break; }
-            if [ -n "$match" ]; then echo "Directory log matched $signal at $match"; fi
-          done
       - name: Verify deployment account can list project functions
         run: >
           gcloud functions list --v2 --regions=- --project=word-adventure-123

@@ -94,3 +94,19 @@ test("manual settings protect each story and survive payments, replay and refund
   assert.equal(changes.length,5);
   assert.ok(changes.every(([,entry]) => entry.actor === admin.uid));
 });
+
+test("the verified admin sees which dependency needs attention", async t => {
+  setup(t);
+  const request = {auth:admin, data:{}};
+  const fail = code => async () => { throw Object.assign(new Error("private detail"), {code}); };
+  t.mock.method(console,"error",()=>{});
+  t.mock.method(getFirestore(),"getAll",fail(7));
+  await assert.rejects(api.familyAccessList.run(request), {
+    code:"failed-precondition", message:/permission to access Firestore family access records/
+  });
+  t.mock.method(getAuth(),"listUsers",fail("auth/insufficient-permission"));
+  await assert.rejects(api.familyAccessList.run(request), {
+    code:"failed-precondition", message:/permission to access Firebase Authentication/
+  });
+  await assert.rejects(api.familyAccessList.run({...request, auth:family}), {code:"permission-denied"});
+});
