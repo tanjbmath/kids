@@ -80,6 +80,9 @@ test("terrain has no baked-in buildings and the rendered village covers the view
 test("future sign text is anchored to the two signboard planks",()=>{
  const css=read("css/forest-town.css");
  assert.match(source, /sign\.className='town-sign'/);
+ assert.match(source,/wooden-sign-flowered\.svg/,"future signs use decorated art, not the unlettered tiny source");
+ const sign=read("assets/forest-town/props/wooden-sign-flowered.svg");
+ assert.ok((sign.match(/data:image\/png;base64,/g)||[]).length>=3,"illustrated wooden sign and flowers are embedded");
  assert.match(source, /\[\['Coming','top'\],\['Soon','bottom'\]\]/);
  assert.match(css, /\.town-sign-word--top\{top:38%\}/);
  assert.match(css, /\.town-sign-word--bottom\{top:61%\}/);
