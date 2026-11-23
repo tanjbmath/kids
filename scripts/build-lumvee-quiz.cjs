@@ -23,7 +23,7 @@ if (!source.includes(scriptTag)) throw new Error("MiniSTEP app script location c
 const noAccountServices = [
   '<script src="js/reading-samples.js"></script>',
   '<script src="js/reading.js"></script>',
-  '<script src="js/forest-town.js"></script>',
+  '<script src="js/forest-town.js?v=foxwood-20261123-b"></script>',
   '<script src="js/family-access.js"></script>',
   '<script src="js/firebase.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
