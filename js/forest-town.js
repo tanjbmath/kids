@@ -39,9 +39,9 @@ for(const item of PLOTS){
   picture.draggable=false;
   picture.src=item.kind==='future'
     ? 'assets/forest-town/props/wooden-sign-flowered.svg'
-    // Keep the original transparent PNGs as editable sources; display the
-    // padded, feather-grounded versions so roofs and foundations are intact.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-grounded.svg')+'?v=foxwood-20261123-c';
+    // Display complete independently generated and optimized illustrations.
+    // Keep original PNG files untouched as rollback assets.
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261123-c';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
