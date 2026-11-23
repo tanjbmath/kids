@@ -15,10 +15,12 @@ artwork is stretched slightly to match the world's layout, so the ten
 clearing positions and camera interaction coordinates remain predictable.
 
 The six individual illustrated PNG house sprites live in `buildings/`.
-The four empty plots use `props/wooden-sign.png` with a separate accessible
-DOM "Coming Soon" label. **Do not flatten buildings or signs into the
-terrain image.** The detailed PNGs and existing fox sprite remain separate
-overlays.
+The four empty plots use `props/wooden-sign.png` with separate DOM
+labels: "Coming" on the upper plank and "Soon" on the lower plank. Both labels
+are positioned relative to the sign wrapper, never the full plot. The plot
+button retains the accessible "Coming Soon" name. **Do not flatten buildings
+or signs into the terrain image.** The detailed PNGs and existing fox sprite
+remain separate overlays.
 
 ## Extending the village
 
@@ -27,8 +29,11 @@ a building. Supply a transparent house sprite, the existing or new game target,
 and a valid entrance point. There must currently be 10 plots (6 occupied,
 4 future, with 2 future plots on each side).
 
-The camera follows the fox and scales the scene to fill both desktop and
-mobile viewports. Preserve the touchscreen movement pad and keyboard controls.
+The camera follows the fox and scales the scene to fill the desktop viewport.
+On short wide screens it favors vertical framing between complete building rows
+instead of cutting roofs at viewport borders; portrait devices reserve breathing
+room for the fixed toolbar and touchscreen controls. Preserve the movement pad,
+keyboard controls, plot positions and existing game destinations.
 
 Do not build the landscape by repeating square PNG tiles inside an SVG:
 the previously tiled terrain caused obvious grids, abrupt road seams and
