@@ -45,6 +45,9 @@ jobs:
           test -s public/js/forest-town.js
           test -s public/css/forest-town.css
           test -s public/assets/forest-town/foxwood-village.jpg
+          test -s public/assets/forest-town/foxwood-village-terrain.svg
+          test -s public/assets/forest-town/props/wooden-sign.png
+          test -s public/assets/forest-town/buildings/word-match.png
           test -s public/assets/ministep_adventure_logo.png
           grep -q 'word-adventure-123' public/js/firebase.js
 
