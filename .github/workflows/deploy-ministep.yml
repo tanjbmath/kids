@@ -45,7 +45,7 @@ jobs:
           test -s public/js/forest-town.js
           test -s public/css/forest-town.css
           test -s public/assets/forest-town/foxwood-village.jpg
-          test -s public/assets/forest-town/foxwood-village-terrain.svg
+          test -s public/assets/forest-town/foxwood-village-painted-terrain.webp
           test -s public/assets/forest-town/props/wooden-sign.png
           test -s public/assets/forest-town/buildings/word-match.png
           test -s public/assets/ministep_adventure_logo.png
