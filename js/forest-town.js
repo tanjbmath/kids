@@ -5,7 +5,7 @@ const WORLD_WIDTH=1200, WORLD_HEIGHT=800;
 const PLAYER_SIZE=80, FOOT_X=34, FOOT_Y=65;
 const ENTRIES=[
  {target:'language',label:'Sentence Builder',x:141,y:55,width:265,height:246,doorX:282,doorY:301},
- {target:'vocab-mode',label:'Word Match',x:460,y:63,width:279,height:237,doorX:602,doorY:300},
+ {target:'vocab-base',label:'Word Match',x:460,y:63,width:279,height:237,doorX:602,doorY:300},
  {target:'story-language',label:'Story Blanks',x:789,y:60,width:274,height:241,doorX:927,doorY:301},
  {target:'ringgit-role',label:'Ringgit Shop',x:145,y:359,width:256,height:231,doorX:266,doorY:590},
  {target:'detective-language',label:'Word Detective',x:451,y:363,width:296,height:225,doorX:599,doorY:588},
