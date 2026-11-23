@@ -3,7 +3,7 @@
 'use strict';
 const WORLD_WIDTH=2200, WORLD_HEIGHT=1600;
 const PLAYER_SIZE=80, FOOT_X=34, FOOT_Y=65;
-// Plot coordinates align with the clearings painted into foxwood-village-terrain.svg.
+// Plot coordinates align with the clearings in foxwood-village-painted-terrain.webp.
 // Future plots can be activated by giving them an asset and an existing game target.
 const PLOTS=[
  {id:'future-left-north',kind:'future',label:'Coming Soon',x:260,y:75,width:370,height:244,doorX:445,doorY:327},
@@ -36,7 +36,9 @@ for(const item of PLOTS){
   picture.draggable=false;
   picture.src=item.kind==='future'
     ? 'assets/forest-town/props/wooden-sign.png'
-    : 'assets/forest-town/buildings/'+item.asset;
+    // Keep the original transparent PNGs as editable sources; display the
+    // padded, feather-grounded versions so roofs and foundations are intact.
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-grounded.svg');
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
