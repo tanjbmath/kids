@@ -20,7 +20,7 @@ if (!bridge.includes("lumvee-learning-house")) {
 }
 const scriptTag = '<script src="js/app.js"></script>';
 if (!source.includes(scriptTag)) throw new Error("MiniSTEP app script location changed");
-const forestTownScript = source.match(/<script src="js\\/forest-town\\.js(?:\\?[^"]*)?"><\\/script>/)?.[0];
+const forestTownScript = source.match(/<script src="js\/forest-town\.js(?:\?[^"]*)?"><\/script>/)?.[0];
 if (!forestTownScript) throw new Error("MiniSTEP forest town script location changed");
 const noAccountServices = [
   '<script src="js/reading-samples.js"></script>',
