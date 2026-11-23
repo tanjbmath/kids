@@ -40,6 +40,10 @@ Keep all six existing illustrated building PNGs, the four independent
 "Coming Soon" signs (two on each side), the fox character and UI as separate
 layers. The terrain itself must not contain houses, signs, characters or text.
 Any new building should reuse an empty plot through the PLOTS configuration,
-without rebuilding the terrain. Verify visual alignment, camera framing,
+without rebuilding the terrain.
+Keep illustrated building assets fully visible with transparent margins and
+natural ground transitions; the current displayed `*-grounded.svg` assets
+wrap original PNGs with a soft base and existing illustrated flowers to hide
+flat cropped edges. Do not replace detailed buildings with CSS rectangles. Verify visual alignment, camera framing,
 keyboard/touch movement and all existing game destinations across desktop and
 mobile. Preserve the Lumvee embedded quiz independence described above.
