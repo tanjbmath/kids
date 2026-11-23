@@ -14,7 +14,14 @@ The generated image is used as a `background-image` in
 artwork is stretched slightly to match the world's layout, so the ten
 clearing positions and camera interaction coordinates remain predictable.
 
-The six individual illustrated PNG house sprites live in `buildings/`.
+The six original illustrated PNG house sprites remain in `buildings/` as
+editable masters. Their corresponding `*-grounded.svg` display assets embed
+those exact illustrated sprites with transparent outer padding, a short soft
+foundation fade, and two illustrated foreground flower-bush overlays. This
+avoids conspicuous straight image cutoffs without replacing the original
+drawings with CSS geometry or altering their labels. Future buildings should
+supply a complete transparent sprite and an equivalent grounded display
+asset; their illustrations remain independent of the terrain image.
 The four empty plots use `props/wooden-sign.png` with separate DOM
 labels: "Coming" on the upper plank and "Soon" on the lower plank. Both labels
 are positioned relative to the sign wrapper, never the full plot. The plot
