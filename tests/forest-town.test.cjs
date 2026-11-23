@@ -115,3 +115,13 @@ test("portrait camera reserves space for controls and still supports all plots",
  assert.match(source,/chooseVerticalFraming\(heightInWorld,y\)/);
  assert.match(read("css/forest-town.css"),/transition:transform 160ms ease-out/);
 });
+
+test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
+ const html=read("index.html");
+ const firebase=JSON.parse(read("firebase.json"));
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261123-b/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261123-b/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-grounded\.svg'\)\+'\?v=foxwood-20261123-b'/);
+ assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
+ assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
+});
