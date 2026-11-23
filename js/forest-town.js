@@ -6,16 +6,16 @@ const PLAYER_SIZE=80, FOOT_X=34, FOOT_Y=65;
 // Plot coordinates align with the clearings painted into foxwood-village-terrain.svg.
 // Future plots can be activated by giving them an asset and an existing game target.
 const PLOTS=[
- {id:'future-left-north',kind:'future',label:'Coming Soon',x:260,y:60,width:370,height:244,doorX:445,doorY:312},
- {id:'sentence-builder',kind:'building',target:'language',label:'Sentence Builder',asset:'sentence-builder.png',x:260,y:360,width:370,height:244,doorX:445,doorY:612},
- {id:'word-match',kind:'building',target:'vocab-base',label:'Word Match',asset:'word-match.png',x:260,y:660,width:370,height:244,doorX:445,doorY:912},
- {id:'ringgit-shop',kind:'building',target:'ringgit-role',label:'Ringgit Shop',asset:'ringgit-shop.png',x:260,y:960,width:370,height:244,doorX:445,doorY:1212},
- {id:'future-left-south',kind:'future',label:'Coming Soon',x:260,y:1260,width:370,height:244,doorX:445,doorY:1512},
- {id:'future-right-north',kind:'future',label:'Coming Soon',x:1570,y:60,width:370,height:244,doorX:1755,doorY:312},
- {id:'story-blanks',kind:'building',target:'story-language',label:'Story Blanks',asset:'story-blanks.png',x:1570,y:360,width:370,height:244,doorX:1755,doorY:612},
- {id:'word-detective',kind:'building',target:'detective-language',label:'Word Detective',asset:'word-detective.png',x:1570,y:660,width:370,height:244,doorX:1755,doorY:912},
- {id:'math-quiz',kind:'building',target:'mathquiz-year',label:'Math Quiz',asset:'math-quiz.png',x:1570,y:960,width:370,height:244,doorX:1755,doorY:1212},
- {id:'future-right-south',kind:'future',label:'Coming Soon',x:1570,y:1260,width:370,height:244,doorX:1755,doorY:1512}
+ {id:'future-left-north',kind:'future',label:'Coming Soon',x:260,y:75,width:370,height:244,doorX:445,doorY:327},
+ {id:'sentence-builder',kind:'building',target:'language',label:'Sentence Builder',asset:'sentence-builder.png',x:260,y:330,width:370,height:244,doorX:445,doorY:582},
+ {id:'word-match',kind:'building',target:'vocab-base',label:'Word Match',asset:'word-match.png',x:260,y:590,width:370,height:244,doorX:445,doorY:842},
+ {id:'ringgit-shop',kind:'building',target:'ringgit-role',label:'Ringgit Shop',asset:'ringgit-shop.png',x:260,y:855,width:370,height:244,doorX:445,doorY:1107},
+ {id:'future-left-south',kind:'future',label:'Coming Soon',x:260,y:1120,width:370,height:244,doorX:445,doorY:1372},
+ {id:'future-right-north',kind:'future',label:'Coming Soon',x:1570,y:75,width:370,height:244,doorX:1755,doorY:327},
+ {id:'story-blanks',kind:'building',target:'story-language',label:'Story Blanks',asset:'story-blanks.png',x:1570,y:330,width:370,height:244,doorX:1755,doorY:582},
+ {id:'word-detective',kind:'building',target:'detective-language',label:'Word Detective',asset:'word-detective.png',x:1570,y:590,width:370,height:244,doorX:1755,doorY:842},
+ {id:'math-quiz',kind:'building',target:'mathquiz-year',label:'Math Quiz',asset:'math-quiz.png',x:1570,y:855,width:370,height:244,doorX:1755,doorY:1107},
+ {id:'future-right-south',kind:'future',label:'Coming Soon',x:1570,y:1120,width:370,height:244,doorX:1755,doorY:1372}
 ];
 const world=document.getElementById('town-world');
 const viewport=document.getElementById('town-viewport');
