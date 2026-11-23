@@ -37,12 +37,22 @@ for(const item of PLOTS){
   picture.src=item.kind==='future'
     ? 'assets/forest-town/props/wooden-sign.png'
     : 'assets/forest-town/buildings/'+item.asset;
-  button.appendChild(picture);
   if(item.kind==='future'){
-    const signText=document.createElement('span');
-    signText.className='town-coming-label';
-    signText.textContent='Coming Soon';
-    button.appendChild(signText);
+    // The sign has two separate wooden planks. Anchor one word to each plank,
+    // instead of positioning a single label relative to the entire plot.
+    const sign=document.createElement('span');
+    sign.className='town-sign';
+    sign.setAttribute('aria-hidden','true');
+    sign.appendChild(picture);
+    for(const [word,part] of [['Coming','top'],['Soon','bottom']]){
+      const label=document.createElement('span');
+      label.className='town-sign-word town-sign-word--'+part;
+      label.textContent=word;
+      sign.appendChild(label);
+    }
+    button.appendChild(sign);
+  }else{
+    button.appendChild(picture);
   }
   const hint=document.createElement('span');
   hint.className='town-door-hint';
@@ -85,17 +95,57 @@ function collide(x,y){
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
  return PLOTS.some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
 }
+// Prefer complete rows of houses over slicing a roof at the camera edge.
+// This is relevant on wide but short monitors where cover-scaling reveals
+// only ~3 of the 5 rows. The fox always remains within the safe camera area.
+function chooseVerticalFraming(visibleHeight,focusY){
+ const maxTop=Math.max(0,WORLD_HEIGHT-visibleHeight);
+ if(!maxTop)return 0;
+ const clamp=value=>Math.max(0,Math.min(maxTop,value));
+ const centered=clamp(focusY-visibleHeight/2);
+ const margin=Math.min(50,visibleHeight*.1);
+ const rows=[...new Map(PLOTS.map(p=>[p.y,p])).values()];
+ const candidates=new Set([0,maxTop,centered]);
+ for(const row of rows){
+  const end=row.y+row.height;
+  for(const edge of [row.y-8,end+8]){
+   candidates.add(clamp(edge));
+   candidates.add(clamp(edge-visibleHeight));
+  }
+ }
+ let best=centered,bestScore=Infinity;
+ for(const top of candidates){
+  const bottom=top+visibleHeight;
+  if(focusY<top+margin||focusY>bottom-margin)continue;
+  let partial=0;
+  for(const row of rows){
+   const end=row.y+row.height;
+   const visible=Math.min(end,bottom)-Math.max(row.y,top);
+   if(visible>2&&visible<row.height-2)partial++;
+  }
+  const score=partial*1000+Math.abs(top-centered);
+  if(score<bestScore){bestScore=score;best=top;}
+ }
+ return best;
+}
 function updateCamera(x=position.x+FOOT_X,y=position.y+FOOT_Y){
  const width=viewport.clientWidth,height=viewport.clientHeight;
  if(!width||!height)return;
- // Cover the entire viewport, including widescreen desktops and portrait phones.
- // The camera pans within world bounds instead of letterboxing the town.
- const scale=Math.max(width/WORLD_WIDTH,height/WORLD_HEIGHT);
- const offset=(view,worldSize,focus)=>{
-  const scaled=worldSize*scale;
-  return scaled<=view?(view-scaled)/2:Math.min(0,Math.max(view-scaled,view/2-focus*scale));
- };
- world.style.transform=`translate(${offset(width,WORLD_WIDTH,x)}px,${offset(height,WORLD_HEIGHT,y)}px) scale(${scale})`;
+ // On desktop retain cover scaling and fill the screen. Portrait phones
+ // reserve space above/below the image for the HUD and joystick.
+ const cover=Math.max(width/WORLD_WIDTH,height/WORLD_HEIGHT);
+ const scale=width<=650&&height>width
+  ? Math.min(cover,Math.max(width/WORLD_WIDTH,(height-150)/WORLD_HEIGHT))
+  : cover;
+ const offsetX=(()=>{
+  const scaled=WORLD_WIDTH*scale;
+  return scaled<=width?(width-scaled)/2:Math.min(0,Math.max(width-scaled,width/2-x*scale));
+ })();
+ const heightInWorld=height/scale;
+ const offsetY=WORLD_HEIGHT*scale<=height
+  ? (height-WORLD_HEIGHT*scale)/2
+  : -chooseVerticalFraming(heightInWorld,y)*scale;
+ world.style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;
 }
 new ResizeObserver(()=>{
  if(active)updateCamera();
