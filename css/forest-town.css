@@ -17,11 +17,15 @@
 .town-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;outline:none;touch-action:none;background:#6d9954}
 .town-viewport::before{content:"";position:absolute;inset:0;background:#709d56 url('../assets/forest-town/foxwood-village-painted-terrain.webp') center/cover no-repeat;filter:brightness(.75);pointer-events:none}
 .town-world{position:absolute;left:0;top:0;width:2200px;height:1600px;isolation:isolate;transform-origin:top left;background:#81af57 url('../assets/forest-town/foxwood-village-painted-terrain.webp') center/100% 100% no-repeat;will-change:transform}
-.town-building{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
-.town-building-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 5px #264e2e75);pointer-events:none;user-select:none}
+.town-building{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;border:0;background:transparent;overflow:visible;cursor:pointer;touch-action:manipulation}
+.town-building-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 9px 5px #264e2e75);pointer-events:none;user-select:none}
 .town-building:focus-visible,.town-building:hover{outline:4px solid #fff0a7;outline-offset:4px;border-radius:32px}
-.town-future .town-building-art{width:auto;max-width:48%;height:89%;filter:drop-shadow(0 8px 6px #23492a7d)}
-.town-coming-label{position:absolute;top:28%;left:50%;transform:translateX(-50%) rotate(-1deg);display:block;width:114px;text-align:center;font:900 18px/1 'Baloo 2',sans-serif;color:#53331e;text-shadow:0 1px #ffe3a1;pointer-events:none}
+/* Original sign has two distinct wooden arrows: words sit on their own planks. */
+.town-sign{position:relative;display:block;flex:none;width:140px;height:218px;pointer-events:none;filter:drop-shadow(0 8px 6px #23492a7d)}
+.town-future .town-sign .town-building-art{display:block;width:100%;height:100%;object-fit:fill;filter:none}
+.town-sign-word{position:absolute;left:50%;transform:translate(-50%,-50%);display:block;width:108px;text-align:center;white-space:nowrap;font:900 17px/1 'Baloo 2',sans-serif;color:#53331e;text-shadow:0 1px 0 #ffe3a1;pointer-events:none}
+.town-sign-word--top{top:38%}
+.town-sign-word--bottom{top:61%}
 .town-door-hint{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font:900 17px/1.1 'Baloo 2',sans-serif;border-radius:12px;background:#fff4c8;padding:8px 11px;color:#694b32;box-shadow:0 3px 0 #68492e88;opacity:0;transition:opacity .15s}
 .town-building:hover .town-door-hint,.town-building:focus-visible .town-door-hint{opacity:1}
 .town-player{position:absolute;z-index:3;width:80px;height:80px;pointer-events:none;background-image:url('../assets/forest-town/characters/fox%20sprite.png');background-repeat:no-repeat;background-size:320px 400px;image-rendering:auto;will-change:left,top,background-position;filter:drop-shadow(0 5px 3px #2d523b80)}
@@ -46,4 +50,5 @@
  .town-interact{width:96px;min-height:64px;right:max(9px,env(safe-area-inset-right));bottom:max(19px,env(safe-area-inset-bottom))}
  .town-status{bottom:max(169px,calc(env(safe-area-inset-bottom) + 151px));width:max-content;max-width:calc(100vw - 28px);font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){.town-building .town-door-hint{transition:none}}
+@media(min-width:651px) and (prefers-reduced-motion:no-preference){.town-world{transition:transform 160ms ease-out}}
+@media(prefers-reduced-motion:reduce){.town-building .town-door-hint,.town-world{transition:none}}
