@@ -15,8 +15,8 @@
 #screen-town.active{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;border-radius:0;animation:none;overflow:hidden}
 #screen-town .town-shell{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#67954d}
 .town-viewport{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;outline:none;touch-action:none;background:#6d9954}
-.town-viewport::before{content:"";position:absolute;inset:0;background:#709d56 url('../assets/forest-town/foxwood-village-terrain.svg') center/cover no-repeat;filter:brightness(.75);pointer-events:none}
-.town-world{position:absolute;left:0;top:0;width:2200px;height:1600px;isolation:isolate;transform-origin:top left;background:#81af57 url('../assets/forest-town/foxwood-village-terrain.svg') center/100% 100% no-repeat;will-change:transform}
+.town-viewport::before{content:"";position:absolute;inset:0;background:#709d56 url('../assets/forest-town/foxwood-village-painted-terrain.webp') center/cover no-repeat;filter:brightness(.75);pointer-events:none}
+.town-world{position:absolute;left:0;top:0;width:2200px;height:1600px;isolation:isolate;transform-origin:top left;background:#81af57 url('../assets/forest-town/foxwood-village-painted-terrain.webp') center/100% 100% no-repeat;will-change:transform}
 .town-building{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0;border:0;background:transparent;cursor:pointer;touch-action:manipulation}
 .town-building-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 5px #264e2e75);pointer-events:none;user-select:none}
 .town-building:focus-visible,.town-building:hover{outline:4px solid #fff0a7;outline-offset:4px;border-radius:32px}
