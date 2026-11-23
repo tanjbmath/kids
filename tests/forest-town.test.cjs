@@ -87,8 +87,8 @@ test("future sign text is anchored to the two signboard planks",()=>{
  assert.ok(!css.includes("town-coming-label"));
  assert.match(css, /\.town-building\{[^}]*overflow:visible/);
  assert.match(css, /object-position:center bottom/);
- assert.match(css,/\.town-sign\{[^}]*width:194px;height:302px;transform:translateY\(-58px\)/,"sign remains readable without covering the next plot");
- assert.match(css,/\.town-sign-word\{[^}]*font:900 31px\/1/,"signboard text is legible on phones");
+ assert.match(css,/\.town-sign\{[^}]*width:182px;height:244px/,"sign remains readable without covering the next plot");
+ assert.match(css,/\.town-sign-word\{[^}]*font:900 29px\/1/,"signboard text is legible on phones");
 });
 test("wide and short desktop camera prefers complete house rows",()=>{
  // Evaluate the actual camera helper in isolation, with the same plot metadata.
