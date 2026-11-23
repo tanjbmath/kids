@@ -33,24 +33,21 @@ test("Foxwood Village retains six existing entry points and exactly four future 
  assert.equal(future.filter(p=>p.x<1100).length,2,"two empty plots on the left");
  assert.equal(future.filter(p=>p.x>1100).length,2,"two empty plots on the right");
 });
-test("six buildings display padded illustrated assets without cut-off image edges",()=>{
+test("six buildings display newly illustrated complete-edge WebP assets",()=>{
  const origin=read("js/forest-town.js");
- assert.match(origin, /item\.asset\.replace\(\/\\\.png\$\/,'-grounded\.svg'\)/);
+ assert.match(origin,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)/);
  const buildings=plots.filter(p=>p.kind==="building");
  assert.equal(buildings.length,6);
  for(const p of buildings){
    const base=path.join(root,"assets/forest-town/buildings");
-   const filename=p.asset.replace(/\.png$/,"-grounded.svg");
-   const artwork=read(path.join("assets/forest-town/buildings",filename));
-   assert.ok(artwork.startsWith('<svg xmlns="http://www.w3.org/2000/svg"'),filename);
-   assert.match(artwork,/viewBox="0 0 430 294"/);
-   assert.match(artwork,/mask id="foundationFade"/);
-   assert.match(artwork,/x="22" y="9" width="386" height="266"/);
-   assert.ok((artwork.match(/data:image\/png;base64,/g)||[]).length>=3,filename);
-   assert.match(artwork,/id="foundation-flower"/,"reuse the existing painted flowers");
-   assert.equal((artwork.match(/<use href="#foundation-flower"/g)||[]).length,2,"both foundation gaps are illustrated");
-   assert.ok(fs.existsSync(path.join(base,p.asset)),"the editable original remains");
+   const filename=p.asset.replace(/\.png$/,"-complete.webp");
+   const image=fs.readFileSync(path.join(base,filename));
+   assert.equal(image.subarray(0,4).toString(),"RIFF",filename);
+   assert.equal(image.subarray(8,12).toString(),"WEBP",filename);
+   assert.ok(image.length>20000&&image.length<120000,"high-quality optimized art "+filename);
+   assert.ok(fs.existsSync(path.join(base,p.asset)),"the original PNG is preserved for rollback");
  }
+ assert.ok(!origin.includes("-grounded.svg"),"old masked artwork must never be displayed");
 });
 
 test("every plot stays inside the world and has a reachable entrance",()=>{
@@ -121,7 +118,24 @@ test("Foxwood art updates invalidate cached files without disabling all site cac
  const firebase=JSON.parse(read("firebase.json"));
  assert.match(html,/css\/forest-town\.css\?v=foxwood-20261123-b/);
  assert.match(html,/js\/forest-town\.js\?v=foxwood-20261123-b/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-grounded\.svg'\)\+'\?v=foxwood-20261123-b'/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261123-c'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
+});
+test("touch movement uses a captured analogue joystick rather than four directional buttons",()=>{
+ const html=read("index.html");
+ const css=read("css/forest-town.css");
+ assert.match(html,/id="town-joystick"/);
+ assert.match(html,/id="town-joystick-thumb"/);
+ assert.ok(!html.includes('class="town-pad"'));
+ assert.ok(!source.includes("data-move"));
+ assert.match(source,/joystickBase\.setPointerCapture\(e\.pointerId\)/);
+ assert.match(source,/joystickBase\.addEventListener\('pointermove'/);
+ assert.match(source,/joystickBase\.addEventListener\('pointercancel'/);
+ assert.match(source,/joystickBase\.addEventListener\('lostpointercapture'/);
+ assert.match(source,/if\(joystick\.pointerId!==null\)\{dx=joystick\.x;dy=joystick\.y;\}/);
+ assert.match(source,/Math\.max\(1,length\)/,"diagonal movement cannot exceed top speed");
+ assert.match(source,/resetJoystick\(\)/,"joystick recenters when stopped");
+ assert.match(css,/touch-action:none/);
+ assert.match(css,/\.town-joystick-thumb/);
 });
