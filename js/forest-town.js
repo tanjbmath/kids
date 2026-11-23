@@ -121,7 +121,7 @@ function chooseVerticalFraming(visibleHeight,focusY){
   for(const row of rows){
    const end=row.y+row.height;
    const visible=Math.min(end,bottom)-Math.max(row.y,top);
-   if(visible>2&&visible<row.height-2)partial++;
+   if(visible>0.01&&visible<row.height-0.01)partial++;
   }
   const score=partial*1000+Math.abs(top-centered);
   if(score<bestScore){bestScore=score;best=top;}
