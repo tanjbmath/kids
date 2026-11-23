@@ -32,3 +32,14 @@ The deployed MiniSTEP site is a runtime dependency for Lumvee quizzes.
 Lumvee retains a local previous-version fallback if the embedded game does
 not report ready. Never silently remove that fallback or imply the two
 repositories are automatically synchronized through Git.
+
+## Foxwood Village map art and expansion
+Use one cohesive, hand-painted terrain image for Foxwood Village rather than
+repeated square tiles, thick geometric plot borders or programmatic filler.
+Keep all six existing illustrated building PNGs, the four independent
+"Coming Soon" signs (two on each side), the fox character and UI as separate
+layers. The terrain itself must not contain houses, signs, characters or text.
+Any new building should reuse an empty plot through the PLOTS configuration,
+without rebuilding the terrain. Verify visual alignment, camera framing,
+keyboard/touch movement and all existing game destinations across desktop and
+mobile. Preserve the Lumvee embedded quiz independence described above.
