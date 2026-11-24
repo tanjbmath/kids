@@ -57,3 +57,6 @@ in `index.html` and on the WebP building URLs in `js/forest-town.js`.
 HTML uses Firebase Hosting `must-revalidate` headers. The Lumvee build must
 dynamically omit the versioned `forest-town.js` script to preserve quiz isolation;
 leave quiz scoring and shared-bank content untouched.
+
+## Direct repository implementation
+For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
