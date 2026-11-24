@@ -116,9 +116,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-b/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-b/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-b'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-c/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-c/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-c'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -138,4 +138,20 @@ test("touch movement uses a captured analogue joystick rather than four directio
  assert.match(source,/resetJoystick\(\)/,"joystick recenters when stopped");
  assert.match(css,/touch-action:none/);
  assert.match(css,/\.town-joystick-thumb/);
+});
+
+test("fox cannot enter water but can walk across the painted bridge",()=>{
+ const geometry=source.slice(source.indexOf("const WATER_OUTLINE="),source.indexOf("function collide("));
+ const collision=vm.runInNewContext("const WORLD_WIDTH=2200,WORLD_HEIGHT=1600;"+geometry+";waterCollision");
+ const blocked=(x,y)=>collision(x*2200/1536,y*1600/1024);
+ for(const [x,y] of [[650,86],[780,75],[980,86],[1000,25],[770,157],[747,196],[680,236],[711,185]])assert.equal(blocked(x,y),true,`water ${x},${y}`);
+ for(const [x,y] of [[670,150],[875,150],[771,285],[570,190],[920,180]])assert.equal(blocked(x,y),false,`dry land ${x},${y}`);
+ const route=[[670,145],[695,140],[722,125],[746,115],[771,112],[795,115],[817,125],[840,140],[870,150]];
+ for(let i=1;i<route.length;i++){
+  const [ax,ay]=route[i-1],[bx,by]=route[i];
+  for(let t=0;t<=1;t+=.025)assert.equal(blocked(ax+(bx-ax)*t,ay+(by-ay)*t),false,"bridge crossing must be continuous");
+ }
+ assert.match(source,/if\(waterCollision\(cx,foot\)\)return true/);
+ assert.match(source,/if\(!collide\(position.x\+dx,position.y\)\)/);
+ assert.match(source,/if\(!collide\(position.x,position.y\+dy\)\)/);
 });

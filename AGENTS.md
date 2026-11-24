@@ -62,3 +62,5 @@ leave quiz scoring and shared-bank content untouched.
 For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
 
 Treat every fix request (including “fix it”) as authorization to implement the fix directly in the repository, including asset changes and their integration. Do not stop at a mockup, proposal, or feedback request. Seek feedback before implementation only when the user explicitly requests it. Respect repository permissions and disclose any actual blockers.
+
+Foxwood water is non-walkable; the painted bridge deck is the only walkable crossing over the stream. Keep collision geometry in terrain-image coordinates and update it whenever terrain art changes. Preserve both joystick and keyboard movement and test a continuous bridge crossing plus shoreline collision.

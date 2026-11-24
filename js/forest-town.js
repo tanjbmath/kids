@@ -38,10 +38,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-b'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-c'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-b';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-c';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -95,9 +95,30 @@ function render(){
   : 'Explore Foxwood Village! Follow the paths to a building.';
  status.textContent=notice && Date.now()<noticeUntil?notice:prompt;
 }
+// Collision geometry is traced in the 1536 x 1024 painted terrain's pixel space.
+// Convert world-space fox feet to image coordinates, independent of camera scale.
+// The bridge runs east-west; only its deck overrides the water collision.
+const WATER_OUTLINE=[[575,68],[640,60],[690,48],[730,44],[780,54],[810,55],[850,62],[895,63],[930,45],[952,14],[987,0],[1100,0],[1098,24],[1060,30],[1050,75],[1070,111],[1048,135],[1010,136],[984,121],[950,119],[915,129],[880,130],[846,137],[831,150],[818,176],[800,190],[784,211],[765,227],[737,240],[705,250],[675,252],[651,243],[640,229],[653,215],[676,204],[692,189],[704,168],[712,151],[696,132],[670,119],[645,111],[620,103],[595,91],[575,83]];
+const BRIDGE_DECK=[[681,134],[701,126],[722,109],[746,101],[771,99],[795,103],[817,113],[839,130],[859,138],[859,157],[839,152],[817,137],[795,128],[771,125],[746,128],[722,139],[701,153],[681,155]];
+function insidePolygon(x,y,points){
+ let inside=false;
+ for(let i=0,j=points.length-1;i<points.length;j=i++){
+  const [ax,ay]=points[i], [bx,by]=points[j];
+  if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+ }
+ return inside;
+}
+function waterCollision(worldX,worldY){
+ const x=worldX*1536/WORLD_WIDTH,y=worldY*1024/WORLD_HEIGHT;
+ // A small footprint prevents the fox's paws from slipping into the shoreline.
+ if(x<569||x>1106||y>258)return false;
+ return [[0,0],[-5,0],[5,0],[0,-4],[0,4]].some(([dx,dy])=>
+  insidePolygon(x+dx,y+dy,WATER_OUTLINE)&&!insidePolygon(x+dx,y+dy,BRIDGE_DECK));
+}
 function collide(x,y){
  const cx=x+FOOT_X,foot=y+FOOT_Y;
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
+ if(waterCollision(cx,foot))return true;
  return PLOTS.some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
 }
 // Prefer complete rows of houses over slicing a roof at the camera edge.
