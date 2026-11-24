@@ -58,6 +58,29 @@ HTML uses Firebase Hosting `must-revalidate` headers. The Lumvee build must
 dynamically omit the versioned `forest-town.js` script to preserve quiz isolation;
 leave quiz scoring and shared-bank content untouched.
 
+## Math Quiz illustration and visual support
+For every new or revised Math Quiz question across all standards, assess whether
+a picture is needed. **Questions requiring visual interpretation must include
+a mathematically accurate illustration displayed automatically**, not merely a
+written description or optional hint. This applies to analogue clocks, shapes
+and spatial relationships, shaded fractions, pictographs, tally marks, charts,
+money recognition, rulers, scales, measuring containers and other diagram-based
+questions whenever visual information is necessary. When a picture is helpful
+but not essential, provide an optional 图片提示 (picture hint); straightforward
+text-only calculations need no decorative image.
+
+Use precise data-driven diagrams for mathematical quantities and measurements,
+and clear, consistent educational illustrations for real-world objects. Verify
+counts, proportions, clock hands, units, scale markings, labels, question wording,
+all answer choices and the correct answer against each image. Avoid accidental
+answer leakage or ambiguous visuals. Keep picture choices aligned with their
+answers when shuffled. Use the existing Math Quiz visual mapping and renderer,
+store optimized local assets under `assets/math-quiz/`, and supply accessible text
+fallbacks. Check desktop/mobile legibility and question transitions; load optional
+images only on request. Do not introduce unnecessary Firebase reads, writes or
+Storage transfers. Include visual assets and their mappings in the same change
+as new questions, and extend relevant regression tests before merging.
+
 ## Direct repository implementation
 For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
 
