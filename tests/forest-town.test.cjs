@@ -79,16 +79,16 @@ test("future sign text is anchored to the two signboard planks",()=>{
  assert.match(source, /sign\.className='town-sign'/);
  assert.match(source,/wooden-sign-flowered\.svg/,"future signs use decorated art, not the unlettered tiny source");
  const sign=read("assets/forest-town/props/wooden-sign-flowered.svg");
- assert.ok((sign.match(/data:image\/png;base64,/g)||[]).length>=3,"illustrated wooden sign and flowers are embedded");
+ assert.match(sign, /clip-path="url\(#sign-only\)"/, "painted sign is isolated from neighbouring art");
  assert.match(source, /\[\['Coming','top'\],\['Soon','bottom'\]\]/);
- assert.match(css, /\.town-sign-word--top\{top:38%\}/);
- assert.match(css, /\.town-sign-word--bottom\{top:61%\}/);
+ assert.match(css, /\.town-sign-word--top\{top:26%\}/);
+ assert.match(css, /\.town-sign-word--bottom\{top:54%\}/);
  assert.ok(!source.includes("town-coming-label"));
  assert.ok(!css.includes("town-coming-label"));
  assert.match(css, /\.town-building\{[^}]*overflow:visible/);
  assert.match(css, /object-position:center bottom/);
- assert.match(css,/\.town-sign\{[^}]*width:182px;height:244px/,"sign remains readable without covering the next plot");
- assert.match(css,/\.town-sign-word\{[^}]*font:900 29px\/1/,"signboard text is legible on phones");
+ assert.match(css,/\.town-sign\{[^}]*width:88px;height:111px/,"sign remains readable without covering the next plot");
+ assert.match(css,/\.town-sign-word\{[^}]*font:900 14px\/1/,"signboard text is legible on phones");
 });
 test("wide and short desktop camera prefers complete house rows",()=>{
  // Evaluate the actual camera helper in isolation, with the same plot metadata.
@@ -116,9 +116,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261123-c/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261123-c/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261123-c'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-a/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-a/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-a'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
