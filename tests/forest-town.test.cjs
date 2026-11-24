@@ -81,13 +81,13 @@ test("future sign text is anchored to the two signboard planks",()=>{
  const sign=read("assets/forest-town/props/wooden-sign-flowered.svg");
  assert.match(sign, /clip-path="url\(#sign-only\)"/, "painted sign is isolated from neighbouring art");
  assert.match(source, /\[\['Coming','top'\],\['Soon','bottom'\]\]/);
- assert.match(css, /\.town-sign-word--top\{top:26%\}/);
- assert.match(css, /\.town-sign-word--bottom\{top:54%\}/);
+ assert.match(css, /\.town-sign-word--top\{top:33%\}/);
+ assert.match(css, /\.town-sign-word--bottom\{top:66%\}/);
  assert.ok(!source.includes("town-coming-label"));
  assert.ok(!css.includes("town-coming-label"));
  assert.match(css, /\.town-building\{[^}]*overflow:visible/);
  assert.match(css, /object-position:center bottom/);
- assert.match(css,/\.town-sign\{[^}]*width:88px;height:111px/,"sign remains readable without covering the next plot");
+ assert.match(css,/\.town-sign\{[^}]*width:85px;height:84px/,"sign remains readable without covering the next plot");
  assert.match(css,/\.town-sign-word\{[^}]*font:900 14px\/1/,"signboard text is legible on phones");
 });
 test("wide and short desktop camera prefers complete house rows",()=>{
@@ -116,9 +116,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-a/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-a/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-a'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-b/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-b/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-b'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
