@@ -3878,7 +3878,17 @@ const MATH_QUESTION_BANK = [
   {"id": 202, "topic": "度量衡", "year": 1, "scenario_zh": "用同一个小杯量水。红壶能装满 5 杯，蓝壶能装满 8 杯。", "question_zh": "哪一个水壶能装更多水？", "options": ["红壶", "蓝壶", "两个一样多", "两个都只能装一杯"], "correct_index": 1, "explanation_zh": "每杯一样多，8 杯比 5 杯多，所以蓝壶能装更多水。"},
   {"id": 203, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ● 代表一票。\n木瓜　●●●\n香蕉　●●●●●\n西瓜　●●", "question_zh": "哪一种水果得到最多票？", "options": ["木瓜", "西瓜", "香蕉", "三种一样多"], "correct_index": 2, "explanation_zh": "香蕉有 5 个记号，木瓜有 3 个，西瓜有 2 个。5 票最多。"},
   {"id": 204, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ★ 代表一本书。\n小仪　★★\n小康　★★★★", "question_zh": "两人一共读了几本书？", "options": ["2 本", "3 本", "4 本", "6 本"], "correct_index": 3, "explanation_zh": "数出两行的星星，2 + 4 = 6。"},
-  {"id": 205, "topic": "度量衡", "year": 1, "scenario_zh": "用同样的积木量两支铅笔。红笔长 7 块积木，蓝笔长 4 块积木。", "question_zh": "红笔比蓝笔长多少块积木？", "options": ["3 块", "4 块", "7 块", "11 块"], "correct_index": 0, "explanation_zh": "用同一种积木量，7 − 4 = 3。"}
+  {"id": 205, "topic": "度量衡", "year": 1, "scenario_zh": "用同样的积木量两支铅笔。红笔长 7 块积木，蓝笔长 4 块积木。", "question_zh": "红笔比蓝笔长多少块积木？", "options": ["3 块", "4 块", "7 块", "11 块"], "correct_index": 0, "explanation_zh": "用同一种积木量，7 − 4 = 3。"},
+  {"id":206,"topic":"整数与基本运算","year":1,"scenario_zh":"从左边数，星星在第六个位置。图中共有八张卡片。","question_zh":"从左边数，星星排在第几个？","options":["第四个","第五个","第六个","第七个"],"correct_index":2,"explanation_zh":"从左边开始数，第六张卡片上有星星。"},
+  {"id":207,"topic":"整数与基本运算","year":1,"scenario_zh":"一个数可以分成 8 和另一个数，这两个数合起来是 15。","question_zh":"图中问号代表什么数？","options":["6","7","8","9"],"correct_index":1,"explanation_zh":"8 + 7 = 15，所以另一个数是 7。"},
+  {"id":208,"topic":"整数与基本运算","year":1,"scenario_zh":"图中的积木有 6 条十格积木和 3 块一格积木。","question_zh":"这些积木表示哪个数？","options":["36","60","63","69"],"correct_index":2,"explanation_zh":"6 个十和 3 个一合起来是 63。"},
+  {"id":209,"topic":"整数与基本运算","year":1,"scenario_zh":"小玲折了 13 只纸鹤，弟弟又折了 9 只。","question_zh":"两人一共折了多少只纸鹤？","options":["21","22","23","12"],"correct_index":1,"explanation_zh":"13 + 9 = 22。把两人的纸鹤数量加起来。"},
+  {"id":210,"topic":"整数与基本运算","year":1,"scenario_zh":"篮子里有 24 个梨，妈妈拿走了 7 个。","question_zh":"篮子里还剩多少个梨？","options":["16","18","21","17"],"correct_index":3,"explanation_zh":"24 - 7 = 17。原来的数量减去拿走的数量。"},
+  {"id":211,"topic":"理财与RM货币","year":1,"scenario_zh":"小杰有一张 RM10 纸币，想换成 RM5 纸币。","question_zh":"一张 RM10 可以换成几张 RM5 纸币？","options":["2 张","3 张","4 张","5 张"],"correct_index":0,"explanation_zh":"RM5 + RM5 = RM10，所以可以换成 2 张 RM5 纸币。"},
+  {"id":212,"topic":"形状与空间","year":1,"scenario_zh":"图形按圆形、正方形、三角形的顺序重复排列。图中已有圆形、正方形、三角形、圆形、正方形。","question_zh":"问号处应该放哪一种图形？","options":["长方形","圆形","三角形","正方形"],"correct_index":2,"explanation_zh":"每三个图形重复一次：圆形、正方形、三角形。所以下一个是三角形。"},
+  {"id":213,"topic":"时间与时刻","year":1,"scenario_zh":"2027 年 3 月的日历上，12 日位于星期五那一栏。","question_zh":"3 月 12 日是星期几？","options":["星期四","星期五","星期六","星期日"],"correct_index":1,"explanation_zh":"在日历中找到 12，再往上看星期栏，就是星期五。"},
+  {"id":214,"topic":"度量衡","year":1,"scenario_zh":"彩带的一端对准直尺的 0 cm，另一端对准 8 cm。","question_zh":"这条彩带长多少厘米？","options":["7 cm","9 cm","10 cm","8 cm"],"correct_index":3,"explanation_zh":"从 0 cm 量到 8 cm，彩带长 8 cm。"},
+  {"id":215,"topic":"数据处理","year":1,"scenario_zh":"图表中每颗星代表 10 张贴纸。小安有 3 颗星，小美有 5 颗星，小文有 2 颗星。","question_zh":"小美有多少张贴纸？","options":["5 张","40 张","50 张","60 张"],"correct_index":2,"explanation_zh":"每颗星代表 10 张贴纸，5 颗星就是 50 张。"}
 ];
 
 
@@ -9006,6 +9016,54 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "200": {
     "mode": "optional",
     "asset": "q200.svg"
+  },
+  "206": {
+    "mode": "required",
+    "asset": "q206.svg",
+    "stem": "从左边数，星星排在第几个？"
+  },
+  "207": {
+    "mode": "required",
+    "asset": "q207.svg",
+    "stem": "图中问号代表什么数？"
+  },
+  "208": {
+    "mode": "required",
+    "asset": "q208.svg",
+    "stem": "这些积木表示哪个数？"
+  },
+  "209": {
+    "mode": "optional",
+    "asset": "q209.svg"
+  },
+  "210": {
+    "mode": "optional",
+    "asset": "q210.svg"
+  },
+  "211": {
+    "mode": "required",
+    "asset": "q211.svg",
+    "stem": "一张 RM10 可以换成几张 RM5 纸币？"
+  },
+  "212": {
+    "mode": "required",
+    "asset": "q212.svg",
+    "stem": "问号处应该放哪一种图形？"
+  },
+  "213": {
+    "mode": "required",
+    "asset": "q213.svg",
+    "stem": "3 月 12 日是星期几？"
+  },
+  "214": {
+    "mode": "required",
+    "asset": "q214.svg",
+    "stem": "这条彩带长多少厘米？"
+  },
+  "215": {
+    "mode": "required",
+    "asset": "q215.svg",
+    "stem": "小美有多少张贴纸？"
   }
 });
 const MATH_QUIZ_VISUAL_PATH = "assets/math-quiz/";
