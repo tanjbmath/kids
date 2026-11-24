@@ -8686,21 +8686,388 @@ function pickMathQuizYear(year){
   goTo("mathquiz-instructions");
 }
 
+// Approved Math Quiz artwork. Files are local and loaded only for the current question.
+const MATH_QUIZ_VISUALS = Object.freeze({
+  "1": {
+    "mode": "optional",
+    "asset": "q001.svg"
+  },
+  "3": {
+    "mode": "optional",
+    "asset": "q003.svg"
+  },
+  "8": {
+    "mode": "optional",
+    "asset": "q008.svg"
+  },
+  "10": {
+    "mode": "optional",
+    "asset": "q010.svg"
+  },
+  "15": {
+    "mode": "optional",
+    "asset": "q015.svg"
+  },
+  "21": {
+    "mode": "required",
+    "asset": "q021.svg",
+    "stem": "涂色部分可以用哪一个分数表示？"
+  },
+  "22": {
+    "mode": "required",
+    "asset": "q022.svg",
+    "stem": "涂色部分可以用哪一个分数表示？"
+  },
+  "23": {
+    "mode": "required",
+    "asset": "q023.svg",
+    "stem": "涂色部分可以用哪一个分数表示？"
+  },
+  "24": {
+    "mode": "optional",
+    "asset": "q024.svg"
+  },
+  "26": {
+    "mode": "optional",
+    "asset": "q026.svg"
+  },
+  "32": {
+    "mode": "required",
+    "asset": "q032.svg",
+    "stem": "涂色部分是整个图形的百分之几？"
+  },
+  "33": {
+    "mode": "required",
+    "asset": "q033.svg",
+    "stem": "涂色部分是整个图形的百分之几？"
+  },
+  "34": {
+    "mode": "optional",
+    "asset": "q034.svg"
+  },
+  "51": {
+    "mode": "required",
+    "asset": "q051.svg",
+    "stem": "时钟显示几点钟？"
+  },
+  "52": {
+    "mode": "required",
+    "asset": "q052.svg",
+    "stem": "时钟显示几点钟？"
+  },
+  "53": {
+    "mode": "required",
+    "asset": "q053.svg",
+    "stem": "时钟显示几点几分？"
+  },
+  "54": {
+    "mode": "required",
+    "asset": "q054.svg",
+    "stem": "时钟显示几点几分？"
+  },
+  "55": {
+    "mode": "required",
+    "asset": "q055.svg",
+    "stem": "时钟显示几点几分？"
+  },
+  "60": {
+    "mode": "optional",
+    "asset": "q060.svg"
+  },
+  "66": {
+    "mode": "optional",
+    "asset": "q066.svg"
+  },
+  "69": {
+    "mode": "optional",
+    "asset": "q069.svg"
+  },
+  "72": {
+    "mode": "optional",
+    "asset": "q072.svg"
+  },
+  "75": {
+    "mode": "optional",
+    "asset": "q075.svg"
+  },
+  "81": {
+    "mode": "required",
+    "asset": "q081.svg",
+    "stem": "这个三角形有多少条边？"
+  },
+  "82": {
+    "mode": "required",
+    "asset": "q082.svg",
+    "stem": "这个正方形有多少个角？"
+  },
+  "83": {
+    "mode": "required",
+    "asset": "q083.svg",
+    "stem": "以下哪一个是圆形的特征？"
+  },
+  "84": {
+    "mode": "required",
+    "asset": "q084.svg",
+    "stem": "这个六边形有多少条边？"
+  },
+  "85": {
+    "mode": "required",
+    "asset": "q085.svg",
+    "stem": "这个立方体一共有多少个面？"
+  },
+  "86": {
+    "mode": "required",
+    "asset": "q086.svg",
+    "stem": "以下哪一个物体的形状最像球体？",
+    "choices": [
+      "q086-0.svg",
+      "q086-1.svg",
+      "q086-2.svg",
+      "q086-3.svg"
+    ]
+  },
+  "87": {
+    "mode": "required",
+    "asset": "q087.svg",
+    "stem": "以下哪一个物体的形状最像圆柱体？",
+    "choices": [
+      "q087-0.svg",
+      "q087-1.svg",
+      "q087-2.svg",
+      "q087-3.svg"
+    ]
+  },
+  "88": {
+    "mode": "required",
+    "asset": "q088.svg",
+    "stem": "以下哪一个图形对折后两边能够完全重合？",
+    "choices": [
+      "q088-0.svg",
+      "q088-1.svg",
+      "q088-2.svg",
+      "q088-3.svg"
+    ],
+    "labels": [
+      "不规则的星星",
+      "三边不等的三角形",
+      "正方形",
+      "手写的数字7"
+    ]
+  },
+  "89": {
+    "mode": "required",
+    "asset": "q089.svg",
+    "stem": "小狗站在桌子的哪一边？"
+  },
+  "90": {
+    "mode": "required",
+    "asset": "q090.svg",
+    "stem": "橙子和盒子的位置关系是什么？"
+  },
+  "91": {
+    "mode": "required",
+    "asset": "q091.svg",
+    "stem": "香蕉一共有多少个？"
+  },
+  "92": {
+    "mode": "required",
+    "asset": "q092.svg",
+    "stem": "香蕉一共有多少个？"
+  },
+  "95": {
+    "mode": "required",
+    "asset": "q095.svg",
+    "stem": "这些计数记号一共代表多少？"
+  },
+  "96": {
+    "mode": "required",
+    "asset": "q096.svg",
+    "stem": "这些计数记号一共代表多少？"
+  },
+  "99": {
+    "mode": "required",
+    "asset": "q099.svg",
+    "stem": "乙组比甲组多得多少颗星星奖励？"
+  },
+  "100": {
+    "mode": "required",
+    "asset": "q100.svg",
+    "stem": "乙组比甲组多得多少颗星星奖励？"
+  },
+  "111": {
+    "mode": "required",
+    "asset": "q111.svg",
+    "stem": "时钟显示几点几分？"
+  },
+  "117": {
+    "mode": "required",
+    "asset": "q117.svg",
+    "stem": "这个五边形有多少个角？"
+  },
+  "118": {
+    "mode": "required",
+    "asset": "q118.svg",
+    "stem": "以下哪一个物体的形状最像圆锥体？",
+    "choices": [
+      "q118-0.svg",
+      "q118-1.svg",
+      "q118-2.svg",
+      "q118-3.svg"
+    ]
+  },
+  "129": {
+    "mode": "optional",
+    "asset": "q129.svg"
+  },
+  "132": {
+    "mode": "optional",
+    "asset": "q132.svg"
+  },
+  "139": {
+    "mode": "optional",
+    "asset": "q139.svg"
+  },
+  "142": {
+    "mode": "optional",
+    "asset": "q142.svg"
+  },
+  "143": {
+    "mode": "optional",
+    "asset": "q143.svg"
+  },
+  "145": {
+    "mode": "optional",
+    "asset": "q145.svg"
+  },
+  "149": {
+    "mode": "required",
+    "asset": "q149.svg",
+    "stem": "时钟显示几点几分？"
+  },
+  "155": {
+    "mode": "required",
+    "asset": "q155.svg",
+    "stem": "观察天平。哪一个比较重？"
+  },
+  "157": {
+    "mode": "optional",
+    "asset": "q157.svg"
+  },
+  "161": {
+    "mode": "required",
+    "asset": "q161.svg",
+    "stem": "这个长方形有多少条边？"
+  },
+  "162": {
+    "mode": "required",
+    "asset": "q162.svg",
+    "stem": "这个盒子是什么形状的立体图形？"
+  },
+  "163": {
+    "mode": "required",
+    "asset": "q163.svg",
+    "stem": "猫和灯的位置关系是什么？"
+  },
+  "164": {
+    "mode": "required",
+    "asset": "q164.svg",
+    "stem": "这个图形是什么？"
+  },
+  "165": {
+    "mode": "required",
+    "asset": "q165.svg",
+    "stem": "这两个图形中，哪一个图形有角？"
+  },
+  "166": {
+    "mode": "required",
+    "asset": "q166.svg",
+    "stem": "红花和黄花一共有多少朵？"
+  },
+  "167": {
+    "mode": "required",
+    "asset": "q167.svg",
+    "stem": "宠物店一共有多少只动物？"
+  },
+  "169": {
+    "mode": "required",
+    "asset": "q169.svg",
+    "stem": "喜欢橙子的同学比喜欢苹果的同学多多少人？"
+  },
+  "197": {
+    "mode": "required",
+    "asset": "q197.svg",
+    "stem": "观察百格图。哪一组表示涂色部分的数量？"
+  },
+  "198": {
+    "mode": "required",
+    "asset": "q198.svg",
+    "stem": "涂色部分化成最简分数、小数和百分比，哪一组正确？"
+  },
+  "200": {
+    "mode": "optional",
+    "asset": "q200.svg"
+  }
+});
+const MATH_QUIZ_VISUAL_PATH = "assets/math-quiz/";
+
+function prepareMathQuizQuestion(q, shuffledIdxs = shuffle([0,1,2,3])){
+  const visual = MATH_QUIZ_VISUALS[q.id] || null;
+  const labels = visual?.labels || q.options;
+  return {
+    id:q.id, topic:q.topic, year:q.year, difficulty:q.difficulty,
+    scenario_zh:q.scenario_zh, question_zh:visual?.stem || q.question_zh,
+    options:shuffledIdxs.map(i => labels[i]),
+    correct_index:shuffledIdxs.indexOf(q.correct_index),
+    explanation_zh:q.explanation_zh,
+    visual,
+    optionImages:visual?.choices ? shuffledIdxs.map(i => visual.choices[i]) : null
+  };
+}
+
+function renderMathQuizVisual(q){
+  const scenario = document.getElementById("mathquiz-scenario");
+  const panel = document.getElementById("mathquiz-visual");
+  panel.replaceChildren();
+  panel.hidden = true;
+  scenario.hidden = q.visual?.mode === "required";
+  if(!q.visual || q.optionImages) return;
+  panel.hidden = false;
+  const img = document.createElement("img");
+  img.className = "mathquiz-visual-image";
+  img.alt = q.scenario_zh;
+  img.decoding = "async";
+  img.onerror = () => {
+    if(!img.isConnected) return;
+    panel.hidden = true;
+    scenario.hidden = false;
+  };
+  const loadImage = () => {
+    if(!img.hasAttribute("src")) img.src = MATH_QUIZ_VISUAL_PATH + q.visual.asset;
+  };
+  if(q.visual.mode === "optional"){
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "mathquiz-hint-toggle";
+    toggle.textContent = "💡 图片提示";
+    toggle.setAttribute("aria-expanded","false");
+    img.hidden = true;
+    toggle.onclick = () => {
+      img.hidden = !img.hidden;
+      toggle.setAttribute("aria-expanded",String(!img.hidden));
+      toggle.textContent = img.hidden ? "💡 图片提示" : "收起图片提示";
+      if(!img.hidden) loadImage();
+    };
+    panel.appendChild(toggle);
+  }
+  panel.appendChild(img);
+  if(q.visual.mode === "required") loadImage();
+}
+
 function startMathQuizGame(){
   const pool = mathQuizPool(state.mathQuizYear, document.getElementById("mathquiz-topic").value);
   const chosen = shuffle(pool).slice(0, 10);
-  // Deep-copy each question and shuffle its options (keeping correct_index in sync)
-  state.mathQuizQuestions = chosen.map(q => {
-    const optionIdxs = [0,1,2,3];
-    const shuffledIdxs = shuffle(optionIdxs);
-    const options = shuffledIdxs.map(i => q.options[i]);
-    const correct_index = shuffledIdxs.indexOf(q.correct_index);
-    return {
-      id:q.id, topic:q.topic, year:q.year, difficulty:q.difficulty,
-      scenario_zh:q.scenario_zh, question_zh:q.question_zh,
-      options, correct_index, explanation_zh:q.explanation_zh
-    };
-  });
+  // Keep answer keys and picture choices in the same shuffled order.
+  state.mathQuizQuestions = chosen.map(q => prepareMathQuizQuestion(q));
   state.mathQuizIndex = 0;
   state.mathQuizCorrectCount = 0;
   state.mathQuizWrongCount = 0;
@@ -8728,6 +9095,7 @@ function loadMathQuizQuestion(){
   document.getElementById("mathquiz-speech").textContent = mathQuizMascotPrompt();
   document.getElementById("mathquiz-scenario").textContent = q.scenario_zh;
   document.getElementById("mathquiz-question").textContent = q.question_zh;
+  renderMathQuizVisual(q);
   document.getElementById("mathquiz-feedback-line").textContent = "";
   document.getElementById("mathquiz-feedback-line").className = "feedback-line";
   document.getElementById("btn-mathquiz-next").style.display = "none";
@@ -8739,10 +9107,23 @@ function renderMathQuizOptions(){
   const q = state.mathQuizQuestions[state.mathQuizIndex];
   const wrap = document.getElementById("mathquiz-options-wrap");
   wrap.innerHTML = "";
+  wrap.classList.toggle("has-picture-options",Boolean(q.optionImages));
   q.options.forEach((opt, idx)=>{
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.className = "bank-tile";
-    btn.textContent = opt;
+    if(q.optionImages){
+      const img = document.createElement("img");
+      img.className = "mathquiz-choice-image";
+      img.alt = ""; // Adjacent text provides the accessible choice name.
+      img.decoding = "async";
+      img.onerror = () => img.remove();
+      img.src = MATH_QUIZ_VISUAL_PATH + q.optionImages[idx];
+      btn.appendChild(img);
+    }
+    const label = document.createElement("span");
+    label.textContent = opt;
+    btn.appendChild(label);
     btn.disabled = state.mathQuizResolved;
     btn.onclick = ()=> selectMathQuizOption(idx);
     wrap.appendChild(btn);
