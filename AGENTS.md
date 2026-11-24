@@ -64,3 +64,5 @@ For every requested implementation or change, inspect the relevant repository an
 Treat every fix request (including “fix it”) as authorization to implement the fix directly in the repository, including asset changes and their integration. Do not stop at a mockup, proposal, or feedback request. Seek feedback before implementation only when the user explicitly requests it. Respect repository permissions and disclose any actual blockers.
 
 Foxwood water is non-walkable; the painted bridge deck is the only walkable crossing over the stream. Keep collision geometry in terrain-image coordinates and update it whenever terrain art changes. Preserve both joystick and keyboard movement and test a continuous bridge crossing plus shoreline collision.
+
+Solid painted scenery (fences, benches, lamp bases, large rocks, tree trunks, logs, stumps and raised planters) must also have ground-footprint collision geometry. Keep paths, building entrances and bridge crossings open; small decorative flowers and ordinary grass remain walkable. Revalidate obstacle coordinates whenever the terrain changes.

@@ -116,9 +116,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-c/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-c/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-c'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-d/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-d/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-d'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -154,4 +154,18 @@ test("fox cannot enter water but can walk across the painted bridge",()=>{
  assert.match(source,/if\(waterCollision\(cx,foot\)\)return true/);
  assert.match(source,/if\(!collide\(position.x\+dx,position.y\)\)/);
  assert.match(source,/if\(!collide\(position.x,position.y\+dy\)\)/);
+});
+
+test("solid scenery blocks fox feet without closing surrounding paths",()=>{
+ const geometry=source.slice(source.indexOf("const WATER_OUTLINE="),source.indexOf("function collide("));
+ const blocked=vm.runInNewContext("const WORLD_WIDTH=2200,WORLD_HEIGHT=1600;"+geometry+"; (x,y)=>waterCollision(x*2200/1536,y*1600/1024)||sceneryCollision(x*2200/1536,y*1600/1024)");
+ for(const [x,y] of [[613,319],[920,319],[626,770],[913,770],[630,490],[910,487],[120,251],[1430,269],[57,613],[1482,611],[768,462],[510,984],[1157,990],[65,443],[81,367]])assert.equal(blocked(x,y),true,`solid obstacle ${x},${y}`);
+ for(const [x,y] of [[613,280],[920,280],[570,319],[967,319],[768,560],[768,700],[768,840],[570,470],[970,470],[771,285]])assert.equal(blocked(x,y),false,`open path ${x},${y}`);
+ const route=[[670,145],[695,140],[722,125],[746,115],[771,112],[795,115],[817,125],[840,140],[870,150]];
+ for(let i=1;i<route.length;i++){
+  const [ax,ay]=route[i-1],[bx,by]=route[i];
+  for(let t=0;t<=1;t+=.025)assert.equal(blocked(ax+(bx-ax)*t,ay+(by-ay)*t),false,"scenery must not block bridge crossing");
+ }
+ for(const p of plots)assert.equal(blocked(p.doorX*1536/2200,p.doorY*1024/1600),false,p.id+" entrance stays accessible");
+ assert.match(source,/if\(sceneryCollision\(cx,foot\)\)return true/);
 });

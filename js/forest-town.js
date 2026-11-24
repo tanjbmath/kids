@@ -38,10 +38,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-c'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-d'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-c';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-d';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -115,10 +115,49 @@ function waterCollision(worldX,worldY){
  return [[0,0],[-5,0],[5,0],[0,-4],[0,4]].some(([dx,dy])=>
   insidePolygon(x+dx,y+dy,WATER_OUTLINE)&&!insidePolygon(x+dx,y+dy,BRIDGE_DECK));
 }
+// Solid scenery is traced at ground level, not across the full painted sprite.
+// Ellipses describe lamp bases, tree roots, stones and the central raised planter.
+const SCENERY_FOOTPRINTS=[
+ // Four lamp bases.
+ [613,319,19,13],[920,319,19,13],[626,770,19,13],[913,770,19,13],
+ // Central raised flower planter.
+ [768,462,95,46],
+ // Major tree roots, stumps and large rocks around the map perimeter.
+ [44,204,43,26],[341,73,32,13],[553,125,34,21],[1198,87,30,15],
+ [1422,102,31,18],[1510,204,36,25],[17,400,28,23],[1510,522,34,22],
+ [46,969,43,26],[510,984,30,17],[1032,984,32,18],[1454,1009,44,19],
+ [1157,990,27,16],[81,367,29,20],[1409,215,30,23],
+ [43,665,30,19],[1382,688,28,18],[16,829,27,17],[1470,778,27,18],
+ [117,953,25,16],[1361,945,37,22],[1384,943,18,13],
+ [641,634,18,10],[880,805,18,12]
+];
+// Narrow ground-plane strips for fences, angled benches and the fallen log.
+const SCENERY_SEGMENTS=[
+ // Left and right upper fences.
+ [82,258,161,245,7],[1372,245,1490,294,7],
+ // Left middle fence and right middle fence; follow their bends.
+ [1,674,19,634,7],[19,634,65,608,7],[65,608,115,585,7],
+ [1422,581,1483,612,7],[1483,612,1526,649,7],[1526,649,1535,675,7],
+ // Bench feet and seats, not their tall backrests.
+ [607,475,650,506,13],[885,505,930,474,13],
+ // Fallen log.
+ [34,459,99,426,17]
+];
+function distanceToSegment(x,y,ax,ay,bx,by){
+ const dx=bx-ax,dy=by-ay;
+ const t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));
+ return Math.hypot(x-ax-t*dx,y-ay-t*dy);
+}
+function sceneryCollision(worldX,worldY){
+ const x=worldX*1536/WORLD_WIDTH,y=worldY*1024/WORLD_HEIGHT;
+ if(SCENERY_FOOTPRINTS.some(([cx,cy,rx,ry])=>((x-cx)/(rx+5))**2+((y-cy)/(ry+4))**2<=1))return true;
+ return SCENERY_SEGMENTS.some(([ax,ay,bx,by,r])=>distanceToSegment(x,y,ax,ay,bx,by)<=r+5);
+}
 function collide(x,y){
  const cx=x+FOOT_X,foot=y+FOOT_Y;
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
  if(waterCollision(cx,foot))return true;
+ if(sceneryCollision(cx,foot))return true;
  return PLOTS.some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
 }
 // Prefer complete rows of houses over slicing a roof at the camera edge.
