@@ -20,10 +20,10 @@ const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, ""
   ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p);
-test("approved math artwork covers 41 mandatory and 21 optional question IDs",()=>{
-  assert.equal(Object.keys(visuals).length,62);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,41);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,21);
+test("approved math artwork covers 49 mandatory and 23 optional question IDs",()=>{
+  assert.equal(Object.keys(visuals).length,72);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,49);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,23);
   for(const [id,v] of Object.entries(visuals)){
     assert.ok(bank.some(q=>q.id===Number(id)),id);
     assert.match(asset(v.asset),/^<svg\b[\s\S]*<\/svg>$/);
@@ -53,4 +53,14 @@ test("required images are immediate, hints lazy-load, next question resets, and 
   assert.equal(img.src,"assets/math-quiz/q001.svg");assert.equal(toggle.attrs["aria-expanded"],"true");toggle.onclick();assert.equal(img.hidden,true);
   render(q(2));assert.equal(panel.hidden,true);assert.equal(panel.children.length,0);assert.equal(scenario.hidden,false);
   render(q(86));assert.equal(panel.hidden,true);assert.equal(scenario.hidden,true);
+});
+
+test("KP2027 Year 1 additions have verified answer keys and picture support",()=>{
+  const expected=["第六个","7","63","22","17","2 张","三角形","星期五","8 cm","50 张"];
+  for(let i=0;i<10;i++){
+    const q=bank.find(q=>q.id===206+i);
+    assert.equal(q.year,1);assert.equal(q.options[q.correct_index],expected[i]);
+    assert.equal(visuals[q.id].mode,[209,210].includes(q.id)?"optional":"required");
+    assert.ok(asset(visuals[q.id].asset).length>100);
+  }
 });
