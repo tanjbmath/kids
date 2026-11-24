@@ -38,10 +38,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-a'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-b'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-a';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-b';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
