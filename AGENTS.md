@@ -38,7 +38,7 @@ Use one cohesive, hand-painted terrain image for Foxwood Village rather than
 repeated square tiles, thick geometric plot borders or programmatic filler.
 Keep all six existing illustrated building PNGs, the four independent
 "Coming Soon" signs (two on each side), the fox character and UI as separate
-layers. The terrain itself must not contain houses, signs, characters or text. Future plots use a separately layered illustrated wooden sign with hand-painted flower-bush detail and readable DOM labels; preserve that separation.
+layers. The terrain itself must not contain houses, signs, characters or text. Future plots use a separately layered illustrated wooden sign with clean isolated painted artwork and readable DOM labels; preserve that separation.
 Any new building should reuse an empty plot through the PLOTS configuration,
 without rebuilding the terrain.
 Use the **six fully illustrated transparent `*-complete.webp` sprites** to render the
