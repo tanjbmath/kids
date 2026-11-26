@@ -46,5 +46,7 @@ const css=(read("style.css")+"\n"+read("css/lumvee-quiz.css")).replaceAll("url('
 const sourceFiles=["index.html","style.css","js/app.js","js/lumvee-bridge.js","css/lumvee-quiz.css"];
 const manifest={source:"tanjbmath/kids",purpose:"Outage-only arithmetic entry snapshot; MiniSTEP hosted embed is always tried first.",refresh:"node scripts/build-arithmetic-fallback.cjs <Lumvee>/src/learning-houses",sha256:Object.fromEntries(sourceFiles.map(file=>[file,crypto.createHash("sha256").update(read(file)).digest("hex")]))};
 fs.mkdirSync(output,{recursive:true});
-for(const [file,content] of Object.entries({"arithmetic.html":page,"arithmetic-runtime.js":runtime,"arithmetic-snapshot.css":css,"arithmetic-source.json":JSON.stringify(manifest,null,2)+"\n"}))fs.writeFileSync(path.join(output,file),content);
+for(const [file,content] of Object.entries({"arithmetic.html":page,"arithmetic-runtime.js":runtime,"arithmetic-snapshot.css":css,"arithmetic-source.json":JSON.stringify(manifest,null,2)})){
+ fs.writeFileSync(path.join(output,file),content.replace(/[ \t]+$/gm,"").trimEnd()+"\n");
+}
 console.log("Exported canonical arithmetic outage snapshot to "+output);
