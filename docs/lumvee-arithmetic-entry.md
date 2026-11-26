@@ -6,6 +6,13 @@ It uses all four operations or Mixed Practice, all three difficulties, ten
 randomly generated questions, the number pad, and the existing 10/5/0 scoring.
 It has no authored question bank or MiniSTEP account connection in the embed.
 
+Multiplication balances the occurrence of every allowed factor across both
+positions. Division balances every allowed divisor and whole-number answer
+separately. Each new fact favours the least-practised numbers, with random tie
+selection and no repeated equation within the round. Zero and one receive the
+same coverage as other allowed numbers; larger ranges may span more numbers
+than fit in one ten-question round. Mixed Practice tracks coverage per operation.
+
 The bridge reports `entry-result`, the selected `easy`/`medium`/`hard` tier,
 the raw score out of 100, `completed`, and `language: "en"`. Completion requires
 all ten questions to be resolved and the final Next/See Results action. Early

@@ -134,6 +134,7 @@ test('number pad handles zero, clear, backspace and the four-digit limit',()=>{
   assert.equal(g.el('arithmetic-answer').value,'');
   vm.runInContext('Math.random=()=>0',g.context);
   g.start('multiplication');
+  g.state.arithmeticQuestion={operation:'multiplication',a:0,b:5,answer:0};
   assert.equal(g.state.arithmeticQuestion.answer,0);
   g.answer(0);
   assert.equal(g.state.arithmeticScore,10);
@@ -295,7 +296,16 @@ test('generation boundaries and the largest possible answer fit the numpad',()=>
   vm.runInContext('Math.random=()=>1-Number.EPSILON',g.context);
   for(const [difficulty,limit,factor] of [['easy',20,5],['medium',100,10],['hard',1000,12]]){
     for(const operation of ['addition','subtraction','multiplication','division']){
-      const q=g.context.generateArithmeticQuestion(operation,difficulty,new Set());
+      const used=new Set();
+      // Leave just the largest fact available to check it remains reachable
+      // even when the generator normally favours less-practised numbers.
+      if(operation==='multiplication')for(let a=0;a<=factor;a++)for(let b=0;b<=factor;b++){
+        if(a!==factor||b!==factor)used.add(operation+':'+a+':'+b);
+      }
+      if(operation==='division')for(let divisor=1;divisor<=factor;divisor++)for(let answer=0;answer<=factor;answer++){
+        if(divisor!==factor||answer!==factor)used.add(operation+':'+(divisor*answer)+':'+divisor);
+      }
+      const q=g.context.generateArithmeticQuestion(operation,difficulty,used);
       const expected=operation==='addition'?limit:operation==='subtraction'?0:operation==='multiplication'?factor*factor:factor;
       assert.equal(q.answer,expected);
     }
@@ -345,5 +355,44 @@ test('the actual arithmetic game reports completion through the Lumvee bridge',(
       assert.equal(result.language,'en');
       assert.equal(messages.filter(m=>m.type==='entry-result').length,1);
     }
+  }
+});
+
+test('every multiplication factor and division divisor/answer receives even round coverage',()=>{
+  const {context}=game();
+  vm.runInContext('let coverageSeed=7829;Math.random=()=>((coverageSeed=(Math.imul(coverageSeed,1664525)+1013904223)>>>0)/4294967296)',context);
+  for(const [difficulty,factor] of [['easy',5],['medium',10],['hard',12]]){
+    for(const operation of ['multiplication','division']){
+      const sequences=new Set();
+      for(let round=0;round<200;round++){
+        const used=new Set(),numbers=Array(factor+1).fill(0),answers=Array(factor+1).fill(0),keys=[];
+        for(let i=0;i<10;i++){
+          const q=context.generateArithmeticQuestion(operation,difficulty,used);keys.push(q.key);
+          if(operation==='multiplication'){numbers[q.a]++;numbers[q.b]++;}
+          else{numbers[q.b]++;answers[q.answer]++;}
+        }
+        const balanced=counts=>assert.ok(Math.max(...counts)-Math.min(...counts)<=1,
+          difficulty+'/'+operation+' coverage: '+counts.join(','));
+        balanced(operation==='division'?numbers.slice(1):numbers);
+        if(operation==='division')balanced(answers);
+        assert.equal(used.size,10);
+        sequences.add(keys.join('|'));
+      }
+      assert.ok(sequences.size>190,'balanced rounds must retain random questions and ordering');
+    }
+  }
+});
+
+test('mixed practice balances each arithmetic operation independently',()=>{
+  const {context}=game();
+  for(const [difficulty,factor] of [['easy',5],['medium',10],['hard',12]])for(let round=0;round<50;round++){
+    const used=new Set(),multiply=Array(factor+1).fill(0),divide=Array(factor).fill(0),quotients=Array(factor+1).fill(0);
+    for(const operation of ['addition','multiplication','division','subtraction','division','multiplication','addition','multiplication','subtraction','division']){
+      const q=context.generateArithmeticQuestion(operation,difficulty,used);
+      if(operation==='multiplication'){multiply[q.a]++;multiply[q.b]++;}
+      if(operation==='division'){divide[q.b-1]++;quotients[q.answer]++;}
+    }
+    for(const counts of [multiply,divide,quotients])assert.ok(Math.max(...counts)-Math.min(...counts)<=1,counts.join(','));
+    assert.equal(used.size,10);
   }
 });

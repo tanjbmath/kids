@@ -6909,8 +6909,25 @@ function generateArithmeticQuestion(operation, difficulty, used){
   const width = (isBasic ? level.limit : level.factor) + 1;
   const size = isBasic ? width * (width + 1) / 2 : operation === "division" ? level.factor * width : width * width;
   const start = Math.floor(Math.random() * size);
-  // Start at a random pair, then scan if necessary. This always terminates,
-  // even with repeated random values, without constructing a bank of questions.
+  const numberUse = Array(width).fill(0), answerUse = Array(width).fill(0);
+  if(!isBasic){
+    for(const key of used){
+      const [mode, first, second] = key.split(":");
+      if(mode !== operation) continue;
+      const a = Number(first), b = Number(second);
+      if(operation === "multiplication"){
+        numberUse[a]++;
+        numberUse[b]++;
+      } else {
+        numberUse[b]++;
+        answerUse[a / b]++;
+      }
+    }
+  }
+  let chosen = null, bestUse = Infinity, tied = 0;
+  // Scan a finite set of number combinations, without constructing a bank.
+  // Addition/subtraction use a random starting pair. Facts use random ties
+  // between the best-balanced unused choices, even with repeated random values.
   for(let offset=0; offset<size; offset++){
     const pair = (start + offset) % size;
     let a, b, answer;
@@ -6933,9 +6950,21 @@ function generateArithmeticQuestion(operation, difficulty, used){
     }
     const key = operation + ":" + a + ":" + b;
     if(used.has(key)) continue;
-    used.add(key);
-    return {operation, a, b, answer, key};
+    const question = {operation, a, b, answer, key};
+    if(isBasic){
+      used.add(key);
+      return question;
+    }
+    // Prefer the least-practised numbers, choosing randomly between equal
+    // candidates. Count both multiplication factors, including equal factors.
+    // For division, balance divisors and whole-number answers independently.
+    const use = operation === "multiplication"
+      ? numberUse[a] + numberUse[b] + (a === b ? 1 : 0)
+      : numberUse[b] + answerUse[answer];
+    if(use < bestUse){ bestUse = use; tied = 0; }
+    if(use === bestUse && Math.random() * ++tied < 1) chosen = question;
   }
+  if(chosen){ used.add(chosen.key); return chosen; }
   throw new Error("No unused arithmetic questions remain for this level.");
 }
 
