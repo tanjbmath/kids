@@ -59,7 +59,7 @@ jobs:
           test -s public/assets/forest-town/buildings/sentence-builder-complete.webp
           test -s public/assets/forest-town/buildings/word-match-complete.webp
           test -s public/assets/forest-town/buildings/story-blanks-complete.webp
-          test -s public/assets/forest-town/buildings/ringgit-shop-complete.webp
+          test -s public/assets/forest-town/buildings/arithmetic-practice-complete.webp
           test -s public/assets/forest-town/buildings/word-detective-complete.webp
           test -s public/assets/forest-town/buildings/math-quiz-complete.webp
           test -s public/assets/ministep_adventure_logo.png

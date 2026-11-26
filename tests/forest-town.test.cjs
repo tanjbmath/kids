@@ -13,7 +13,7 @@ const plots=vm.runInNewContext(match[1]);
 const buildingTargets={
  "Sentence Builder":"language",
  "Word Match":"vocab-base",
- "Ringgit Shop":"ringgit-role",
+ "Arithmetic Practice":"arithmetic-operation",
  "Story Blanks":"story-language",
  "Word Detective":"detective-language",
  "Math Quiz":"mathquiz-year"
@@ -48,6 +48,23 @@ test("six buildings display newly illustrated complete-edge WebP assets",()=>{
    assert.ok(fs.existsSync(path.join(base,p.asset)),"the original PNG is preserved for rollback");
  }
  assert.ok(!origin.includes("-grounded.svg"),"old masked artwork must never be displayed");
+});
+
+test("Arithmetic Practice replaces the shop with a transparent mobile sprite and working destination",()=>{
+ const plot=plots.find(p=>p.id==='arithmetic-practice');
+ assert.ok(plot);
+ assert.equal(plot.target,'arithmetic-operation');
+ assert.equal(plot.asset,'arithmetic-practice.png');
+ assert.ok(!plots.some(p=>p.id==='ringgit-shop'));
+ assert.match(read('index.html'),/id="screen-arithmetic-operation"/);
+ assert.ok(!read('index.html').includes('screen-ringgit-'));
+ const art=fs.readFileSync(path.join(root,'assets/forest-town/buildings/arithmetic-practice-complete.webp'));
+ assert.equal(art.subarray(12,16).toString(),'VP8X');
+ assert.ok(art[20]&0x10,'transparent alpha channel is required');
+ assert.equal(art.readUIntLE(24,3)+1,512);
+ assert.equal(art.readUIntLE(27,3)+1,336);
+ assert.ok(art.length<80000,'sprite stays lightweight for phones');
+ assert.ok(fs.existsSync(path.join(root,'assets/forest-town/buildings/ringgit-shop-complete.webp')),'shop artwork remains available for rollback');
 });
 
 test("every plot stays inside the world and has a reachable entrance",()=>{
@@ -116,9 +133,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261124-d/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261124-d/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261124-d'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-20261126-arithmetic/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-20261126-arithmetic/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261126-arithmetic'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });

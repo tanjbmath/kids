@@ -5974,61 +5974,18 @@ const STORY_BANK = {
   ]
 };
 
-/* ---------------- RINGGIT SHOP DATA ---------------- */
-const MONEY = [{"label": "5 sen", "value": 0.05, "type": "coin"}, {"label": "10 sen", "value": 0.1, "type": "coin"}, {"label": "20 sen", "value": 0.2, "type": "coin"}, {"label": "50 sen", "value": 0.5, "type": "coin"}, {"label": "RM1", "value": 1.0, "type": "note"}, {"label": "RM5", "value": 5.0, "type": "note"}, {"label": "RM10", "value": 10.0, "type": "note"}, {"label": "RM20", "value": 20.0, "type": "note"}];
-
-const RINGGIT_THEMES = {
-  "Breakfast": {
-    mission: "Buy food for breakfast.",
-    products: [{"name": "Bread", "price": 2.8, "emoji": "🍞"}, {"name": "Milk", "price": 3.5, "emoji": "🥛"}, {"name": "Egg", "price": 0.5, "emoji": "🥚"}, {"name": "Butter", "price": 4.2, "emoji": "🧈"}, {"name": "Jam", "price": 3.8, "emoji": "🍯"}, {"name": "Kaya", "price": 4.5, "emoji": "🍯"}, {"name": "Coffee", "price": 2.5, "emoji": "☕"}, {"name": "Roti Canai", "price": 1.5, "emoji": "🫓"}, {"name": "Sausage", "price": 3.5, "emoji": "🌭"}, {"name": "Pancake", "price": 4.0, "emoji": "🥞"}, {"name": "Cereal", "price": 5.5, "emoji": "🥣"}, {"name": "Honey", "price": 6.0, "emoji": "🍯"}]
-  },
-  "School Supplies": {
-    mission: "Buy school items.",
-    products: [{"name": "Pencil", "price": 0.8, "emoji": "✏️"}, {"name": "Eraser", "price": 0.6, "emoji": "🧽"}, {"name": "Ruler", "price": 1.2, "emoji": "📏"}, {"name": "Notebook", "price": 2.5, "emoji": "📓"}, {"name": "Glue", "price": 1.8, "emoji": "🧴"}, {"name": "Scissors", "price": 3.0, "emoji": "✂️"}, {"name": "Crayon", "price": 2.2, "emoji": "🖍️"}, {"name": "Pencil Case", "price": 5.5, "emoji": "🎒"}, {"name": "Marker", "price": 2.6, "emoji": "🖊️"}, {"name": "File", "price": 3.2, "emoji": "📁"}, {"name": "Calculator", "price": 15.0, "emoji": "🧮"}, {"name": "Stapler", "price": 4.5, "emoji": "📎"}]
-  },
-  "Fruit Stall": {
-    mission: "Buy healthy fruits.",
-    products: [{"name": "Apple", "price": 1.2, "emoji": "🍎"}, {"name": "Banana", "price": 0.8, "emoji": "🍌"}, {"name": "Orange", "price": 1.0, "emoji": "🍊"}, {"name": "Watermelon", "price": 3.5, "emoji": "🍉"}, {"name": "Mango", "price": 2.2, "emoji": "🥭"}, {"name": "Grape", "price": 4.0, "emoji": "🍇"}, {"name": "Papaya", "price": 2.5, "emoji": "🍈"}, {"name": "Pineapple", "price": 3.0, "emoji": "🍍"}, {"name": "Strawberry", "price": 3.5, "emoji": "🍓"}, {"name": "Coconut", "price": 2.8, "emoji": "🥥"}, {"name": "Rambutan", "price": 3.0, "emoji": "🍒"}, {"name": "Starfruit", "price": 2.5, "emoji": "🌟"}]
-  },
-  "Toy Shop": {
-    mission: "Buy toys for a friend's birthday.",
-    products: [{"name": "Ball", "price": 5.0, "emoji": "⚽"}, {"name": "Teddy Bear", "price": 8.5, "emoji": "🧸"}, {"name": "Puzzle", "price": 6.2, "emoji": "🧩"}, {"name": "Robot Toy", "price": 12.0, "emoji": "🤖"}, {"name": "Kite", "price": 4.5, "emoji": "🪁"}, {"name": "Building Blocks", "price": 7.8, "emoji": "🧱"}, {"name": "Yo-yo", "price": 3.2, "emoji": "🪀"}, {"name": "Toy Car", "price": 9.0, "emoji": "🚗"}, {"name": "Toy Train", "price": 11.0, "emoji": "🚂"}, {"name": "Bubble Wand", "price": 2.5, "emoji": "🫧"}, {"name": "Toy Drum", "price": 6.5, "emoji": "🥁"}, {"name": "Spinning Top", "price": 3.0, "emoji": "🌀"}]
-  },
-  "Mini Market": {
-    mission: "Buy household supplies.",
-    products: [{"name": "Rice Bag", "price": 8.0, "emoji": "🍚"}, {"name": "Sugar", "price": 3.2, "emoji": "🥄"}, {"name": "Salt", "price": 1.5, "emoji": "🧂"}, {"name": "Cooking Oil", "price": 6.5, "emoji": "🫙"}, {"name": "Soap", "price": 2.8, "emoji": "🧼"}, {"name": "Shampoo", "price": 9.9, "emoji": "🧴"}, {"name": "Tissue Box", "price": 3.0, "emoji": "🧻"}, {"name": "Toothpaste", "price": 4.2, "emoji": "🪥"}, {"name": "Detergent", "price": 7.5, "emoji": "🧺"}, {"name": "Dishwashing Liquid", "price": 4.8, "emoji": "🫙"}, {"name": "Air Freshener", "price": 5.2, "emoji": "🌸"}, {"name": "Hand Sanitizer", "price": 6.0, "emoji": "🧴"}]
-  },
-  "Book Shop": {
-    mission: "Buy books for reading time.",
-    products: [{"name": "Storybook", "price": 6.5, "emoji": "📖"}, {"name": "Comic", "price": 4.0, "emoji": "📚"}, {"name": "Colouring Book", "price": 3.5, "emoji": "🎨"}, {"name": "Dictionary", "price": 12.0, "emoji": "📕"}, {"name": "Magazine", "price": 2.5, "emoji": "📰"}, {"name": "Sticker Book", "price": 3.8, "emoji": "✨"}, {"name": "Bookmark", "price": 0.5, "emoji": "🔖"}, {"name": "Notepad", "price": 2.0, "emoji": "📝"}, {"name": "Puzzle Book", "price": 4.5, "emoji": "🧩"}, {"name": "Atlas", "price": 10.0, "emoji": "🗺️"}, {"name": "Pop-up Book", "price": 7.0, "emoji": "📔"}, {"name": "Recipe Book", "price": 8.5, "emoji": "🍳"}]
-  },
-  "Sports Shop": {
-    mission: "Buy sports equipment for PE class.",
-    products: [{"name": "Football", "price": 15.0, "emoji": "⚽"}, {"name": "Badminton Racket", "price": 18.0, "emoji": "🏸"}, {"name": "Shuttlecock", "price": 3.5, "emoji": "🏸"}, {"name": "Water Bottle", "price": 4.5, "emoji": "🧴"}, {"name": "Whistle", "price": 2.0, "emoji": "🔔"}, {"name": "Cap", "price": 6.0, "emoji": "🧢"}, {"name": "Jersey", "price": 20.0, "emoji": "👕"}, {"name": "Skipping Rope", "price": 5.5, "emoji": "🪢"}, {"name": "Swimming Goggles", "price": 9.5, "emoji": "🥽"}, {"name": "Table Tennis Bat", "price": 12.0, "emoji": "🏓"}, {"name": "Basketball", "price": 16.0, "emoji": "🏀"}, {"name": "Helmet", "price": 14.0, "emoji": "⛑️"}]
-  },
-  "Bakery": {
-    mission: "Buy snacks for a party.",
-    products: [{"name": "Cake", "price": 10.0, "emoji": "🎂"}, {"name": "Bun", "price": 1.5, "emoji": "🥯"}, {"name": "Cookie", "price": 2.2, "emoji": "🍪"}, {"name": "Donut", "price": 1.8, "emoji": "🍩"}, {"name": "Croissant", "price": 3.0, "emoji": "🥐"}, {"name": "Cupcake", "price": 2.5, "emoji": "🧁"}, {"name": "Bread Roll", "price": 1.2, "emoji": "🍞"}, {"name": "Pie", "price": 4.5, "emoji": "🥧"}, {"name": "Baguette", "price": 3.2, "emoji": "🥖"}, {"name": "Waffle", "price": 3.8, "emoji": "🧇"}, {"name": "Swiss Roll", "price": 6.5, "emoji": "🍰"}, {"name": "Macaron", "price": 4.2, "emoji": "🍡"}]
-  },
-  "Drink Stall": {
-    mission: "Buy refreshing drinks.",
-    products: [{"name": "Iced Tea", "price": 1.5, "emoji": "🥤"}, {"name": "Orange Juice", "price": 2.0, "emoji": "🧃"}, {"name": "Coconut Water", "price": 2.5, "emoji": "🥥"}, {"name": "Milkshake", "price": 3.5, "emoji": "🥤"}, {"name": "Soya Milk", "price": 1.8, "emoji": "🥛"}, {"name": "Lemonade", "price": 2.2, "emoji": "🍋"}, {"name": "Bubble Tea", "price": 5.5, "emoji": "🧋"}, {"name": "Mineral Water", "price": 1.0, "emoji": "💧"}, {"name": "Hot Chocolate", "price": 3.0, "emoji": "🍫"}, {"name": "Green Tea", "price": 2.2, "emoji": "🍵"}, {"name": "Fruit Punch", "price": 3.2, "emoji": "🍹"}, {"name": "Barley Water", "price": 2.5, "emoji": "🫗"}]
-  },
-  "Pet Shop": {
-    mission: "Buy supplies for your pet.",
-    products: [{"name": "Cat Food", "price": 6.5, "emoji": "🐱"}, {"name": "Dog Food", "price": 7.0, "emoji": "🐶"}, {"name": "Fish Food", "price": 2.5, "emoji": "🐟"}, {"name": "Bird Seed", "price": 3.0, "emoji": "🐦"}, {"name": "Pet Collar", "price": 4.5, "emoji": "🐾"}, {"name": "Fish Bowl", "price": 9.0, "emoji": "🐠"}, {"name": "Pet Bed", "price": 15.0, "emoji": "🛏️"}, {"name": "Chew Toy", "price": 3.8, "emoji": "🦴"}, {"name": "Pet Shampoo", "price": 8.0, "emoji": "🧴"}, {"name": "Litter Box", "price": 12.0, "emoji": "📦"}, {"name": "Pet Leash", "price": 6.5, "emoji": "🦮"}, {"name": "Bird Cage", "price": 20.0, "emoji": "🦜"}]
-  },
-  "Vegetable Market": {
-    mission: "Buy vegetables for dinner.",
-    products: [{"name": "Carrot", "price": 1.5, "emoji": "🥕"}, {"name": "Potato", "price": 2.0, "emoji": "🥔"}, {"name": "Tomato", "price": 1.8, "emoji": "🍅"}, {"name": "Cucumber", "price": 1.2, "emoji": "🥒"}, {"name": "Cabbage", "price": 2.5, "emoji": "🥬"}, {"name": "Onion", "price": 1.6, "emoji": "🧅"}, {"name": "Corn", "price": 1.4, "emoji": "🌽"}, {"name": "Chili", "price": 1.0, "emoji": "🌶️"}, {"name": "Broccoli", "price": 2.2, "emoji": "🥦"}, {"name": "Pumpkin", "price": 3.0, "emoji": "🎃"}, {"name": "Long Bean", "price": 1.3, "emoji": "🫛"}, {"name": "Spinach", "price": 1.8, "emoji": "🥬"}]
-  },
-  "Festival Stall": {
-    mission: "Buy things for the school carnival.",
-    products: [{"name": "Balloon", "price": 1.0, "emoji": "🎈"}, {"name": "Paper Lantern", "price": 3.5, "emoji": "🏮"}, {"name": "Flag", "price": 2.0, "emoji": "🚩"}, {"name": "Sparkler", "price": 2.5, "emoji": "✨"}, {"name": "Mask", "price": 4.0, "emoji": "🎭"}, {"name": "Party Hat", "price": 1.5, "emoji": "🎉"}, {"name": "Candy Bag", "price": 2.0, "emoji": "🍬"}, {"name": "Gift Box", "price": 6.0, "emoji": "🎁"}, {"name": "Confetti", "price": 1.5, "emoji": "🎊"}, {"name": "Fireworks Toy", "price": 5.0, "emoji": "🎆"}, {"name": "Face Paint", "price": 3.5, "emoji": "🎨"}, {"name": "Tambourine", "price": 3.8, "emoji": "🪇"}]
-  }
+/* Arithmetic ranges describe generation rules, never a question bank. */
+const ARITHMETIC_OPERATIONS = {
+  addition:{label:"Addition", symbol:"+"},
+  subtraction:{label:"Subtraction", symbol:"−"},
+  multiplication:{label:"Multiplication", symbol:"×"},
+  division:{label:"Division", symbol:"÷"}
 };
-
-const SELLER_SCENARIOS = [{"difficulty": "easy", "items": [{"name": "Egg", "price": 0.5, "emoji": "🥚"}, {"name": "Banana", "price": 0.8, "emoji": "🍌"}], "paid": 2.0}, {"difficulty": "easy", "items": [{"name": "Pencil", "price": 0.8, "emoji": "✏️"}, {"name": "Eraser", "price": 0.6, "emoji": "🧽"}], "paid": 2.0}, {"difficulty": "easy", "items": [{"name": "Mineral Water", "price": 1.0, "emoji": "💧"}, {"name": "Balloon", "price": 1.0, "emoji": "🎈"}], "paid": 2.5}, {"difficulty": "easy", "items": [{"name": "Carrot", "price": 1.5, "emoji": "🥕"}, {"name": "Onion", "price": 1.6, "emoji": "🧅"}], "paid": 3.5}, {"difficulty": "easy", "items": [{"name": "Cookie", "price": 2.2, "emoji": "🍪"}, {"name": "Donut", "price": 1.8, "emoji": "🍩"}], "paid": 5.0}, {"difficulty": "easy", "items": [{"name": "Apple", "price": 1.2, "emoji": "🍎"}, {"name": "Orange", "price": 1.0, "emoji": "🍊"}], "paid": 5.0}, {"difficulty": "easy", "items": [{"name": "Fish Food", "price": 2.5, "emoji": "🐟"}, {"name": "Green Tea", "price": 2.2, "emoji": "🍵"}], "paid": 5.5}, {"difficulty": "medium", "items": [{"name": "Bread", "price": 2.8, "emoji": "🍞"}, {"name": "Milk", "price": 3.5, "emoji": "🥛"}, {"name": "Egg", "price": 0.5, "emoji": "🥚"}], "paid": 10.0}, {"difficulty": "medium", "items": [{"name": "Notebook", "price": 2.5, "emoji": "📓"}, {"name": "Glue", "price": 1.8, "emoji": "🧴"}, {"name": "Crayon", "price": 2.2, "emoji": "🖍️"}], "paid": 10.0}, {"difficulty": "medium", "items": [{"name": "Kite", "price": 4.5, "emoji": "🪁"}, {"name": "Yo-yo", "price": 3.2, "emoji": "🪀"}, {"name": "Bubble Wand", "price": 2.5, "emoji": "🫧"}], "paid": 12.0}, {"difficulty": "medium", "items": [{"name": "Cupcake", "price": 2.5, "emoji": "🧁"}, {"name": "Croissant", "price": 3.0, "emoji": "🥐"}, {"name": "Waffle", "price": 3.8, "emoji": "🧇"}], "paid": 10.0}, {"difficulty": "medium", "items": [{"name": "Tomato", "price": 1.8, "emoji": "🍅"}, {"name": "Cucumber", "price": 1.2, "emoji": "🥒"}, {"name": "Cabbage", "price": 2.5, "emoji": "🥬"}, {"name": "Corn", "price": 1.4, "emoji": "🌽"}], "paid": 10.0}, {"difficulty": "medium", "items": [{"name": "Bubble Tea", "price": 5.5, "emoji": "🧋"}, {"name": "Lemonade", "price": 2.2, "emoji": "🍋"}], "paid": 10.0}, {"difficulty": "medium", "items": [{"name": "Cat Food", "price": 6.5, "emoji": "🐱"}, {"name": "Pet Collar", "price": 4.5, "emoji": "🐾"}], "paid": 20.0}, {"difficulty": "hard", "items": [{"name": "Cap", "price": 6.0, "emoji": "🧢"}, {"name": "Shuttlecock", "price": 3.5, "emoji": "🏸"}, {"name": "Whistle", "price": 2.0, "emoji": "🔔"}], "paid": 15.0}, {"difficulty": "hard", "items": [{"name": "Dictionary", "price": 12.0, "emoji": "📕"}, {"name": "Atlas", "price": 10.0, "emoji": "🗺️"}], "paid": 25.0}, {"difficulty": "hard", "items": [{"name": "Robot Toy", "price": 12.0, "emoji": "🤖"}, {"name": "Puzzle", "price": 6.2, "emoji": "🧩"}, {"name": "Toy Car", "price": 9.0, "emoji": "🚗"}], "paid": 30.0}, {"difficulty": "hard", "items": [{"name": "Rice Bag", "price": 8.0, "emoji": "🍚"}, {"name": "Cooking Oil", "price": 6.5, "emoji": "🫙"}, {"name": "Shampoo", "price": 9.9, "emoji": "🧴"}, {"name": "Detergent", "price": 7.5, "emoji": "🧺"}], "paid": 40.0}, {"difficulty": "hard", "items": [{"name": "Cake", "price": 10.0, "emoji": "🎂"}, {"name": "Swiss Roll", "price": 6.5, "emoji": "🍰"}, {"name": "Baguette", "price": 3.2, "emoji": "🥖"}, {"name": "Waffle", "price": 3.8, "emoji": "🧇"}], "paid": 25.0}, {"difficulty": "hard", "items": [{"name": "Pet Bed", "price": 15.0, "emoji": "🛏️"}, {"name": "Bird Cage", "price": 20.0, "emoji": "🦜"}, {"name": "Litter Box", "price": 12.0, "emoji": "📦"}], "paid": 50.0}];
+const ARITHMETIC_LEVELS = {
+  easy:{label:"Easy", emoji:"🌱", limit:20, factor:5},
+  medium:{label:"Medium", emoji:"🌟", limit:100, factor:10},
+  hard:{label:"Hard", emoji:"🔥", limit:1000, factor:12}
+};
 
 /* ---------------- STATE ---------------- */
 let state = {
@@ -6059,15 +6016,12 @@ let state = {
   storyLang:"en", storyLevel:1, storyQuestions:[], storyIndex:0,
   storyPlaced:[], storyBank:[], storyAttempts:0,
   storyCorrectCount:0, storyWrongCount:0, storyScore:0, storyTotalStars:0, storyMarksPerStory:10,
-  // ringgit shop state
-  ringgitRole:"buyer", ringgitDifficulty:"easy",
-  ringgitTheme:"", ringgitMission:"", ringgitBudget:0,
-  ringgitProducts:[], ringgitCart:[],
-  ringgitSellerCart:[], ringgitSellerTotal:0, ringgitCustomerPaid:0, ringgitPaidBreakdown:[],
-  ringgitChangeGiven:[], ringgitAttempts:0, ringgitResolved:false, ringgitPendingScore:0,
-  ringgitSellerQueue:[], ringgitSellerQueueDifficulty:null,
-  ringgitBuyerScore:0, ringgitSellerScore:0,
-  ringgitSellerStartTime:0, ringgitSellerTimerInterval:null,
+  // arithmetic practice state: only the current question is kept
+  arithmeticOperation:"addition", arithmeticDifficulty:"easy", arithmeticIndex:0,
+  arithmeticTotalQuestions:10, arithmeticSchedule:[], arithmeticUsed:new Set(),
+  arithmeticQuestion:null, arithmeticAttempts:0, arithmeticResolved:false,
+  arithmeticCorrectCount:0, arithmeticWrongCount:0, arithmeticScore:0, arithmeticFinished:false,
+
   // math word problems state
   mathLang:"en", mathYear:1, mathIndex:0, mathTotalQuestions:10,
   mathCurrentQuestion:null, mathAttempts:0, mathResolved:false,
@@ -6187,8 +6141,9 @@ function goTo(name){
   if(name==="story-language"){ state.mode="story"; renderStoryLanguageGrid(); }
   if(name==="story-level") renderStoryLevelGrid();
   if(name==="story-instructions") renderStoryInstructions();
-  if(name==="ringgit-role"){ state.mode="ringgit"; }
-  if(name==="ringgit-instructions") renderRinggitInstructions();
+  if(name==="arithmetic-operation"){ state.mode="arithmetic"; }
+  if(name==="arithmetic-difficulty") renderArithmeticDifficulty();
+  if(name==="arithmetic-instructions") renderArithmeticInstructions();
   if(name==="math-language"){ state.mode="math"; }
   if(name==="math-year") renderMathYearGrid();
   if(name==="math-instructions") renderMathInstructions();
@@ -6892,554 +6847,237 @@ function showStoryResults(){
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
 
-/* ---------------- RINGGIT SHOP: HELPERS ---------------- */
-function formatRM(v){
-  const cents = Math.round(v*100);
-  return "RM" + (cents/100).toFixed(2);
+/* ---------------- ARITHMETIC PRACTICE ---------------- */
+function arithmeticOperationLabel(){
+  return state.arithmeticOperation === "mixed" ? "Mixed Practice" : ARITHMETIC_OPERATIONS[state.arithmeticOperation].label;
 }
 
-function breakdownMoney(amountRM){
-  let cents = Math.round(amountRM*100);
-  const denomsDesc = MONEY.slice().sort((a,b)=>b.value-a.value);
-  const result = [];
-  for(const d of denomsDesc){
-    const dCents = Math.round(d.value*100);
-    while(cents >= dCents){
-      result.push(d);
-      cents -= dCents;
-    }
-  }
-  return result;
+function pickArithmeticOperation(operation){
+  if(operation !== "mixed" && !ARITHMETIC_OPERATIONS[operation]) return;
+  state.arithmeticOperation = operation;
+  goTo("arithmetic-difficulty");
 }
 
-/* ---------------- RINGGIT SHOP: NAV ---------------- */
-function pickRinggitRole(role){
-  state.ringgitRole = role;
-  goTo("ringgit-difficulty");
-}
-
-function pickRinggitDifficulty(level){
-  state.ringgitDifficulty = level;
-  goTo("ringgit-instructions");
-}
-
-function renderRinggitInstructions(){
-  const title = document.getElementById("ringgit-instr-title");
-  const text = document.getElementById("ringgit-instr-text");
-  if(state.ringgitRole === "buyer"){
-    title.textContent = "How to Shop";
-    text.textContent = "You'll get a budget and a shopping mission. Tap products to add them to your cart. Watch your total and remaining money, then submit when you're ready. Try to spend wisely without going over budget!";
-  } else if(state.ringgitRole === "seller"){
-    title.textContent = "How to Give Change";
-    text.textContent = "A customer will buy some items and pay with notes and coins. Work out the correct change, then tap the coins and notes to give it back. Try to use the fewest coins and notes possible!";
-  } else {
-    title.textContent = "How to Play (Two Players)";
-    text.textContent = "Player 1 is the Buyer: pick items within your budget, adding up the prices in your head. Then pass the device to Player 2, the Seller, who must work out and give back the correct change from the Buyer's budget — and a timer will be running, so give the change quickly and correctly, just like a real cashier!";
-  }
-  document.getElementById("btn-start-ringgit").textContent = "⭐ Let's Play!";
-}
-
-function startRinggitRound(){
-  if(state.ringgitRole === "seller"){
-    generateSellerRound();
-    goTo("ringgit-seller-game");
-  } else {
-    // "buyer" and "both" both begin with the buyer's shopping phase
-    generateBuyerRound();
-    goTo("ringgit-buyer-game");
-  }
-}
-
-function quitRinggitGame(){
-  openQuitModal("en", ()=>{ stopSellerTimer(); goTo("welcome"); });
-}
-
-/* ---------------- RINGGIT SHOP: BUYER MODE ---------------- */
-function generateBuyerRound(){
-  const themeNames = Object.keys(RINGGIT_THEMES);
-  const theme = themeNames[Math.floor(Math.random()*themeNames.length)];
-  const themeData = RINGGIT_THEMES[theme];
-  state.ringgitTheme = theme;
-  state.ringgitMission = themeData.mission;
-
-  const counts = {easy:8, medium:10, hard:12};
-  const distractorCounts = {easy:1, medium:2, hard:3};
-  const totalCount = counts[state.ringgitDifficulty];
-  const distractorCount = distractorCounts[state.ringgitDifficulty];
-  const mainCount = totalCount - distractorCount;
-
-  const onThemeProducts = shuffle(themeData.products.map(p=>Object.assign({}, p, {isOnTheme:true}))).slice(0, mainCount);
-  const otherThemeNames = themeNames.filter(t=>t!==theme);
-  let distractorPool = [];
-  otherThemeNames.forEach(t=> RINGGIT_THEMES[t].products.forEach(p=> distractorPool.push(Object.assign({}, p, {isOnTheme:false}))));
-  const distractors = shuffle(distractorPool).slice(0, distractorCount);
-
-  state.ringgitProducts = shuffle(onThemeProducts.concat(distractors));
-
-  const budgetRanges = {easy:[5,8], medium:[8,15], hard:[15,20]};
-  const range = budgetRanges[state.ringgitDifficulty];
-  let budget = range[0] + Math.random()*(range[1]-range[0]);
-  budget = Math.round(budget*10)/10;
-  state.ringgitBudget = budget;
-
-  state.ringgitCart = [];
-  state.ringgitResolved = false;
-  state.ringgitAttempts = 0;
-  renderBuyerGame();
-}
-
-function renderBuyerGame(){
-  const badge = document.getElementById("ringgit-buyer-player-badge");
-  if(state.ringgitRole === "both"){
-    badge.textContent = "🛒 Player 1's Turn — You are the Buyer";
-    badge.style.display = "";
-  } else {
-    badge.style.display = "none";
-  }
-
-  document.getElementById("ringgit-mission").textContent = "🎯 Mission: " + state.ringgitMission;
-  document.getElementById("ringgit-budget-label").textContent = "Your Budget: " + formatRM(state.ringgitBudget);
-
-  const budgetMoneyEl = document.getElementById("ringgit-budget-money");
-  budgetMoneyEl.innerHTML = "";
-  breakdownMoney(state.ringgitBudget).forEach(d=>{
-    const el = document.createElement("div");
-    el.className = "money-tile readonly " + d.type;
-    el.textContent = d.label;
-    budgetMoneyEl.appendChild(el);
+function renderArithmeticDifficulty(){
+  document.getElementById("arithmetic-operation-label").textContent = arithmeticOperationLabel();
+  const grid = document.getElementById("arithmetic-difficulty-grid");
+  grid.replaceChildren();
+  Object.entries(ARITHMETIC_LEVELS).forEach(([key, level])=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card";
+    let detail;
+    if(state.arithmeticOperation === "addition") detail = "Totals up to " + level.limit.toLocaleString("en");
+    else if(state.arithmeticOperation === "subtraction") detail = "Numbers up to " + level.limit.toLocaleString("en");
+    else if(state.arithmeticOperation === "multiplication") detail = "Factors from 0 to " + level.factor;
+    else if(state.arithmeticOperation === "division") detail = "Divisors 1–" + level.factor + "; answers 0–" + level.factor;
+    else detail = "+ / − up to " + level.limit.toLocaleString("en") + "; × / ÷ facts up to " + level.factor;
+    button.innerHTML = '<span class="emoji">' + level.emoji + '</span>' + level.label + '<small>' + detail + '</small>';
+    button.onclick = ()=>{
+      state.arithmeticDifficulty = key;
+      goTo("arithmetic-instructions");
+    };
+    grid.appendChild(button);
   });
-
-  const grid = document.getElementById("ringgit-product-grid");
-  grid.innerHTML = "";
-  state.ringgitProducts.forEach((p, idx)=>{
-    const card = document.createElement("div");
-    card.className = "product-card" + (state.ringgitCart.includes(idx) ? " selected" : "");
-    card.innerHTML = '<span class="emoji">'+p.emoji+'</span><span class="pname">'+p.name+'</span><span class="pprice">'+formatRM(p.price)+'</span>';
-    card.onclick = ()=> toggleProduct(idx);
-    grid.appendChild(card);
-  });
-
-  document.getElementById("btn-ringgit-submit").style.display = "";
-  document.getElementById("btn-ringgit-next").style.display = "none";
-  updateCartSummary();
 }
 
-function updateCartSummary(){
-  const total = Math.round(state.ringgitCart.reduce((s,idx)=>s+state.ringgitProducts[idx].price,0)*100)/100;
-  const remaining = Math.round((state.ringgitBudget - total)*100)/100;
-  const el = document.getElementById("ringgit-cart-summary");
-  const itemNames = state.ringgitCart.map(idx=>state.ringgitProducts[idx].name).join(", ") || "Nothing yet";
-  el.innerHTML =
-    '<div class="row"><span>Selected</span><span>'+itemNames+'</span></div>';
+function renderArithmeticInstructions(){
+  document.getElementById("arithmetic-instr-settings").textContent = arithmeticOperationLabel() + " · " + ARITHMETIC_LEVELS[state.arithmeticDifficulty].label;
+}
 
-  const feedback = document.getElementById("ringgit-buyer-feedback");
-  if(!state.ringgitResolved){
-    if(remaining < 0){
-      document.getElementById("btn-ringgit-submit").disabled = true;
-      feedback.className = "feedback-line no";
-      feedback.textContent = "⚠️ That's more than your budget! Work out the total and remove something.";
+function startArithmeticGame(){
+  state.mode = "arithmetic";
+  state.arithmeticIndex = 0;
+  state.arithmeticCorrectCount = 0;
+  state.arithmeticWrongCount = 0;
+  state.arithmeticScore = 0;
+  state.arithmeticFinished = false;
+  state.arithmeticQuestion = null;
+  state.arithmeticUsed = new Set();
+  const operations = Object.keys(ARITHMETIC_OPERATIONS);
+  // Two of each operation, plus two random extras, in a shuffled ten-question round.
+  state.arithmeticSchedule = state.arithmeticOperation === "mixed"
+    ? shuffle(operations.concat(operations, shuffle(operations).slice(0,2)))
+    : Array(state.arithmeticTotalQuestions).fill(state.arithmeticOperation);
+  goTo("arithmetic-game");
+  loadArithmeticQuestion();
+}
+
+function generateArithmeticQuestion(operation, difficulty, used){
+  const level = ARITHMETIC_LEVELS[difficulty];
+  const isBasic = operation === "addition" || operation === "subtraction";
+  const width = (isBasic ? level.limit : level.factor) + 1;
+  const size = isBasic ? width * (width + 1) / 2 : operation === "division" ? level.factor * width : width * width;
+  const start = Math.floor(Math.random() * size);
+  // Start at a random pair, then scan if necessary. This always terminates,
+  // even with repeated random values, without constructing a bank of questions.
+  for(let offset=0; offset<size; offset++){
+    const pair = (start + offset) % size;
+    let a, b, answer;
+    if(isBasic){
+      // Decode a uniformly chosen position in the triangle of valid pairs.
+      // Scanning a square of pairs would overproduce questions ending in zero.
+      const row = Math.floor((Math.sqrt(8 * pair + 1) - 1) / 2);
+      const column = pair - row * (row + 1) / 2;
+      a = operation === "addition" ? column : row;
+      b = operation === "addition" ? row - column : column;
+      answer = operation === "addition" ? row : row - column;
+    } else if(operation === "multiplication"){
+      a = Math.floor(pair / width);
+      b = pair % width;
+      answer = a * b;
     } else {
-      document.getElementById("btn-ringgit-submit").disabled = false;
-      feedback.textContent = "";
-      feedback.className = "feedback-line";
+      answer = pair % width;
+      b = Math.floor(pair / width) + 1;
+      a = b * answer;
     }
+    const key = operation + ":" + a + ":" + b;
+    if(used.has(key)) continue;
+    used.add(key);
+    return {operation, a, b, answer, key};
+  }
+  throw new Error("No unused arithmetic questions remain for this level.");
+}
+
+function loadArithmeticQuestion(){
+  state.arithmeticQuestion = generateArithmeticQuestion(state.arithmeticSchedule[state.arithmeticIndex], state.arithmeticDifficulty, state.arithmeticUsed);
+  state.arithmeticAttempts = 0;
+  state.arithmeticResolved = false;
+  const q = state.arithmeticQuestion;
+  document.getElementById("mascot-arithmetic").classList.remove("happy","sad");
+  document.getElementById("arithmetic-counter").textContent = "Q " + (state.arithmeticIndex + 1) + "/" + state.arithmeticTotalQuestions;
+  document.getElementById("arithmetic-game-settings").textContent = arithmeticOperationLabel() + " · " + ARITHMETIC_LEVELS[state.arithmeticDifficulty].label;
+  document.getElementById("arithmetic-equation").textContent = q.a + " " + ARITHMETIC_OPERATIONS[q.operation].symbol + " " + q.b + " = ?";
+  document.getElementById("arithmetic-answer").value = "";
+  document.getElementById("arithmetic-feedback").textContent = "";
+  document.getElementById("arithmetic-feedback").className = "feedback-line";
+  document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=false);
+  document.getElementById("btn-arithmetic-check").disabled = false;
+  document.getElementById("btn-arithmetic-next").style.display = "none";
+  updateArithmeticProgress();
+  document.getElementById("arithmetic-answer").focus({preventScroll:true});
+}
+
+function updateArithmeticProgress(){
+  const completed = state.arithmeticCorrectCount + state.arithmeticWrongCount;
+  document.getElementById("arithmetic-progress-fill").style.width = (completed / state.arithmeticTotalQuestions * 100) + "%";
+  document.getElementById("arithmetic-progress").setAttribute("aria-valuenow", completed);
+  document.getElementById("arithmetic-score-pill").textContent = "🏅 " + state.arithmeticScore + "/" + (state.arithmeticTotalQuestions * 10);
+}
+
+function enterArithmeticKey(key){
+  if(state.arithmeticResolved || state.arithmeticFinished || !state.arithmeticQuestion) return;
+  const input = document.getElementById("arithmetic-answer");
+  if(key === "clear") input.value = "";
+  else if(key === "backspace") input.value = input.value.slice(0,-1);
+  else if(/^[0-9]$/.test(key)){
+    if(input.value === "0") input.value = key;
+    else if(input.value.length < input.maxLength) input.value += key;
   }
 }
 
-function toggleProduct(idx){
-  if(state.ringgitResolved) return;
-  const pos = state.ringgitCart.indexOf(idx);
-  if(pos === -1) state.ringgitCart.push(idx);
-  else state.ringgitCart.splice(pos,1);
-  playTapSound();
-  renderBuyerGame();
-}
-
-function submitBuyerRound(){
-  const feedback = document.getElementById("ringgit-buyer-feedback");
-  const total = Math.round(state.ringgitCart.reduce((s,idx)=>s+state.ringgitProducts[idx].price,0)*100)/100;
-  const remaining = Math.round((state.ringgitBudget - total)*100)/100;
-
-  if(state.ringgitCart.length === 0){
+function checkArithmeticAnswer(){
+  if(state.arithmeticResolved || state.arithmeticFinished || !state.arithmeticQuestion) return;
+  const input = document.getElementById("arithmetic-answer");
+  const feedback = document.getElementById("arithmetic-feedback");
+  if(!/^[0-9]+$/.test(input.value)){
     feedback.className = "feedback-line no";
-    feedback.textContent = "🛒 Pick at least one item first!";
+    feedback.textContent = "Enter your answer using the number pad first!";
     return;
   }
-  if(remaining < 0){
-    feedback.className = "feedback-line no";
-    feedback.textContent = "⚠️ That's more than your budget! Remove something before submitting.";
-    return;
-  }
-
-  const onThemeCount = state.ringgitCart.filter(idx=>state.ringgitProducts[idx].isOnTheme).length;
-  const themeScore = Math.round(40 * onThemeCount / state.ringgitCart.length);
-  const withinBudgetScore = 20;
-  const correctTotalScore = 20;
-  const remainRatio = state.ringgitBudget > 0 ? remaining/state.ringgitBudget : 0;
-  let remainingScore;
-  if(remaining === 0) remainingScore = 20;
-  else if(remainRatio <= 0.1) remainingScore = 20;
-  else if(remainRatio <= 0.3) remainingScore = 15;
-  else if(remainRatio <= 0.6) remainingScore = 10;
-  else remainingScore = 5;
-  const bonus = remaining === 0 ? 10 : 0;
-  const score = themeScore + withinBudgetScore + correctTotalScore + remainingScore + bonus;
-
-  let msg = "✅ You spent " + formatRM(total) + " out of " + formatRM(state.ringgitBudget) + " — you had " + formatRM(remaining) + " left! ";
-  if(onThemeCount < state.ringgitCart.length) msg += "Some items didn't match the mission. ";
-  if(bonus) msg += "Perfect spending, RM0 left! 🎉 ";
-  msg += "+" + score + " marks";
-  feedback.className = "feedback-line ok";
-  feedback.textContent = msg;
-  document.getElementById("mascot-ringgit-buyer").classList.add("happy");
-  playCoinSound();
-  launchConfetti();
-  resolveRinggitBuyer(score);
-}
-
-function resolveRinggitBuyer(score){
-  state.ringgitResolved = true;
-  document.getElementById("btn-ringgit-submit").disabled = true;
-  const nextBtn = document.getElementById("btn-ringgit-next");
-  nextBtn.style.display = "";
-  if(state.ringgitRole === "both"){
-    state.ringgitBuyerScore = score;
-    nextBtn.textContent = "➡ Pass to Seller";
-    nextBtn.onclick = ()=> goTo("ringgit-handoff");
+  const q = state.arithmeticQuestion;
+  if(Number(input.value) === q.answer){
+    const marks = state.arithmeticAttempts === 0 ? 10 : 5;
+    state.arithmeticScore += marks;
+    state.arithmeticCorrectCount++;
+    feedback.className = "feedback-line ok";
+    feedback.textContent = "✅ Great job! +" + marks + " marks. " + q.a + " " + ARITHMETIC_OPERATIONS[q.operation].symbol + " " + q.b + " = " + q.answer;
+    document.getElementById("mascot-arithmetic").classList.add("happy");
+    playCorrectSound();
+    resolveArithmeticQuestion();
   } else {
-    state.ringgitPendingScore = score;
-    nextBtn.textContent = "Next ▶";
-    nextBtn.onclick = goToRinggitResults;
-  }
-}
-
-function proceedToSellerPhase(){
-  const cartItems = state.ringgitCart.map(idx=>state.ringgitProducts[idx]);
-  state.ringgitSellerCart = cartItems;
-  state.ringgitSellerTotal = Math.round(cartItems.reduce((s,p)=>s+p.price,0)*100)/100;
-  state.ringgitCustomerPaid = state.ringgitBudget;
-  state.ringgitPaidBreakdown = breakdownMoney(state.ringgitCustomerPaid);
-  state.ringgitChangeGiven = [];
-  state.ringgitAttempts = 0;
-  state.ringgitResolved = false;
-  goTo("ringgit-seller-game");
-  renderSellerGame();
-  startSellerTimer();
-}
-
-function startSellerTimer(){
-  stopSellerTimer();
-  const timerEl = document.getElementById("ringgit-seller-timer");
-  if(state.ringgitRole !== "both"){
-    timerEl.style.display = "none";
-    return;
-  }
-  state.ringgitSellerStartTime = Date.now();
-  timerEl.style.display = "";
-  timerEl.textContent = "⏱ 0s";
-  state.ringgitSellerTimerInterval = setInterval(()=>{
-    const secs = Math.floor((Date.now() - state.ringgitSellerStartTime) / 1000);
-    timerEl.textContent = "⏱ " + secs + "s";
-  }, 1000);
-}
-
-function stopSellerTimer(){
-  if(state.ringgitSellerTimerInterval){
-    clearInterval(state.ringgitSellerTimerInterval);
-    state.ringgitSellerTimerInterval = null;
-  }
-}
-
-function getSellerElapsedSeconds(){
-  return (Date.now() - state.ringgitSellerStartTime) / 1000;
-}
-
-/* ---------------- RINGGIT SHOP: SELLER MODE ---------------- */
-function nextMultipleStrictlyAbove(total, step){
-  let m = Math.ceil(total/step) * step;
-  if(m - total < 0.001) m += step;
-  return Math.round(m*100)/100;
-}
-
-function refillSellerQueue(){
-  const pool = SELLER_SCENARIOS.filter(s=>s.difficulty === state.ringgitDifficulty);
-  state.ringgitSellerQueue = shuffle(pool.slice());
-  state.ringgitSellerQueueDifficulty = state.ringgitDifficulty;
-}
-
-function generateSellerRound(){
-  if(state.ringgitSellerQueueDifficulty !== state.ringgitDifficulty){
-    refillSellerQueue();
-  }
-
-  const scenario = state.ringgitSellerQueue.pop();
-
-  if(scenario){
-    state.ringgitSellerCart = scenario.items.slice();
-    state.ringgitSellerTotal = Math.round(scenario.items.reduce((s,p)=>s+p.price,0)*100)/100;
-    state.ringgitCustomerPaid = scenario.paid;
-  } else {
-    // Fallback: procedurally generate a fresh transaction (curated bank exhausted this session)
-    const allProducts = [];
-    Object.values(RINGGIT_THEMES).forEach(t=> t.products.forEach(p=> allProducts.push(p)));
-
-    let n;
-    if(state.ringgitDifficulty === "easy") n = 2;
-    else if(state.ringgitDifficulty === "medium") n = 3 + Math.floor(Math.random()*2);
-    else n = 4 + Math.floor(Math.random()*3);
-
-    const chosen = shuffle(allProducts).slice(0, n);
-    state.ringgitSellerCart = chosen;
-    const total = Math.round(chosen.reduce((s,p)=>s+p.price,0)*100)/100;
-    state.ringgitSellerTotal = total;
-
-    // Always generate a payment strictly greater than the total, so change is
-    // (almost) always required -- only a small deliberate chance of exact payment.
-    const candidates = [
-      nextMultipleStrictlyAbove(total, 1),
-      nextMultipleStrictlyAbove(total, 5),
-      nextMultipleStrictlyAbove(total, 10),
-      nextMultipleStrictlyAbove(total, 20)
-    ];
-    let pool = [...new Set(candidates)];
-    if(Math.random() < 0.05 && total > 0) pool = [total];
-
-    let paid;
-    if(state.ringgitDifficulty === "easy"){
-      paid = pool[0];
-    } else if(state.ringgitDifficulty === "medium"){
-      paid = pool[Math.floor(Math.random()*Math.min(2,pool.length))];
-    } else {
-      paid = pool[Math.floor(Math.random()*pool.length)];
-    }
-    state.ringgitCustomerPaid = Math.round(paid*100)/100;
-  }
-
-  state.ringgitPaidBreakdown = breakdownMoney(state.ringgitCustomerPaid);
-  state.ringgitChangeGiven = [];
-  state.ringgitAttempts = 0;
-  state.ringgitResolved = false;
-  renderSellerGame();
-}
-
-function renderSellerGame(){
-  const badge = document.getElementById("ringgit-seller-player-badge");
-  if(state.ringgitRole === "both"){
-    badge.textContent = "🧾 Player 2's Turn — You are the Seller";
-    badge.style.display = "";
-  } else {
-    badge.style.display = "none";
-  }
-
-  const receiptEl = document.getElementById("ringgit-receipt");
-  let html = '<div class="receipt-list">';
-  state.ringgitSellerCart.forEach(p=>{
-    html += '<div class="rline"><span>'+p.emoji+' '+p.name+'</span><span>'+formatRM(p.price)+'</span></div>';
-  });
-  html += '</div><div class="row total"><span>Total</span><span>'+formatRM(state.ringgitSellerTotal)+'</span></div>';
-  receiptEl.innerHTML = html;
-
-  document.getElementById("ringgit-paid-label").textContent = "Customer pays: " + formatRM(state.ringgitCustomerPaid);
-  const paidMoneyEl = document.getElementById("ringgit-paid-money");
-  paidMoneyEl.innerHTML = "";
-  state.ringgitPaidBreakdown.forEach(d=>{
-    const el = document.createElement("div");
-    el.className = "money-tile readonly " + d.type;
-    el.textContent = d.label;
-    paidMoneyEl.appendChild(el);
-  });
-
-  const trayEl = document.getElementById("ringgit-money-tray");
-  trayEl.innerHTML = "";
-  MONEY.forEach((d, idx)=>{
-    const el = document.createElement("button");
-    el.className = "money-tile " + d.type;
-    el.textContent = d.label;
-    el.onclick = ()=> addChangeTile(idx);
-    trayEl.appendChild(el);
-  });
-
-  updateChangeSummary();
-  document.getElementById("ringgit-seller-feedback").textContent = "";
-  document.getElementById("ringgit-seller-feedback").className = "feedback-line";
-  document.getElementById("btn-ringgit-submit-change").disabled = false;
-  document.getElementById("btn-ringgit-undo").disabled = false;
-  document.getElementById("btn-ringgit-clear").disabled = false;
-  document.getElementById("btn-ringgit-next-seller").style.display = "none";
-}
-
-function updateChangeSummary(){
-  const total = Math.round(state.ringgitChangeGiven.reduce((s,d)=>s+d.value,0)*100)/100;
-  const el = document.getElementById("ringgit-change-summary");
-  el.innerHTML = '<div class="row total"><span>Change given</span><span>'+formatRM(total)+'</span></div>';
-}
-
-function addChangeTile(idx){
-  if(state.ringgitResolved) return;
-  state.ringgitChangeGiven.push(MONEY[idx]);
-  playCoinSound();
-  updateChangeSummary();
-}
-function undoChangeTile(){
-  if(state.ringgitResolved) return;
-  state.ringgitChangeGiven.pop();
-  updateChangeSummary();
-}
-function clearChangeTiles(){
-  if(state.ringgitResolved) return;
-  state.ringgitChangeGiven = [];
-  updateChangeSummary();
-}
-
-function submitSellerChange(){
-  const feedback = document.getElementById("ringgit-seller-feedback");
-  const correctChangeCents = Math.round((state.ringgitCustomerPaid - state.ringgitSellerTotal)*100);
-  const givenCents = Math.round(state.ringgitChangeGiven.reduce((s,d)=>s+d.value,0)*100);
-
-  if(givenCents !== correctChangeCents){
-    state.ringgitAttempts++;
+    state.arithmeticAttempts++;
     playWrongSound();
-    if(state.ringgitAttempts >= 3){
-      const correctBreakdown = breakdownMoney(correctChangeCents/100);
-      const breakdownStr = correctBreakdown.map(d=>d.label).join(" + ") || "No change needed";
-      feedback.className = "feedback-line no";
-      feedback.innerHTML = "💡 Let's check together:<br>Total: "+formatRM(state.ringgitSellerTotal)+"<br>Paid: "+formatRM(state.ringgitCustomerPaid)+"<br>Change: "+formatRM(correctChangeCents/100)+"<br>"+breakdownStr;
-      resolveRinggitSeller(20);
+    feedback.className = "feedback-line no";
+    if(state.arithmeticAttempts >= 2){
+      state.arithmeticWrongCount++;
+      feedback.textContent = "💡 Let's check: " + q.a + " " + ARITHMETIC_OPERATIONS[q.operation].symbol + " " + q.b + " = " + q.answer + ". Keep practising!";
+      document.getElementById("mascot-arithmetic").classList.add("sad");
+      resolveArithmeticQuestion();
     } else {
-      feedback.className = "feedback-line no";
-      feedback.textContent = "❌ Not quite right. Try again! ("+(3-state.ringgitAttempts)+" tries left)";
+      feedback.textContent = "Try again! You have 1 try left for 5 marks.";
+      input.value = "";
+      input.focus({preventScroll:true});
     }
-    return;
-  }
-
-  const minimalBreakdown = breakdownMoney(correctChangeCents/100);
-  const isMinimal = state.ringgitChangeGiven.length === minimalBreakdown.length;
-
-  let score, msg;
-  if(state.ringgitRole === "both"){
-    const elapsed = getSellerElapsedSeconds();
-    let speedScore, speedLabel;
-    if(elapsed <= 10){ speedScore = 20; speedLabel = "Lightning fast! ⚡"; }
-    else if(elapsed <= 20){ speedScore = 15; speedLabel = "Quick work!"; }
-    else if(elapsed <= 30){ speedScore = 10; speedLabel = "Good pace."; }
-    else if(elapsed <= 45){ speedScore = 5; speedLabel = "A little slow — try to be quicker next time."; }
-    else { speedScore = 0; speedLabel = "Real cashiers need to be faster than that!"; }
-    score = 20 + 40 + (isMinimal ? 20 : 0) + speedScore;
-    const elapsedRounded = Math.max(1, Math.round(elapsed));
-    msg = (isMinimal ? "✅ Perfect change! " : "✅ Correct change! ") + "You took " + elapsedRounded + "s. " + speedLabel + " +" + score + " marks";
-  } else {
-    score = 20 + 50 + (isMinimal ? 30 : 0);
-    msg = isMinimal
-      ? "✅ Perfect change! You used the fewest coins and notes! +"+score+" marks"
-      : "✅ Correct change! (Tip: try using fewer coins/notes next time) +"+score+" marks";
-  }
-
-  feedback.className = "feedback-line ok";
-  feedback.textContent = msg;
-  document.getElementById("mascot-ringgit-seller").classList.add("happy");
-  playCoinSound();
-  launchConfetti();
-  resolveRinggitSeller(score);
-}
-
-function resolveRinggitSeller(score){
-  state.ringgitResolved = true;
-  stopSellerTimer();
-  document.getElementById("btn-ringgit-submit-change").disabled = true;
-  document.getElementById("btn-ringgit-undo").disabled = true;
-  document.getElementById("btn-ringgit-clear").disabled = true;
-  const nextBtn = document.getElementById("btn-ringgit-next-seller");
-  nextBtn.style.display = "";
-  if(state.ringgitRole === "both"){
-    state.ringgitSellerScore = score;
-    const combined = Math.round((state.ringgitBuyerScore + score) / 2);
-    state.ringgitPendingScore = combined;
-    nextBtn.textContent = "See Results ▶";
-    nextBtn.onclick = showTwoPlayerResults;
-  } else {
-    state.ringgitPendingScore = score;
-    nextBtn.textContent = "Next ▶";
-    nextBtn.onclick = goToRinggitResults;
   }
 }
 
-function showTwoPlayerResults(){
-  const t = UI_TEXT["en"];
-  const score = state.ringgitPendingScore;
-  const ratio = score/100;
-  let gradeKey;
-  if(ratio>=0.9) gradeKey="A+";
-  else if(ratio>=0.75) gradeKey="A";
-  else if(ratio>=0.6) gradeKey="B";
-  else if(ratio>=0.4) gradeKey="C";
-  else if(ratio>0) gradeKey="D";
-  else gradeKey="F";
-  const g = t.grades[gradeKey];
-  document.getElementById("grade-emoji").textContent = g.emoji;
-  document.getElementById("grade-label").textContent = g.label;
-  document.getElementById("grade-msg").textContent = g.msg;
-  document.getElementById("stat-score").textContent = score + "/100";
-  document.getElementById("stat-correct").textContent = state.ringgitBuyerScore + "/100";
-  document.getElementById("stat-wrong").textContent = state.ringgitSellerScore + "/100";
-  document.getElementById("stat-correct-label").textContent = "BUYER SCORE";
-  document.getElementById("stat-wrong-label").textContent = "SELLER SCORE";
-  const starsEarned = Math.round(ratio*10);
-  document.getElementById("stars-row").textContent = "⭐".repeat(starsEarned) + "☆".repeat(Math.max(0,10-starsEarned));
+function resolveArithmeticQuestion(){
+  state.arithmeticResolved = true;
+  document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=true);
+  document.getElementById("btn-arithmetic-check").disabled = true;
+  const next = document.getElementById("btn-arithmetic-next");
+  next.textContent = state.arithmeticIndex === state.arithmeticTotalQuestions - 1 ? "See Results ▶" : "Next ▶";
+  next.style.display = "";
+  updateArithmeticProgress();
+  next.focus({preventScroll:true});
+}
 
-  const btn1 = document.getElementById("btn-result-1");
-  const btn2 = document.getElementById("btn-result-2");
-  const btn3 = document.getElementById("btn-result-3");
-  btn1.textContent = "🔁 Play Again";
-  btn1.onclick = startRinggitRound;
-  btn2.textContent = "🌐 Change Level";
-  btn2.onclick = ()=>goTo("ringgit-difficulty");
-  btn3.onclick = ()=>goTo("welcome");
+function nextArithmeticQuestion(){
+  if(!state.arithmeticResolved || state.arithmeticFinished) return;
+  state.arithmeticIndex++;
+  if(state.arithmeticIndex >= state.arithmeticTotalQuestions) showArithmeticResults();
+  else loadArithmeticQuestion();
+}
 
-  window.WAStudent.recordAttempt({gameMode:"ringgit-shop",score:state.ringgitPendingScore,maxScore:100,correct:0,incorrect:0,hintsUsed:0});
+function showArithmeticResults(){
+  if(state.arithmeticFinished) return;
+  state.arithmeticFinished = true;
+  state.arithmeticResolved = true;
+  const attempted = state.arithmeticCorrectCount + state.arithmeticWrongCount;
+  if(attempted === 0){ goTo("welcome"); return; }
+  const score = state.arithmeticScore, maxScore = attempted * 10, ratio = score / maxScore;
+  const gradeKey = ratio >= .9 ? "A+" : ratio >= .75 ? "A" : ratio >= .6 ? "B" : ratio >= .4 ? "C" : ratio > 0 ? "D" : "F";
+  const grade = UI_TEXT.en.grades[gradeKey];
+  document.getElementById("grade-emoji").textContent = grade.emoji;
+  document.getElementById("grade-label").textContent = grade.label;
+  document.getElementById("grade-msg").textContent = grade.msg;
+  document.getElementById("stat-score").textContent = score + "/" + maxScore;
+  document.getElementById("stat-correct").textContent = state.arithmeticCorrectCount;
+  document.getElementById("stat-wrong").textContent = state.arithmeticWrongCount;
+  document.getElementById("stat-correct-label").textContent = "CORRECT";
+  document.getElementById("stat-wrong-label").textContent = "INCORRECT";
+  const stars = Math.round(ratio * 10);
+  document.getElementById("stars-row").textContent = "⭐".repeat(stars) + "☆".repeat(10-stars);
+  const replay = document.getElementById("btn-result-1"), settings = document.getElementById("btn-result-2");
+  replay.textContent = "🔁 Play Again";
+  replay.onclick = startArithmeticGame;
+  settings.textContent = "🧮 Change Practice";
+  settings.onclick = ()=>goTo("arithmetic-operation");
+  document.getElementById("btn-result-3").onclick = ()=>goTo("welcome");
+  if(window.WAStudent) window.WAStudent.recordAttempt({gameMode:"arithmetic-practice",score,maxScore,correct:state.arithmeticCorrectCount,incorrect:state.arithmeticWrongCount,hintsUsed:0});
   goTo("results");
-  if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
+  if(ratio >= .6){ playFanfare(); launchConfetti(40); }
 }
 
-/* ---------------- RINGGIT SHOP: RESULTS ---------------- */
-function goToRinggitResults(){
-  showRinggitResults(state.ringgitPendingScore);
+function quitArithmeticGame(){
+  openQuitModal("en", showArithmeticResults);
 }
 
-function showRinggitResults(score){
-  const t = UI_TEXT["en"];
-  const ratio = score/100;
-  let gradeKey;
-  if(ratio>=0.9) gradeKey="A+";
-  else if(ratio>=0.75) gradeKey="A";
-  else if(ratio>=0.6) gradeKey="B";
-  else if(ratio>=0.4) gradeKey="C";
-  else if(ratio>0) gradeKey="D";
-  else gradeKey="F";
-  const g = t.grades[gradeKey];
-  document.getElementById("grade-emoji").textContent = g.emoji;
-  document.getElementById("grade-label").textContent = g.label;
-  document.getElementById("grade-msg").textContent = g.msg;
-  document.getElementById("stat-score").textContent = score + "/100";
-  document.getElementById("stat-correct").textContent = state.ringgitRole === "buyer" ? state.ringgitCart.length : state.ringgitSellerCart.length;
-  document.getElementById("stat-wrong").textContent = state.ringgitAttempts;
-  document.getElementById("stat-correct-label").textContent = "ITEMS";
-  document.getElementById("stat-wrong-label").textContent = "TRIES USED";
-  const starsEarned = Math.round(ratio*10);
-  document.getElementById("stars-row").textContent = "⭐".repeat(starsEarned) + "☆".repeat(Math.max(0,10-starsEarned));
-
-  const btn1 = document.getElementById("btn-result-1");
-  const btn2 = document.getElementById("btn-result-2");
-  const btn3 = document.getElementById("btn-result-3");
-  btn1.textContent = "🔁 Play Again";
-  btn1.onclick = startRinggitRound;
-  btn2.textContent = "🌐 Change Level";
-  btn2.onclick = ()=>goTo("ringgit-difficulty");
-  btn3.onclick = ()=>goTo("welcome");
-
-  window.WAStudent.recordAttempt({gameMode:"ringgit-shop",score:score,maxScore:100,correct:0,incorrect:0,hintsUsed:0});
-  goTo("results");
-  if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
-}
+if(typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("keydown", event=>{
+  if(!document.getElementById("screen-arithmetic-game").classList.contains("active") || document.getElementById("quit-modal-overlay").classList.contains("open")) return;
+  if(document.getElementById("wa-profile-modal").classList.contains("open")) return;
+  if(event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat) return;
+  const key = event.key;
+  if(/^[0-9]$/.test(key) || key === "Backspace" || key === "Delete"){
+    event.preventDefault();
+    enterArithmeticKey(key === "Backspace" ? "backspace" : key === "Delete" ? "clear" : key);
+  } else if(key === "Enter" && event.target.tagName !== "BUTTON"){
+    event.preventDefault();
+    if(state.arithmeticResolved) nextArithmeticQuestion();
+    else checkArithmeticAnswer();
+  }
+});
 
 /* Curated Chinese word problems for Malaysian Standard 2–3 students.
    Answers are numeric because the existing quiz uses a numeric answer field. */

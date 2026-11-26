@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="css/forest-town.css?v=foxwood-20261124-d">
+<link rel="stylesheet" href="css/forest-town.css?v=foxwood-20261126-arithmetic">
 
 
 <style>
@@ -444,103 +444,80 @@
     </div>
   </section>
 
-  <!-- RINGGIT: ROLE SELECT -->
-  <section class="screen" id="screen-ringgit-role">
+  <!-- ARITHMETIC: OPERATION SELECT -->
+  <section class="screen" id="screen-arithmetic-operation">
     <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
     <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;">Ringgit Shop</h2>
-      <p class="tagline">Do you want to be the Buyer, the Seller, or play with a friend?</p>
-      <div class="choice-grid" style="grid-template-columns:1fr 1fr 1fr;">
-        <div class="choice-card" onclick="pickRinggitRole('buyer')"><span class="emoji">🛒</span>Buyer</div>
-        <div class="choice-card" onclick="pickRinggitRole('seller')"><span class="emoji">🧾</span>Seller</div>
-        <div class="choice-card" onclick="pickRinggitRole('both')"><span class="emoji">👥</span>Two<br>Players</div>
+      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-math-quiz.png" data-base-src="assets/fox/fox-math-quiz.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
+      <h2 style="text-align:center;">Arithmetic Practice</h2>
+      <p class="tagline">What would you like to practise?</p>
+      <div class="arithmetic-choices">
+        <button type="button" class="choice-card" onclick="pickArithmeticOperation('addition')"><span class="emoji" aria-hidden="true">+</span>Addition</button>
+        <button type="button" class="choice-card" onclick="pickArithmeticOperation('subtraction')"><span class="emoji" aria-hidden="true">−</span>Subtraction</button>
+        <button type="button" class="choice-card" onclick="pickArithmeticOperation('multiplication')"><span class="emoji" aria-hidden="true">×</span>Multiplication</button>
+        <button type="button" class="choice-card" onclick="pickArithmeticOperation('division')"><span class="emoji" aria-hidden="true">÷</span>Division</button>
+        <button type="button" class="choice-card" onclick="pickArithmeticOperation('mixed')"><span class="emoji" aria-hidden="true">+ − × ÷</span>Mixed Practice</button>
       </div>
     </div>
   </section>
 
-  <!-- RINGGIT: DIFFICULTY SELECT -->
-  <section class="screen" id="screen-ringgit-difficulty">
-    <button class="icon-btn home-btn" onclick="goTo('ringgit-role')" aria-label="Back">⬅</button>
+  <!-- ARITHMETIC: DIFFICULTY SELECT -->
+  <section class="screen" id="screen-arithmetic-difficulty">
+    <button class="icon-btn home-btn" onclick="goTo('arithmetic-operation')" aria-label="Back">⬅</button>
     <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Choose your level</h2>
-      <div class="choice-grid" style="grid-template-columns:1fr 1fr 1fr;">
-        <div class="choice-card" onclick="pickRinggitDifficulty('easy')"><span class="emoji">🌱</span>Easy</div>
-        <div class="choice-card" onclick="pickRinggitDifficulty('medium')"><span class="emoji">🌟</span>Medium</div>
-        <div class="choice-card" onclick="pickRinggitDifficulty('hard')"><span class="emoji">🔥</span>Hard</div>
-      </div>
+      <p class="arithmetic-settings" id="arithmetic-operation-label"></p>
+      <div class="arithmetic-choices" id="arithmetic-difficulty-grid"></div>
     </div>
   </section>
 
-  <!-- RINGGIT: INSTRUCTIONS -->
-  <section class="screen" id="screen-ringgit-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('ringgit-difficulty')" aria-label="Back">⬅</button>
+  <!-- ARITHMETIC: INSTRUCTIONS -->
+  <section class="screen" id="screen-arithmetic-instructions">
+    <button class="icon-btn home-btn" onclick="goTo('arithmetic-difficulty')" aria-label="Back">⬅</button>
     <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;" id="ringgit-instr-title">How to play</h2>
-      <p class="tagline" id="ringgit-instr-text"></p>
-      <div class="btn-row">
-        <button class="btn green" id="btn-start-ringgit" onclick="startRinggitRound()">⭐ Let's Play!</button>
-      </div>
+      <h2 style="text-align:center;">How to play</h2>
+      <p class="arithmetic-settings" id="arithmetic-instr-settings"></p>
+      <p class="tagline">Solve 10 questions. Tap the number pad to enter your answer, then tap Check. Use C to clear or ⌫ to delete a digit.</p>
+      <p class="tagline">You have two tries: earn 10 marks on your first try or 5 on your second. There is no timer, so take your time!</p>
+      <p class="hint-line">💡 Answers are whole numbers, including zero. You can also use your keyboard: numbers, Backspace, Delete to clear, and Enter to check or continue.</p>
+      <div class="btn-row"><button class="btn green" onclick="startArithmeticGame()">⭐ Let's Play!</button></div>
     </div>
   </section>
 
-  <!-- RINGGIT: BUYER GAME -->
-  <section class="screen" id="screen-ringgit-buyer-game">
-    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
+  <!-- ARITHMETIC: GAME -->
+  <section class="screen" id="screen-arithmetic-game">
+    <button class="icon-btn home-btn" onclick="quitArithmeticGame()" aria-label="Stop and exit">🏠</button>
     <div class="card">
-      <div class="mascot-wrap"><img class="mascot" id="mascot-ringgit-buyer" src="assets/fox/fox-ringgit-shop.png" data-base-src="assets/fox/fox-ringgit-shop.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <div class="mission-banner" id="ringgit-buyer-player-badge" style="display:none; background:#FFE9A8; color:#7a5b00; font-weight:800;"></div>
-      <div class="mission-banner" id="ringgit-mission"></div>
-      <div class="budget-banner" id="ringgit-budget-label"></div>
-      <div class="money-row" id="ringgit-budget-money"></div>
-      <div class="product-grid" id="ringgit-product-grid"></div>
-      <div class="cart-summary" id="ringgit-cart-summary"></div>
-      <div class="hint-line">💡 Tip: add up the prices in your head as you go — try to match your budget!</div>
-      <div class="feedback-line" id="ringgit-buyer-feedback"></div>
-      <div class="btn-row">
-        <button class="btn sun" id="btn-ringgit-submit" onclick="submitBuyerRound()">Submit ✓</button>
-        <button class="btn green" id="btn-ringgit-next" onclick="goToRinggitResults()" style="display:none;">Next ▶</button>
+      <div class="top-bar">
+        <span class="pill" id="arithmetic-counter">Q 1/10</span>
+        <div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="arithmetic-progress"><div class="progress-fill" id="arithmetic-progress-fill" style="width:0%"></div></div>
+        <span class="pill stars-earned" id="arithmetic-score-pill">🏅 0/100</span>
       </div>
-    </div>
-  </section>
-
-  <!-- RINGGIT: HAND-OFF (Two Players mode) -->
-  <section class="screen" id="screen-ringgit-handoff">
-    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;">Great Shopping! 🛍️</h2>
-      <p class="tagline" id="ringgit-handoff-text">Pass the device to Player 2 — the Seller!</p>
-      <div class="btn-row">
-        <button class="btn green" onclick="proceedToSellerPhase()">🧾 I'm the Seller — Continue</button>
+      <div class="mascot-wrap"><img class="mascot" id="mascot-arithmetic" src="assets/fox/fox-math-quiz.png" data-base-src="assets/fox/fox-math-quiz.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
+      <p class="arithmetic-settings" id="arithmetic-game-settings"></p>
+      <h2 class="arithmetic-equation" id="arithmetic-equation"></h2>
+      <div class="arithmetic-answer-wrap">
+        <label for="arithmetic-answer">Your answer</label>
+        <input class="math-answer-input arithmetic-answer" id="arithmetic-answer" type="text" inputmode="none" readonly maxlength="4" placeholder="?" autocomplete="off" aria-describedby="arithmetic-equation">
       </div>
-    </div>
-  </section>
-
-  <!-- RINGGIT: SELLER GAME -->
-  <section class="screen" id="screen-ringgit-seller-game">
-    <button class="icon-btn home-btn" onclick="quitRinggitGame()" aria-label="Stop and exit">🏠</button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" id="mascot-ringgit-seller" src="assets/fox/fox-ringgit-shop.png" data-base-src="assets/fox/fox-ringgit-shop.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <div class="mission-banner" id="ringgit-seller-player-badge" style="display:none; background:#FFE9A8; color:#7a5b00; font-weight:800;"></div>
-      <div style="text-align:center;" id="ringgit-seller-timer-wrap">
-        <span class="pill stars-earned" id="ringgit-seller-timer" style="display:none;">⏱ 0s</span>
+      <div class="arithmetic-numpad" role="group" aria-label="Number pad">
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('7')">7</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('8')">8</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('9')">9</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('4')">4</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('5')">5</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('6')">6</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('1')">1</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('2')">2</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('3')">3</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('clear')" aria-label="Clear answer">C</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('0')">0</button>
+        <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('backspace')" aria-label="Delete last digit">⌫</button>
       </div>
-      <div class="mission-banner">Give the customer their correct change!</div>
-      <div class="cart-summary" id="ringgit-receipt"></div>
-      <div class="budget-banner" id="ringgit-paid-label"></div>
-      <div class="money-row" id="ringgit-paid-money"></div>
-      <div class="hint-line">Tap coins and notes below to give change.</div>
-      <div class="money-row" id="ringgit-money-tray"></div>
-      <div class="cart-summary" id="ringgit-change-summary"></div>
-      <div class="feedback-line" id="ringgit-seller-feedback"></div>
+      <div class="feedback-line" id="arithmetic-feedback" role="status" aria-live="polite"></div>
       <div class="btn-row">
-        <button class="btn secondary" id="btn-ringgit-undo" onclick="undoChangeTile()">Undo ↺</button>
-        <button class="btn secondary" id="btn-ringgit-clear" onclick="clearChangeTiles()">Clear ✕</button>
-        <button class="btn sun" id="btn-ringgit-submit-change" onclick="submitSellerChange()">Submit ✓</button>
-        <button class="btn green" id="btn-ringgit-next-seller" onclick="goToRinggitResults()" style="display:none;">Next ▶</button>
+        <button class="btn sun" id="btn-arithmetic-check" onclick="checkArithmeticAnswer()">Check ✓</button>
+        <button class="btn green" id="btn-arithmetic-next" onclick="nextArithmeticQuestion()" style="display:none;">Next ▶</button>
       </div>
     </div>
   </section>
@@ -644,7 +621,7 @@
 </div>
 
 <script src="js/app.js"></script>
-<script src="js/forest-town.js?v=foxwood-20261124-d"></script>
+<script src="js/forest-town.js?v=foxwood-20261126-arithmetic"></script>
 
 <script src="js/mascot.js"></script>
 

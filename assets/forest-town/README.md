@@ -1,5 +1,14 @@
 # Foxwood Village — layered illustrated map
 
+## Arithmetic Practice replacement
+
+Arithmetic Practice occupies the former Ringgit Shop plot and opens
+`arithmetic-operation`. The live artwork is the independently illustrated,
+transparent `buildings/arithmetic-practice-complete.webp` (512 × 336); its PNG
+master is retained alongside it. The original shop assets remain for rollback.
+Plot dimensions, entrance coordinates, terrain, camera and movement are preserved.
+See `docs/arithmetic-practice-art.md` for the generation prompt and asset details.
+
 ## Live terrain artwork
 
 `foxwood-village-painted-terrain.webp` is one continuous **1536 × 1024**

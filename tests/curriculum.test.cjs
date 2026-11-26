@@ -7,8 +7,8 @@ const path = require("node:path");
 const root = path.join(__dirname,"..");
 const read = p => fs.readFileSync(path.join(root,p),"utf8");
 const app = vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "") +
-  ";({MATH_QUESTION_BANK,makeWordProblemRound,breakdownMoney,MONEY,WORD_BANK,BANK,STORY_BANK,mathQuizPool})");
-test("quiz choices, rounding, year filters and current shop denominations", () => {
+  ";({MATH_QUESTION_BANK,makeWordProblemRound,WORD_BANK,BANK,STORY_BANK,mathQuizPool})");
+test("quiz choices, rounding and year filters", () => {
   const bank = app.MATH_QUESTION_BANK;
   assert.equal(new Set(bank.map(x=>x.id)).size,bank.length);
   for(const q of bank){
@@ -22,9 +22,7 @@ test("quiz choices, rounding, year filters and current shop denominations", () =
   const rounded = bank.find(q=>q.id===129);
   assert.equal(rounded.options[rounded.correct_index],"70");
   for(const id of [66,67,68,69,70,71,72,73,74,115])assert.equal(bank.find(q=>q.id===id).year,3);
-  for(let cents=0;cents<=5000;cents+=5)
-    assert.equal(app.breakdownMoney(cents/100).reduce((sum,d)=>sum+Math.round(d.value*100),0),cents);
-  assert.ok(!app.MONEY.some(d=>d.label==="RM2"));
+
 });
 test("both word-problem languages give ten local numeric questions in each year", () => {
   for(const lang of ["en","zh"])for(let year=1;year<=6;year++){

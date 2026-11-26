@@ -22,6 +22,7 @@
     "word-match":"🔤 Word Matcher",
     "story-blanks":"📖 Story Solver",
     "ringgit-shop":"💰 Ringgit Ranger",
+    "arithmetic-practice":"🧮 Arithmetic Ace",
     "word-detective":"🕵️ Word Detective",
     "math-word-problems":"🔢 Problem Solver",
     "fill-in-the-blank":"🧩 Blank Builder",
@@ -31,7 +32,8 @@
     const attemptsByMode=Object.fromEntries(Object.keys(MODE_FAVOURITE_BADGES).map(mode=>[mode,Math.max(0,Number(stats[mode]?.attempts)||0)]));
     const playedModes=Object.values(attemptsByMode).filter(attempts=>attempts>0).length;
     if(playedModes>=3)badges.push("🧭 Game Explorer");
-    if(playedModes===Object.keys(MODE_FAVOURITE_BADGES).length)badges.push("🌈 All-Round Adventurer");
+    const activeModes=Object.keys(MODE_FAVOURITE_BADGES).filter(mode=>mode!=="ringgit-shop");
+    if(activeModes.every(mode=>attemptsByMode[mode]>0))badges.push("🌈 All-Round Adventurer");
     const ranked=Object.entries(attemptsByMode).sort(([,a],[,b])=>b-a),[favouriteMode,favouriteAttempts]=ranked[0];
     if(favouriteAttempts>=3&&favouriteAttempts>ranked[1][1])badges.push(MODE_FAVOURITE_BADGES[favouriteMode]);
   }

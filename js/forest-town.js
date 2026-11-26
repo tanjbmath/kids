@@ -9,7 +9,7 @@ const PLOTS=[
  {id:'future-left-north',kind:'future',label:'Coming Soon',x:260,y:75,width:370,height:244,doorX:445,doorY:327},
  {id:'sentence-builder',kind:'building',target:'language',label:'Sentence Builder',asset:'sentence-builder.png',x:260,y:330,width:370,height:244,doorX:445,doorY:582},
  {id:'word-match',kind:'building',target:'vocab-base',label:'Word Match',asset:'word-match.png',x:260,y:590,width:370,height:244,doorX:445,doorY:842},
- {id:'ringgit-shop',kind:'building',target:'ringgit-role',label:'Ringgit Shop',asset:'ringgit-shop.png',x:260,y:855,width:370,height:244,doorX:445,doorY:1107},
+ {id:'arithmetic-practice',kind:'building',target:'arithmetic-operation',label:'Arithmetic Practice',asset:'arithmetic-practice.png',x:260,y:855,width:370,height:244,doorX:445,doorY:1107},
  {id:'future-left-south',kind:'future',label:'Coming Soon',x:260,y:1120,width:370,height:244,doorX:445,doorY:1372},
  {id:'future-right-north',kind:'future',label:'Coming Soon',x:1570,y:75,width:370,height:244,doorX:1755,doorY:327},
  {id:'story-blanks',kind:'building',target:'story-language',label:'Story Blanks',asset:'story-blanks.png',x:1570,y:330,width:370,height:244,doorX:1755,doorY:582},
@@ -38,10 +38,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261124-d'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261126-arithmetic'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261124-d';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261126-arithmetic';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.

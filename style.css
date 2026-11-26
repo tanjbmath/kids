@@ -289,54 +289,28 @@
   }
   .story-explain b{color:var(--plum);}
 
-  /* Ringgit Shop */
-  .money-row{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:10px 0;}
-  .money-tile{
-    font-family:'Baloo 2',cursive; font-weight:800; cursor:pointer; border:none;
-    display:flex; align-items:center; justify-content:center; user-select:none;
-    box-shadow:0 4px 0 rgba(43,34,80,0.25); transition:transform .1s;
+  /* Arithmetic Practice */
+  .arithmetic-choices{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:20px 0;}
+  .arithmetic-choices .choice-card{width:100%; color:var(--plum); font:800 18px 'Nunito',sans-serif;}
+  .arithmetic-choices .choice-card:last-child:nth-child(odd){grid-column:1 / -1;}
+  .arithmetic-choices small{display:block; margin-top:6px; font-size:13px; font-weight:700; color:#5b5487;}
+  .arithmetic-choices .emoji{font-family:'Nunito',sans-serif; font-weight:900;}
+  .arithmetic-settings{text-align:center; color:#5b5487; font-weight:800; margin:8px 0;}
+  .arithmetic-equation{text-align:center; font-size:clamp(28px,7vw,46px); margin:14px 0;}
+  .arithmetic-answer-wrap{display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:800;}
+  .arithmetic-answer{width:220px; max-width:100%; font-size:36px; padding:8px 12px;}
+  .arithmetic-numpad{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:300px; margin:16px auto;}
+  .arithmetic-key{min-height:54px; padding:8px; border:2px solid #D9D5F0; border-radius:14px; background:#F5F7FF; color:var(--plum); font:800 24px 'Nunito',sans-serif; cursor:pointer; box-shadow:0 3px 0 #D9D5F0; touch-action:manipulation;}
+  .arithmetic-key:active:not(:disabled){transform:translateY(2px); box-shadow:0 1px 0 #D9D5F0;}
+  .arithmetic-key:disabled{opacity:.5; cursor:default;}
+  .arithmetic-key:focus-visible,.arithmetic-choices button:focus-visible{outline:3px solid var(--plum); outline-offset:3px;}
+  #screen-arithmetic-game .mascot{width:100px; height:100px;}
+  #screen-arithmetic-game .mascot-wrap{margin:6px 0;}
+  @media(max-width:380px){
+    .arithmetic-choices{gap:10px;}
+    .arithmetic-choices .choice-card{padding:14px 8px; font-size:16px;}
+    .arithmetic-numpad{gap:8px;}
   }
-  .money-tile:active{ transform:translateY(2px); box-shadow:0 2px 0 rgba(43,34,80,0.25); }
-  .money-tile.coin{
-    width:64px; height:64px; border-radius:50%;
-    background:linear-gradient(160deg,#FFE9A8,#F5C542); color:#7a5b00; font-size:13px;
-  }
-  .money-tile.note{
-    width:92px; height:52px; border-radius:10px;
-    background:linear-gradient(160deg,#C7F3D4,#7FD8A0); color:#1f5c38; font-size:15px;
-    border:2px solid #4FAE72;
-  }
-  .money-tile.readonly{ cursor:default; }
-  .money-tile.readonly:active{ transform:none; box-shadow:0 4px 0 rgba(43,34,80,0.25); }
-  .budget-banner{
-    text-align:center; font-family:'Baloo 2',cursive; font-weight:800; font-size:20px;
-    color:var(--plum); background:#FFF6DE; border-radius:16px; padding:10px; margin:8px 0;
-  }
-  .mission-banner{
-    text-align:center; font-weight:700; color:#5b5487; background:#EFF1FF;
-    border-radius:14px; padding:8px 14px; margin:6px 0 12px;
-  }
-  .product-grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(84px,1fr)); gap:10px; margin:12px 0;
-  }
-  .product-card{
-    background:#fff; border:2.5px solid #E4E1F5; border-radius:16px; padding:10px 6px;
-    text-align:center; cursor:pointer; box-shadow:0 3px 0 #E4E1F5; font-family:'Baloo 2',cursive;
-  }
-  .product-card .emoji{ font-size:26px; display:block; }
-  .product-card .pname{ font-size:12px; font-weight:700; color:var(--plum); display:block; margin-top:2px; line-height:1.15;}
-  .product-card .pprice{ font-size:12px; font-weight:800; color:#8b84b8; }
-  .product-card.selected{ border-color:var(--leaf); background:#EAFCF2; box-shadow:0 3px 0 var(--leaf); }
-  .cart-summary{
-    background:#FAFBFF; border:3px dashed #C7CEFF; border-radius:16px; padding:12px 14px; margin:10px 0;
-    font-weight:700; color:var(--plum);
-  }
-  .cart-summary .row{ display:flex; justify-content:space-between; font-size:14px; padding:2px 0; }
-  .cart-summary .row.total{ border-top:2px solid #E4E1F5; margin-top:6px; padding-top:6px; font-size:16px; }
-  .cart-summary .row.remaining.negative{ color:var(--coral); }
-  .cart-summary .row.remaining.positive{ color:var(--leaf); }
-  .receipt-list{ text-align:left; font-size:14px; font-weight:700; color:var(--plum); }
-  .receipt-list .rline{ display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed #E4E1F5; }
 
   /* Shared scenario/question/explanation styling (used by Math Detective) */
   .science-scenario{
@@ -495,7 +469,7 @@
   .g-sentence{background:linear-gradient(150deg,#FF7B89 0%,#FF4F6E 100%);}
   .g-vocab{background:linear-gradient(150deg,#8E7BFF 0%,#6C5CE7 100%);}
   .g-story{background:linear-gradient(150deg,#2FD6A8 0%,#0FB784 100%);}
-  .g-shop{background:linear-gradient(150deg,#FFB43A 0%,#FF8C1A 100%);}
+  .g-arithmetic{background:linear-gradient(150deg,#FFB43A 0%,#FF8C1A 100%);}
   .g-detective{background:linear-gradient(150deg,#C86BFA 0%,#9B3DE0 100%);}
   .g-mathquiz{background:linear-gradient(150deg,#4FB6FF 0%,#1E8FE0 100%);}
   .lk-game:before{
