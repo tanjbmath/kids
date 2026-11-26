@@ -2,12 +2,14 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 const root = path.resolve(__dirname, "..");
 const outputDir = path.resolve(process.argv[2] || path.join(root, "public"));
 const source = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const bridge = fs.readFileSync(path.join(root, "js/lumvee-bridge.js"), "utf8");
+const version = content => crypto.createHash("sha256").update(content).digest("hex").slice(0,12);
 const layoutPath = "css/lumvee-quiz.css";
 fs.accessSync(path.join(root, layoutPath), fs.constants.R_OK);
 for (const handler of ["goTo", "showResults", "showFillBlankResults", "showVocabResults", "showDetectiveResults", "showArithmeticResults"]) {
@@ -42,8 +44,8 @@ html = html.replace(scriptTag, `<script>
 /* Lumvee manages player accounts and scores. Do not connect to MiniSTEP Firestore. */
 window.WAStudent = {beginAttempt(){}, recordAttempt(){}};
 </script>
-${scriptTag}
-<script src="js/lumvee-bridge.js"></script>`);
+${scriptTag.replace('js/app.js', 'js/app.js?v=' + version(app))}
+<script src="js/lumvee-bridge.js?v=${version(bridge)}"></script>`);
 html = html.replace("<body>", '<body class="lumvee-quiz-embed">');
 html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=arithmetic-entry-1">\n</head>`);
 for (const id of [

@@ -66,7 +66,9 @@ test("embed view remains generated from current MiniSTEP assets, without Firebas
     assert.ok(!html.includes('src="js/firebase.js"'));
     assert.ok(!html.includes('js/forest-town.js'));
     assert.ok(!html.includes('firebase-app-compat.js'));
-    assert.ok(html.indexOf('window.WAStudent = ') < html.indexOf('<script src="js/app.js">'));
+    assert.ok(html.indexOf('window.WAStudent = ') < html.indexOf('<script src="js/app.js?'));
+    assert.match(html,/<script src="js\/app\.js\?v=[a-f0-9]{12}"><\/script>/);
+    assert.match(html,/<script src="js\/lumvee-bridge\.js\?v=[a-f0-9]{12}"><\/script>/);
   } finally {
     fs.rmSync(temp, {recursive:true,force:true});
   }
