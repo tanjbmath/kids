@@ -43,7 +43,9 @@ function game(){
     elements.set(match[3],element);
   }
   const keys=Array.from({length:12},()=>document.createElement('button'));
-  const context=vm.createContext({document, window:{scrollTo(){}, WAStudent:{beginAttempt(){},recordAttempt(data){records.push(data);}}}, setTimeout(){}, requestAnimationFrame(){}, console});
+  const environment={document,scrollTo(){},WAStudent:{beginAttempt(){},recordAttempt(data){records.push(data);}},setTimeout(){},requestAnimationFrame(){},console};
+  environment.window=environment;
+  const context=vm.createContext(environment);
   vm.runInContext(mainScript,context);
   for(const name of ['playCorrectSound','playWrongSound','playFanfare','launchConfetti']) context[name]=()=>{};
   const state=vm.runInContext('state',context);
@@ -317,5 +319,31 @@ test('screen routes, inline function handlers and local image references resolve
   }
   for(const asset of markup.matchAll(/\bsrc="(assets\/[^"?]+)"/g)){
     assert.ok(fs.existsSync(path.join(__dirname,'..',asset[1])),'Missing asset: '+asset[1]);
+  }
+});
+
+test('the actual arithmetic game reports completion through the Lumvee bridge',()=>{
+  for(const operation of ['addition','subtraction','multiplication','division','mixed']){
+    for(const difficulty of ['easy','medium','hard']){
+      const g=game(),messages=[];
+      Object.assign(g.context,{
+        location:{search:'?game=arithmetic-practice&entry=1'},
+        parent:{postMessage:data=>messages.push(data)},URLSearchParams,addEventListener(){}
+      });
+      g.document.querySelector=()=>g.el('screen-results');
+      vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/lumvee-bridge.js'),'utf8'),g.context);
+      assert.equal(messages[0].type,'ready');
+      g.start(operation,difficulty);
+      for(let i=0;i<10;i++){
+        g.answer(9999);g.answer(g.state.arithmeticQuestion.answer);g.context.nextArithmeticQuestion();
+      }
+      const result=messages.at(-1);
+      assert.equal(result.type,'entry-result');
+      assert.equal(result.score,50);
+      assert.equal(result.completed,true);
+      assert.equal(result.tier,difficulty);
+      assert.equal(result.language,'en');
+      assert.equal(messages.filter(m=>m.type==='entry-result').length,1);
+    }
   }
 });

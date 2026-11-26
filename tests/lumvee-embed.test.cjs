@@ -21,6 +21,8 @@ function embedded(game, entry, overrides={}) {
     vocabScore:95, vocabPairs:Array(10).fill({}), matchedCount:10, vocabBonusDone:true,
     detectiveLang:"en", detectiveDifficulty:"hard", detectiveScore:95,
     detectiveQuestions:Array(10).fill({}), detectiveIndex:10,
+    arithmeticDifficulty:"easy",arithmeticTotalQuestions:10,arithmeticIndex:10,
+    arithmeticCorrectCount:10,arithmeticWrongCount:0,arithmeticScore:100,arithmeticFinished:false,
     ...overrides
   };
   const win = {
@@ -30,6 +32,7 @@ function embedded(game, entry, overrides={}) {
     showFillBlankResults(){screens.push("fillblank-result");},
     showVocabResults(){screens.push("vocab-result");},
     showDetectiveResults(){screens.push("detective-result");},
+    showArithmeticResults(){screens.push("arithmetic-result");state.arithmeticFinished=true;},
     addEventListener(_name, fn){listeners.push(fn);}
   };
   const document = {
@@ -52,7 +55,7 @@ test("embed view remains generated from current MiniSTEP assets, without Firebas
   try {
     execFileSync(process.execPath, [path.join(root,"scripts/build-lumvee-quiz.cjs"),temp]);
     const html = fs.readFileSync(path.join(temp,"lumvee-quiz.html"),"utf8");
-    for(const id of ["screen-language","screen-vocab-base","screen-detective-language","screen-results"])
+    for(const id of ["screen-language","screen-vocab-base","screen-detective-language","screen-arithmetic-operation","screen-arithmetic-game","screen-results"])
       assert.ok(html.includes('id="' + id + '"'));
     assert.ok(html.includes('js/app.js'));
     assert.ok(html.includes('js/lumvee-bridge.js'));
@@ -183,4 +186,62 @@ test("gold award messages retain their original schema and threshold",()=>{
   p.win.showResults();
   assert.equal(p.sent.at(-1).type,"qualified");
   assert.equal(Object.hasOwn(p.sent.at(-1),"language"),false);
+});
+
+test("arithmetic entry reports actual difficulty, full-round score and English base weight",()=>{
+  for(const difficulty of ["easy","medium","hard"]){
+    for(const score of [49,50,75,100]){
+      const p=embedded("arithmetic-practice",true,{arithmeticDifficulty:difficulty,arithmeticScore:score});
+      assert.equal(p.screens[0],"arithmetic-operation");
+      p.win.showArithmeticResults();
+      const result=p.sent.at(-1);
+      assert.equal(result.type,"entry-result");
+      assert.equal(result.tier,difficulty);
+      assert.equal(result.language,"en");
+      assert.equal(result.score,score);
+      assert.equal(result.completed,true);
+      const before=p.sent.length;
+      p.win.showArithmeticResults();
+      assert.equal(p.sent.length,before,"repeated results must not report twice");
+    }
+  }
+});
+
+test("arithmetic quits and invalid scores cannot qualify, and arithmetic has no house gold route",()=>{
+  for(const overrides of [
+    {arithmeticIndex:9,arithmeticCorrectCount:9,arithmeticScore:90},
+    {arithmeticTotalQuestions:9,arithmeticIndex:9},
+    {arithmeticIndex:10,arithmeticCorrectCount:9},
+  ]){
+    const p=embedded("arithmetic-practice",true,overrides);
+    p.win.showArithmeticResults();
+    assert.equal(p.sent.at(-1).completed,false);
+  }
+  for(const score of [-1,101,NaN,Infinity,"100"]){
+    const p=embedded("arithmetic-practice",true,{arithmeticScore:score});
+    p.win.showArithmeticResults();
+    assert.equal(p.sent.at(-1).score,null);
+  }
+  const house=embedded("arithmetic-practice",false);
+  assert.equal(house.sent.length,0);
+  assert.equal(house.screens.length,0);
+});
+
+test("portable arithmetic fallback exports canonical gameplay with no account or remote script dependency",()=>{
+  const temp=fs.mkdtempSync(path.join(require("node:os").tmpdir(),"ministep-arithmetic-"));
+  try{
+    execFileSync(process.execPath,[path.join(root,"scripts/build-arithmetic-fallback.cjs"),temp]);
+    const html=fs.readFileSync(path.join(temp,"arithmetic.html"),"utf8");
+    const runtime=fs.readFileSync(path.join(temp,"arithmetic-runtime.js"),"utf8");
+    const app=fs.readFileSync(path.join(root,"js/app.js"),"utf8");
+    new vm.Script(runtime);
+    for(const name of ["generateArithmeticQuestion","startArithmeticGame","checkArithmeticAnswer","showArithmeticResults"]){
+      const pattern=new RegExp("function "+name+"\\([\\s\\S]*?\\n\\}");
+      assert.equal(runtime.match(pattern)?.[0],app.match(pattern)?.[0],name+" is copied from the canonical game");
+    }
+    assert.ok(html.includes('id="screen-arithmetic-game"'));
+    assert.ok(!html.includes('firebase')&&!html.includes('https://'));
+    assert.ok(!runtime.includes('fetch(')&&!runtime.includes('firebase.'));
+    assert.equal(JSON.parse(fs.readFileSync(path.join(temp,"arithmetic-source.json"),"utf8")).source,"tanjbmath/kids");
+  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });

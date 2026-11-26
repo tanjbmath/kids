@@ -10,7 +10,7 @@ const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const bridge = fs.readFileSync(path.join(root, "js/lumvee-bridge.js"), "utf8");
 const layoutPath = "css/lumvee-quiz.css";
 fs.accessSync(path.join(root, layoutPath), fs.constants.R_OK);
-for (const handler of ["goTo", "showResults", "showFillBlankResults", "showVocabResults", "showDetectiveResults"]) {
+for (const handler of ["goTo", "showResults", "showFillBlankResults", "showVocabResults", "showDetectiveResults", "showArithmeticResults"]) {
   if (!new RegExp("function\\s+" + handler + "\\s*\\(").test(app)) {
     throw new Error("MiniSTEP changed the Lumvee quiz integration contract: " + handler);
   }
@@ -45,9 +45,9 @@ window.WAStudent = {beginAttempt(){}, recordAttempt(){}};
 ${scriptTag}
 <script src="js/lumvee-bridge.js"></script>`);
 html = html.replace("<body>", '<body class="lumvee-quiz-embed">');
-html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=1">\n</head>`);
+html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=arithmetic-entry-1">\n</head>`);
 for (const id of [
-  "screen-language", "screen-vocab-base", "screen-detective-language", "screen-results"
+  "screen-language", "screen-vocab-base", "screen-detective-language", "screen-arithmetic-operation", "screen-arithmetic-game", "screen-results"
 ]) {
   if (!html.includes('id="' + id + '"')) throw new Error("Missing quiz screen: " + id);
 }

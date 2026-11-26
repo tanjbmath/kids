@@ -7,7 +7,8 @@
   const startScreens = Object.freeze({
     "sentence-builder": "language",
     "word-match": "vocab-base",
-    "word-detective": "detective-language"
+    "word-detective": "detective-language",
+    ...(entryMode ? {"arithmetic-practice":"arithmetic-operation"} : {})
   });
   if (!Object.hasOwn(startScreens, game)) return;
 
@@ -60,10 +61,20 @@
       // Capture before the native result handler switches screens.
       const run = getRun();
       const result = original.apply(this, args);
-      reportRun(mode, run.tier, run.score, run.completed, run.language);
+      if(run.report !== false) reportRun(mode, run.tier, run.score, run.completed, run.language);
       return result;
     };
   }
+  if(game === "arithmetic-practice") {
+    wrap("showArithmeticResults", "arithmetic-practice", () => ({
+      report: !state.arithmeticFinished,
+      tier: state.arithmeticDifficulty,
+      language: "en",
+      score: state.arithmeticScore,
+      completed: state.arithmeticTotalQuestions === 10 && state.arithmeticIndex === 10 &&
+        state.arithmeticCorrectCount + state.arithmeticWrongCount === 10
+    }));
+  } else {
   wrap("showResults", "sentence-builder", () => ({
     tier: String(state.level),
     language: state.lang,
@@ -94,6 +105,7 @@
     score: state.detectiveScore,
     completed: state.detectiveQuestions.length === 10 && state.detectiveIndex === 10
   }));
+  }
   window.addEventListener("message", (event) => {
     if (entryMode || event.source !== window.parent || event.data?.channel !== channel) return;
     const gold = event.data?.gold;
