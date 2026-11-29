@@ -1,5 +1,35 @@
 # MiniSTEP development rules
 
+## Mandatory question and data bank preservation (all changes)
+Before implementing any feature, bug fix, refactor, UI change, optimization,
+migration or access-control change, identify all existing learning data banks
+and establish a baseline from the current repository: file paths, counts by
+bank, language, standard, difficulty and category (where applicable), and
+stable question/entry IDs or complete canonical entry content where IDs do
+not exist. Include shared/generated banks and Lumvee quiz consumers.
+
+Never remove, truncate, replace, deduplicate away, or silently reduce any
+existing question, word, sentence, exercise, answer, translation, hint,
+illustration reference or other learning data unless the user explicitly
+authorizes that specific content change. Preserve complete entries, required
+fields, associated assets and their mappings. Trial access, random sampling,
+round length and difficulty filters must restrict selection/access only, not
+delete source content or inadvertently exclude eligible entries from full access.
+
+Before commit, merge or deployment, compare the proposed state against the
+baseline and verify that all existing entries remain intact and accessible
+under their intended access rules. Equal or increased total counts alone
+are insufficient: check entry identity/content and per-category counts to
+catch replacements and omissions. For changes unrelated to learning content,
+verify that bank files and generated data are unchanged or equivalent and
+that loading/selection behavior is preserved. Use automated regression
+checks where feasible, and check generated/embedded quiz output if affected.
+Stop implementation if the baseline cannot be established; do not publish
+changes if preservation cannot be verified or any unauthorized loss is found.
+Report the baseline and comparison results (including authorized exceptions
+and unverified areas) in the change summary. This rule applies to every change,
+even when learning data is not the stated target.
+
 ## Lumvee uses MiniSTEP as the live source for three quizzes
 Lumvee embeds MiniSTEP's published `https://ministep.web.app/lumvee-quiz.html` for
 **Sentence Builder**, **Word Match**, and **Word Detective**. The embedded view
