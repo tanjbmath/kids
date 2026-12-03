@@ -33,7 +33,7 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-1',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-2',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback(){village3D=null;updateCamera();}

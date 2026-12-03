@@ -8,7 +8,7 @@
 .has-foxwood-3d > .foxwood-3d-canvas,.has-foxwood-3d > .foxwood-3d-labels { display:block; }
 .foxwood-3d-labels { pointer-events:none; }
 .foxwood-3d-label {
- position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);
+ position:absolute;left:50%;top:50%;transform:translateX(-50%);
  display:flex;align-items:center;justify-content:center;gap:.34em;
  inline-size:max-content;max-inline-size:min(43%,212px);min-block-size:44px;
  padding:6px 9px;border:2px solid var(--foxwood-sign-ink,#614732);
@@ -26,8 +26,8 @@
 }
 .foxwood-3d-label--near {outline:3px solid #ffcf74;outline-offset:2px;}
 .foxwood-3d-label:focus-visible {outline:3px solid #285f66;outline-offset:3px;}
-.foxwood-3d-label:active {transform:translate(-50%,calc(-100% + 2px));box-shadow:0 1px #785230;}
+.foxwood-3d-label:active {transform:translate(-50%,2px);box-shadow:0 1px #785230;}
 @media(max-width:520px){
- .foxwood-3d-label { font-size:18px;padding:6px 6px;gap:.25em;max-inline-size:45%; }
+ .foxwood-3d-label { font-size:18px;padding:5px 6px;gap:.24em;max-inline-size:43%; }
  .foxwood-3d-label--future { font-size:15px; }
 }

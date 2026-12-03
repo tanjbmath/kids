@@ -1,6 +1,6 @@
 /* MiniSTEP-only 3D view of Foxwood. Movement, collisions and activities stay in forest-town.js. */
 import {
- Box3, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
+ Box3, BoxGeometry, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
  DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Line, LineBasicMaterial,
  Mesh, MeshStandardMaterial, Object3D, OrthographicCamera, PlaneGeometry, Raycaster, RingGeometry,
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
@@ -22,7 +22,7 @@ const px=x=>wx(x*2200/1536), pz=y=>wz(y*1600/1024);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=1',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=2',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -141,9 +141,9 @@ function futureSign(scene,x,z){
  const plank='#aa7648', post='#75513b';
  shapeMesh(scene,new CylinderGeometry(.08,.14,1.52,5),post,x,.76,z);
  for(const [y,angle] of [[1.32,.10],[.99,-.08]]){
-  const board=shapeMesh(scene,new CylinderGeometry(.85,.85,.16,6),plank,x,y,z);
-  board.rotation.set(Math.PI/2,0,angle);
-  board.scale.set(1,.6,.25);
+  const board=shapeMesh(scene,new BoxGeometry(1.56,.28,.10),plank,x,y,z);
+  board.rotation.z=angle;
+  for(const side of [-1,1])shapeMesh(scene,new BoxGeometry(.075,.075,.03),'#dfb777',x+side*.60,y,z+.061);
  }
 }
 function loadImage(){
@@ -225,7 +225,13 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
   const bridgeX=(Math.min(...allXs)+Math.max(...allXs))/2;
   const bridgeZ=(Math.min(...allZs)+Math.max(...allZs))/2;
   const bridgeModel=resources.get('bridge').dimensions;
-  add('bridge',bridgeX,bridgeZ,6.25,3.15,bridgeModel.z>bridgeModel.x?Math.PI/2:0,.075);
+  const bridgeSpan=6.25,bridgeDepth=3.15;
+  const longOnZ=bridgeModel.z>bridgeModel.x;
+  const bridgeSize=Math.min(bridgeSpan/Math.max(bridgeModel.x,bridgeModel.z),bridgeDepth/Math.min(bridgeModel.x,bridgeModel.z));
+  const bridge=add('bridge',bridgeX,bridgeZ,bridgeSpan,bridgeDepth,longOnZ?Math.PI/2:0);
+  bridge.scale.y=.84;
+  // The source tile includes an underground skirt a whole unit below its deck.
+  bridge.position.y=.045-.95*bridgeSize*bridge.scale.y;
   for(const [x,z] of [[676,219],[759,169],[892,88],[944,114],[1019,51]])add('lily',px(x),pz(z),.71,.75,x,.06);
   for(const [x,z] of [[613,319],[920,319],[626,770],[913,770]])lamp(scene,px(x),pz(z));
   for(const [x,z,angle] of [[627,494,-.61],[906,494,.61]])add('bench',px(x),pz(z),1.89,1.39,angle);
@@ -251,13 +257,19 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    const x=(px(ax)+px(bx))/2,z=(pz(az)+pz(bz))/2, length=Math.hypot(px(ax)-px(bx),pz(az)-pz(bz));
    add('fence',x,z,length,.91,-Math.atan2(pz(bz)-pz(az),px(bx)-px(ax)));
   }
+  for(let i=0;i<32;i++){
+   const side=i%2?1:-1;
+   const z=12.8+rng()*9.1,x=side*(2.5+rng()*10.1);
+   const model=i%4?'flowers':'bush';
+   add(model,x,z,.35+rng()*.35,.76,rng()*Math.PI,0);
+  }
   for(const plot of plots){
    const x=wx(plot.doorX), z=wz(plot.y+plot.height*.52), isHouse=plot.kind==='building';
    let model,accent,icon;
    if(isHouse){
     const [name,pictogram,tone]=HOUSES[plot.id];accent=tone;icon=pictogram;
-    const width=plot.id==='word-detective'?4.3:5.65;
-    model=add(name,x,z,width,4.12,0,.035);
+    const width=plot.id==='word-detective'?4.95:6.13;
+    model=add(name,x,z,width,4.67,0,.035);
     model.userData.plot=plot;
     clickables.push(model);
     shadow(scene,x,z,width*.59,2.10);
@@ -284,8 +296,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    label.addEventListener('focus',()=>{focused=plot;if(current)draw(current,true);});
    label.addEventListener('blur',()=>{focused=null;if(current)draw(current,true);});
    layer.append(label);
-   const height=isHouse?new Box3().setFromObject(model).max.y:1.54;
-   labels.push({label,plot,anchor:new Vector3(x,height+.24,z+1)});
+   labels.push({label,plot,anchor:new Vector3(x,.28,wz(plot.doorY)+.36)});
   }
   const foxCanvas=document.createElement('canvas');foxCanvas.width=80;foxCanvas.height=80;
   const foxContext=foxCanvas.getContext('2d');
@@ -320,11 +331,14 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    }
    const aspect=width/height;
    const portrait=aspect<.87;
-   const halfWidth=portrait?14.9:clamp(26.3*aspect,23,30);
+   // On a phone, frame the houses rather than zooming into the gap between them.
+   // Once the fox moves towards a side, follow a little without cutting off that row.
+   const halfWidth=portrait?21.1:clamp(26.1*aspect,23,30);
    const halfHeight=halfWidth/aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.near=.1;camera.far=180;
-   const tx=focused?clamp(wx(focused.doorX)*.54,-8.5,8.5):clamp(wx(state.x)*.54,-8.5,8.5);
-   const tz=focused?clamp(wz(focused.doorY)-1.5,-12,10):clamp(wz(state.y)-2.0,-12,9.3);
+   const tx=focused?clamp(wx(focused.doorX)*.42,-6.4,6.4):clamp(wx(state.x)*.38,-5.3,5.3);
+   const tz=focused?clamp(wz(focused.doorY)-1.5,-12,8):
+    portrait?clamp(wz(state.y)*.50-5,-11,2):clamp(wz(state.y)-2.0,-12,9.3);
    camera.position.set(tx,36,tz+27);camera.lookAt(tx,0,tz);
    camera.updateProjectionMatrix();camera.updateMatrixWorld();
    const pose=state.row+':'+state.frame;
@@ -334,19 +348,46 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
     foxTexture.needsUpdate=true;lastPose=pose;
    }
    fox.position.set(wx(state.x),.23,wz(state.y));
-   foxShadow.position.x=fox.position.x;foxShadow.position.z=fox.position.z;
+   const planeX=state.x*1536/2200,planeZ=state.y*1024/1600;
+   let onBridge=false;
+   for(let i=0,j=bridgeDeck.length-1;i<bridgeDeck.length;j=i++){
+    const [a,b]=bridgeDeck[i],[c,d]=bridgeDeck[j];
+    if((b>planeZ)!==(d>planeZ)&&planeX<(c-a)*(planeZ-b)/(d-b)+a)onBridge=!onBridge;
+   }
+   const t=clamp((fox.position.x-(bridgeX-bridgeSpan/2))/bridgeSpan,0,1);
+   const elevation=onBridge?.38*Math.sin(t*Math.PI):0;
+   fox.position.y+=elevation;
+   foxShadow.position.set(fox.position.x,.119+elevation,fox.position.z);
    renderer.render(scene,camera);
-   const roofClearance=width<=650?114:76;
-   const groundClearance=width<=650?132:111;
+   const top=width<=650?102:76;
+   const bottom=height-(width<=650?145:108);
+   const columns=[[],[]];
    for(const {label,plot,anchor} of labels){
     projected.copy(anchor).project(camera);
     const x=(projected.x*.5+.5)*width,y=(.5-projected.y*.5)*height;
-    const shown=focused===plot||(x> -10&&x<width+10&&y>=roofClearance&&y<height-groundClearance);
-    const half=label.offsetWidth/2||64;
-    label.style.left=clamp(x,half+6,width-half-6)+'px';
-    label.style.top=clamp(y,roofClearance,height-groundClearance)+'px';
+    const nearby=plot.id===state.nearby;
+    const shown=focused===plot||((plot.kind==='building'||nearby)&&x>=-4&&x<=width+4&&y>=top-30&&y<bottom+20);
     label.classList.toggle('foxwood-3d-label--away',!shown);
-    label.classList.toggle('foxwood-3d-label--near',plot.id===state.nearby);
+    label.classList.toggle('foxwood-3d-label--near',nearby);
+    if(!shown)continue;
+    const half=label.offsetWidth/2;
+    const leftColumn=plot.x<1100;
+    const limit=width/2;
+    // Maintain both a gap between columns and a gap between rows at 320px.
+    label.style.left=(leftColumn?clamp(x,half+6,limit-half-4):clamp(x,limit+half+4,width-half-6))+'px';
+    columns[leftColumn?0:1].push({label,y,height:label.offsetHeight});
+   }
+   for(const column of columns){
+    column.sort((a,b)=>a.y-b.y);
+    let cursor=top;
+    for(const item of column){item.top=Math.max(item.y,cursor);cursor=item.top+item.height+7;}
+    cursor=bottom;
+    for(let i=column.length-1;i>=0;i--){
+     const item=column[i];
+     item.top=Math.min(item.top,cursor-item.height);
+     item.label.style.top=Math.max(item.top,top)+'px';
+     cursor=item.top-7;
+    }
    }
   }
   viewport.append(canvas,layer);
