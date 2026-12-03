@@ -65,7 +65,7 @@ function requestVillage3D(){
    if(timedOut){view.dispose();return;}
    village3D=view;
    // On a fresh start, put the fox in the clearing near the quiz houses.
-   if(position.x===1066&&position.y===1436)position={x:900,y:1020};
+   if(position.x===1066&&position.y===1436)position={x:856,y:1020};
    keepFoxOnOpenGround();
    if(active){
     try{view.show(village3DState());}catch{view.dispose();restorePaintedVillage();}

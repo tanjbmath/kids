@@ -288,7 +288,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    const title=document.createElement('span');title.textContent=plot.label;label.append(title);
    label.addEventListener('click',()=>enter(plot));
    layer.append(label);
-   labels.push({label,plot,anchor:new Vector3(x,.82,wz(plot.doorY)+.55)});
+   labels.push({label,plot,anchor:new Vector3(x,.58,z+(isHouse?2.30:.95)),body:new Vector3(x,isHouse?1.65:1.05,z)});
   }
   const fox=new Group();
   const foxShadow=shadow(scene,0,0,.69,.44);
@@ -363,7 +363,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
     item.width=item.label.offsetWidth;item.height=item.label.offsetHeight;
    }
    const aspect=width/height,portrait=width<=650&&aspect<.87;
-   const halfHeight=portrait?Math.max(14.0,7.55/aspect):15.9;
+   const halfHeight=portrait?Math.max(14.0,8.35/aspect):15.9;
    const halfWidth=halfHeight*aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.near=.1;camera.far=180;
    const x=wx(state.x),z=wz(state.y);
@@ -415,16 +415,21 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    // to the fox. Never crowd the HUD or cover the mascot with a label.
    const candidates=labels.map(item=>{
     projected.copy(item.anchor).project(camera);
-    return {...item,x:(projected.x*.5+.5)*width,y:(.5-projected.y*.5)*height,
+    const sx=(projected.x*.5+.5)*width,sy=(.5-projected.y*.5)*height;
+    projected.copy(item.body).project(camera);
+    return {...item,x:sx,y:sy,bodyX:(projected.x*.5+.5)*width,bodyY:(.5-projected.y*.5)*height,
      nearby:item.plot.id===state.nearby,distance:Math.hypot(wx(item.plot.doorX)-x,wz(item.plot.doorY)-z)};
    }).sort((a,b)=>Number(b.nearby)-Number(a.nearby)||a.distance-b.distance);
    for(const item of candidates){
     const {label,plot,nearby}=item,w=item.width,h=item.height;
     const x=item.x,y=item.y;
-    const eligible=(plot.kind==='building'||nearby)&&x>=9&&x<=width-9&&y>=top-10&&y<bottom;
+    // Cull by the building model as well as the sign. A tall house
+    // hidden by the toolbar must not leave its name over the next house.
+    const eligible=(plot.kind==='building'||nearby)&&item.bodyX>=-9&&item.bodyX<=width+9&&
+     item.bodyY>=top-7&&item.bodyY<bottom+13&&y>=top-7&&y<bottom;
     const left=clamp(x-w/2,8,width-w-8);
     let slot=null;
-    if(eligible)for(const offset of [0,h+7,-h-7]){
+    if(eligible)for(const offset of [0,16,-16]){
      const yTop=clamp(y+offset,top,bottom-h);
      const box={left,right:left+w,top:yTop,bottom:yTop+h};
      if(placed.some(b=>box.left<b.right+6&&box.right>b.left-6&&box.top<b.bottom+6&&box.bottom>b.top-6))continue;
