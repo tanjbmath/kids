@@ -28,6 +28,7 @@ jobs:
           mkdir -p public
           cp index.html style.css public/
           cp -R js css assets public/
+          bash scripts/build-foxwood-3d.sh public
           node scripts/build-lumvee-quiz.cjs public
           node --check js/lumvee-bridge.js
           node --test tests/*.test.cjs
@@ -43,6 +44,8 @@ jobs:
           test -s public/js/firebase.js
           test -s public/js/mascot.js
           test -s public/js/forest-town.js
+          test -s public/js/foxwood-3d.bundle.mjs
+          test -s public/js/foxwood-three-LICENSE.txt
           test -s public/css/forest-town.css
           test -s public/assets/forest-town/foxwood-village.jpg
           test -s public/assets/forest-town/foxwood-village-painted-terrain.webp

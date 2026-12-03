@@ -1,0 +1,33 @@
+/* The labels are not zoomed with WebGL; preserve large, CSS-pixel text for kids. */
+.town-viewport.has-foxwood-3d { background:#759b52; }
+.town-viewport.has-foxwood-3d::before { display:none; }
+.town-viewport.has-foxwood-3d > .town-world { display:none; }
+.foxwood-3d-canvas,.foxwood-3d-labels {
+ position:absolute;inset:0;width:100%;height:100%;display:none;
+}
+.has-foxwood-3d > .foxwood-3d-canvas,.has-foxwood-3d > .foxwood-3d-labels { display:block; }
+.foxwood-3d-labels { pointer-events:none; }
+.foxwood-3d-label {
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);
+ display:flex;align-items:center;justify-content:center;gap:.34em;
+ inline-size:max-content;max-inline-size:min(43%,212px);min-block-size:44px;
+ padding:6px 9px;border:2px solid var(--foxwood-sign-ink,#614732);
+ border-radius:10px 13px 11px 8px;
+ background:#fff1c9;color:#392815;
+ box-shadow:inset 0 2px #fff9e5,0 3px #785230,0 6px 8px #243c3466;
+ font:700 clamp(18px,2.1vw,23px)/1.04 Fredoka,'Baloo 2',system-ui,sans-serif;
+ text-align:start;overflow-wrap:normal;text-wrap:balance;cursor:pointer;
+ pointer-events:auto;touch-action:manipulation;
+}
+.foxwood-3d-label-icon {font:1em/1 sans-serif;color:var(--foxwood-sign-ink,#614732);}
+.foxwood-3d-label--away:not(:focus) {opacity:0;pointer-events:none;}
+.foxwood-3d-label--future {
+ background:#eadcb0;font-size:15px;color:#543e2d;font-weight:600;
+}
+.foxwood-3d-label--near {outline:3px solid #ffcf74;outline-offset:2px;}
+.foxwood-3d-label:focus-visible {outline:3px solid #285f66;outline-offset:3px;}
+.foxwood-3d-label:active {transform:translate(-50%,calc(-100% + 2px));box-shadow:0 1px #785230;}
+@media(max-width:520px){
+ .foxwood-3d-label { font-size:18px;padding:6px 6px;gap:.25em;max-inline-size:45%; }
+ .foxwood-3d-label--future { font-size:15px; }
+}

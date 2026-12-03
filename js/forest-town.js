@@ -17,6 +17,7 @@ const PLOTS=[
  {id:'math-quiz',kind:'building',target:'mathquiz-year',label:'Math Quiz',asset:'math-quiz.png',x:1570,y:855,width:370,height:244,doorX:1755,doorY:1107},
  {id:'future-right-south',kind:'future',label:'Coming Soon',x:1570,y:1120,width:370,height:244,doorX:1755,doorY:1372}
 ];
+const scriptURL=document.currentScript?.src;
 const world=document.getElementById('town-world');
 const viewport=document.getElementById('town-viewport');
 const player=document.getElementById('town-player');
@@ -26,6 +27,31 @@ let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=
 const joystick={x:0,y:0,pointerId:null};
 const joystickBase=document.getElementById('town-joystick');
 const joystickThumb=document.getElementById('town-joystick-thumb');
+let village3D=null, village3DStarted=false;
+function requestVillage3D(){
+ if(village3DStarted||!scriptURL||new URLSearchParams(location.search).get('foxwood')==='2d')return;
+ village3DStarted=true;
+ let timedOut=false;
+ const timeout=setTimeout(()=>{timedOut=true;},18000);
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-1',scriptURL).href)
+  .then(({mountFoxwood})=>mountFoxwood({
+   viewport,plots:PLOTS,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
+   onFallback(){village3D=null;updateCamera();}
+  }))
+  .then(view=>{
+   if(timedOut){view.dispose();return;}
+   village3D=view;
+   if(active){
+    try{view.show(village3DState());}catch{view.dispose();village3D=null;updateCamera();}
+   }
+  })
+  .catch(()=>{/* The complete painted village stays in operation. */})
+  .finally(()=>clearTimeout(timeout));
+}
+function village3DState(){
+ return {x:position.x+FOOT_X,y:position.y+FOOT_Y,frame,
+  row:frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction],nearby:nearby?.id};
+}
 const ROW={idle:0,down:1,up:2,left:3,right:4};
 for(const item of PLOTS){
   const button=document.createElement('button');
@@ -38,10 +64,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-20261126-arithmetic'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-1'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-20261126-arithmetic';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-1';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -237,10 +263,22 @@ function tick(now){
   anim+=elapsed;if(anim>130){frame=(frame+1)%4;anim=0;}
  }else{frame=0;anim=0;}
  render();
- if(moving)updateCamera();
+ if(moving&&!village3D)updateCamera();
+ if(village3D){
+  try{village3D.draw(village3DState());}
+  catch{village3D.dispose();village3D=null;updateCamera();}
+ }
  request=requestAnimationFrame(tick);
 }
-function start(){visited=true;active=true;hold.clear();resetJoystick();last=0;viewport.focus({preventScroll:true});updateCamera();cancelAnimationFrame(request);request=requestAnimationFrame(tick);}
+function start(){
+ visited=true;active=true;hold.clear();resetJoystick();last=0;
+ viewport.focus({preventScroll:true});updateCamera();
+ if(village3D){
+  try{village3D.show(village3DState());}
+  catch{village3D.dispose();village3D=null;}
+ }else requestVillage3D();
+ cancelAnimationFrame(request);request=requestAnimationFrame(tick);
+}
 function stop(){active=false;hold.clear();resetJoystick();cancelAnimationFrame(request);}
 function enter(item){
  if(!isTown())return;
