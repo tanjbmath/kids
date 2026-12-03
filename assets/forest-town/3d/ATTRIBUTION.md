@@ -11,7 +11,7 @@ for the original model names and GLB repackaging notes.
 - [KayKit Forest Nature 1.0 FREE](https://kaylousberg.itch.io/kaykit-forest): treeLarge, pine, bush, flowers (a flowering grass model), rock.
 - [KayKit Dungeon Remastered 1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/tree/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07): bench (decorated table model reused as seating).
 
-Terrain, winding paving, plaza, water, lamps and plot markers are MiniSTEP scene
+Terrain, clearings, water, lamps and plot markers are MiniSTEP scene
 geometry. The original MiniSTEP fox sprite remains available for the painted
 view and if the 3D fox cannot be loaded. Nothing in the model pack changes
 movement, collisions, destination URLs or any quiz data.
@@ -28,3 +28,12 @@ skeleton, idle, walk and gallop animation data, removed unused animation
 clips, and adapted the flat material palette to its orange-and-cream mascot.
 The runtime mesh is 1,848 triangles, uses no texture downloads, and faces +Z
 in its own model space.
+
+## Upright Foxwood adventurer
+
+`../characters/fox-adventurer.glb` is **Fox Adventurer with Backpack** by
+**Nikola**, downloaded with the original creator's [VoxiGen Animated GLB export](https://voxigen.io/en/community/243).
+The release is [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+MiniSTEP retained the idle and humanoid walk animations, omitted the other
+clips, and repacked the GLB using Meshopt. The original design, colors, mesh,
+and rig are Nikola's. The Quaternius fox above remains a compatibility fallback.

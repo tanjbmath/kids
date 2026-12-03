@@ -6,6 +6,7 @@ import {
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 export const HOUSES = {
  'sentence-builder':['schoolhouse','📖','#395871'],
@@ -195,10 +196,13 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();dispose();onFallback();},{once:true});
  try {
   const names=[...new Set([...Object.values(HOUSES).map(c=>c[0]),...scenery])];
-  const loader=new GLTFLoader();
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const [models,avatar]=await Promise.all([
    Promise.all(names.map(async name=>[name,prepareModel((await loader.loadAsync(assetURL(name))).scene)])),
-   loader.loadAsync(new URL('../assets/forest-town/characters/fox-mascot.glb',import.meta.url).href).catch(async()=>({image:await loadImage()})),loadStyle()
+   loader.loadAsync(new URL('../assets/forest-town/characters/fox-adventurer.glb',import.meta.url).href)
+    .then(model=>({...model,upright:true}))
+    .catch(()=>loader.loadAsync(new URL('../assets/forest-town/characters/fox-mascot.glb',import.meta.url).href))
+    .catch(async()=>({image:await loadImage()})),loadStyle()
   ]);
   if(disposed)throw new Error('Foxwood graphics context was lost');
   const resources=new Map(models);
@@ -316,10 +320,10 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
   const fox=new Group();
   const foxShadow=shadow(scene,0,0,.69,.44);
   foxShadow.position.y=.119;
-  let mixer,idle,walk,action,heading=Math.PI*.48,spriteTexture,spriteContext,lastPose='';
+  let mixer,idle,walk,action,heading=avatar.upright ? .42 : Math.PI*.48,spriteTexture,spriteContext,lastPose='';
   if(avatar.scene){
    const mesh=prepareModel(avatar.scene);
-   const scale=3.95/Math.max(mesh.dimensions.z,mesh.dimensions.x);
+   const scale=avatar.upright?3.35/mesh.dimensions.y:3.95/Math.max(mesh.dimensions.z,mesh.dimensions.x);
    const rig=new Group();
    mesh.template.position.x-=mesh.center.x;
    mesh.template.position.y-=mesh.ground;

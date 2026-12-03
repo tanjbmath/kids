@@ -262,3 +262,14 @@ test("3D interaction accepts side and rear approaches, stabilizes close choices,
  assert.equal(pick(4,0,[empty]).id,"future");
  assert.match(source,/village3D\.nearbyAt\(x,y,nearby\?\.id\)/);
 });
+
+test("the upright fox ships as a compact local rig with idle and biped walk clips",()=>{
+ const fox=fs.readFileSync(path.join(root,"assets/forest-town/characters/fox-adventurer.glb"));
+ assert.equal(fox.subarray(0,4).toString(),"glTF");
+ assert.ok(fox.length<425000);
+ const manifest=JSON.parse(fox.subarray(20,20+fox.readUInt32LE(12)).toString());
+ assert.ok(manifest.skins.length>0);
+ assert.deepEqual(manifest.animations.map(clip=>clip.name).sort(),["Idle","Walk"]);
+ assert.match(read("js/foxwood-3d.mjs"),/setMeshoptDecoder\(MeshoptDecoder\)/);
+ assert.match(read("assets/forest-town/3d/ATTRIBUTION.md"),/Nikola/);
+});
