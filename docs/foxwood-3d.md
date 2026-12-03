@@ -7,6 +7,8 @@ future plots, entrances, obstruction map, arrow/WASD keys, analogue joystick and
 Interact button are used in both views. The fox remains MiniSTEP's existing mascot. On a portrait phone, the camera
 frames one side at a time so each house and its large sign stay visible. Use
 Left side / Right side to switch instantly, or move the fox between sides.
+The 3D village uses open, grassy clearings instead of paved paths. The pond,
+bridge, and central planter remain; walking boundaries are unchanged.
 
 Build the static site from this checkout:
 

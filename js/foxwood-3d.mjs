@@ -1,8 +1,8 @@
 /* MiniSTEP-only 3D view of Foxwood. Movement, collisions and activities stay in forest-town.js. */
 import {
  Box3, BoxGeometry, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
- DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, Line, LineBasicMaterial,
- Mesh, MeshStandardMaterial, Object3D, OrthographicCamera, PlaneGeometry, Raycaster, RingGeometry,
+ DirectionalLight, Fog, Group, HemisphereLight, Line, LineBasicMaterial,
+ Mesh, MeshStandardMaterial, OrthographicCamera, PlaneGeometry, Raycaster, RingGeometry,
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -36,65 +36,38 @@ function shapeMesh(scene,geo,color,x,y,z){
  scene.add(mesh);
  return mesh;
 }
-function makeGround(scene){
+function makeGround(scene,plots,plazaZ){
  const groundGeo=new PlaneGeometry(158,155,72,72).rotateX(-Math.PI/2);
  const positions=groundGeo.attributes.position,color=[];
- const grass=[new Color('#84ad54'),new Color('#a5bc60'),new Color('#638d49'),new Color('#66874b')];
+ const meadow=new Color('#80a343'), woodland=new Color('#426f43');
+ const clearingTint=['#8eaa62','#9da65b','#91a969'].map(tint=>new Color(tint));
+ const clearings=plots.filter(plot=>plot.kind==='building').map((plot,i)=>[
+   wx(plot.doorX),wz(plot.y+plot.height*.65),clearingTint[i%clearingTint.length]
+ ]);
+ clearings.push([0,plazaZ,new Color('#8ba962')]);
  const rand=seeded(72014);
  for(let i=0;i<positions.count;i++){
   const x=positions.getX(i), z=positions.getZ(i), outside=Math.max(0,Math.abs(x)-23,Math.abs(z)-19);
   positions.setY(i,outside?(Math.cos(x*.19)+Math.sin(z*.17))*Math.min(2.4,outside*.11)-.14:-.04);
-  const mix=clamp(Math.sin(x*.22)*Math.cos(z*.24)*.25+rand()*.27+.35,0,1);
-  const c=grass[0].clone().lerp(grass[z>4?1:2],mix).lerp(grass[3],clamp(outside*.037,0,.74));
+  // Alderbrook-style clearings are a soft tint in the same grass mesh,
+  // not overlays or paths. The free-roaming fox uses unchanged collision.
+  const rim=clamp(outside*.040,0,.81);
+  const c=meadow.clone().lerp(woodland,rim);
+  for(const [cx,cz,tint] of clearings){
+   const t=clamp(1-Math.hypot((x-cx)/6.0,(z-cz)/5.1),0,1);
+   if(t>0)c.lerp(tint,t*t*(3-2*t)*.68);
+  }
+  c.multiplyScalar(.94+rand()*.12+Math.sin(x*.23+z*.36)*.045);
   color.push(c.r,c.g,c.b);
  }
  groundGeo.setAttribute('color',new (positions.constructor)(new Float32Array(color),3));
  groundGeo.computeVertexNormals();
  scene.add(new Mesh(groundGeo,new MeshStandardMaterial({vertexColors:true,roughness:1})));
 }
-function makePaths(scene,plots){
- const plazaZ=pz(462);
- const stoneMaterial=new MeshStandardMaterial({color:'#ffffff',roughness:1});
- const colors=['#e4c78e','#dabe86','#f3d9a5','#d0b082','#e3bd84','#f1d3a2'].map(c=>new Color(c));
- const plaza=new CircleGeometry(6.1,64).rotateX(-Math.PI/2);
- shapeMesh(scene,plaza,'#c7a174',0,.01,plazaZ);
- const rand=seeded(88321), stones=[];
- for(let ring=0;ring<6;ring++){
-  const radius=2.13+ring*.69,count=Math.round(radius*7.75);
-  for(let i=0;i<count;i++){
-   const angle=(i+.5*(ring%2))*Math.PI*2/count;
-   stones.push([Math.cos(angle)*radius,plazaZ+Math.sin(angle)*radius,-angle,.94+rand()*.1,.82+rand()*.24]);
-  }
- }
- const connections=plots.map(p=>[[wx(p.doorX),wz(p.doorY)],[wx(p.doorX)*.60,wz(p.doorY)+.28],[wx(p.doorX)*.39,plazaZ+(wz(p.doorY)-plazaZ)*.50],[wx(p.doorX)*.31,plazaZ+(wz(p.doorY)-plazaZ)*.20]]);
- connections.push([[0,37],[.5,17],[-.3,9],[0,plazaZ+5]],[[0,plazaZ-5],[-1.25,pz(295)],[-4.9,pz(179)],[-2.8,pz(128)]]);
- for(const line of connections){
-  const width=1.36;
-  const edges=[[],[]];
-  for(let s=0;s<line.length-1;s++){
-   const [ax,az]=line[s],[bx,bz]=line[s+1], length=Math.hypot(bx-ax,bz-az);
-   const tangent=Math.atan2(bz-az,bx-ax),nx=-(bz-az)/length,nz=(bx-ax)/length;
-   for(let i=0;i<=Math.floor(length/.65);i++){
-    const t=i*.65/length,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
-    if(Math.hypot(x,z-plazaZ)>5.8)for(let j=-1;j<=1;j++)stones.push([x+nx*j*.72,z+nz*j*.72,-tangent+Math.PI/2,.9+rand()*.14,.85+rand()*.22]);
-   }
-   edges[0].push([ax+nx*width,az+nz*width],[bx+nx*width,bz+nz*width]);
-   edges[1].push([ax-nx*width,az-nz*width],[bx-nx*width,bz-nz*width]);
-  }
-  const ribbon=polygon(edges[0].concat(edges[1].reverse()));
-  shapeMesh(scene,ribbon,'#c9a878',0,.013,0);
- }
- const cobble=new InstancedMesh(new CylinderGeometry(.45,.49,.10,7),stoneMaterial,stones.length);
- const dummy=new Object3D();
- stones.forEach(([x,z,angle,sx,sz],i)=>{
-   dummy.position.set(x,.056,z);dummy.rotation.y=angle;dummy.scale.set(sx,1,sz);
-   dummy.updateMatrix();cobble.setMatrixAt(i,dummy.matrix);cobble.setColorAt(i,colors[Math.floor(rand()*colors.length)]);
- });
- scene.add(cobble);
- shapeMesh(scene,new RingGeometry(2.03,2.42,42).rotateX(-Math.PI/2),'#dfc392',0,.31,plazaZ);
- shapeMesh(scene,new CylinderGeometry(2.38,2.47,.35,32),'#b2926d',0,.16,plazaZ);
+function makePlanter(scene,plazaZ){
+ shapeMesh(scene,new RingGeometry(2.03,2.42,42).rotateX(-Math.PI/2),'#bda885',0,.31,plazaZ);
+ shapeMesh(scene,new CylinderGeometry(2.38,2.47,.35,32),'#948568',0,.16,plazaZ);
  shapeMesh(scene,new CylinderGeometry(2.04,2.08,.11,32),'#677348',0,.29,plazaZ);
- return plazaZ;
 }
 function makeWater(scene,outline){
  const points=outline.map(([x,z])=>[px(x),pz(z)]);
@@ -227,8 +200,9 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
   scene.add(new HemisphereLight('#fff2dc','#67794d',2.45));
   const sun=new DirectionalLight('#ffe0ad',2.05);
   sun.position.set(-14,25,18); scene.add(sun);
-  makeGround(scene);
-  const plazaZ=makePaths(scene,plots);
+  const plazaZ=pz(462);
+  makeGround(scene,plots,plazaZ);
+  makePlanter(scene,plazaZ);
   makeWater(scene,outline);
   const allXs=bridgeDeck.map(p=>px(p[0])), allZs=bridgeDeck.map(p=>pz(p[1]));
   const bridgeX=(Math.min(...allXs)+Math.max(...allXs))/2;

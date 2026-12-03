@@ -33,7 +33,7 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-6',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-7',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback(){village3D=null;updateCamera();}
@@ -64,10 +64,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-1'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-7'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-1';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-7';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -118,7 +118,7 @@ function render(){
  }
  const prompt=nearby
   ? (nearby.kind==='future'?'Coming Soon — new adventures will open here!':'Press Enter / Interact: '+nearby.label)
-  : 'Explore Foxwood Village! Follow the paths to a building.';
+  : (village3D?'Explore Foxwood Village! Tap a building sign to play.':'Explore Foxwood Village! Follow the paths to a building.');
  status.textContent=notice && Date.now()<noticeUntil?notice:prompt;
 }
 // Collision geometry is traced in the 1536 x 1024 painted terrain's pixel space.
