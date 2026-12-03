@@ -44,6 +44,8 @@ const world=document.getElementById('town-world');
 const viewport=document.getElementById('town-viewport');
 const player=document.getElementById('town-player');
 const status=document.getElementById('town-status');
+const interactButton=document.querySelector('.town-interact');
+let interactName='';
 if(!world||!viewport||!player)return;
 let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0,notice=null,noticeUntil=0;
 const joystick={x:0,y:0,pointerId:null};
@@ -56,7 +58,7 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-9',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-10',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS_3D,groves:GROVE_3D,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback:restorePaintedVillage
@@ -108,10 +110,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-9'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-10'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-9';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-10';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -153,17 +155,40 @@ function render(){
  player.style.left=position.x+'px';player.style.top=position.y+'px';
  const x=frame*80,y=(frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction])*80;
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
- let distance=86;
- nearby=null;
- for(const entry of (village3D?PLOTS_3D:PLOTS)){
-  const dy=position.y+FOOT_Y-entry.doorY;
-  const doorDistance=Math.hypot(position.x+FOOT_X-entry.doorX,dy);
-  if(dy>=-4&&doorDistance<distance){nearby=entry;distance=doorDistance;}
- }
- const prompt=nearby
+ refreshNearby();
+ const prompt=village3D?'':nearby
   ? (nearby.kind==='future'?'Coming Soon — new adventures will open here!':'Press Enter / Interact: '+nearby.label)
-  : (village3D?'':'Explore Foxwood Village! Follow the paths to a building.');
- status.textContent=notice && Date.now()<noticeUntil?notice:prompt;
+  : 'Explore Foxwood Village! Follow the paths to a building.';
+ const text=notice && Date.now()<noticeUntil?notice:prompt;
+ if(status.textContent!==text)status.textContent=text;
+}
+function refreshNearby(){
+ const x=position.x+FOOT_X,y=position.y+FOOT_Y;
+ if(village3D){
+  nearby=village3D.nearbyAt(x,y,nearby?.id);
+ }else{
+  let distance=86;
+  nearby=null;
+  for(const entry of PLOTS){
+   const dy=y-entry.doorY, doorDistance=Math.hypot(x-entry.doorX,dy);
+   if(dy>=-4&&doorDistance<distance){nearby=entry;distance=doorDistance;}
+  }
+ }
+ const name=village3D&&nearby?.kind==='building'?nearby.label:'';
+ if(interactButton&&name!==interactName){
+  interactName=name;
+  if(name){
+   interactButton.dataset.available='';
+   interactButton.setAttribute('aria-label','Enter '+name);
+   const action=document.createElement('span'),label=document.createElement('strong');
+   action.textContent='Enter';label.textContent=name;
+   interactButton.replaceChildren(action,label);
+  }else{
+   delete interactButton.dataset.available;
+   interactButton.removeAttribute('aria-label');
+   interactButton.textContent='✨ Interact';
+  }
+ }
 }
 // Collision geometry is traced in the 1536 x 1024 painted terrain's pixel space.
 // Convert world-space fox feet to image coordinates, independent of camera scale.
@@ -341,7 +366,13 @@ function enter(item){
  stop();
  window.goTo(item.target);
 }
-window.forestTownInteract=function(){if(isTown()&&nearby)enter(nearby);else if(isTown())status.textContent='Walk closer to a building entrance.';};
+window.forestTownInteract=function(){
+ if(!isTown())return;
+ refreshNearby();
+ if(nearby){enter(nearby);return;}
+ notice=village3D?'Move near a building, or tap its sign.':'Walk closer to a building entrance.';
+ noticeUntil=Date.now()+2600;status.textContent=notice;
+};
 window.forestTownStart=function(){window.goTo('town');};
 window.forestTownHome=function(){stop();visited=false;nativeGoTo('welcome');};
 function inputBlocked(){return document.querySelector('.wa-modal-backdrop.open,.modal-overlay.open')!==null||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'');}

@@ -133,9 +133,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-9/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-9/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-9'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-10/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-10/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-10'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -245,4 +245,20 @@ test("3D Foxwood follows the fox continuously and ships a local animated mascot"
  assert.match(view,/target\.lerp\(desiredTarget,1-Math\.exp\(-dt\*FOLLOW_RATE\)\)/);
  assert.doesNotMatch(view,/phoneWing|switchWing/);
  assert.match(source,/village3D\.movement\(dx,dy\)/);
+});
+
+test("3D interaction accepts side and rear approaches, stabilizes close choices, and ignores open ground",()=>{
+ const view=read("js/foxwood-3d.mjs");
+ const body=view.slice(view.indexOf("function pickFoxwoodInteraction"),view.indexOf("export async function mountFoxwood"));
+ const pick=vm.runInNewContext(body+";pickFoxwoodInteraction");
+ const first={plot:{kind:"building",id:"first"},x:0,z:0,minX:-2,maxX:2,minZ:-2,maxZ:2};
+ const second={plot:{kind:"building",id:"second"},x:0,z:8,minX:-2,maxX:2,minZ:6,maxZ:10};
+ const empty={plot:{kind:"future",id:"future"},x:3.9,z:0};
+ assert.equal(pick(3.8,0,[first,second,empty]).id,"first");
+ assert.equal(pick(0,-4,[first,second,empty]).id,"first");
+ assert.equal(pick(0,4.1,[first,second]).id,"second");
+ assert.equal(pick(0,4.1,[first,second],"first").id,"first");
+ assert.equal(pick(13,13,[first,second,empty]),null);
+ assert.equal(pick(4,0,[empty]).id,"future");
+ assert.match(source,/village3D\.nearbyAt\(x,y,nearby\?\.id\)/);
 });

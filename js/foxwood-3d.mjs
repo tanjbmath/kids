@@ -2,7 +2,7 @@
 import {
  AnimationMixer, Box3, BoxGeometry, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
  DirectionalLight, Fog, Group, HemisphereLight, Line, LineBasicMaterial,
- Mesh, MeshStandardMaterial, OrthographicCamera, PlaneGeometry, Raycaster, RingGeometry,
+ Mesh, MeshStandardMaterial, OrthographicCamera, Plane, PlaneGeometry, Raycaster, RingGeometry,
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -26,7 +26,7 @@ const camTilt=Math.cos(FOLLOW_PITCH);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=6',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=7',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -141,6 +141,26 @@ function loadStyle(){
  });
 }
 
+// Select from the visible model footprints, not a pin-point doorway.
+// Weight the distance to the wall most, and prefer a real quiz over an empty lot.
+function pickFoxwoodInteraction(x,z,lots,previous){
+ let building=null,backup=null,old=null;
+ for(const lot of lots){
+  const dx=x-lot.x,dz=z-lot.z;
+  if(lot.plot.kind==='future'){
+   const distance=Math.hypot(dx,dz);
+   if(distance<1.4&&(!backup||distance<backup.score))backup={plot:lot.plot,score:distance};
+   continue;
+  }
+  const distance=Math.hypot(Math.max(lot.minX-x,0,x-lot.maxX),Math.max(lot.minZ-z,0,z-lot.maxZ));
+  if(distance>2.65)continue;
+  const candidate={plot:lot.plot,score:distance+.12*Math.hypot(dx,dz)};
+  if(candidate.plot.id===previous)old=candidate;
+  if(!building||candidate.score<building.score)building=candidate;
+ }
+ if(old&&building&&old.score<=building.score+.32)return old.plot;
+ return building?.plot||backup?.plot||null;
+}
 export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,enter,onFallback}) {
  const renderer=new WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
  const scene=new Scene(), camera=new OrthographicCamera();
@@ -150,7 +170,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
  const layer=document.createElement('div');
  layer.className='foxwood-3d-labels';
  let disposed=false,current,canvasWidth=0,canvasHeight=0;
- const labels=[],clickables=[],trees=[],fadedMaterials=new Set();
+ const labels=[],clickables=[],interactionLots=[],trees=[],fadedMaterials=new Set();
  const target=new Vector3(),desiredTarget=new Vector3();
  const cameraOffset=new Vector3(camSin*camTilt,Math.sin(FOLLOW_PITCH),camCos*camTilt).multiplyScalar(68);
  let initialized=false,renderedAt=0;
@@ -266,12 +286,15 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
     model=add(name,x,z,width,5.30,plot.rotation||0,.035);
     model.userData.plot=plot;
     clickables.push(model);
+    const bounds=new Box3().setFromObject(model);
+    interactionLots.push({plot,x,z,minX:bounds.min.x,maxX:bounds.max.x,minZ:bounds.min.z,maxZ:bounds.max.z});
     shadow(scene,x,z,width*.59,2.10);
     add('flowers',x-2.70,z+1.41,.84,1.10,.4);
     add('bush',x+2.57,z+.52,.90,1.19,-.49);
     add('rock',x+(x<0?-3.46:3.46),z-1.52,1.35,1.3,.87);
    }else{
     futureSign(scene,x,z);
+    interactionLots.push({plot,x,z});
     add('flowers',x+1.58,z+.63,.84,1.00,.27);
     add('flagYellow',x-1.36,z-.26,.50,.89,0);
    }
@@ -316,6 +339,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
   }
   scene.add(fox);
   const projected=new Vector3(),mouse=new Vector2(),raycaster=new Raycaster();
+  const groundPlane=new Plane(new Vector3(0,1,0),0),tapPoint=new Vector3();
   function fadeNearbyTrees(x,z){
    for(const tree of trees){
     const dx=tree.anchor.position.x-x,dz=tree.anchor.position.z-z;
@@ -348,6 +372,13 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
     while(node&&!node.userData.plot)node=node.parent;
     if(node?.userData.plot){enter(node.userData.plot);return;}
    }
+   // Allow a little touch tolerance around a building's footprint,
+   // but never open a quiz from a tap in the middle of the clearing.
+   if(!raycaster.ray.intersectPlane(groundPlane,tapPoint))return;
+   const touched=interactionLots.find(lot=>lot.plot.kind==='building'&&
+    tapPoint.x>=lot.minX-.30&&tapPoint.x<=lot.maxX+.30&&
+    tapPoint.z>=lot.minZ-.30&&tapPoint.z<=lot.maxZ+.30);
+   if(touched)enter(touched.plot);
   });
   function draw(state,force=false){
    if(disposed)return;
@@ -451,6 +482,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
   return {
    show(state){viewport.classList.add('has-foxwood-3d');draw(state,true);},
    draw,
+   nearbyAt(x,y,previous){return pickFoxwoodInteraction(wx(x),wz(y),interactionLots,previous);},
    movement(dx,dy){
     // Convert screen-relative joystick input to the rotated world axes.
     return [(.023/SCALE_X)*(dx*camCos+dy*camSin),(.023/SCALE_Z)*(-dx*camSin+dy*camCos)];
