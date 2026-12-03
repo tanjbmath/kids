@@ -8,7 +8,9 @@ Interact button are used in both views. The fox remains MiniSTEP's existing masc
 frames one side at a time so each house and its large sign stay visible. Use
 Left side / Right side to switch instantly, or move the fox between sides.
 The 3D village uses open, grassy clearings instead of paved paths. The pond,
-bridge, and central planter remain; walking boundaries are unchanged.
+bridge, and central planter remain. Six staggered building lots and their
+collision footprints stay fixed between visits, with small groves around the
+clearings. The 3D view uses signs and nearby hints instead of a standing banner.
 
 Build the static site from this checkout:
 

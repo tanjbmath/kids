@@ -1,6 +1,7 @@
 /* The labels are not zoomed with WebGL; preserve large, CSS-pixel text for kids. */
 .town-viewport.has-foxwood-3d { background:#759b52; }
 .town-viewport.has-foxwood-3d::before { display:none; }
+.town-shell:has(.has-foxwood-3d) .town-status:empty { display:none; }
 .town-viewport.has-foxwood-3d > .town-world { display:none; }
 .foxwood-3d-canvas,.foxwood-3d-labels {
  position:absolute;inset:0;width:100%;height:100%;display:none;

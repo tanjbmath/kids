@@ -17,6 +17,28 @@ const PLOTS=[
  {id:'math-quiz',kind:'building',target:'mathquiz-year',label:'Math Quiz',asset:'math-quiz.png',x:1570,y:855,width:370,height:244,doorX:1755,doorY:1107},
  {id:'future-right-south',kind:'future',label:'Coming Soon',x:1570,y:1120,width:370,height:244,doorX:1755,doorY:1372}
 ];
+// A fixed, staggered layout gives the 3D hamlet an organic shape without
+// moving familiar buildings between visits. The painted fallback uses PLOTS.
+const HOUSE_OFFSETS_3D={
+ 'sentence-builder':[94,-56,-.10], 'word-match':[-45,25,.11], 'arithmetic-practice':[75,46,-.08],
+ 'story-blanks':[-48,-22,.09], 'word-detective':[37,40,-.12], 'math-quiz':[-115,11,.10]
+};
+const PLOTS_3D=PLOTS.map(plot=>{
+ const offset=HOUSE_OFFSETS_3D[plot.id];
+ if(!offset)return plot;
+ const [dx,dy,rotation]=offset;
+ return {...plot,x:plot.x+dx,y:plot.y+dy,doorX:plot.doorX+dx,doorY:plot.doorY+dy,rotation};
+});
+// Grove positions are in the terrain's 1536×1024 coordinates. Keep the
+// clearing centers, bridge and building doors open; only trunks collide.
+const GROVE_3D=[
+ [215,132,3.5],[254,161,3.1],[287,109,2.6],[460,130,2.8],[503,167,3.3],
+ [176,376,3.4],[167,580,2.9],[451,529,2.6],[530,596,2.4],
+ [191,831,3.2],[246,865,2.8],[473,876,3.4],[531,856,2.6],
+ [1019,153,2.7],[1262,151,3.3],[1309,128,2.7],[1381,174,3.5],
+ [1367,376,2.6],[1429,410,3.1],[1392,570,3.4],[1033,760,2.7],
+ [1273,827,3.3],[1320,855,2.7],[1370,799,3.5]
+];
 const scriptURL=document.currentScript?.src;
 const world=document.getElementById('town-world');
 const viewport=document.getElementById('town-viewport');
@@ -33,20 +55,38 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-7',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-8',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
-   viewport,plots:PLOTS,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
-   onFallback(){village3D=null;updateCamera();}
+   viewport,plots:PLOTS_3D,groves:GROVE_3D,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
+   onFallback:restorePaintedVillage
   }))
   .then(view=>{
    if(timedOut){view.dispose();return;}
    village3D=view;
+   keepFoxOnOpenGround();
    if(active){
-    try{view.show(village3DState());}catch{view.dispose();village3D=null;updateCamera();}
+    try{view.show(village3DState());}catch{view.dispose();restorePaintedVillage();}
    }
   })
   .catch(()=>{/* The complete painted village stays in operation. */})
   .finally(()=>clearTimeout(timeout));
+}
+function restorePaintedVillage(){
+ village3D=null;
+ keepFoxOnOpenGround();
+ if(active)updateCamera();
+}
+function keepFoxOnOpenGround(){
+ if(!collide(position.x,position.y))return;
+ // A late renderer switch can move an obstacle under the fox. Relocate
+ // to the nearest available point only in that case, not on every load.
+ for(let r=16;r<=320;r+=16){
+  for(let i=0;i<16;i++){
+   const angle=i*Math.PI/8,x=position.x+Math.cos(angle)*r,y=position.y+Math.sin(angle)*r;
+   if(!collide(x,y)){position={x,y};return;}
+  }
+ }
+ position={x:1066,y:1436};
 }
 function village3DState(){
  return {x:position.x+FOOT_X,y:position.y+FOOT_Y,frame,
@@ -64,10 +104,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-7'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-8'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-7';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-8';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -111,14 +151,14 @@ function render(){
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  let distance=86;
  nearby=null;
- for(const entry of PLOTS){
+ for(const entry of (village3D?PLOTS_3D:PLOTS)){
   const dy=position.y+FOOT_Y-entry.doorY;
   const doorDistance=Math.hypot(position.x+FOOT_X-entry.doorX,dy);
   if(dy>=-4&&doorDistance<distance){nearby=entry;distance=doorDistance;}
  }
  const prompt=nearby
   ? (nearby.kind==='future'?'Coming Soon — new adventures will open here!':'Press Enter / Interact: '+nearby.label)
-  : (village3D?'Explore Foxwood Village! Tap a building sign to play.':'Explore Foxwood Village! Follow the paths to a building.');
+  : (village3D?'':'Explore Foxwood Village! Follow the paths to a building.');
  status.textContent=notice && Date.now()<noticeUntil?notice:prompt;
 }
 // Collision geometry is traced in the 1536 x 1024 painted terrain's pixel space.
@@ -184,7 +224,11 @@ function collide(x,y){
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
  if(waterCollision(cx,foot))return true;
  if(sceneryCollision(cx,foot))return true;
- return PLOTS.some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
+ if(village3D && GROVE_3D.some(([tx,tz,width])=>{
+  const px=cx*1536/WORLD_WIDTH, pz=foot*1024/WORLD_HEIGHT;
+  return ((px-tx)/(11+width*2.1))**2+((pz-tz)/(7+width*1.6))**2<=1;
+ }))return true;
+ return (village3D?PLOTS_3D:PLOTS).some(e=>e.kind==='building'&&cx>e.x+18&&cx<e.x+e.width-18&&foot>e.y+18&&foot<e.doorY-6);
 }
 // Prefer complete rows of houses over slicing a roof at the camera edge.
 // This is relevant on wide but short monitors where cover-scaling reveals
@@ -266,7 +310,7 @@ function tick(now){
  if(moving&&!village3D)updateCamera();
  if(village3D){
   try{village3D.draw(village3DState());}
-  catch{village3D.dispose();village3D=null;updateCamera();}
+  catch{village3D.dispose();restorePaintedVillage();}
  }
  request=requestAnimationFrame(tick);
 }
@@ -275,7 +319,7 @@ function start(){
  viewport.focus({preventScroll:true});updateCamera();
  if(village3D){
   try{village3D.show(village3DState());}
-  catch{village3D.dispose();village3D=null;}
+  catch{village3D.dispose();restorePaintedVillage();}
  }else requestVillage3D();
  cancelAnimationFrame(request);request=requestAnimationFrame(tick);
 }

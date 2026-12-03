@@ -22,7 +22,7 @@ const px=x=>wx(x*2200/1536), pz=y=>wz(y*1600/1024);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=4',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=5',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -137,7 +137,7 @@ function loadStyle(){
  });
 }
 
-export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFallback}) {
+export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,enter,onFallback}) {
  const renderer=new WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
  const scene=new Scene(), camera=new OrthographicCamera();
  const canvas=renderer.domElement;
@@ -235,6 +235,12 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    const width=2.7+rng()*3.6;
    add(i%3?'pine':'treeLarge',x,z,width,width,rng()*Math.PI);
   }
+  const groveRand=seeded(93087);
+  for(const [i,[x,z,width]] of groves.entries()){
+   const angle=groveRand()*Math.PI;
+   add(i%4?'treeLarge':'pine',px(x),pz(z),width,width,angle);
+   shadow(scene,px(x),pz(z),width*.35,width*.29);
+  }
   // The banks continue above the playable river instead of exposing an empty backdrop.
   for(let i=0;i<24;i++){
    const x=(rng()-.5)*43,z=-26.7-rng()*11.2;
@@ -258,7 +264,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    if(isHouse){
     const [name,pictogram,tone]=HOUSES[plot.id];accent=tone;icon=pictogram;
     const width=plot.id==='word-detective'?4.95:6.13;
-    model=add(name,x,z,width,5.30,0,.035);
+    model=add(name,x,z,width,5.30,plot.rotation||0,.035);
     model.userData.plot=plot;
     clickables.push(model);
     shadow(scene,x,z,width*.59,2.10);
