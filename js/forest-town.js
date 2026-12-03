@@ -45,7 +45,7 @@ const viewport=document.getElementById('town-viewport');
 const player=document.getElementById('town-player');
 const status=document.getElementById('town-status');
 const interactButton=document.querySelector('.town-interact');
-let interactName='';
+let interactName='', proximityHint=false;
 if(!world||!viewport||!player)return;
 let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=0,hold=new Set(),active=false,nearby=null,request=0,notice=null,noticeUntil=0;
 const joystick={x:0,y:0,pointerId:null};
@@ -175,6 +175,7 @@ function refreshNearby(){
   }
  }
  const name=village3D&&nearby?.kind==='building'?nearby.label:'';
+ if(name&&proximityHint){proximityHint=false;notice=null;noticeUntil=0;}
  if(interactButton&&name!==interactName){
   interactName=name;
   if(name){
@@ -358,6 +359,7 @@ function stop(){active=false;moveX=moveY=moveStrength=0;hold.clear();resetJoysti
 function enter(item){
  if(!isTown())return;
  if(item.kind==='future'){
+   proximityHint=false;
    notice='Coming soon! More MiniSTEP adventures will open here.';
    noticeUntil=Date.now()+3500;
    status.textContent=notice;
@@ -370,6 +372,7 @@ window.forestTownInteract=function(){
  if(!isTown())return;
  refreshNearby();
  if(nearby){enter(nearby);return;}
+ proximityHint=true;
  notice=village3D?'Move near a building, or tap its sign.':'Walk closer to a building entrance.';
  noticeUntil=Date.now()+2600;status.textContent=notice;
 };
