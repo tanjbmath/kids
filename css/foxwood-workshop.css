@@ -1,0 +1,181 @@
+/* Foxwood and Alderbrook share painted wood, clay and paper. Keep these
+   materials separate from question data, world geometry and control logic. */
+:root {
+  --fox-pine:#435d43;
+  --fox-dark:#283f32;
+  --fox-paper:#f7ebc9;
+  --fox-light:#fff6dd;
+  --fox-ink:#362f25;
+  --fox-muted:#5e503e;
+  --fox-wood:#aa8055;
+  --fox-gold:#f4ce7b;
+  --fox-clay:#ac5847;
+  --fox-blue:#4d7477;
+  --fox-title:Fredoka,'Baloo 2',ui-rounded,system-ui,sans-serif;
+  --fox-board:inset 0 2px #fff7df,0 4px #a57c53,0 8px 14px #1b2e2542;
+  --fox-button:inset 0 2px #fff4cb53,0 3px var(--side,#594938),0 5px 6px #332a2028;
+  --plum:var(--fox-ink);
+  --sun:var(--fox-gold);
+  --leaf:#45805b;
+  --coral:var(--fox-clay);
+  --sky-top:#557452;
+  --sky-bot:#30483a;
+}
+body:not(.lumvee-quiz-embed) {
+  background:#30483a;
+  color:var(--fox-ink);
+}
+body:not(.lumvee-quiz-embed)::before { background:none; }
+body .home-sky, body>.cloud { display:none; }
+body :is(h1,h2,h3,h4,.title,.pill,.score-pill,.lk-wordmark,.lk-game-title,.town-sign-word,.town-door-hint) {
+  font-family:var(--fox-title);
+}
+body :is(h1,h2,h3,h4,.title) { color:#354b35; }
+body p.tagline { color:var(--fox-muted); }
+body :is(.card,.modal-card,.wa-modal,.reading-card) {
+  background:var(--fox-paper);
+  color:var(--fox-ink);
+  border:1px solid #b68f62;
+  border-top:5px solid #627847;
+  border-radius:14px 18px 15px 12px;
+  box-shadow:var(--fox-board);
+}
+body .modal-overlay,body .wa-modal-backdrop { background:#172a23a6; }
+body .card :is(h1,h2,h3)+p { color:var(--fox-muted); }
+body :is(.btn,.icon-btn,.sound-toggle-btn,.arithmetic-key,.wa-action,.wa-close,.wa-profile-pill,.choice-card,.bank-tile,.vocab-tile,.placed-tile,
+  .story-bank-tile,.detective-letter,.sentence-audio-btn,.forest-landing-actions button,.landing-profile) {
+  --face:var(--fox-light);
+  --low:#eddeba;
+  --side:#aa8055;
+  --label:var(--fox-ink);
+  color:var(--label);
+  background:linear-gradient(var(--face) 0 83%,var(--low) 84%);
+  border:1px solid var(--side);
+  border-radius:9px 12px 11px 9px;
+  box-shadow:var(--fox-button);
+  text-shadow:none;
+  touch-action:manipulation;
+}
+body :is(.btn,.arithmetic-key,.wa-action,.wa-close,.sound-toggle-btn,.icon-btn,.bank-tile,.vocab-tile,.choice-card) { min-height:44px; }
+body :is(.btn,.forest-landing-actions button,.landing-profile,.choice-card,.town-interact,.town-topbar button) { font-family:var(--fox-title); }
+body :is(.btn:not(.secondary):not(.green),.forest-landing-actions #foxwood-explore) {
+  --face:var(--fox-gold);--low:#d6aa60;--side:#8f653e;--label:#3d2d1d;
+}
+body :is(.btn.green,.wa-action:not(.secondary):not(.danger),.forest-landing-actions .primary) {
+  --face:#536f4d;--low:#3c563e;--side:#354836;--label:#fff6e0;
+}
+body :is(.btn.secondary,.sound-toggle-btn,.icon-btn) {
+  --face:#527b7c;--low:#3e6063;--side:#375357;--label:#fff7df;
+}
+body :is(.wa-action.danger,.wa-close) {
+  --face:#ac5847;--low:#934b3c;--side:#75372d;--label:#fff5dc;
+}
+body .wa-close { min-width:44px; }
+body :is(.wa-modal h2,.wa-field label,.wa-section-title,.wa-stat strong) { color:#354b35; }
+body :is(.wa-muted,.wa-stat span) { color:var(--fox-muted); }
+body :is(.wa-status,.wa-stat) { background:#e6ebd0;color:#344e3a;border:1px solid #c2cca2;border-radius:9px; }
+body .wa-status.error { background:#f6dfd4;color:#672c24;border-color:#9b4b3e; }
+body :is(.wa-badge,.wa-attempt-row,.wa-access-card) { border-color:#c6a67d; }
+body :is(.btn,.arithmetic-key,.choice-card,.bank-tile,.vocab-tile,.forest-landing-actions button,.landing-profile):not(:disabled):active {
+  transform:translateY(2px);
+  box-shadow:inset 0 2px 4px #4d392b4a,0 1px var(--side,#805f3f);
+}
+body :is(.btn,.bank-tile,.vocab-tile,.arithmetic-key):disabled { cursor:default; }
+body :is(.bank-tile,.vocab-tile,.choice-card).selected {
+  --face:#e5ebce;--low:#cfdfaf;--side:#57774d;
+  outline:2px solid #57774d;outline-offset:1px;
+}
+body :is(.bank-tile.correct,.vocab-tile.matched,.sentence-target.correct) {
+  background:#dfecd7;color:#234a34;border-color:#4e7b51;box-shadow:0 2px #598556;
+}
+body :is(.bank-tile.wrong,.vocab-tile.mismatch,.sentence-target.wrong) {
+  background:#f6dfd4;color:#672c24;border-color:#9b4b3e;box-shadow:0 2px #a14c3e;
+}
+body :is(.pill,.score-pill,.stars-earned,.lk-pill) {
+  color:#58402a;background:#f2dfac;border:1px solid #b99267;
+  border-radius:9px;box-shadow:inset 0 2px #fff4d087;
+}
+body :is(.sentence-target,.storybook,.story-text,.story-passage,.vocab-board,.math-question-card,.arithmetic-board) {
+  color:var(--fox-ink);
+  background:#fff5d9;
+  border-color:#bb9b72;
+}
+body .choice-card .emoji {
+  display:grid;place-items:center;margin:0 auto 8px;min-width:1.7ch;width:fit-content;
+  min-height:1.45em;padding:0 .25em;background:#e5b477;color:#433629;
+  border:1px solid #a6815a;border-radius:9px 11px 8px 10px;box-shadow:inset 0 2px #fff4bc91,0 2px #ad885a;
+}
+body .choice-card:nth-child(3n + 2) .emoji { background:#a9c28b; }
+body .choice-card:nth-child(3n + 3) .emoji { background:#a6c0b7; }
+body :is(.arithmetic-equation,.arithmetic-settings) { color:#354b35;font-family:var(--fox-title); }
+body :is(.progress,.progress-bar,.progress-track) { background:#d9c39e; }
+body :is(.progress-fill,.arithmetic-progress-fill) { background:#57845c; }
+body :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  background:#fffbec;color:var(--fox-ink);border-color:#a57b54;
+}
+body :is(button,select,input,a):focus-visible {
+  outline:3px solid #335d65;outline-offset:3px;
+}
+body :is(.choice-card:hover,.bank-tile:hover,.vocab-tile:hover) { border-color:#897045; }
+body .app .forest-landing-logo { width:min(310px,86%);filter:drop-shadow(0 3px 1px #3c312628); }
+body #screen-welcome.forest-landing {
+  gap:13px;min-height:min(800px,92dvh);padding:23px clamp(12px,3vw,32px);
+  background:var(--fox-paper);
+  border:1px solid #b48e66;border-top:5px solid #627847;
+  border-radius:16px 20px 15px 13px;box-shadow:var(--fox-board);
+}
+body #screen-welcome.forest-landing h1 {
+  color:#344d36;font:700 clamp(27px,5vw,40px)/1.05 var(--fox-title);
+}
+body #screen-welcome.forest-landing p { font-size:clamp(.88rem,2.7vw,1rem);color:#554634; }
+.foxwood-postcard {
+  width:min(100%,620px);height:clamp(134px,36vw,240px);margin-inline:auto;
+  background:#73914e url('../assets/forest-town/foxwood-village-painted-terrain.webp') center 56%/cover no-repeat;
+  position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:end center;
+  border:1px solid #876845;border-radius:12px 16px 11px 14px;box-shadow:0 3px #b18962;
+}
+.foxwood-postcard::before,.foxwood-postcard::after {
+  content:"";position:absolute;bottom:8%;height:82%;width:47%;z-index:-1;pointer-events:none;
+  background-size:contain;background-repeat:no-repeat;background-position:center bottom;
+  filter:drop-shadow(0 5px 3px #2c472f65);
+}
+.foxwood-postcard::before {left:0;background-image:url('../assets/forest-town/buildings/word-match-complete.webp');}
+.foxwood-postcard::after {right:0;background-image:url('../assets/forest-town/buildings/arithmetic-practice-complete.webp');}
+.foxwood-postcard .forest-landing-fox {
+  width:clamp(66px,19vw,116px);height:auto;max-height:77%;margin:0 0 4%;object-fit:contain;
+  filter:drop-shadow(0 5px 3px #2b3c28a3);
+}
+body #screen-town .town-topbar {background:#263c30e7;border:1px solid #6b7852;border-radius:12px;box-shadow:0 3px #354433;}
+body #screen-town .town-topbar strong {color:#ffeac0;font-family:var(--fox-title);font-weight:700;}
+body #screen-town .town-topbar button {
+  min-height:44px;min-width:44px;border:1px solid #344b41;border-radius:9px 11px 10px 8px;
+  background:linear-gradient(#537477 0 84%,#426267 85%);color:#fff4d5;box-shadow:0 2px #263e38;
+}
+body #screen-town .town-interact {
+  background:linear-gradient(#f3cd7b 0 84%,#d1a15b 85%);color:#45331f;border:1px solid #7e603c;
+  border-radius:11px 15px 13px 10px;box-shadow:0 3px #6f4f31;
+}
+body #screen-town :is(.town-status,.town-player-label,.town-door-hint) {
+  background:#fff0cb;color:#463526;border:1px solid #a88659;border-radius:8px 10px 9px;
+}
+body #screen-town .town-joystick {
+  background:#284238bd;border:2px solid #e8cd908e;box-shadow:0 4px 8px #1a2e2570;
+}
+body #screen-town .town-joystick-thumb {
+  background:#9cae72;border:2px solid #f3d9a2;box-shadow:inset 0 3px #fff1c48d,0 4px #4c6044;
+}
+body #screen-town .town-joystick.active .town-joystick-thumb {background:#eac16e;}
+body.lumvee-quiz-embed { background:#f9edcd; }
+body.lumvee-quiz-embed .card { box-shadow:inset 0 2px #fffaf0,0 2px #b38c60; }
+@media(max-width:520px) {
+  body #screen-welcome.forest-landing { min-height:0; }
+  body .forest-landing-actions { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px; }
+  body .forest-landing-actions button { font-size:.91rem;padding:8px;min-height:44px; }
+  body .forest-landing-actions button:last-child { grid-column:1/-1; }
+  body #screen-town .town-topbar button { font-size:.77rem; }
+  body #screen-town #wa-town-account { max-width:15ch; }
+  body:not(.lumvee-quiz-embed) .screen:has(>.home-btn) .top-bar { padding-inline-start:49px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body :is(.btn,.choice-card,.bank-tile,.vocab-tile,.arithmetic-key):active {transform:none;}
+}
