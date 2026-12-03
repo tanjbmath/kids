@@ -12,6 +12,19 @@ for the original model names and GLB repackaging notes.
 - [KayKit Dungeon Remastered 1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0/tree/b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07): bench (decorated table model reused as seating).
 
 Terrain, winding paving, plaza, water, lamps and plot markers are MiniSTEP scene
-geometry. The original MiniSTEP fox sprite is reused in 3D as a billboard, and
-the original painted view remains the fallback. Nothing in the model pack
-changes movement, collisions, destination URLs or any quiz data.
+geometry. The original MiniSTEP fox sprite remains available for the painted
+view and if the 3D fox cannot be loaded. Nothing in the model pack changes
+movement, collisions, destination URLs or any quiz data.
+
+## Fox mascot
+
+`../characters/fox-mascot.glb` is based on Quaternius’s Fox from the
+[Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html),
+released July 2021 under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Its starting point is the public [FBX-to-GLB conversion](
+https://github.com/trebeljahr/quaternius-showcase/blob/0128ca510d653bb04d6d1e4885bd8890b5050b4f/public/glb/animals_pack/Fox.glb)
+(Git blob `4b9e53701955206f394e3ebfd12831d74e0e3d31`). MiniSTEP kept the mesh,
+skeleton, idle, walk and gallop animation data, removed unused animation
+clips, and adapted the flat material palette to its orange-and-cream mascot.
+The runtime mesh is 1,848 triangles, uses no texture downloads, and faces +Z
+in its own model space.
