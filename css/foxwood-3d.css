@@ -32,3 +32,13 @@
  .foxwood-3d-label { font-size:18px;padding:5px 6px;gap:.24em;max-inline-size:43%; }
  .foxwood-3d-label--future { font-size:15px; }
 }
+
+/* The selected building name replaces the generic action, without a second banner. */
+#screen-town:has(.has-foxwood-3d) .town-interact[data-available] {
+ display:grid;justify-items:center;gap:2px;min-block-size:48px;
+ inline-size:max-content;max-inline-size:min(43vw,188px);
+ padding:7px 13px;line-height:1.08;color:#3f301c;background:#f3cd7b;
+ border-color:#825d36;box-shadow:inset 0 2px #fff3ca,0 3px #6f4f31,0 0 0 2px #fff2c6;
+}
+#screen-town:has(.has-foxwood-3d) .town-interact[data-available] span {font-size:12px;letter-spacing:.04em;}
+#screen-town:has(.has-foxwood-3d) .town-interact[data-available] strong {font-size:clamp(15px,3.7vw,18px);text-wrap:balance;}
