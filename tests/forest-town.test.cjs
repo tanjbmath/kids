@@ -190,7 +190,7 @@ test("solid scenery blocks fox feet without closing surrounding paths",()=>{
 test("3D Foxwood has a locally hosted and individually themed model for each existing destination",()=>{
  const view=read("js/foxwood-3d.mjs");
  const houses=vm.runInNewContext("("+view.match(/export const HOUSES = (\{[\s\S]*?\});/)[1]+")");
- const ids=plots.filter(p=>p.kind==="building").map(p=>p.id).sort();
+ const ids=Array.from(plots).filter(p=>p.kind==="building").map(p=>p.id).sort();
  assert.deepEqual(Object.keys(houses).sort(),ids);
  assert.equal(new Set(ids.map(id=>houses[id][0])).size,6);
  for(const [model] of Object.values(houses)){
