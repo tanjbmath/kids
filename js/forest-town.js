@@ -58,7 +58,7 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-10',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-11',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS_3D,groves:GROVE_3D,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback:restorePaintedVillage
@@ -110,10 +110,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-10'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-11'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-10';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-11';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.

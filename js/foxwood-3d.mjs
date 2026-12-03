@@ -6,7 +6,6 @@ import {
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
 } from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 export const HOUSES = {
  'sentence-builder':['schoolhouse','📖','#395871'],
@@ -196,10 +195,10 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();dispose();onFallback();},{once:true});
  try {
   const names=[...new Set([...Object.values(HOUSES).map(c=>c[0]),...scenery])];
-  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const loader=new GLTFLoader();
   const [models,avatar]=await Promise.all([
    Promise.all(names.map(async name=>[name,prepareModel((await loader.loadAsync(assetURL(name))).scene)])),
-   loader.loadAsync(new URL('../assets/forest-town/characters/fox-adventurer.glb',import.meta.url).href)
+   loader.loadAsync(new URL('../assets/forest-town/characters/fox-ministep.glb',import.meta.url).href)
     .then(model=>({...model,upright:true}))
     .catch(()=>loader.loadAsync(new URL('../assets/forest-town/characters/fox-mascot.glb',import.meta.url).href))
     .catch(async()=>({image:await loadImage()})),loadStyle()
