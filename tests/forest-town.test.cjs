@@ -133,9 +133,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-10/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-10/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-10'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-11/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-11/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-11'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -263,13 +263,19 @@ test("3D interaction accepts side and rear approaches, stabilizes close choices,
  assert.match(source,/village3D\.nearbyAt\(x,y,nearby\?\.id\)/);
 });
 
-test("the upright fox ships as a compact local rig with idle and biped walk clips",()=>{
- const fox=fs.readFileSync(path.join(root,"assets/forest-town/characters/fox-adventurer.glb"));
+test("the original MiniSTEP fox ships as a compact local avatar with idle and two-legged walk",()=>{
+ const fox=fs.readFileSync(path.join(root,"assets/forest-town/characters/fox-ministep.glb"));
  assert.equal(fox.subarray(0,4).toString(),"glTF");
- assert.ok(fox.length<425000);
+ assert.ok(fox.length<425000,"the new fox fits the local character budget");
  const manifest=JSON.parse(fox.subarray(20,20+fox.readUInt32LE(12)).toString());
- assert.ok(manifest.skins.length>0);
+ assert.ok(manifest.buffers.every(buffer=>!buffer.uri),"no external buffer");
+ assert.ok((manifest.images||[]).every(image=>!image.uri),"no external texture");
  assert.deepEqual(manifest.animations.map(clip=>clip.name).sort(),["Idle","Walk"]);
- assert.match(read("js/foxwood-3d.mjs"),/setMeshoptDecoder\(MeshoptDecoder\)/);
- assert.match(read("assets/forest-town/3d/ATTRIBUTION.md"),/Nikola/);
+ const walk=manifest.animations.find(clip=>clip.name==="Walk");
+ const names=new Set(walk.channels.map(channel=>manifest.nodes[channel.target.node].name));
+ for(const joint of ["Hip L","Hip R","Knee L","Knee R","Arm L","Arm R","Tail"])assert.ok(names.has(joint));
+ const view=read("js/foxwood-3d.mjs");
+ assert.match(view,/characters\/fox-ministep\.glb/);
+ assert.doesNotMatch(view,/characters\/fox-adventurer\.glb/);
+ assert.match(read("assets/forest-town/3d/ATTRIBUTION.md"),/original MiniSTEP fox/i);
 });

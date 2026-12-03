@@ -7,7 +7,7 @@ future plots, entrances, obstruction map, arrow/WASD keys, analogue joystick and
 Interact button are used in both views. The 3D camera follows the fox continuously as players walk, using the Alderbrook
 angle from Lumvee: Epochs. Nearby houses show their tappable signs as they come
 into view. Approach any side of a quiz house and the Interact button names
-what will open. You can also tap the house or its sign directly. The upright 3D fox walks and idles. If its model cannot load, the renderer
+what will open. You can also tap the house or its sign directly. MiniSTEP’s original upright 3D fox, modeled after its orange-and-cream mascot with a blue scarf, walks and idles. If its model cannot load, the renderer
 tries the quadruped fox, then MiniSTEP’s existing sprite. The painted fallback uses the original sprite
 and controls.
 The 3D village uses open, grassy clearings instead of paved paths. The pond,
