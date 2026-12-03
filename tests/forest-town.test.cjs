@@ -133,9 +133,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-8/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-8/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-8'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-9/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-9/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-9'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -230,4 +230,19 @@ test("3D Foxwood staggers all six buildings and keeps ambient instructions out o
  assert.match(view,/of groves\.entries\(\)/);
  assert.doesNotMatch(source,/Tap a building sign to play/);
  assert.match(read("css/foxwood-3d.css"),/\.town-status:empty\s*\{\s*display:none/);
+});
+
+test("3D Foxwood follows the fox continuously and ships a local animated mascot",()=>{
+ const view=read("js/foxwood-3d.mjs");
+ const fox=fs.readFileSync(path.join(root,"assets/forest-town/characters/fox-mascot.glb"));
+ assert.equal(fox.subarray(0,4).toString(),"glTF");
+ assert.ok(fox.length<400000,"the animated fox stays below the character asset budget");
+ const json=JSON.parse(fox.subarray(20,20+fox.readUInt32LE(12)).toString());
+ const clips=json.animations.map(clip=>clip.name.toLowerCase().split("|").pop());
+ assert.ok(clips.includes("idle")&&clips.includes("walk"));
+ assert.match(view,/FOLLOW_YAW=\.18, FOLLOW_PITCH=\.77/);
+ assert.match(view,/desiredTarget\.set\(x-camSin\*2\.15,\.73,z-camCos\*2\.15\)/);
+ assert.match(view,/target\.lerp\(desiredTarget,1-Math\.exp\(-dt\*FOLLOW_RATE\)\)/);
+ assert.doesNotMatch(view,/phoneWing|switchWing/);
+ assert.match(source,/village3D\.movement\(dx,dy\)/);
 });

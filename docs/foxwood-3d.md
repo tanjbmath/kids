@@ -4,9 +4,11 @@ Use `Wander Around` on the MiniSTEP homepage. The original painted map stays
 available immediately while the optional renderer starts; it is also the fallback
 if WebGL 2 or a scene resource is unavailable. The same six activities, four
 future plots, entrances, obstruction map, arrow/WASD keys, analogue joystick and
-Interact button are used in both views. The fox remains MiniSTEP's existing mascot. On a portrait phone, the camera
-frames one side at a time so each house and its large sign stay visible. Use
-Left side / Right side to switch instantly, or move the fox between sides.
+Interact button are used in both views. The 3D camera follows the fox continuously as players walk, using the Alderbrook
+angle from Lumvee: Epochs. Nearby houses show their tappable signs as they come
+into view. The 3D fox walks and idles; if its model cannot load, the renderer
+uses MiniSTEP’s existing sprite. The painted fallback uses the original sprite
+and controls.
 The 3D village uses open, grassy clearings instead of paved paths. The pond,
 bridge, and central planter remain. Six staggered building lots and their
 collision footprints stay fixed between visits, with small groves around the
