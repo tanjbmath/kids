@@ -1,0 +1,25 @@
+"use strict";
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+test("Foxwood's real fox is bundled with its lightweight idle and locomotion clips",()=>{
+ const bytes=fs.readFileSync(path.join(__dirname,"../assets/forest-town/characters/fox-mascot.glb"));
+ assert.equal(bytes.toString("ascii",0,4),"glTF");
+ assert.equal(bytes.readUInt32LE(4),2);
+ assert.equal(bytes.readUInt32LE(8),bytes.length);
+ assert.ok(bytes.length<335000,"animated fox has a 335 KB budget");
+ const length=bytes.readUInt32LE(12);
+ assert.equal(bytes.toString("ascii",16,20),"JSON");
+ const scene=JSON.parse(bytes.toString("utf8",20,20+length));
+ assert.equal(bytes.toString("ascii",24+length,28+length),"BIN\0");
+ assert.equal(bytes.readUInt32LE(20+length)+28+length,bytes.length);
+ assert.ok(scene.skins.some(s=>s.joints.length>=20));
+ assert.equal(scene.meshes.length,1);
+ assert.equal(scene.meshes[0].primitives.reduce((n,p)=>n+scene.accessors[p.indices].count/3,0),1848);
+ assert.deepEqual(scene.animations.map(a=>a.name).sort(),["AnimalArmature|Gallop","AnimalArmature|Idle","AnimalArmature|Walk"]);
+ assert.ok(scene.bufferViews.every(v=>v.byteOffset%4===0 && v.byteOffset+v.byteLength<=scene.buffers[0].byteLength));
+ assert.ok(scene.animations.every(a=>a.channels.length && a.samplers.every(s=>scene.accessors[s.input]&&scene.accessors[s.output])));
+ assert.ok(scene.buffers.every(b=>!b.uri));
+ assert.equal(scene.images?.length??0,0);
+});

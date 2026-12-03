@@ -49,13 +49,14 @@ let visited=false,position={x:1066,y:1436},direction='down',frame=0,last=0,anim=
 const joystick={x:0,y:0,pointerId:null};
 const joystickBase=document.getElementById('town-joystick');
 const joystickThumb=document.getElementById('town-joystick-thumb');
-let village3D=null, village3DStarted=false;
+let village3D=null, village3DStarted=false, moveX=0, moveY=0, moveStrength=0;
+const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
 function requestVillage3D(){
  if(village3DStarted||!scriptURL||new URLSearchParams(location.search).get('foxwood')==='2d')return;
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-8',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-9',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS_3D,groves:GROVE_3D,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback:restorePaintedVillage
@@ -63,6 +64,8 @@ function requestVillage3D(){
   .then(view=>{
    if(timedOut){view.dispose();return;}
    village3D=view;
+   // On a fresh start, put the fox in the clearing near the quiz houses.
+   if(position.x===1066&&position.y===1436)position={x:856,y:1020};
    keepFoxOnOpenGround();
    if(active){
     try{view.show(village3DState());}catch{view.dispose();restorePaintedVillage();}
@@ -90,7 +93,8 @@ function keepFoxOnOpenGround(){
 }
 function village3DState(){
  return {x:position.x+FOOT_X,y:position.y+FOOT_Y,frame,
-  row:frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction],nearby:nearby?.id};
+  row:frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction],nearby:nearby?.id,
+  moveX,moveY,moving:Math.abs(moveX)+Math.abs(moveY)>.01,strength:moveStrength,reduceMotion:reducedMotion?.matches};
 }
 const ROW={idle:0,down:1,up:2,left:3,right:4};
 for(const item of PLOTS){
@@ -104,10 +108,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-8'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-9'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-8';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-9';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -298,12 +302,14 @@ function tick(now){
  if(joystick.pointerId!==null){dx=joystick.x;dy=joystick.y;}
  const length=Math.hypot(dx,dy);
  const moving=length>.001;
+ moveX=0;moveY=0;moveStrength=Math.min(1,length);
  if(moving){
   const speed=3.0*elapsed/16.67/Math.max(1,length);
   dx*=speed;dy*=speed;
   direction=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');
-  if(!collide(position.x+dx,position.y))position.x+=dx;
-  if(!collide(position.x,position.y+dy))position.y+=dy;
+  if(village3D)[dx,dy]=village3D.movement(dx,dy);
+  if(!collide(position.x+dx,position.y)){position.x+=dx;moveX=dx;}
+  if(!collide(position.x,position.y+dy)){position.y+=dy;moveY=dy;}
   anim+=elapsed;if(anim>130){frame=(frame+1)%4;anim=0;}
  }else{frame=0;anim=0;}
  render();
@@ -323,7 +329,7 @@ function start(){
  }else requestVillage3D();
  cancelAnimationFrame(request);request=requestAnimationFrame(tick);
 }
-function stop(){active=false;hold.clear();resetJoystick();cancelAnimationFrame(request);}
+function stop(){active=false;moveX=moveY=moveStrength=0;hold.clear();resetJoystick();cancelAnimationFrame(request);}
 function enter(item){
  if(!isTown())return;
  if(item.kind==='future'){

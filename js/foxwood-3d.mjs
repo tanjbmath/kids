@@ -1,6 +1,6 @@
 /* MiniSTEP-only 3D view of Foxwood. Movement, collisions and activities stay in forest-town.js. */
 import {
- Box3, BoxGeometry, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
+ AnimationMixer, Box3, BoxGeometry, BufferGeometry, CanvasTexture, CircleGeometry, Color, ConeGeometry, CylinderGeometry,
  DirectionalLight, Fog, Group, HemisphereLight, Line, LineBasicMaterial,
  Mesh, MeshStandardMaterial, OrthographicCamera, PlaneGeometry, Raycaster, RingGeometry,
  Scene, Shape, ShapeGeometry, Sprite, SpriteMaterial, SRGBColorSpace, Vector2, Vector3, WebGLRenderer
@@ -19,10 +19,14 @@ const scenery=['bridge','treeLarge','pine','bush','flowers','rock','bench','fenc
 const SCALE_X=38/2200, SCALE_Z=54/1600;
 const wx=x=>(x-1100)*SCALE_X, wz=y=>(y-800)*SCALE_Z;
 const px=x=>wx(x*2200/1536), pz=y=>wz(y*1600/1024);
+// Match the starting orthographic angle in Lumvee: Epochs.
+const FOLLOW_YAW=.18, FOLLOW_PITCH=.77, FOLLOW_RATE=8.5;
+const camSin=Math.sin(FOLLOW_YAW),camCos=Math.cos(FOLLOW_YAW);
+const camTilt=Math.cos(FOLLOW_PITCH);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=5',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=6',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -145,23 +149,17 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
  canvas.setAttribute('aria-hidden','true');
  const layer=document.createElement('div');
  layer.className='foxwood-3d-labels';
- let disposed=false,lastDraw='',current,focused=null,canvasWidth=0,canvasHeight=0;
- let phoneWing=-1,lastPlayerX=null,redraw=null;
- const labels=[], clickables=[];
- const switchWing=document.createElement('button');
- switchWing.type='button';switchWing.className='foxwood-3d-switch';switchWing.hidden=true;
- switchWing.addEventListener('click',()=>{
-  const previous=phoneWing;
-  phoneWing=-previous;
-  if(current)redraw?.(current,true);
- });
- layer.append(switchWing);
+ let disposed=false,current,canvasWidth=0,canvasHeight=0;
+ const labels=[],clickables=[],trees=[],fadedMaterials=new Set();
+ const target=new Vector3(),desiredTarget=new Vector3();
+ const cameraOffset=new Vector3(camSin*camTilt,Math.sin(FOLLOW_PITCH),camCos*camTilt).multiplyScalar(68);
+ let initialized=false,renderedAt=0;
  function dispose(){
   if(disposed)return;
   disposed=true;
   canvas.remove();layer.remove();
   viewport.classList.remove('has-foxwood-3d');
-  const geometries=new Set(),materials=new Set(),textures=new Set();
+  const geometries=new Set(),materials=new Set(fadedMaterials),textures=new Set();
   scene.traverse(node=>{
    if(node.geometry)geometries.add(node.geometry);
    for(const mat of node.material?(Array.isArray(node.material)?node.material:[node.material]):[])materials.add(mat);
@@ -178,9 +176,9 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
  try {
   const names=[...new Set([...Object.values(HOUSES).map(c=>c[0]),...scenery])];
   const loader=new GLTFLoader();
-  const [models,foxImage]=await Promise.all([
+  const [models,avatar]=await Promise.all([
    Promise.all(names.map(async name=>[name,prepareModel((await loader.loadAsync(assetURL(name))).scene)])),
-   loadImage(),loadStyle()
+   loader.loadAsync(new URL('../assets/forest-town/characters/fox-mascot.glb',import.meta.url).href).catch(async()=>({image:await loadImage()})),loadStyle()
   ]);
   if(disposed)throw new Error('Foxwood graphics context was lost');
   const resources=new Map(models);
@@ -191,6 +189,7 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    model.position.set(-center.x,-ground,-center.z);
    fitted.add(model);fitted.rotation.y=rotation;fitted.scale.setScalar(factor);anchor.add(fitted);anchor.position.set(x,y,z);
    scene.add(anchor);
+   if(name==='treeLarge'||name==='pine')trees.push({anchor,width,faded:false,parts:null});
    return anchor;
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
@@ -288,29 +287,58 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    }
    const title=document.createElement('span');title.textContent=plot.label;label.append(title);
    label.addEventListener('click',()=>enter(plot));
-   // A label that is already on screen must not move under the pointer when
-   // focus is assigned on pointer-down. Reframe only for offscreen keyboard focus.
-   label.addEventListener('focus',()=>{
-    if(!label.classList.contains('foxwood-3d-label--away'))return;
-    focused=plot;if(current)draw(current,true);
-   });
-   label.addEventListener('blur',()=>{
-    if(focused!==plot)return;
-    focused=null;if(current)draw(current,true);
-   });
    layer.append(label);
-   labels.push({label,plot,anchor:new Vector3(x,.24,wz(plot.doorY)+.84),phoneAnchor:new Vector3(x,1.12,z+.44)});
+   labels.push({label,plot,anchor:new Vector3(x,.58,z+(isHouse?2.30:.95)),body:new Vector3(x,isHouse?1.65:1.05,z)});
   }
-  const foxCanvas=document.createElement('canvas');foxCanvas.width=80;foxCanvas.height=80;
-  const foxContext=foxCanvas.getContext('2d');
-  const foxTexture=new CanvasTexture(foxCanvas);
-  foxTexture.colorSpace=SRGBColorSpace;
-  const fox=new Sprite(new SpriteMaterial({map:foxTexture,transparent:true,depthWrite:false,alphaTest:.08}));
-  fox.scale.set(2.02,2.02,1);fox.center.set(.425,.27);fox.renderOrder=2;scene.add(fox);
-  const foxShadow=shadow(scene,0,0,.49,.32);
+  const fox=new Group();
+  const foxShadow=shadow(scene,0,0,.69,.44);
   foxShadow.position.y=.119;
-  let lastPose='';
+  let mixer,idle,walk,action,heading=Math.PI*.48,spriteTexture,spriteContext,lastPose='';
+  if(avatar.scene){
+   const mesh=prepareModel(avatar.scene);
+   const scale=3.95/Math.max(mesh.dimensions.z,mesh.dimensions.x);
+   const rig=new Group();
+   mesh.template.position.x-=mesh.center.x;
+   mesh.template.position.y-=mesh.ground;
+   mesh.template.position.z-=mesh.center.z;
+   rig.scale.setScalar(scale);rig.add(mesh.template);fox.add(rig);
+   mixer=new AnimationMixer(mesh.template);
+   const clip=name=>avatar.animations.find(item=>item.name.toLowerCase().split('|').pop()===name);
+   if(clip('idle'))idle=mixer.clipAction(clip('idle'));
+   if(clip('walk'))walk=mixer.clipAction(clip('walk'));
+   action=idle||walk;action?.play();
+  }else{
+   const spriteCanvas=document.createElement('canvas');spriteCanvas.width=80;spriteCanvas.height=80;
+   spriteContext=spriteCanvas.getContext('2d');
+   spriteTexture=new CanvasTexture(spriteCanvas);spriteTexture.colorSpace=SRGBColorSpace;
+   const sprite=new Sprite(new SpriteMaterial({map:spriteTexture,transparent:true,depthWrite:false,alphaTest:.08}));
+   sprite.scale.set(3.7,3.7,1);sprite.center.set(.425,.27);fox.add(sprite);
+  }
+  scene.add(fox);
   const projected=new Vector3(),mouse=new Vector2(),raycaster=new Raycaster();
+  function fadeNearbyTrees(x,z){
+   for(const tree of trees){
+    const dx=tree.anchor.position.x-x,dz=tree.anchor.position.z-z;
+    const front=dx*camSin+dz*camCos;
+    const fades=front>.13&&front<5.7&&Math.abs(dx*camCos-dz*camSin)<tree.width*.37;
+    if(tree.faded===fades)continue;
+    if(!tree.parts){
+     tree.parts=[];
+     const fade=material=>{
+      const m=material.clone();
+      m.transparent=true;m.opacity=.28;m.depthWrite=false;
+      fadedMaterials.add(m);return m;
+     };
+     tree.anchor.traverse(node=>{
+      if(!node.isMesh)return;
+      const normal=node.material,soft=Array.isArray(normal)?normal.map(fade):fade(normal);
+      tree.parts.push({node,normal,soft});
+     });
+    }
+    for(const part of tree.parts)part.node.material=fades?part.soft:part.normal;
+    tree.faded=fades;
+   }
+  }
   canvas.addEventListener('click',event=>{
    const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;
    mouse.set(2*(event.clientX-b.left)/b.width-1,1-2*(event.clientY-b.top)/b.height);
@@ -326,92 +354,107 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    current=state;
    const width=viewport.clientWidth,height=viewport.clientHeight;
    if(!width||!height)return;
-   const key=[width,height,state.x,state.y,state.frame,state.row,state.nearby].join(':');
-   if(key===lastDraw&&!force)return;
-   lastDraw=key;
+   const now=performance.now();
+   if(!force&&now-renderedAt<(state.moving?25:39))return;
+   const dt=Math.min((now-renderedAt)/1000,.065);renderedAt=now;
    const resized=width!==canvasWidth||height!==canvasHeight;
    if(resized){renderer.setSize(width,height,false);canvasWidth=width;canvasHeight=height;}
    if(resized||force)for(const item of labels){
     item.width=item.label.offsetWidth;item.height=item.label.offsetHeight;
    }
-   const aspect=width/height;
-   const portrait=width<=600&&aspect<.87;
-   // On phones reveal a wing at a time, like the original painted map. This
-   // leaves real room for the roof silhouettes and full-size name plaques.
-   switchWing.hidden=!portrait;
-   const playerX=wx(state.x);
-   if(portrait&&state.x!==lastPlayerX&&lastPlayerX!==null&&Math.abs(playerX)>1.9)phoneWing=Math.sign(playerX);
-   lastPlayerX=state.x;
-   const viewedWing=focused?(focused.x<1100?-1:1):phoneWing;
-   const otherWing=phoneWing<0?'Right side →':'← Left side';
-   if(switchWing.textContent!==otherWing)switchWing.textContent=otherWing;
-   const halfWidth=portrait?10.65:clamp(24.0*aspect,20,30);
-   const halfHeight=halfWidth/aspect;
+   const aspect=width/height,portrait=width<=650&&aspect<.87;
+   const halfHeight=portrait?Math.max(14.0,8.35/aspect):15.9;
+   const halfWidth=halfHeight*aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.near=.1;camera.far=180;
-   const tx=portrait?viewedWing*4.98:focused?clamp(wx(focused.doorX)*.42,-6.4,6.4):clamp(playerX*.38,-5.3,5.3);
-   const phoneTop=clamp(18.9-width*.042,2.2,5.5);
-   const tz=focused?clamp(wz(focused.doorY)-1.5,-12,8):
-    portrait?clamp(wz(state.y)*.42-4,-14,phoneTop):clamp(wz(state.y)*.30-10,-14,-2);
-   camera.position.set(tx,36,tz+27);camera.lookAt(tx,0,tz);
+   const x=wx(state.x),z=wz(state.y);
+   // Follow continuously, with a small look-ahead so players see ahead of
+   // their fox. Keep the camera attached across both sides of the village.
+   desiredTarget.set(x-camSin*2.15,.73,z-camCos*2.15);
+   if(!initialized||force||state.reduceMotion)target.copy(desiredTarget);
+   else target.lerp(desiredTarget,1-Math.exp(-dt*FOLLOW_RATE));
+   initialized=true;
+   camera.position.copy(target).add(cameraOffset);camera.lookAt(target);
    camera.updateProjectionMatrix();camera.updateMatrixWorld();
-   const pose=state.row+':'+state.frame;
-   if(pose!==lastPose){
-    foxContext.clearRect(0,0,80,80);
-    foxContext.drawImage(foxImage,state.frame*80,state.row*80,80,80,0,0,80,80);
-    foxTexture.needsUpdate=true;lastPose=pose;
+   if(mixer){
+    if(state.moving)heading=Math.atan2(state.moveX*SCALE_X,state.moveY*SCALE_Z);
+    const delta=Math.atan2(Math.sin(heading-fox.rotation.y),Math.cos(heading-fox.rotation.y));
+    fox.rotation.y+=force?delta:delta*(1-Math.exp(-dt*16));
+    const desired=state.moving?(walk||idle):(idle||walk);
+    if(desired&&desired!==action){
+     desired.reset().play();
+     if(action)desired.crossFadeFrom(action,.15,true);
+     action=desired;
+    }
+    if(walk&&state.moving)walk.setEffectiveTimeScale(clamp(state.strength,.55,1)*1.3);
+    if(!state.reduceMotion||state.moving)mixer.update(dt);
+   }else{
+    const pose=state.row+':'+state.frame;
+    if(pose!==lastPose){
+     spriteContext.clearRect(0,0,80,80);
+     spriteContext.drawImage(avatar.image,state.frame*80,state.row*80,80,80,0,0,80,80);
+     spriteTexture.needsUpdate=true;lastPose=pose;
+    }
    }
-   fox.position.set(wx(state.x),.23,wz(state.y));
    const planeX=state.x*1536/2200,planeZ=state.y*1024/1600;
    let onBridge=false;
    for(let i=0,j=bridgeDeck.length-1;i<bridgeDeck.length;j=i++){
     const [a,b]=bridgeDeck[i],[c,d]=bridgeDeck[j];
     if((b>planeZ)!==(d>planeZ)&&planeX<(c-a)*(planeZ-b)/(d-b)+a)onBridge=!onBridge;
    }
-   const t=clamp((fox.position.x-(bridgeX-bridgeSpan/2))/bridgeSpan,0,1);
+   const t=clamp((x-(bridgeX-bridgeSpan/2))/bridgeSpan,0,1);
    const elevation=onBridge?.38*Math.sin(t*Math.PI):0;
-   fox.position.y+=elevation;
-   foxShadow.position.set(fox.position.x,.119+elevation,fox.position.z);
+   fox.position.set(x,.055+elevation,z);
+   foxShadow.position.set(x,.119+elevation,z);
+   fadeNearbyTrees(x,z);
    renderer.render(scene,camera);
-   const top=width<=650?102:76;
-   const bottom=height-(width<=650?145:108);
-   const columns=[[],[]];
-   for(const {label,plot,anchor,phoneAnchor,width:labelWidth,height:labelHeight} of labels){
-    projected.copy(portrait?phoneAnchor:anchor).project(camera);
-    const x=(projected.x*.5+.5)*width,y=(.5-projected.y*.5)*height;
-    const nearby=plot.id===state.nearby,leftColumn=plot.x<1100;
-    const onThisWing=!portrait||(leftColumn?-1:1)===viewedWing;
-    const shown=focused===plot||(onThisWing&&(plot.kind==='building'||nearby)&&x>=-4&&x<=width+4&&y>=top-22&&y<bottom+20);
-    label.classList.toggle('foxwood-3d-label--away',!shown);
+   const top=width<=650?93:76,bottom=height-(width<=650?155:105);
+   projected.set(x,.85+elevation,z).project(camera);
+   const playerX=(projected.x*.5+.5)*width,playerY=(.5-projected.y*.5)*height;
+   const placed=[];
+   // Signs stay attached to visible houses, with priority to the one close
+   // to the fox. Never crowd the HUD or cover the mascot with a label.
+   const candidates=labels.map(item=>{
+    projected.copy(item.anchor).project(camera);
+    const sx=(projected.x*.5+.5)*width,sy=(.5-projected.y*.5)*height;
+    projected.copy(item.body).project(camera);
+    return {...item,x:sx,y:sy,bodyX:(projected.x*.5+.5)*width,bodyY:(.5-projected.y*.5)*height,
+     nearby:item.plot.id===state.nearby,distance:Math.hypot(wx(item.plot.doorX)-x,wz(item.plot.doorY)-z)};
+   }).sort((a,b)=>Number(b.nearby)-Number(a.nearby)||a.distance-b.distance);
+   for(const item of candidates){
+    const {label,plot,nearby}=item,w=item.width,h=item.height;
+    const x=item.x,y=item.y;
+    // Cull by the building model as well as the sign. A tall house
+    // hidden by the toolbar must not leave its name over the next house.
+    const bodyVisible=item.bodyX>=-9&&item.bodyX<=width+9&&item.bodyY>=top-7&&item.bodyY<bottom+13;
+    const eligible=(nearby||(plot.kind==='building'&&bodyVisible))&&y>=top-7&&y<bottom;
+    const offsets=nearby?[[0,0],[0,-h-12],[-w/2-37,0],[w/2+37,0],[0,h+14]]:[[0,0],[0,16],[0,-16]];
+    let slot=null;
+    if(eligible)for(const [dx,dy] of offsets){
+     const left=clamp(x-w/2+dx,8,width-w-8);
+     const yTop=clamp(y+dy,top,bottom-h);
+     const box={left,right:left+w,top:yTop,bottom:yTop+h};
+     if(placed.some(b=>box.left<b.right+6&&box.right>b.left-6&&box.top<b.bottom+6&&box.bottom>b.top-6))continue;
+     if(box.left<playerX+27&&box.right>playerX-27&&box.top<playerY+20&&box.bottom>playerY-32)continue;
+     slot=box;break;
+    }
+    label.classList.toggle('foxwood-3d-label--away',!slot);
     label.classList.toggle('foxwood-3d-label--near',nearby);
-    if(!shown)continue;
-    const half=labelWidth/2,limit=width/2;
-    if(portrait){
-     const plaqueX=viewedWing<0?x+width*.171+half:x-width*.171-half;
-     label.style.left=clamp(plaqueX,half+8,width-half-8)+'px';
-    }else{
-     label.style.left=(leftColumn?clamp(x,half+6,limit-half-4):clamp(x,limit+half+4,width-half-6))+'px';
-    }
-    columns[leftColumn?0:1].push({label,y:portrait?y-labelHeight*.50:y,height:labelHeight});
-   }
-   for(const column of columns){
-    column.sort((a,b)=>a.y-b.y);
-    let cursor=top;
-    for(const item of column){item.top=Math.max(item.y,cursor);cursor=item.top+item.height+7;}
-    cursor=bottom;
-    for(let i=column.length-1;i>=0;i--){
-     const item=column[i];
-     item.top=Math.min(item.top,cursor-item.height);
-     item.label.style.top=Math.max(item.top,top)+'px';
-     cursor=item.top-7;
-    }
+    label.tabIndex=slot?0:-1;
+    if(!slot)continue;
+    placed.push(slot);
+    label.style.left=(slot.left+w/2)+'px';
+    label.style.top=slot.top+'px';
    }
   }
-  redraw=draw;
   viewport.append(canvas,layer);
   document.fonts?.ready.then(()=>{if(!disposed&&current&&viewport.clientWidth)draw(current,true);});
   return {
    show(state){viewport.classList.add('has-foxwood-3d');draw(state,true);},
    draw,
+   movement(dx,dy){
+    // Convert screen-relative joystick input to the rotated world axes.
+    return [(.023/SCALE_X)*(dx*camCos+dy*camSin),(.023/SCALE_Z)*(-dx*camSin+dy*camCos)];
+   },
    dispose
   };
  } catch (error) {
