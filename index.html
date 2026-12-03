@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MiniSTEP — Learn Through Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-20261126-arithmetic">
+<link rel="stylesheet" href="css/foxwood-workshop.css?v=1">
 
 
 <style>
@@ -28,12 +29,14 @@
   <!-- WELCOME / LOGIN -->
   <section class="screen active forest-landing" id="screen-welcome">
     <img class="forest-landing-logo" src="assets/ministep_adventure_logo.png" alt="MiniSTEP Adventure">
-    <img class="forest-landing-fox" src="assets/fox/fox-curious.png" alt="MiniSTEP fox mascot">
+    <div class="foxwood-postcard">
+      <img class="forest-landing-fox" src="assets/fox/fox-curious.png" alt="MiniSTEP fox mascot">
+    </div>
     <h1>Welcome to Foxwood Village!</h1>
     <p>Learn through adventures in our little forest town. Sign in to save your progress, or wander around first.</p>
     <div class="forest-landing-actions">
       <button type="button" id="wa-home-account" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
-      <button type="button" onclick="forestTownStart()">🦊 Wander Around</button>
+      <button type="button" id="foxwood-explore" onclick="forestTownStart()">🦊 Wander Around</button>
       <button type="button" onclick="openReading()">华文阅读 · Try a story</button>
     </div>
     <button class="landing-profile" type="button" onclick="openLeaderboardPanel()">🏆 Leaderboard</button>
