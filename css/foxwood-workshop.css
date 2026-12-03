@@ -13,6 +13,7 @@
   --fox-blue:#4d7477;
   --fox-title:Fredoka,'Baloo 2',ui-rounded,system-ui,sans-serif;
   --fox-board:inset 0 2px #fff7df,0 4px #a57c53,0 8px 14px #1b2e2542;
+  /* Keep the dimensional edge outside the face so it never crosses a label. */
   --fox-button:inset 0 2px #fff4cb53,0 3px var(--side,#594938),0 5px 6px #332a2028;
   --plum:var(--fox-ink);
   --sun:var(--fox-gold);
@@ -45,11 +46,10 @@ body .card :is(h1,h2,h3)+p { color:var(--fox-muted); }
 body :is(.btn,.icon-btn,.sound-toggle-btn,.arithmetic-key,.wa-action,.wa-close,.wa-profile-pill,.choice-card,.bank-tile,.vocab-tile,.placed-tile,
   .story-bank-tile,.detective-letter,.sentence-audio-btn,.forest-landing-actions button,.landing-profile) {
   --face:var(--fox-light);
-  --low:#eddeba;
   --side:#aa8055;
   --label:var(--fox-ink);
   color:var(--label);
-  background:linear-gradient(var(--face) 0 83%,var(--low) 84%);
+  background:var(--face);
   border:1px solid var(--side);
   border-radius:9px 12px 11px 9px;
   box-shadow:var(--fox-button);
@@ -59,16 +59,16 @@ body :is(.btn,.icon-btn,.sound-toggle-btn,.arithmetic-key,.wa-action,.wa-close,.
 body :is(.btn,.arithmetic-key,.wa-action,.wa-close,.sound-toggle-btn,.icon-btn,.bank-tile,.vocab-tile,.choice-card) { min-height:44px; }
 body :is(.btn,.forest-landing-actions button,.landing-profile,.choice-card,.town-interact,.town-topbar button) { font-family:var(--fox-title); }
 body :is(.btn:not(.secondary):not(.green),.forest-landing-actions #foxwood-explore) {
-  --face:var(--fox-gold);--low:#d6aa60;--side:#8f653e;--label:#3d2d1d;
+  --face:var(--fox-gold);--side:#8f653e;--label:#3d2d1d;
 }
 body :is(.btn.green,.wa-action:not(.secondary):not(.danger),.forest-landing-actions .primary) {
-  --face:#536f4d;--low:#3c563e;--side:#354836;--label:#fff6e0;
+  --face:#536f4d;--side:#354836;--label:#fff6e0;
 }
 body :is(.btn.secondary,.sound-toggle-btn,.icon-btn) {
-  --face:#527b7c;--low:#3e6063;--side:#375357;--label:#fff7df;
+  --face:#527b7c;--side:#375357;--label:#fff7df;
 }
 body :is(.wa-action.danger,.wa-close) {
-  --face:#ac5847;--low:#934b3c;--side:#75372d;--label:#fff5dc;
+  --face:#ac5847;--side:#75372d;--label:#fff5dc;
 }
 body .wa-close { min-width:44px; }
 body :is(.wa-modal h2,.wa-field label,.wa-section-title,.wa-stat strong) { color:#354b35; }
@@ -82,7 +82,7 @@ body :is(.btn,.arithmetic-key,.choice-card,.bank-tile,.vocab-tile,.forest-landin
 }
 body :is(.btn,.bank-tile,.vocab-tile,.arithmetic-key):disabled { cursor:default; }
 body :is(.bank-tile,.vocab-tile,.choice-card).selected {
-  --face:#e5ebce;--low:#cfdfaf;--side:#57774d;
+  --face:#e5ebce;--side:#57774d;
   outline:2px solid #57774d;outline-offset:1px;
 }
 body :is(.bank-tile.correct,.vocab-tile.matched,.sentence-target.correct) {
@@ -149,11 +149,11 @@ body #screen-town .town-topbar {background:#263c30e7;border:1px solid #6b7852;bo
 body #screen-town .town-topbar strong {color:#ffeac0;font-family:var(--fox-title);font-weight:700;}
 body #screen-town .town-topbar button {
   min-height:44px;min-width:44px;border:1px solid #344b41;border-radius:9px 11px 10px 8px;
-  background:linear-gradient(#537477 0 84%,#426267 85%);color:#fff4d5;box-shadow:0 2px #263e38;
+  background:#537477;color:#fff4d5;box-shadow:inset 0 2px #fff4cb53,0 3px #263e38;
 }
 body #screen-town .town-interact {
-  background:linear-gradient(#f3cd7b 0 84%,#d1a15b 85%);color:#45331f;border:1px solid #7e603c;
-  border-radius:11px 15px 13px 10px;box-shadow:0 3px #6f4f31;
+  background:#f3cd7b;color:#45331f;border:1px solid #7e603c;
+  border-radius:11px 15px 13px 10px;box-shadow:inset 0 2px #fff4cb53,0 3px #6f4f31;
 }
 body #screen-town :is(.town-status,.town-player-label,.town-door-hint) {
   background:#fff0cb;color:#463526;border:1px solid #a88659;border-radius:8px 10px 9px;
