@@ -308,8 +308,16 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    }
    const title=document.createElement('span');title.textContent=plot.label;label.append(title);
    label.addEventListener('click',()=>enter(plot));
-   label.addEventListener('focus',()=>{focused=plot;if(current)draw(current,true);});
-   label.addEventListener('blur',()=>{focused=null;if(current)draw(current,true);});
+   // A label that is already on screen must not move under the pointer when
+   // focus is assigned on pointer-down. Reframe only for offscreen keyboard focus.
+   label.addEventListener('focus',()=>{
+    if(!label.classList.contains('foxwood-3d-label--away'))return;
+    focused=plot;if(current)draw(current,true);
+   });
+   label.addEventListener('blur',()=>{
+    if(focused!==plot)return;
+    focused=null;if(current)draw(current,true);
+   });
    layer.append(label);
    labels.push({label,plot,anchor:new Vector3(x,.24,wz(plot.doorY)+.84),phoneAnchor:new Vector3(x,1.12,z+.44)});
   }
@@ -341,8 +349,10 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    const key=[width,height,state.x,state.y,state.frame,state.row,state.nearby].join(':');
    if(key===lastDraw&&!force)return;
    lastDraw=key;
-   if(width!==canvasWidth||height!==canvasHeight){
-    renderer.setSize(width,height,false);canvasWidth=width;canvasHeight=height;
+   const resized=width!==canvasWidth||height!==canvasHeight;
+   if(resized){renderer.setSize(width,height,false);canvasWidth=width;canvasHeight=height;}
+   if(resized||force)for(const item of labels){
+    item.width=item.label.offsetWidth;item.height=item.label.offsetHeight;
    }
    const aspect=width/height;
    const portrait=width<=600&&aspect<.87;
@@ -385,7 +395,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    const top=width<=650?102:76;
    const bottom=height-(width<=650?145:108);
    const columns=[[],[]];
-   for(const {label,plot,anchor,phoneAnchor} of labels){
+   for(const {label,plot,anchor,phoneAnchor,width:labelWidth,height:labelHeight} of labels){
     projected.copy(portrait?phoneAnchor:anchor).project(camera);
     const x=(projected.x*.5+.5)*width,y=(.5-projected.y*.5)*height;
     const nearby=plot.id===state.nearby,leftColumn=plot.x<1100;
@@ -394,7 +404,6 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
     label.classList.toggle('foxwood-3d-label--away',!shown);
     label.classList.toggle('foxwood-3d-label--near',nearby);
     if(!shown)continue;
-    const labelWidth=label.offsetWidth,labelHeight=label.offsetHeight;
     const half=labelWidth/2,limit=width/2;
     if(portrait){
      const plaqueX=viewedWing<0?x+width*.171+half:x-width*.171-half;
@@ -418,6 +427,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    }
   }
   viewport.append(canvas,layer);
+  document.fonts?.ready.then(()=>{if(!disposed&&current&&viewport.clientWidth)draw(current,true);});
   return {
    show(state){viewport.classList.add('has-foxwood-3d');draw(state,true);},
    draw,
