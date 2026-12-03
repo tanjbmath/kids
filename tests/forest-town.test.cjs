@@ -133,9 +133,9 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-20261126-arithmetic/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-20261126-arithmetic/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-20261126-arithmetic'/);
+ assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-8/);
+ assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-8/);
+ assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-8'/);
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });
@@ -185,4 +185,49 @@ test("solid scenery blocks fox feet without closing surrounding paths",()=>{
  }
  for(const p of plots)assert.equal(blocked(p.doorX*1536/2200,p.doorY*1024/1600),false,p.id+" entrance stays accessible");
  assert.match(source,/if\(sceneryCollision\(cx,foot\)\)return true/);
+});
+
+test("3D Foxwood has a locally hosted and individually themed model for each existing destination",()=>{
+ const view=read("js/foxwood-3d.mjs");
+ const houses=vm.runInNewContext("("+view.match(/export const HOUSES = (\{[\s\S]*?\});/)[1]+")");
+ const ids=Array.from(plots).filter(p=>p.kind==="building").map(p=>p.id).sort();
+ assert.deepEqual(Object.keys(houses).sort(),ids);
+ assert.equal(new Set(ids.map(id=>houses[id][0])).size,6);
+ for(const [model] of Object.values(houses)){
+  const contents=fs.readFileSync(path.join(root,"assets/forest-town/3d",model+".glb"));
+  assert.equal(contents.subarray(0,4).toString(),"glTF");
+ }
+ const files=fs.readdirSync(path.join(root,"assets/forest-town/3d")).filter(f=>f.endsWith(".glb"));
+ const bytes=files.reduce((sum,f)=>sum+fs.statSync(path.join(root,"assets/forest-town/3d",f)).size,0);
+ assert.ok(bytes<1400000,"3D models stay under 1.4 MB");
+ assert.match(view,/label\.textContent|title\.textContent=plot\.label/);
+ assert.match(view,/label\.addEventListener\('click',\(\)=>enter\(plot\)\)/);
+ assert.match(source,/function requestVillage3D/);
+ assert.match(source,/new URLSearchParams\(location\.search\)\.get\('foxwood'\)==='2d'/);
+ assert.match(view,/webglcontextlost/);
+ assert.match(read("css/foxwood-3d.css"),/font:700 clamp\(18px,2\.1vw,23px\)/);
+});
+
+test("3D Foxwood staggers all six buildings and keeps ambient instructions out of the view",()=>{
+ const source=read("js/forest-town.js"), view=read("js/foxwood-3d.mjs");
+ const layout=source.slice(source.indexOf("const PLOTS=["),source.indexOf("const scriptURL"));
+ const state=require("node:vm").runInNewContext(layout+";({PLOTS,PLOTS_3D,GROVE_3D})");
+ const original=state.PLOTS.filter(p=>p.kind==="building");
+ for(const old of original){
+  const plot=state.PLOTS_3D.find(p=>p.id===old.id);
+  assert.notEqual(plot.x,old.x);
+  assert.notEqual(plot.y,old.y);
+  assert.equal(plot.doorX-plot.x,old.doorX-old.x);
+  assert.equal(plot.doorY-plot.y,old.doorY-old.y);
+  assert.equal(plot.target,old.target);
+  for(const [x,z,width] of state.GROVE_3D){
+   const dx=x-plot.doorX*1536/2200,dz=z-plot.doorY*1024/1600;
+   assert.ok(Math.hypot(dx,dz)>24+width,"tree must clear "+plot.label+" door");
+  }
+ }
+ assert.equal(state.PLOTS_3D.filter(p=>p.kind==="future").length,4);
+ assert.ok(state.GROVE_3D.length>=20);
+ assert.match(view,/of groves\.entries\(\)/);
+ assert.doesNotMatch(source,/Tap a building sign to play/);
+ assert.match(read("css/foxwood-3d.css"),/\.town-status:empty\s*\{\s*display:none/);
 });

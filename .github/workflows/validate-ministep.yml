@@ -22,6 +22,12 @@ jobs:
         run: |
           node --check js/app.js
           node --check js/forest-town.js
+          node --check js/foxwood-3d.mjs
           node --check js/lumvee-bridge.js
+      - name: Bundle Foxwood and check the deploy artifact
+        run: |
+          bash scripts/build-foxwood-3d.sh "$RUNNER_TEMP/foxwood"
+          test -s "$RUNNER_TEMP/foxwood/js/foxwood-3d.bundle.mjs"
+          test -s "$RUNNER_TEMP/foxwood/js/foxwood-three-LICENSE.txt"
       - name: Run game and Lumvee embed regression tests
         run: node --test tests/*.test.cjs
