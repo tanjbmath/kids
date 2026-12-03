@@ -16,13 +16,13 @@ export const HOUSES = {
  'math-quiz':['mill','✚','#366852']
 };
 const scenery=['bridge','treeLarge','pine','bush','flowers','rock','bench','fence','lily','greenWell','flagYellow'];
-const SCALE_X=49/2200, SCALE_Z=40/1600;
+const SCALE_X=38/2200, SCALE_Z=54/1600;
 const wx=x=>(x-1100)*SCALE_X, wz=y=>(y-800)*SCALE_Z;
 const px=x=>wx(x*2200/1536), pz=y=>wz(y*1600/1024);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=2',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=3',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -248,8 +248,14 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    shadow(scene,px(x),pz(z),1.6,1.15);
   }
   for(let i=0;i<28;i++){
-   const x=(i%2?1:-1)*(24+rng()*10),z=(rng()-.49)*59;
+   const x=(i%2?1:-1)*(18.2+rng()*12),z=(rng()-.49)*64;
    const width=2.7+rng()*3.6;
+   add(i%3?'pine':'treeLarge',x,z,width,width,rng()*Math.PI);
+  }
+  // The banks continue above the playable river instead of exposing an empty backdrop.
+  for(let i=0;i<24;i++){
+   const x=(rng()-.5)*43,z=-26.7-rng()*11.2;
+   const width=2.4+rng()*3.1;
    add(i%3?'pine':'treeLarge',x,z,width,width,rng()*Math.PI);
   }
   for(const [x,z] of [[117,953],[1361,945],[1384,943],[641,634],[880,805],[634,77],[969,126],[828,185],[635,225],[1095,76]])add('rock',px(x),pz(z),.68+rng()*.68,1.4,rng()*Math.PI);
@@ -269,7 +275,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    if(isHouse){
     const [name,pictogram,tone]=HOUSES[plot.id];accent=tone;icon=pictogram;
     const width=plot.id==='word-detective'?4.95:6.13;
-    model=add(name,x,z,width,4.67,0,.035);
+    model=add(name,x,z,width,5.30,0,.035);
     model.userData.plot=plot;
     clickables.push(model);
     shadow(scene,x,z,width*.59,2.10);
@@ -296,7 +302,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    label.addEventListener('focus',()=>{focused=plot;if(current)draw(current,true);});
    label.addEventListener('blur',()=>{focused=null;if(current)draw(current,true);});
    layer.append(label);
-   labels.push({label,plot,anchor:new Vector3(x,.28,wz(plot.doorY)+.36)});
+   labels.push({label,plot,anchor:new Vector3(x,.24,wz(plot.doorY)+.84)});
   }
   const foxCanvas=document.createElement('canvas');foxCanvas.width=80;foxCanvas.height=80;
   const foxContext=foxCanvas.getContext('2d');
@@ -333,12 +339,12 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
    const portrait=aspect<.87;
    // On a phone, frame the houses rather than zooming into the gap between them.
    // Once the fox moves towards a side, follow a little without cutting off that row.
-   const halfWidth=portrait?21.1:clamp(26.1*aspect,23,30);
+   const halfWidth=portrait?16.75:clamp(24.0*aspect,20,30);
    const halfHeight=halfWidth/aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;camera.near=.1;camera.far=180;
    const tx=focused?clamp(wx(focused.doorX)*.42,-6.4,6.4):clamp(wx(state.x)*.38,-5.3,5.3);
    const tz=focused?clamp(wz(focused.doorY)-1.5,-12,8):
-    portrait?clamp(wz(state.y)*.50-5,-11,2):clamp(wz(state.y)-2.0,-12,9.3);
+    portrait?clamp(wz(state.y)*.42-4,-14,5.8):clamp(wz(state.y)*.30-10,-14,-2);
    camera.position.set(tx,36,tz+27);camera.lookAt(tx,0,tz);
    camera.updateProjectionMatrix();camera.updateMatrixWorld();
    const pose=state.row+':'+state.frame;
