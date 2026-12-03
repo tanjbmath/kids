@@ -173,14 +173,14 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
  const layer=document.createElement('div');
  layer.className='foxwood-3d-labels';
  let disposed=false,lastDraw='',current,focused=null,canvasWidth=0,canvasHeight=0;
- let phoneWing=-1,lastPlayerX=null;
+ let phoneWing=-1,lastPlayerX=null,redraw=null;
  const labels=[], clickables=[];
  const switchWing=document.createElement('button');
  switchWing.type='button';switchWing.className='foxwood-3d-switch';switchWing.hidden=true;
  switchWing.addEventListener('click',()=>{
   const previous=phoneWing;
   phoneWing=-previous;
-  if(current)draw(current,true);
+  if(current)redraw?.(current,true);
  });
  layer.append(switchWing);
  function dispose(){
@@ -426,6 +426,7 @@ export async function mountFoxwood({viewport,plots,outline,bridgeDeck,enter,onFa
     }
    }
   }
+  redraw=draw;
   viewport.append(canvas,layer);
   document.fonts?.ready.then(()=>{if(!disposed&&current&&viewport.clientWidth)draw(current,true);});
   return {
