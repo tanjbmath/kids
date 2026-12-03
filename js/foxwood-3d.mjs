@@ -425,12 +425,13 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
     const x=item.x,y=item.y;
     // Cull by the building model as well as the sign. A tall house
     // hidden by the toolbar must not leave its name over the next house.
-    const eligible=(plot.kind==='building'||nearby)&&item.bodyX>=-9&&item.bodyX<=width+9&&
-     item.bodyY>=top-7&&item.bodyY<bottom+13&&y>=top-7&&y<bottom;
-    const left=clamp(x-w/2,8,width-w-8);
+    const bodyVisible=item.bodyX>=-9&&item.bodyX<=width+9&&item.bodyY>=top-7&&item.bodyY<bottom+13;
+    const eligible=(nearby||(plot.kind==='building'&&bodyVisible))&&y>=top-7&&y<bottom;
+    const offsets=nearby?[[0,0],[0,-h-12],[-w/2-37,0],[w/2+37,0],[0,h+14]]:[[0,0],[0,16],[0,-16]];
     let slot=null;
-    if(eligible)for(const offset of [0,16,-16]){
-     const yTop=clamp(y+offset,top,bottom-h);
+    if(eligible)for(const [dx,dy] of offsets){
+     const left=clamp(x-w/2+dx,8,width-w-8);
+     const yTop=clamp(y+dy,top,bottom-h);
      const box={left,right:left+w,top:yTop,bottom:yTop+h};
      if(placed.some(b=>box.left<b.right+6&&box.right>b.left-6&&box.top<b.bottom+6&&box.bottom>b.top-6))continue;
      if(box.left<playerX+27&&box.right>playerX-27&&box.top<playerY+20&&box.bottom>playerY-32)continue;
