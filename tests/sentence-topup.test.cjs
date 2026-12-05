@@ -26,12 +26,12 @@ function game(){
 }
 test("new Sentence Builder prompts are evenly split and distinct within each language",()=>{
   const {bank}=game();
-  for(const lv of levels) assert.equal(languages.reduce((total,l)=>total+bank[l][lv].length,0),500);
+  for(const lv of levels) assert.equal(languages.reduce((total,l)=>total+bank[l][lv].length,0),501);
   for(const l of languages){
     const seen=new Set(levels.flatMap(lv=>bank[l][lv].slice(0,oldSize)
       .flatMap(q=>[q.tokens,...(q.altTokens??[])]).map(key)));
     for(const lv of levels){
-      assert.ok([166,167].includes(bank[l][lv].length));
+      assert.equal(bank[l][lv].length,167);
       for(const q of bank[l][lv].slice(oldSize)){
         assert.ok(q.topic);
         assert.ok(q.tokens.length>=(lv===1?4:6));
@@ -45,7 +45,7 @@ test("new Sentence Builder prompts are evenly split and distinct within each lan
     }
   }
 });
-test("every new sentence renders two translations, including the final bilingual slots",()=>{
+test("every new sentence renders two translations from the fully aligned banks",()=>{
   const {bank,context,state,panel}=game();
   for(const lang of languages) for(const lv of levels){
     state.lang=lang;
@@ -56,7 +56,9 @@ test("every new sentence renders two translations, including the final bilingual
       assert.equal(labels.length,2);
       others.forEach((l,j)=>{
         const paired=bank[l][lv][q.idx];
-        const expected=paired ? Array.from(paired.tokens).join(l==="zh"?"":" ") : q.translations?.[l];
+        assert.ok(paired,"Missing playable translation");
+        assert.equal(paired.topic,q.topic);
+        const expected=Array.from(paired.tokens).join(l==="zh"?"":" ");
         assert.ok(expected);
         assert.equal(labels[j],expected);
       });
