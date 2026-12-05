@@ -5984,7 +5984,7 @@ const ARITHMETIC_OPERATIONS = {
 const ARITHMETIC_LEVELS = {
   easy:{label:"Easy", emoji:"🌱", limit:20, factor:5},
   medium:{label:"Medium", emoji:"🌟", limit:100, factor:10},
-  hard:{label:"Hard", emoji:"🔥", limit:1000, factor:12}
+  hard:{label:"Hard", emoji:"🔥", limit:1000, factor:12, minMultiplier:2}
 };
 
 /* ---------------- STATE ---------------- */
@@ -6874,9 +6874,9 @@ function renderArithmeticDifficulty(){
     let detail;
     if(state.arithmeticOperation === "addition") detail = "Totals up to " + level.limit.toLocaleString("en");
     else if(state.arithmeticOperation === "subtraction") detail = "Numbers up to " + level.limit.toLocaleString("en");
-    else if(state.arithmeticOperation === "multiplication") detail = "Factors from 0 to " + level.factor;
+    else if(state.arithmeticOperation === "multiplication") detail = "Factors from " + (level.minMultiplier ?? 0) + " to " + level.factor;
     else if(state.arithmeticOperation === "division") detail = "Divisors 1–" + level.factor + "; answers 0–" + level.factor;
-    else detail = "+ / − up to " + level.limit.toLocaleString("en") + "; × / ÷ facts up to " + level.factor;
+    else detail = "+ / − up to " + level.limit.toLocaleString("en") + (level.minMultiplier ? "; × factors " + level.minMultiplier + "–" + level.factor + "; ÷ facts up to " + level.factor : "; × / ÷ facts up to " + level.factor);
     button.innerHTML = '<span class="emoji">' + level.emoji + '</span>' + level.label + '<small>' + detail + '</small>';
     button.onclick = ()=>{
       state.arithmeticDifficulty = key;
@@ -6912,7 +6912,9 @@ function generateArithmeticQuestion(operation, difficulty, used){
   const level = ARITHMETIC_LEVELS[difficulty];
   const isBasic = operation === "addition" || operation === "subtraction";
   const width = (isBasic ? level.limit : level.factor) + 1;
-  const size = isBasic ? width * (width + 1) / 2 : operation === "division" ? level.factor * width : width * width;
+  const minMultiplier = level.minMultiplier ?? 0;
+  const multiplierWidth = width - minMultiplier;
+  const size = isBasic ? width * (width + 1) / 2 : operation === "division" ? level.factor * width : multiplierWidth * multiplierWidth;
   const start = Math.floor(Math.random() * size);
   const numberUse = Array(width).fill(0), answerUse = Array(width).fill(0);
   if(!isBasic){
@@ -6945,15 +6947,18 @@ function generateArithmeticQuestion(operation, difficulty, used){
       b = operation === "addition" ? row - column : column;
       answer = operation === "addition" ? row : row - column;
     } else if(operation === "multiplication"){
-      a = Math.floor(pair / width);
-      b = pair % width;
+      a = minMultiplier + Math.floor(pair / multiplierWidth);
+      b = minMultiplier + pair % multiplierWidth;
       answer = a * b;
     } else {
       answer = pair % width;
       b = Math.floor(pair / width) + 1;
       a = b * answer;
     }
-    const key = operation + ":" + a + ":" + b;
+    // Multiplication facts are identical when the factors change order.
+    const key = operation === "multiplication"
+      ? operation + ":" + Math.min(a, b) + ":" + Math.max(a, b)
+      : operation + ":" + a + ":" + b;
     if(used.has(key)) continue;
     const question = {operation, a, b, answer, key};
     if(isBasic){
