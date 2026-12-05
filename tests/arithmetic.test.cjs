@@ -90,7 +90,12 @@ test('generated questions satisfy every operation and level, without repeats',()
           assert.ok(Number.isInteger(q.answer)&&q.answer>=0);
           if(operation==='addition'){assert.equal(q.answer,q.a+q.b);assert.ok(q.answer<=limit);}
           if(operation==='subtraction'){assert.equal(q.answer,q.a-q.b);assert.ok(q.a<=limit&&q.b<=q.a);}
-          if(operation==='multiplication'){assert.equal(q.answer,q.a*q.b);assert.ok(q.a<=factor&&q.b<=factor);}
+          if(operation==='multiplication'){
+            const min=difficulty==='hard'?2:0;
+            assert.equal(q.answer,q.a*q.b);
+            assert.ok(q.a>=min&&q.a<=factor&&q.b>=min&&q.b<=factor);
+            assert.equal(q.key,`multiplication:${Math.min(q.a,q.b)}:${Math.max(q.a,q.b)}`);
+          }
           if(operation==='division'){assert.ok(q.b>=1&&q.b<=factor);assert.equal(q.a/q.b,q.answer);assert.ok(q.answer<=factor);}
         }
       }
@@ -168,10 +173,19 @@ test('first and second attempts award 10 and 5 marks; two errors reveal the answ
 
 test('complete rounds save one result and replay resets the game',()=>{
   const g=game();g.start('mixed','hard');
+  const facts=new Set();
   for(let i=0;i<10;i++){
-    g.answer(g.state.arithmeticQuestion.answer);
+    const q=g.state.arithmeticQuestion;
+    if(q.operation==='multiplication'){
+      assert.ok(q.a>=2&&q.b>=2);
+      const key=[Math.min(q.a,q.b),Math.max(q.a,q.b)].join(':');
+      assert.ok(!facts.has(key));
+      facts.add(key);
+    }
+    g.answer(q.answer);
     g.context.nextArithmeticQuestion();
   }
+  assert.ok(facts.size>=2);
   assert.equal(g.el('stat-score').textContent,'100/100');
   assert.equal(g.el('stat-correct').textContent,10);
   assert.equal(g.records.length,1);
@@ -250,7 +264,7 @@ test('student profile fields keep their keyboard input during a game',()=>{
 test('easy generators cover every valid equation and stop when exhausted',()=>{
   const {context}=game();
   vm.runInContext('Math.random=()=>0',context);
-  for(const [operation,total] of [['addition',231],['subtraction',231],['multiplication',36],['division',30]]){
+  for(const [operation,total] of [['addition',231],['subtraction',231],['multiplication',21],['division',30]]){
     const used=new Set();
     for(let i=0;i<total;i++){
       const q=context.generateArithmeticQuestion(operation,'easy',used);
@@ -300,7 +314,7 @@ test('generation boundaries and the largest possible answer fit the numpad',()=>
       const used=new Set();
       // Leave just the largest fact available to check it remains reachable
       // even when the generator normally favours less-practised numbers.
-      if(operation==='multiplication')for(let a=0;a<=factor;a++)for(let b=0;b<=factor;b++){
+      if(operation==='multiplication')for(let a=difficulty==='hard'?2:0;a<=factor;a++)for(let b=a;b<=factor;b++){
         if(a!==factor||b!==factor)used.add(operation+':'+a+':'+b);
       }
       if(operation==='division')for(let divisor=1;divisor<=factor;divisor++)for(let answer=0;answer<=factor;answer++){
@@ -374,7 +388,7 @@ test('every multiplication factor and division divisor/answer receives even roun
         }
         const balanced=counts=>assert.ok(Math.max(...counts)-Math.min(...counts)<=1,
           difficulty+'/'+operation+' coverage: '+counts.join(','));
-        balanced(operation==='division'?numbers.slice(1):numbers);
+        balanced(operation==='division'?numbers.slice(1):numbers.slice(difficulty==='hard'?2:0));
         if(operation==='division')balanced(answers);
         assert.equal(used.size,10);
         sequences.add(keys.join('|'));
@@ -393,7 +407,25 @@ test('mixed practice balances each arithmetic operation independently',()=>{
       if(operation==='multiplication'){multiply[q.a]++;multiply[q.b]++;}
       if(operation==='division'){divide[q.b-1]++;quotients[q.answer]++;}
     }
-    for(const counts of [multiply,divide,quotients])assert.ok(Math.max(...counts)-Math.min(...counts)<=1,counts.join(','));
+    for(const counts of [multiply.slice(difficulty==='hard'?2:0),divide,quotients])assert.ok(Math.max(...counts)-Math.min(...counts)<=1,counts.join(','));
     assert.equal(used.size,10);
   }
+});
+
+test('multiplication keeps every allowed fact, but counts reversed operands as one',()=>{
+  const g=game();
+  for(const [difficulty,min,max,total] of [['easy',0,5,21],['medium',0,10,66],['hard',2,12,66]]){
+    const used=new Set(),pairs=new Set();
+    for(let i=0;i<total;i++){
+      const {a,b}=g.context.generateArithmeticQuestion('multiplication',difficulty,used);
+      const low=Math.min(a,b),high=Math.max(a,b);
+      assert.ok(low>=min&&high<=max);
+      assert.ok(!pairs.has(low+':'+high));
+      pairs.add(low+':'+high);
+    }
+    assert.equal(pairs.size,total);
+    assert.throws(()=>g.context.generateArithmeticQuestion('multiplication',difficulty,used),/No unused arithmetic questions/);
+  }
+  g.context.pickArithmeticOperation('multiplication');
+  assert.match(g.el('arithmetic-difficulty-grid').children[2].innerHTML,/Factors from 2 to 12/);
 });
