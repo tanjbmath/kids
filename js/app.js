@@ -296,7 +296,35 @@ const BANK = {
       {topic:"Bedtime", tokens:["I","go","to","bed","early"]},
       {topic:"Homework", tokens:["I","do","my","homework"]},
       {topic:"Ocean", tokens:["The","sea","is","blue"]},
-      {topic:"Dance", tokens:["She","likes","to","dance"]}
+      {topic:"Dance", tokens:["She","likes","to","dance"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"Family", tokens:["My","uncle","fixes","clocks"]},
+      {topic:"School", tokens:["The","bell","rings","at","noon"]},
+      {topic:"School", tokens:["Maya","sharpens","her","own","pencil"]},
+      {topic:"School", tokens:["The","pupils","line","up","quietly","at","the","door"]},
+      {topic:"Friends", tokens:["Ravi","lends","me","his","ruler"]},
+      {topic:"Animals", tokens:["An","otter","catches","a","fish"]},
+      {topic:"Animals", tokens:["The","hornbill","has","a","large","beak"]},
+      {topic:"Animals", tokens:["The","goose","follows","its","chicks"]},
+      {topic:"Food", tokens:["These","bean","sprouts","taste","fresh"]},
+      {topic:"Food", tokens:["The","cook","slices","a","mango"]},
+      {topic:"Food", tokens:["Grandma","peels","a","pomelo"]},
+      {topic:"Weather", tokens:["Morning","dew","covers","the","grass"]},
+      {topic:"Weather", tokens:["A","light","breeze","moves","the","curtain"]},
+      {topic:"Colours", tokens:["The","blue","kite","has","a","tail"]},
+      {topic:"Numbers", tokens:["Three","shells","lie","on","the","sand"]},
+      {topic:"Numbers", tokens:["My","basket","holds","six","lemons"]},
+      {topic:"Daily routines", tokens:["I","fold","my","blanket","neatly"]},
+      {topic:"Daily routines", tokens:["My","sister","fills","the","kettle","with","water"]},
+      {topic:"Nature", tokens:["The","fern","grows","beside","a","rock"]},
+      {topic:"Nature", tokens:["The","petals","fall","into","the","pond"]},
+      {topic:"Sports", tokens:["Aina","catches","the","ball","easily"]},
+      {topic:"Transport", tokens:["The","tram","stops","near","the","library"]},
+      {topic:"Transport", tokens:["The","white","sailboat","passes","the","pier"]},
+      {topic:"Kitchen", tokens:["A","ladle","hangs","beside","the","stove"]},
+      {topic:"Household Items", tokens:["I","wipe","my","shoes","on","the","mat"]},
+      {topic:"Musical Instruments", tokens:["She","plays","a","harmonica","softly"]},
+      {topic:"Nature", tokens:["A","firefly","rests","on","a","leaf"], translations:{"zh":"一只萤火虫停在叶子上"}}
     ],
     2:[
       {topic:"Family", tokens:["My","family","and","I","live","happily","together"]},
@@ -438,7 +466,35 @@ const BANK = {
       {topic:"Bedtime", tokens:["I","read","a","story","before","bedtime"]},
       {topic:"Homework", tokens:["My","teacher","gives","us","homework","every","day"]},
       {topic:"Ocean", tokens:["The","ocean","has","many","colourful","fish"]},
-      {topic:"Dance", tokens:["We","practise","dancing","for","the","school","concert"]}
+      {topic:"Dance", tokens:["We","practise","dancing","for","the","school","concert"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"School", tokens:["The","teacher","praised","Aina","because","she","returned","every","borrowed","book"]},
+      {topic:"School", tokens:["The","pupils","sorted","their","notes","before","the","librarian","opened","the","reading","room"]},
+      {topic:"School", tokens:["The","poster","that","Ravi","made","explains","how","a","seed","grows"]},
+      {topic:"Friends", tokens:["Maya","offered","her","friend","a","dry","towel","because","his","bag","had","leaked"]},
+      {topic:"Family", tokens:["Grandpa","turned","the","radio","down","so","the","baby","could","sleep"]},
+      {topic:"Animals", tokens:["The","otter","dived","again","when","the","fish","slipped","from","its","paws"]},
+      {topic:"Animals", tokens:["The","hornbill","brought","a","fig","to","the","chicks","waiting","in","the","nest"]},
+      {topic:"Insects", tokens:["The","children","watched","a","firefly","without","touching","its","delicate","wings"]},
+      {topic:"Food", tokens:["Mother","saved","the","pomelo","peel","because","she","wanted","to","make","jam"]},
+      {topic:"Kitchen", tokens:["The","cook","used","a","measuring","cup","so","each","batch","had","enough","milk"]},
+      {topic:"Food", tokens:["We","had","to","wait","until","the","rice","crackers","cooled","on","the","tray"]},
+      {topic:"Weather", tokens:["The","children","brought","their","chalkboards","inside","when","it","began","to","rain"]},
+      {topic:"Weather", tokens:["The","farmer","checked","the","sky","before","hanging","the","wet","clothes","outside"]},
+      {topic:"Nature", tokens:["The","gardener","left","fallen","leaves","beneath","the","fern","to","keep","the","soil","moist"]},
+      {topic:"Nature", tokens:["The","tide","rose","so","quickly","that","the","sandbank","disappeared","beneath","the","water"]},
+      {topic:"Nature", tokens:["Maya","planted","the","seedling","where","it","would","get","morning","sunlight"]},
+      {topic:"Safety", tokens:["The","guide","counted","all","the","children","before","anyone","boarded","the","boat"]},
+      {topic:"Transport", tokens:["The","tram","driver","waited","until","every","passenger","had","stepped","away","from","the","door"]},
+      {topic:"Transport", tokens:["The","sailboat","turned","back","because","the","wind","was","getting","stronger"]},
+      {topic:"Tools", tokens:["Ravi","used","a","tape","measure","to","check","whether","the","shelf","would","fit"]},
+      {topic:"Household Items", tokens:["Aina","folded","the","clean","clothes","while","her","brother","put","away","the","toys"]},
+      {topic:"Musical Instruments", tokens:["The","youngest","musician","shook","the","tambourine","whenever","the","conductor","nodded"]},
+      {topic:"Space", tokens:["The","class","used","a","telescope","to","study","the","large","craters","on","the","moon"]},
+      {topic:"Space", tokens:["We","drew","the","moon","as","it","looked","before","the","lunar","eclipse","began"]},
+      {topic:"Recycling", tokens:["The","volunteers","rinsed","the","jars","before","placing","them","in","a","special","bin"]},
+      {topic:"Sports", tokens:["The","goalkeeper","dived","because","the","ball","was","heading","towards","the","corner"]},
+      {topic:"Art", tokens:["The","artist","painted","over","the","mistake","after","the","first","layer","had","dried"], translations:{"ms":"Pelukis mengecat semula bahagian yang tersilap setelah lapisan pertama kering"}}
     ]
   },
   ms:{
@@ -582,7 +638,35 @@ const BANK = {
       {topic:"Bedtime", tokens:["Saya","tidur","awal"]},
       {topic:"Homework", tokens:["Saya","buat","kerja","rumah"]},
       {topic:"Ocean", tokens:["Laut","itu","biru"]},
-      {topic:"Dance", tokens:["Dia","suka","menari"]}
+      {topic:"Dance", tokens:["Dia","suka","menari"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"Family", tokens:["Pakcik","saya","membaiki","jam"]},
+      {topic:"School", tokens:["Loceng","berbunyi","pada","tengah","hari"]},
+      {topic:"School", tokens:["Maya","mengasah","pensil","miliknya"]},
+      {topic:"School", tokens:["Murid-murid","beratur","dengan","senyap","di","pintu"]},
+      {topic:"Friends", tokens:["Ravi","meminjamkan","pembarisnya","kepada","saya"]},
+      {topic:"Animals", tokens:["Seekor","memerang","menangkap","ikan"]},
+      {topic:"Animals", tokens:["Burung","enggang","mempunyai","paruh","yang","besar"]},
+      {topic:"Animals", tokens:["Angsa","itu","mengikut","anak-anaknya"]},
+      {topic:"Food", tokens:["Tauge","ini","terasa","segar"]},
+      {topic:"Food", tokens:["Tukang","masak","menghiris","sebiji","mangga"]},
+      {topic:"Food", tokens:["Nenek","mengupas","sebiji","limau","bali"]},
+      {topic:"Weather", tokens:["Embun","pagi","menyelaputi","rumput"]},
+      {topic:"Weather", tokens:["Angin","sepoi-sepoi","itu","menggerakkan","langsir"]},
+      {topic:"Colours", tokens:["Layang-layang","biru","itu","mempunyai","ekor"]},
+      {topic:"Numbers", tokens:["Tiga","kulit","kerang","terletak","di","atas","pasir"]},
+      {topic:"Numbers", tokens:["Bakul","saya","memuatkan","enam","biji","lemon"]},
+      {topic:"Daily routines", tokens:["Saya","melipat","selimut","saya","dengan","kemas"]},
+      {topic:"Daily routines", tokens:["Kakak","saya","mengisi","cerek","dengan","air"]},
+      {topic:"Nature", tokens:["Paku","pakis","tumbuh","di","tepi","batu"]},
+      {topic:"Nature", tokens:["Kelopak","bunga","jatuh","ke","dalam","kolam"]},
+      {topic:"Sports", tokens:["Aina","menangkap","bola","itu","dengan","mudah"]},
+      {topic:"Transport", tokens:["Trem","berhenti","berhampiran","perpustakaan"]},
+      {topic:"Transport", tokens:["Perahu","layar","putih","itu","melepasi","jeti"]},
+      {topic:"Kitchen", tokens:["Senduk","tergantung","di","tepi","dapur"]},
+      {topic:"Household Items", tokens:["Saya","mengelap","kasut","pada","alas","pintu"]},
+      {topic:"Musical Instruments", tokens:["Dia","meniup","harmonika","dengan","perlahan"]},
+      {topic:"Nature", tokens:["Seekor","kelip-kelip","hinggap","pada","daun"], translations:{"zh":"一只萤火虫停在叶子上"}}
     ],
     2:[
       {topic:"Family", tokens:["Keluarga","saya","sangat","gembira","tinggal","bersama-sama"]},
@@ -724,7 +808,34 @@ const BANK = {
       {topic:"Bedtime", tokens:["Saya","membaca","cerita","sebelum","waktu","tidur"]},
       {topic:"Homework", tokens:["Cikgu","saya","memberi","kami","kerja","rumah","setiap","hari"]},
       {topic:"Ocean", tokens:["Lautan","mempunyai","banyak","ikan","berwarna-warni"]},
-      {topic:"Dance", tokens:["Kami","berlatih","menari","untuk","konsert","sekolah"]}
+      {topic:"Dance", tokens:["Kami","berlatih","menari","untuk","konsert","sekolah"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"School", tokens:["Guru","memuji","Aina","kerana","dia","memulangkan","semua","buku","yang","dipinjamnya"]},
+      {topic:"School", tokens:["Murid-murid","menyusun","nota","mereka","sebelum","pustakawan","membuka","bilik","bacaan"]},
+      {topic:"School", tokens:["Poster","yang","dibuat","oleh","Ravi","menerangkan","cara","sebiji","benih","tumbuh"]},
+      {topic:"Friends", tokens:["Maya","menghulurkan","tuala","kering","kepada","kawannya","kerana","beg","kawannya","bocor"]},
+      {topic:"Family", tokens:["Datuk","memperlahankan","bunyi","radio","supaya","bayi","itu","dapat","tidur"]},
+      {topic:"Animals", tokens:["Memerang","itu","menyelam","semula","apabila","ikan","terlepas","daripada","cengkamannya"]},
+      {topic:"Animals", tokens:["Burung","enggang","membawa","sebiji","buah","ara","kepada","anak-anaknya","yang","menunggu","di","dalam","sarang"]},
+      {topic:"Insects", tokens:["Kanak-kanak","itu","memerhati","kelip-kelip","tanpa","menyentuh","sayapnya","yang","halus"]},
+      {topic:"Food", tokens:["Ibu","menyimpan","kulit","limau","bali","kerana","dia","mahu","membuat","jem"]},
+      {topic:"Kitchen", tokens:["Tukang","masak","menggunakan","cawan","penyukat","supaya","setiap","adunan","mengandungi","susu","yang","mencukupi"]},
+      {topic:"Food", tokens:["Kami","perlu","menunggu","sehingga","keropok","beras","di","atas","dulang","itu","sejuk"]},
+      {topic:"Weather", tokens:["Kanak-kanak","membawa","papan","tulis","mereka","masuk","apabila","hujan","mula","turun"]},
+      {topic:"Weather", tokens:["Petani","itu","melihat","keadaan","langit","sebelum","menyidai","pakaian","basah","di","luar"]},
+      {topic:"Nature", tokens:["Tukang","kebun","membiarkan","daun","yang","gugur","di","bawah","paku","pakis","supaya","tanahnya","kekal","lembap"]},
+      {topic:"Nature", tokens:["Air","pasang","begitu","cepat","sehingga","beting","pasir","tenggelam","di","bawah","air"]},
+      {topic:"Nature", tokens:["Maya","menanam","anak","pokok","itu","di","tempat","yang","menerima","cahaya","matahari","pagi"]},
+      {topic:"Safety", tokens:["Pemandu","pelancong","mengira","semua","kanak-kanak","sebelum","sesiapa","pun","menaiki","perahu"]},
+      {topic:"Transport", tokens:["Pemandu","trem","menunggu","sehingga","semua","penumpang","beredar","dari","pintu"]},
+      {topic:"Transport", tokens:["Perahu","layar","berpatah","balik","kerana","angin","bertiup","semakin","kencang"]},
+      {topic:"Tools", tokens:["Ravi","menggunakan","pita","ukur","untuk","memastikan","rak","itu","muat"]},
+      {topic:"Household Items", tokens:["Aina","melipat","pakaian","bersih","sementara","adik","lelakinya","menyimpan","mainan"]},
+      {topic:"Musical Instruments", tokens:["Pemuzik","yang","paling","muda","menggoncang","tamborin","setiap","kali","konduktor","mengangguk"]},
+      {topic:"Space", tokens:["Kelas","itu","menggunakan","teleskop","untuk","mengkaji","kawah","besar","di","bulan"]},
+      {topic:"Space", tokens:["Kami","melukis","rupa","bulan","sebelum","gerhana","bulan","bermula"]},
+      {topic:"Recycling", tokens:["Sukarelawan","membilas","balang","sebelum","memasukkannya","ke","dalam","tong","khas"]},
+      {topic:"Sports", tokens:["Penjaga","gol","menerkam","kerana","bola","menuju","ke","penjuru","gol"]}
     ]
   },
   zh:{
@@ -868,7 +979,34 @@ const BANK = {
       {topic:"Bedtime", tokens:["我","早早","睡觉"]},
       {topic:"Homework", tokens:["我","做","功课"]},
       {topic:"Ocean", tokens:["大海","很","蓝"]},
-      {topic:"Dance", tokens:["她","喜欢","跳舞"]}
+      {topic:"Dance", tokens:["她","喜欢","跳舞"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"Family", tokens:["我","叔叔","修理","钟表"]},
+      {topic:"School", tokens:["铃声","在","中午","响起"], altTokens:[["在","中午","铃声","响起"]]},
+      {topic:"School", tokens:["玛雅","把","自己的","铅笔","削尖"]},
+      {topic:"School", tokens:["学生们","在","门口","安静地","排队"], altTokens:[["学生们","安静地","在","门口","排队"]]},
+      {topic:"Friends", tokens:["拉维","把","他的","尺子","借给","我"]},
+      {topic:"Animals", tokens:["一只","水獭","捉到","一条","鱼"]},
+      {topic:"Animals", tokens:["犀鸟","有","一张","大嘴"]},
+      {topic:"Animals", tokens:["那只","鹅","跟着","它的","小鹅"]},
+      {topic:"Food", tokens:["这些","豆芽","吃起来","很新鲜"]},
+      {topic:"Food", tokens:["厨师","把","一个","芒果","切成","薄片"]},
+      {topic:"Food", tokens:["奶奶","剥开","一个","柚子"]},
+      {topic:"Weather", tokens:["清晨的","露水","布满","草地"]},
+      {topic:"Weather", tokens:["一阵","微风","吹动","窗帘"]},
+      {topic:"Colours", tokens:["那只","蓝色的","风筝","有","一条","尾巴"]},
+      {topic:"Numbers", tokens:["三枚","贝壳","留在","沙滩上"]},
+      {topic:"Numbers", tokens:["我的","篮子","装着","六个","柠檬"]},
+      {topic:"Daily routines", tokens:["我","把","自己的","毯子","折得","很整齐"]},
+      {topic:"Daily routines", tokens:["我","姐姐","把","水壶","装满","水"]},
+      {topic:"Nature", tokens:["蕨类植物","长在","一块","石头","旁边"]},
+      {topic:"Nature", tokens:["花瓣","掉进","池塘","里"]},
+      {topic:"Sports", tokens:["艾娜","轻松地","接住","那个","球"]},
+      {topic:"Transport", tokens:["有轨电车","停在","图书馆","附近"]},
+      {topic:"Transport", tokens:["那艘","白色的","帆船","驶过","码头"]},
+      {topic:"Kitchen", tokens:["一把","汤勺","挂在","炉灶","旁边"]},
+      {topic:"Household Items", tokens:["我","在","门垫","上","擦","鞋"]},
+      {topic:"Musical Instruments", tokens:["她","轻轻地","吹奏","口琴"]}
     ],
     2:[
       {topic:"Family", tokens:["我的","家人","和","我","住在一起","很","开心"]},
@@ -1010,7 +1148,35 @@ const BANK = {
       {topic:"Bedtime", tokens:["我","睡觉","前","读","故事"],altTokens:[["睡觉","前","我","读","故事"]]},
       {topic:"Homework", tokens:["老师","每天","给","我们","功课"],altTokens:[["每天","老师","给","我们","功课"]]},
       {topic:"Ocean", tokens:["大海","里","有","很多","彩色的","鱼"]},
-      {topic:"Dance", tokens:["我们","为","学校","音乐会","练习","跳舞"]}
+      {topic:"Dance", tokens:["我们","为","学校","音乐会","练习","跳舞"]},
+      // New sentence practice; translated rows keep their shared index.
+      {topic:"School", tokens:["老师","表扬","了","艾娜","因为","她","把","借来的","书","都","还了"]},
+      {topic:"School", tokens:["管理员","打开","阅览室","之前","学生们","整理了","自己的","笔记"]},
+      {topic:"School", tokens:["拉维","制作的","海报","说明了","种子","是","怎样","生长的"]},
+      {topic:"Friends", tokens:["玛雅","递给","朋友","一条","干毛巾","因为","朋友的","袋子","漏了"], altTokens:[["因为","朋友的","袋子","漏了","玛雅","递给","朋友","一条","干毛巾"]]},
+      {topic:"Family", tokens:["爷爷","把","收音机的","音量","调低","好让","宝宝","睡觉"]},
+      {topic:"Animals", tokens:["鱼","从","水獭的","爪子里","滑脱时","水獭","又","潜入了","水中"]},
+      {topic:"Animals", tokens:["犀鸟","把","一颗","无花果","带给","在","巢里","等候的","雏鸟"]},
+      {topic:"Insects", tokens:["孩子们","观察","萤火虫","却","没有","碰","它","脆弱的","翅膀"]},
+      {topic:"Food", tokens:["妈妈","留下","柚子皮","因为","她","想","做","果酱"], altTokens:[["因为","她","想","做","果酱","妈妈","留下","柚子皮"]]},
+      {topic:"Kitchen", tokens:["厨师","用","量杯","量","牛奶","让","每份","面糊","都有","足够的","牛奶"]},
+      {topic:"Food", tokens:["我们","只好","等到","托盘上的","米饼","凉下来"]},
+      {topic:"Weather", tokens:["开始","下雨时","孩子们","把","自己的","小黑板","搬进","屋里"]},
+      {topic:"Weather", tokens:["农夫","把","湿衣服","晾在","外面","之前","先","看了看","天色"]},
+      {topic:"Nature", tokens:["园丁","把","落叶","留在","蕨类植物","下面","让","土壤","保持","湿润"]},
+      {topic:"Nature", tokens:["潮水","涨得","太快","沙洲","一下子","就","被","淹没了"]},
+      {topic:"Nature", tokens:["玛雅","把","幼苗","种在","早晨","有","阳光的","地方"]},
+      {topic:"Safety", tokens:["大家","上船","之前","导游","先","数了数","孩子们的","人数"]},
+      {topic:"Transport", tokens:["电车司机","一直","等到","所有","乘客","都","离开了","车门","附近"]},
+      {topic:"Transport", tokens:["帆船","掉头","返回","因为","风","越来越","大了"], altTokens:[["因为","风","越来越","大了","帆船","掉头","返回"]]},
+      {topic:"Tools", tokens:["拉维","用","卷尺","确认","书架","能不能","放得下"]},
+      {topic:"Household Items", tokens:["艾娜","叠","干净的","衣服","弟弟","则","把","玩具","收好"]},
+      {topic:"Musical Instruments", tokens:["指挥","每次","点头时","最年轻的","乐手","就","摇响","铃鼓"]},
+      {topic:"Space", tokens:["全班","用","望远镜","观察","月球上","巨大的","撞击坑"]},
+      {topic:"Space", tokens:["我们","画出","月食","开始","之前","月亮的","样子"]},
+      {topic:"Recycling", tokens:["志愿者","先","冲洗","玻璃罐","再","把","它们","放进","专用的","桶里"]},
+      {topic:"Sports", tokens:["守门员","飞身","扑救","因为","球","飞向了","球门的","角落"], altTokens:[["因为","球","飞向了","球门的","角落","守门员","飞身","扑救"]]},
+      {topic:"Art", tokens:["第一层颜料","干了","以后","画家","用","颜料","盖住了","画错的","地方"], translations:{"ms":"Pelukis mengecat semula bahagian yang tersilap setelah lapisan pertama kering"}}
     ]
   }
 };
@@ -7601,8 +7767,9 @@ function showSentenceTranslations(q){
   el.innerHTML = "";
   ["en","ms","zh"].filter(function(l){ return l !== state.lang; }).forEach(function(l){
     const tq = BANK[l][q.lv] && BANK[l][q.lv][q.idx];
-    if(!tq) return;
-    const txt = sentenceText(tq.tokens, l);
+    // The final bilingual slot of each tier carries its third translation explicitly.
+    const txt = q.translations?.[l] ?? (tq ? sentenceText(tq.tokens, l) : "");
+    if(!txt) return;
     const row = document.createElement("div");
     row.className = "trans-row";
     const flag = document.createElement("span");
