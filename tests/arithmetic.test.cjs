@@ -22,6 +22,7 @@ function game(){
         setAttribute(name,value){this.attributes[name]=String(value);},
         appendChild(child){this.children.push(child);},
         replaceChildren(){this.children=[];},
+        showModal(){this.open=true;}, close(){this.open=false;},
         focus(){document.activeElement=this;}, remove(){}
       };
     },

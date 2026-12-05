@@ -102,3 +102,25 @@ test("a stale shelf cannot reopen a revoked story or transfer it to another sign
   assert.equal(shelf.children.length,1);
   assert.notEqual(byId("reading-text").textContent,text);
 });
+
+test("a paid family's trial confirmation cannot apply after the admin session changes", async () => {
+  const {ctx, byId, user, respond} = harness();
+  const manager = ctx.MiniSTEPAccess;
+  const writes = [];
+  respond(async (name, data) => {
+    if (name === "familyAccessSet") writes.push(data);
+    return {result:{parents:[{uid:"family", email:"parent@example.org", mode:"auto",
+      paid:true, full:true, revision:3, lastSignIn:"2026-11-21"}], next:null}};
+  });
+  await manager.open(user);
+  const [, , select, save] = byId("wa-access-rows").children[0].children;
+  select.value = "trial";
+  select.onchange();
+  let finish;
+  ctx.requestFamilyAction = () => new Promise(resolve => { finish = resolve; });
+  const pending = save.onclick();
+  manager.clear();
+  finish("");
+  await pending;
+  assert.deepEqual(writes, []);
+});

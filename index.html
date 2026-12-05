@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
-<link rel="stylesheet" href="css/foxwood-workshop.css?v=2">
+<link rel="stylesheet" href="css/foxwood-workshop.css?v=3">
 
 
 <style>
@@ -24,22 +24,68 @@
 </head>
 <body>
 <button class="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle sound">🔊</button>
+<header class="learning-header" id="learning-header">
+  <div class="learning-header-inner">
+    <img class="ministep-wordmark" src="assets/ministep-wordmark.webp" width="145" height="62" alt="MiniSTEP Adventure">
+    <nav class="home-links" aria-label="Village activities">
+      <button type="button" onclick="openReading()">Reading nook · 华文阅读</button>
+      <button type="button" onclick="openLeaderboardPanel()">Leaderboard</button>
+    </nav>
+    <button type="button" id="wa-home-account" onclick="openStudentPanel()">Parent login</button>
+  </div>
+</header>
 <div class="app" id="app">
+  <aside id="learning-house" class="learning-house" aria-label="Current adventure" hidden>
+    <div class="house-art"><img width="512" height="336" alt=""></div>
+    <div class="house-caption"><strong></strong><span></span></div>
+  </aside>
 
   <!-- WELCOME / LOGIN -->
-  <section class="screen active forest-landing" id="screen-welcome">
-    <img class="forest-landing-logo" src="assets/ministep_adventure_logo.png" alt="MiniSTEP Adventure">
-    <div class="foxwood-postcard">
-      <img class="forest-landing-fox" src="assets/fox/fox-curious.png" alt="MiniSTEP fox mascot">
+  <section class="screen active" id="screen-welcome">
+    <div class="village-hero">
+      <div class="hero-copy">
+        <h1>Welcome to <span>Foxwood Village!</span></h1>
+        <p>Pick a house to play with words, numbers and stories.</p>
+        <button type="button" class="btn green" id="foxwood-explore" onclick="forestTownStart()">Explore the village <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="hero-landscape"><img src="assets/fox/fox-laugh.png" alt=""></div>
     </div>
-    <h1>Welcome to Foxwood Village!</h1>
-    <p>Learn through adventures in our little forest town. Sign in to save your progress, or wander around first.</p>
-    <div class="forest-landing-actions">
-      <button type="button" id="wa-home-account" class="primary" onclick="openStudentPanel()">👤 Log in / My Account</button>
-      <button type="button" id="foxwood-explore" onclick="forestTownStart()">🦊 Wander Around</button>
-      <button type="button" onclick="openReading()">华文阅读 · Try a story</button>
+    <div class="house-directory">
+      <div class="directory-heading">
+        <h2>Choose an adventure</h2>
+        <div class="house-filters" role="group" aria-label="Filter adventures">
+          <button type="button" data-filter="All" aria-pressed="true">All</button>
+          <button type="button" data-filter="Words" aria-pressed="false">Words</button>
+          <button type="button" data-filter="Numbers" aria-pressed="false">Numbers</button>
+        </div>
+      </div>
+      <div class="house-grid">
+        <button type="button" class="house-card" data-house="sentence-builder" data-subject="Words" onclick="goTo('language')">
+          <span class="house-art"><img src="assets/forest-town/buildings/sentence-builder-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Sentence Builder</strong><span>Put words in order to build a sentence.</span></span>
+        </button>
+        <button type="button" class="house-card" data-house="arithmetic-practice" data-subject="Numbers" onclick="goTo('arithmetic-operation')">
+          <span class="house-art"><img src="assets/forest-town/buildings/arithmetic-practice-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Arithmetic Practice</strong><span>Add, subtract, multiply and divide.</span></span>
+        </button>
+        <button type="button" class="house-card" data-house="word-detective" data-subject="Words" onclick="goTo('detective-language')">
+          <span class="house-art"><img src="assets/forest-town/buildings/word-detective-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Word Detective</strong><span>Find the missing letters in a word.</span></span>
+        </button>
+        <button type="button" class="house-card" data-house="story-blanks" data-subject="Words" onclick="goTo('story-language')">
+          <span class="house-art"><img src="assets/forest-town/buildings/story-blanks-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Story Blanks</strong><span>Choose words to finish a little story.</span></span>
+        </button>
+        <button type="button" class="house-card" data-house="math-quiz" data-subject="Numbers" onclick="goTo('mathquiz-year')">
+          <span class="house-art"><img src="assets/forest-town/buildings/math-quiz-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Math Quiz</strong><span>Practise maths by year and topic.</span></span>
+        </button>
+        <button type="button" class="house-card" data-house="word-match" data-subject="Words" onclick="goTo('vocab-base')">
+          <span class="house-art"><img src="assets/forest-town/buildings/word-match-complete.webp" width="512" height="336" alt="" loading="lazy"></span>
+          <span class="house-caption"><strong>Word Match</strong><span>Match words across two languages.</span></span>
+        </button>
+      </div>
     </div>
-    <button class="landing-profile" type="button" onclick="openLeaderboardPanel()">🏆 Leaderboard</button>
     <a class="foxwood-art-credits" href="assets/forest-town/3d/ATTRIBUTION.md">Foxwood art credits</a>
   </section>
 
@@ -73,7 +119,7 @@
   </section>
 
   <section class="screen" id="screen-reading">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card reading-card">
       <h2>华文阅读 <small>SJKC Years 1–3</small></h2>
       <div id="reading-library">
@@ -99,8 +145,8 @@
   </section>
 
   <!-- LANGUAGE SELECT -->
-  <section class="screen" id="screen-language">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-language" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Choose your language</h2>
@@ -110,8 +156,8 @@
   </section>
 
   <!-- LEVEL SELECT -->
-  <section class="screen" id="screen-level">
-    <button class="icon-btn home-btn" onclick="goTo('language')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-level" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="goTo('language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="level-heading">Choose your level</h2>
@@ -120,8 +166,8 @@
   </section>
 
   <!-- INSTRUCTIONS -->
-  <section class="screen" id="screen-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-instructions" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="instr-title">How to play</h2>
@@ -143,8 +189,8 @@
   </section>
 
   <!-- GAMEPLAY -->
-  <section class="screen" id="screen-game">
-    <button class="icon-btn home-btn" onclick="quitSentenceGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-game" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="quitSentenceGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="question-counter">Q 1/10</span>
@@ -167,8 +213,8 @@
   </section>
 
   <!-- FILL IN THE BLANK: MODE SELECT -->
-  <section class="screen" id="screen-fillblank-mode">
-    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-fillblank-mode" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="goTo('level')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="fillblank-mode-heading">Choose a mode</h2>
@@ -177,8 +223,8 @@
   </section>
 
   <!-- FILL IN THE BLANK: INSTRUCTIONS -->
-  <section class="screen" id="screen-fillblank-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('fillblank-mode')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-fillblank-instructions" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="goTo('fillblank-mode')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="fillblank-instr-title">How to play</h2>
@@ -190,8 +236,8 @@
   </section>
 
   <!-- FILL IN THE BLANK: GAMEPLAY -->
-  <section class="screen" id="screen-fillblank-game">
-    <button class="icon-btn home-btn" onclick="quitFillBlankGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-fillblank-game" data-house="sentence-builder">
+    <button class="icon-btn home-btn" onclick="quitFillBlankGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="fillblank-counter">Q 1/10</span>
@@ -212,8 +258,8 @@
   </section>
 
   <!-- WORD DETECTIVE: LANGUAGE SELECT -->
-  <section class="screen" id="screen-detective-language">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-detective-language" data-house="word-detective">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Choose your language</h2>
@@ -223,8 +269,8 @@
   </section>
 
   <!-- WORD DETECTIVE: DIFFICULTY SELECT -->
-  <section class="screen" id="screen-detective-difficulty">
-    <button class="icon-btn home-btn" onclick="goTo('detective-language')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-detective-difficulty" data-house="word-detective">
+    <button class="icon-btn home-btn" onclick="goTo('detective-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="detective-difficulty-heading">Choose your difficulty</h2>
@@ -233,8 +279,8 @@
   </section>
 
   <!-- WORD DETECTIVE: INSTRUCTIONS -->
-  <section class="screen" id="screen-detective-instructions">
-    <button class="icon-btn home-btn" onclick="detectiveInstrBack()" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-detective-instructions" data-house="word-detective">
+    <button class="icon-btn home-btn" onclick="detectiveInstrBack()" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="detective-instr-title">How to play</h2>
@@ -246,8 +292,8 @@
   </section>
 
   <!-- WORD DETECTIVE: GAMEPLAY -->
-  <section class="screen" id="screen-detective-game">
-    <button class="icon-btn home-btn" onclick="quitDetectiveGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-detective-game" data-house="word-detective">
+    <button class="icon-btn home-btn" onclick="quitDetectiveGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="detective-counter">Q 1/10</span>
@@ -274,8 +320,8 @@
   </section>
 
   <!-- MATH QUIZ: YEAR SELECT -->
-  <section class="screen" id="screen-mathquiz-year">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-mathquiz-year" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">选择年级</h2>
@@ -286,8 +332,8 @@
   </section>
 
   <!-- MATH QUIZ: INSTRUCTIONS -->
-  <section class="screen" id="screen-mathquiz-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('mathquiz-year')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-mathquiz-instructions" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="goTo('mathquiz-year')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">游戏玩法</h2>
@@ -300,8 +346,8 @@
   </section>
 
   <!-- MATH QUIZ: GAMEPLAY -->
-  <section class="screen" id="screen-mathquiz-game">
-    <button class="icon-btn home-btn" onclick="quitMathQuizGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-mathquiz-game" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="quitMathQuizGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="mathquiz-counter">Q 1/10</span>
@@ -322,8 +368,8 @@
   </section>
 
   <!-- VOCAB: BASE LANGUAGE SELECT -->
-  <section class="screen" id="screen-vocab-base">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-vocab-base" data-house="word-match">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-base-heading">Which language do you know best?</h2>
@@ -333,8 +379,8 @@
   </section>
 
   <!-- VOCAB: TARGET LANGUAGE SELECT -->
-  <section class="screen" id="screen-vocab-target">
-    <button class="icon-btn home-btn" onclick="goTo('vocab-base')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-vocab-target" data-house="word-match">
+    <button class="icon-btn home-btn" onclick="goTo('vocab-base')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-target-heading">Which language do you want to match?</h2>
@@ -343,8 +389,8 @@
   </section>
 
   <!-- VOCAB: INSTRUCTIONS -->
-  <section class="screen" id="screen-vocab-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('vocab-target')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-vocab-instructions" data-house="word-match">
+    <button class="icon-btn home-btn" onclick="goTo('vocab-target')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-instr-title">How to play</h2>
@@ -357,8 +403,8 @@
   </section>
 
   <!-- VOCAB: GAMEPLAY -->
-  <section class="screen" id="screen-vocab-game">
-    <button class="icon-btn home-btn" onclick="quitVocabGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-vocab-game" data-house="word-match">
+    <button class="icon-btn home-btn" onclick="quitVocabGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="vocab-counter">Matched 0/10</span>
@@ -383,8 +429,8 @@
   </section>
 
   <!-- STORY: LANGUAGE SELECT -->
-  <section class="screen" id="screen-story-language">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-story-language" data-house="story-blanks">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Choose your language</h2>
@@ -395,8 +441,8 @@
   </section>
 
   <!-- STORY: LEVEL SELECT -->
-  <section class="screen" id="screen-story-level">
-    <button class="icon-btn home-btn" onclick="goTo('story-language')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-story-level" data-house="story-blanks">
+    <button class="icon-btn home-btn" onclick="goTo('story-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="story-level-heading">Choose your level</h2>
@@ -405,8 +451,8 @@
   </section>
 
   <!-- STORY: INSTRUCTIONS -->
-  <section class="screen" id="screen-story-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('story-level')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-story-instructions" data-house="story-blanks">
+    <button class="icon-btn home-btn" onclick="goTo('story-level')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="story-instr-title">How to play</h2>
@@ -426,8 +472,8 @@
   </section>
 
   <!-- STORY: GAMEPLAY -->
-  <section class="screen" id="screen-story-game">
-    <button class="icon-btn home-btn" onclick="quitStoryGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-story-game" data-house="story-blanks">
+    <button class="icon-btn home-btn" onclick="quitStoryGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="story-counter">Story 1/4</span>
@@ -449,8 +495,8 @@
   </section>
 
   <!-- ARITHMETIC: OPERATION SELECT -->
-  <section class="screen" id="screen-arithmetic-operation">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-arithmetic-operation" data-house="arithmetic-practice">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-math-quiz.png" data-base-src="assets/fox/fox-math-quiz.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Arithmetic Practice</h2>
@@ -466,8 +512,8 @@
   </section>
 
   <!-- ARITHMETIC: DIFFICULTY SELECT -->
-  <section class="screen" id="screen-arithmetic-difficulty">
-    <button class="icon-btn home-btn" onclick="goTo('arithmetic-operation')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-arithmetic-difficulty" data-house="arithmetic-practice">
+    <button class="icon-btn home-btn" onclick="goTo('arithmetic-operation')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <h2 style="text-align:center;">Choose your level</h2>
       <p class="arithmetic-settings" id="arithmetic-operation-label"></p>
@@ -476,8 +522,8 @@
   </section>
 
   <!-- ARITHMETIC: INSTRUCTIONS -->
-  <section class="screen" id="screen-arithmetic-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('arithmetic-difficulty')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-arithmetic-instructions" data-house="arithmetic-practice">
+    <button class="icon-btn home-btn" onclick="goTo('arithmetic-difficulty')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <h2 style="text-align:center;">How to play</h2>
       <p class="arithmetic-settings" id="arithmetic-instr-settings"></p>
@@ -489,8 +535,8 @@
   </section>
 
   <!-- ARITHMETIC: GAME -->
-  <section class="screen" id="screen-arithmetic-game">
-    <button class="icon-btn home-btn" onclick="quitArithmeticGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-arithmetic-game" data-house="arithmetic-practice">
+    <button class="icon-btn home-btn" onclick="quitArithmeticGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="arithmetic-counter">Q 1/10</span>
@@ -527,22 +573,22 @@
   </section>
 
   <!-- MATH: LANGUAGE SELECT -->
-  <section class="screen" id="screen-math-language">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home">🏠</button>
+  <section class="screen" id="screen-math-language" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;">Choose your language</h2>
       <p class="tagline">Pick the language you want to play in.</p>
       <div class="choice-grid" style="grid-template-columns:1fr 1fr;">
-        <div class="choice-card" onclick="pickMathLang('en')"><span class="emoji">🇬🇧</span>English</div>
-        <div class="choice-card" onclick="pickMathLang('zh')"><span class="emoji">🇨🇳</span>简体中文</div>
+        <button type="button" class="choice-card" onclick="pickMathLang('en')"><span class="emoji">🇬🇧</span>English</button>
+        <button type="button" class="choice-card" onclick="pickMathLang('zh')"><span class="emoji">🇨🇳</span>简体中文</button>
       </div>
     </div>
   </section>
 
   <!-- MATH: YEAR SELECT -->
-  <section class="screen" id="screen-math-year">
-    <button class="icon-btn home-btn" onclick="goTo('math-language')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-math-year" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="goTo('math-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="math-year-heading">Choose your year</h2>
@@ -551,8 +597,8 @@
   </section>
 
   <!-- MATH: INSTRUCTIONS -->
-  <section class="screen" id="screen-math-instructions">
-    <button class="icon-btn home-btn" onclick="goTo('math-year')" aria-label="Back">⬅</button>
+  <section class="screen" id="screen-math-instructions" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="goTo('math-year')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="math-instr-title">How to play</h2>
@@ -564,8 +610,8 @@
   </section>
 
   <!-- MATH: GAMEPLAY -->
-  <section class="screen" id="screen-math-game">
-    <button class="icon-btn home-btn" onclick="quitMathGame()" aria-label="Stop and exit">🏠</button>
+  <section class="screen" id="screen-math-game" data-house="math-quiz">
+    <button class="icon-btn home-btn" onclick="quitMathGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
         <span class="pill" id="math-counter">Q 1/10</span>
@@ -613,31 +659,32 @@
 </div>
 
 <!-- QUIT CONFIRMATION MODAL -->
-<div class="modal-overlay" id="quit-modal-overlay">
+<dialog class="modal-overlay" id="quit-modal-overlay" aria-labelledby="quit-modal-text" oncancel="event.preventDefault();closeQuitModal()">
   <div class="card modal-card">
     <div class="mascot-wrap"><img class="mascot" id="quit-modal-mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-    <p class="tagline" id="quit-modal-text" style="margin-top:0;">Stop playing now? Your score so far will be saved.</p>
+    <p class="tagline" id="quit-modal-text" style="margin-top:0;">Finish this round now?</p>
     <div class="btn-row">
-      <button class="btn green" id="quit-modal-cancel" onclick="closeQuitModal()">Keep Playing</button>
+      <button class="btn green" id="quit-modal-cancel" autofocus onclick="closeQuitModal()">Keep Playing</button>
       <button class="btn secondary" id="quit-modal-confirm" onclick="confirmQuitNow()">Stop</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script src="js/app.js"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>
+<script src="js/learning-houses.js"></script>
 
 
 
 
 
 
-<div class="wa-modal-backdrop" id="wa-profile-modal" role="dialog" aria-modal="true" aria-labelledby="wa-profile-title" onclick="if(event.target===this)closeStudentPanel()">
+<dialog class="wa-modal-backdrop" id="wa-profile-modal" oncancel="event.preventDefault();closeStudentPanel()" aria-labelledby="wa-profile-title" onclick="if(event.target===this)closeStudentPanel()">
   <div class="wa-modal">
     <button class="wa-close" type="button" onclick="closeStudentPanel()" aria-label="Close">×</button>
-    <h2 id="wa-profile-title">🎒 My Profile</h2>
+    <h2 id="wa-profile-title">Family account</h2>
     <div id="wa-profile-status" class="wa-status" aria-live="polite"></div>
 
     <section id="wa-signin-view">
@@ -702,7 +749,21 @@
       <div id="wa-admin-profiles" class="wa-profile-list"></div>
     </section>
   </div>
-</div>
+</dialog>
+
+<dialog class="family-action-dialog" id="family-action-dialog" aria-labelledby="family-action-title" aria-describedby="family-action-description">
+  <form method="dialog">
+    <h2 id="family-action-title"></h2>
+    <p id="family-action-description"></p>
+    <label class="wa-field" id="family-action-field" hidden>New nickname
+      <input id="family-action-input" maxlength="30" autocomplete="off">
+    </label>
+    <div class="wa-actions">
+      <button type="button" class="wa-action secondary" onclick="this.closest('dialog').close('cancel')" autofocus>Cancel</button>
+      <button class="wa-action" id="family-action-accept" value="accept"></button>
+    </div>
+  </form>
+</dialog>
 
 <!-- Firebase configuration is public. This version uses Firebase Authentication and Firestore only. -->
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>

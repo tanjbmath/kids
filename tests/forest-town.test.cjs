@@ -67,6 +67,18 @@ test("Arithmetic Practice replaces the shop with a transparent mobile sprite and
  assert.ok(fs.existsSync(path.join(root,'assets/forest-town/buildings/ringgit-shop-complete.webp')),'shop artwork remains available for rollback');
 });
 
+test("the home directory opens the same six houses and lesson screens as the village",()=>{
+ const html=read("index.html");
+ const cards=[...html.matchAll(/<button[^>]+class="house-card"[^>]+data-house="([^"]+)"[^>]+onclick="goTo\('([^']+)'\)"[^>]*>([\s\S]*?)<\/button>/g)];
+ assert.equal(cards.length,6);
+ for(const plot of plots.filter(p=>p.kind==="building")){
+   const card=cards.find(([,house])=>house===plot.id);
+   assert.equal(card?.[2],plot.target);
+   assert.ok(card[3].includes(plot.label) && card[3].includes(plot.id+"-complete.webp"));
+   assert.ok(html.includes('id="screen-'+plot.target+'" data-house="'+plot.id+'"'));
+ }
+});
+
 test("every plot stays inside the world and has a reachable entrance",()=>{
  for(const p of plots){
    assert.ok(p.x>=0&&p.y>=0&&p.x+p.width<=2200&&p.y+p.height<=1600,p.id);

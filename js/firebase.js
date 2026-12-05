@@ -46,7 +46,40 @@
   function scoreRef(uid, number){
     return db.collection("leaderboard").doc(number === "1" ? uid : uid + "~" + number);
   }
+  const panelTitles = {
+    signin:"Parent login", leaderboard:"Village leaderboard", family:"Family profiles",
+    nickname:"Create a child profile", dashboard:"My backpack", access:"Family access", admin:"Profile administration"
+  };
+  // The native dialog keeps the profile behind it inert and restores the triggering control.
+  window.requestFamilyAction = function({title, description, accept, nickname = false, danger = false}){
+    const dialog = $("family-action-dialog");
+    if(dialog.open) return Promise.resolve(null);
+    const input = $("family-action-input"), button = $("family-action-accept");
+    $("family-action-title").textContent = title;
+    $("family-action-description").textContent = description;
+    $("family-action-field").hidden = !nickname;
+    input.value = "";
+    input.required = nickname;
+    button.textContent = accept;
+    button.classList.toggle("danger", danger);
+    dialog.returnValue = "cancel";
+    return new Promise(resolve => {
+      dialog.addEventListener("close", () => {
+        const result = dialog.returnValue === "accept" ? input.value : null;
+        input.value = "";
+        resolve(result);
+      }, {once:true});
+      dialog.showModal();
+      if(nickname) input.focus();
+    });
+  };
+  function openPanel(){
+    const dialog = $("wa-profile-modal");
+    dialog.classList.add("open");
+    if(!dialog.open) dialog.showModal();
+  }
   function show(view){
+    $("wa-profile-title").textContent = panelTitles[view];
     if(view !== "access") window.MiniSTEPAccess.clear();
     for(const id of ["signin","leaderboard","nickname","dashboard","admin","family","access"]){
       $("wa-"+id+"-view").style.display = id === view ? "" : "none";
@@ -107,7 +140,7 @@
       profile=roster.get(slot)||null;
       updateProfileButton();
       renderFamily();
-      if(initial && !slot) $("wa-profile-modal").classList.add("open");
+      if(initial && !slot) openPanel();
     }catch(e){
       if(request===revision){
         status("Could not load this family: "+e.message,true);
@@ -183,9 +216,30 @@
   }
   async function refreshLeaderboard(){try{const snap=await db.collection("leaderboard").orderBy("totalXp","desc").limit(10).get(),players=snap.docs.map(doc=>{const d=doc.data(),totalXp=Math.max(0,Number(d.totalXp)||0);return {displayName:d.displayName||"Player",totalXp,level:levelForXp(totalXp)};}).sort((a,b)=>b.level-a.level||b.totalXp-a.totalXp||a.displayName.localeCompare(b.displayName)).slice(0,10),box=$("wa-leaderboard"),full=$("wa-leaderboard-full");const markup=players.length?players.map((player,i)=>'<div class="wa-leaderboard-row"><span class="wa-leaderboard-rank">'+(i+1)+'</span><span class="wa-leaderboard-name">'+escapeHtml(player.displayName)+'</span><span>Level '+player.level+" · "+player.totalXp+' XP</span></div>').join(""):'<p class="wa-muted">Be the first to play!</p>';if(box)box.innerHTML=markup;if(full)full.innerHTML=markup;}catch(e){const fallback='<p class="wa-muted">Leaderboard is unavailable right now.</p>';const box=$("wa-leaderboard"),full=$("wa-leaderboard-full");if(box)box.innerHTML=fallback;if(full)full.innerHTML=fallback;}}
   async function refreshAdmin(){if(!isAdmin())return;try{const snap=await db.collection("students").orderBy("displayName").limit(500).get();if(!isAdmin())return;const box=$("wa-admin-profiles");box.innerHTML=snap.empty?'<p class="wa-muted">No student profiles yet.</p>':snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");}catch(e){status("Could not load profiles: "+(e.message||"try again"),true);}}
-  async function adminRename(id){const displayName=prompt("New nickname:");if(displayName===null)return;const name=displayName.normalize("NFKC").trim().replace(/\s+/g," ").slice(0,30);if(name.length<2){status("Nickname must have at least 2 characters.",true);return;}try{await db.collection("students").doc(id).update({displayName:name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});await refreshAdmin();}catch(e){status(e.message||"Could not rename profile.",true);}}
+  async function adminRename(id){
+    if(!isAdmin()) return;
+    const actor = user, request = revision;
+    const displayName = await window.requestFamilyAction({
+      title:"Rename child profile", description:"Choose the nickname shown on the leaderboard.",
+      accept:"Save nickname", nickname:true
+    });
+    if(displayName === null || actor !== user || request !== revision || !isAdmin()) return;
+    const name = displayName.normalize("NFKC").trim().replace(/\s+/g," ").slice(0,30);
+    if(name.length < 2){status("Nickname must have at least 2 characters.",true);return;}
+    try{
+      await db.collection("students").doc(id).update({displayName:name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      await refreshAdmin();
+    }catch(e){status(e.message || "Could not rename profile.",true);}
+  }
   async function adminRemove(uid){
-    if(!confirm("Remove all child profiles and saved results for this Google account and block new profiles?")) return;
+    if(!isAdmin()) return;
+    const actor = user, request = revision;
+    const confirmed = await window.requestFamilyAction({
+      title:"Remove family profiles?",
+      description:"This removes all child profiles and saved results for this Google account and blocks new profiles.",
+      accept:"Remove profiles", danger:true
+    });
+    if(confirmed === null || actor !== user || request !== revision || !isAdmin()) return;
     try{
       await db.collection("blockedStudents").doc(uid).set({blockedAt:firebase.firestore.FieldValue.serverTimestamp(),blockedBy:user.uid});
       // Keep the family root until last so an interrupted removal can be retried from the admin list.
@@ -249,13 +303,13 @@
   }
   window.WAStudent={beginAttempt,recordAttempt};
   window.openStudentPanel=()=>{
-    $("wa-profile-modal").classList.add("open");
+    openPanel();
     if(user) return loadFamily();
     show("signin");
   };
   window.openLeaderboardPanel=async()=>{
     ++revision;
-    $("wa-profile-modal").classList.add("open");
+    openPanel();
     show("leaderboard");
     await refreshLeaderboard();
   };
@@ -265,6 +319,7 @@
       return;
     }
     if($("wa-access-view").style.display !== "none") show("family");
+    $("wa-profile-modal").close();
     $("wa-profile-modal").classList.remove("open");
   };
   $("wa-leaderboard-back").onclick=window.openStudentPanel;
@@ -305,6 +360,7 @@
     auth=firebase.auth(); db=firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
     auth.onAuthStateChanged(next=>{
+      if($("family-action-dialog").open) $("family-action-dialog").close("cancel");
       ++revision;
       $("wa-admin-profiles").replaceChildren();
       for(const id of ["wa-family-access","wa-dashboard-access"])

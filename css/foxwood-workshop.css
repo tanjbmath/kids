@@ -3,10 +3,10 @@
 :root {
   --fox-pine:#435d43;
   --fox-dark:#283f32;
-  --fox-paper:#f7ebc9;
-  --fox-light:#fff6dd;
-  --fox-ink:#362f25;
-  --fox-muted:#5e503e;
+  --fox-paper:#fffdf6;
+  --fox-light:#fffaf0;
+  --fox-ink:#233f32;
+  --fox-muted:#526456;
   --fox-wood:#aa8055;
   --fox-gold:#f4ce7b;
   --fox-clay:#ac5847;
@@ -23,7 +23,7 @@
   --sky-bot:#30483a;
 }
 body:not(.lumvee-quiz-embed) {
-  background:#30483a;
+  background:#faf8ef;
   color:var(--fox-ink);
 }
 body:not(.lumvee-quiz-embed)::before { background:none; }
@@ -117,34 +117,6 @@ body :is(button,select,input,a):focus-visible {
   outline:3px solid #335d65;outline-offset:3px;
 }
 body :is(.choice-card:hover,.bank-tile:hover,.vocab-tile:hover) { border-color:#897045; }
-body .app .forest-landing-logo { width:min(310px,86%);filter:drop-shadow(0 3px 1px #3c312628); }
-body #screen-welcome.forest-landing {
-  gap:13px;min-height:min(800px,92dvh);padding:23px clamp(12px,3vw,32px);
-  background:var(--fox-paper);
-  border:1px solid #b48e66;border-top:5px solid #627847;
-  border-radius:16px 20px 15px 13px;box-shadow:var(--fox-board);
-}
-body #screen-welcome.forest-landing h1 {
-  color:#344d36;font:700 clamp(27px,5vw,40px)/1.05 var(--fox-title);
-}
-body #screen-welcome.forest-landing p { font-size:clamp(.88rem,2.7vw,1rem);color:#554634; }
-.foxwood-postcard {
-  width:min(100%,620px);height:clamp(134px,36vw,240px);margin-inline:auto;
-  background:#73914e url('../assets/forest-town/foxwood-village-painted-terrain.webp') center 56%/cover no-repeat;
-  position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:end center;
-  border:1px solid #876845;border-radius:12px 16px 11px 14px;box-shadow:0 3px #b18962;
-}
-.foxwood-postcard::before,.foxwood-postcard::after {
-  content:"";position:absolute;bottom:8%;height:82%;width:47%;z-index:-1;pointer-events:none;
-  background-size:contain;background-repeat:no-repeat;background-position:center bottom;
-  filter:drop-shadow(0 5px 3px #2c472f65);
-}
-.foxwood-postcard::before {left:0;background-image:url('../assets/forest-town/buildings/word-match-complete.webp');}
-.foxwood-postcard::after {right:0;background-image:url('../assets/forest-town/buildings/arithmetic-practice-complete.webp');}
-.foxwood-postcard .forest-landing-fox {
-  width:clamp(66px,19vw,116px);height:auto;max-height:77%;margin:0 0 4%;object-fit:contain;
-  filter:drop-shadow(0 5px 3px #2b3c28a3);
-}
 body #screen-town .town-topbar {background:#263c30e7;border:1px solid #6b7852;border-radius:12px;box-shadow:0 3px #354433;}
 body #screen-town .town-topbar strong {color:#ffeac0;font-family:var(--fox-title);font-weight:700;}
 body #screen-town .town-topbar button {
@@ -168,14 +140,164 @@ body #screen-town .town-joystick.active .town-joystick-thumb {background:#eac16e
 body.lumvee-quiz-embed { background:#f9edcd; }
 body.lumvee-quiz-embed .card { box-shadow:inset 0 2px #fffaf0,0 2px #b38c60; }
 @media(max-width:520px) {
-  body #screen-welcome.forest-landing { min-height:0; }
-  body .forest-landing-actions { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px; }
-  body .forest-landing-actions button { font-size:.91rem;padding:8px;min-height:44px; }
-  body .forest-landing-actions button:last-child { grid-column:1/-1; }
   body #screen-town .town-topbar button { font-size:.77rem; }
   body #screen-town #wa-town-account { max-width:15ch; }
-  body:not(.lumvee-quiz-embed) .screen:has(>.home-btn) .top-bar { padding-inline-start:49px; }
 }
 @media(prefers-reduced-motion:reduce) {
   body :is(.btn,.choice-card,.bank-tile,.vocab-tile,.arithmetic-key):active {transform:none;}
 }
+
+/* Shared site frame; the full-screen village and compact Lumvee frame retain their controls. */
+:root {
+  --village-line: #c7d0bc;
+  --village-page: #faf8ef;
+  --village-pine: #27553d;
+  --village-shadow: 0 3px #dce1d0;
+}
+.learning-header { background:#fffdf6; border-bottom:1px solid var(--village-line); }
+.learning-header-inner {
+  width:min(1216px, calc(100% - 48px)); min-height:76px; margin:auto;
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+}
+.ministep-wordmark { width:auto; height:56px; object-fit:contain; margin-right:auto; }
+.home-links, .house-filters { display:flex; align-items:center; gap:6px; }
+.home-links button, #wa-home-account, .house-filters button {
+  font:600 16px var(--fox-title); color:var(--fox-ink); background:transparent;
+  min-height:44px; padding:8px 14px; border:1px solid transparent; border-radius:24px; cursor:pointer;
+}
+.home-links button:hover, .house-filters button:hover { background:#e9f0dc; }
+#wa-home-account { border-color:#9db097; text-overflow:ellipsis; overflow:hidden; max-width:24ch; white-space:nowrap; }
+.learning-header .sound-toggle-btn {
+  position:static; flex:none; width:44px; height:44px; padding:0; border-radius:50%;
+  background:#edf2e3; border-color:#bccab1; box-shadow:none; color:var(--fox-ink);
+}
+body:has(#screen-town.active) .learning-header,
+body:not(:has(#screen-welcome.active)) :is(.home-links,#wa-home-account) { display:none; }
+body:not(.lumvee-quiz-embed) .app {
+  max-width:none; width:min(1216px, calc(100% - 48px)); min-height:0; padding:24px 0 48px;
+}
+body:has(#screen-town.active) .app { padding:0; }
+#screen-welcome { text-align:left; }
+.village-hero {
+  position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center;
+  min-height:350px; border:1px solid #cdd9bd; border-radius:32px; background:#e5ecd4;
+}
+.hero-copy { width:54%; padding:32px clamp(24px,4vw,60px); }
+.hero-copy h1 { font:700 clamp(42px,4.6vw,66px)/1.04 var(--fox-title); color:#263f2e; letter-spacing:-.025em; }
+.hero-copy h1 span { display:block; color:#397048; }
+.hero-copy p { font-size:18px; line-height:1.45; max-width:360px; margin:14px 0 22px; color:#435b45; }
+.hero-landscape {
+  position:absolute; inset:0 0 0 auto; width:49%; z-index:-1;
+  background:#92ae72 url('../assets/backgrounds/foxwood-welcome.webp') center 58%/cover;
+  clip-path:ellipse(93% 120% at 93% 52%);
+}
+.hero-landscape img { position:absolute; right:21%; bottom:6%; width:48%; height:72%; object-fit:contain; }
+.house-directory { margin:32px 0 20px; }
+.directory-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:16px; }
+.directory-heading h2 { font:700 clamp(28px,3.2vw,44px)/1.12 var(--fox-title); color:var(--fox-ink); }
+.house-filters { background:#eaeede; padding:3px; border-radius:28px; }
+.house-filters button[aria-pressed=true] { background:#fffdf7; box-shadow:0 1px 4px #33442e38; }
+.house-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.house-card, .learning-house {
+  min-width:0; padding:0; overflow:hidden; text-align:left; color:var(--fox-ink); background:#fffdf7;
+  border:1px solid var(--village-line); border-radius:20px; box-shadow:var(--village-shadow); font:inherit;
+}
+.house-card { cursor:pointer; display:flex; flex-direction:column; align-items:stretch; }
+.house-card[hidden] { display:none; }
+.house-card:hover { border-color:#779272; box-shadow:0 4px #bccdad; }
+.house-art { display:grid; place-items:center; background:var(--house-tint,#e0e9cd); height:clamp(135px,14vw,186px); }
+[data-house="sentence-builder"] { --house-tint:#fbdfb5; }
+[data-house="arithmetic-practice"] { --house-tint:#daebba; }
+[data-house="word-detective"] { --house-tint:#dfdef7; }
+[data-house="story-blanks"] { --house-tint:#f7d7cd; }
+[data-house="math-quiz"] { --house-tint:#d7e8f0; }
+[data-house="word-match"] { --house-tint:#f6e6ab; }
+.house-art img { display:block; width:93%; height:100%; max-height:inherit; min-height:0; object-fit:contain; }
+.house-caption { display:block; padding:15px 18px 18px; }
+.house-caption strong { display:block; font:700 clamp(20px,2.1vw,29px)/1.16 var(--fox-title); }
+.house-caption span { display:block; margin-top:4px; color:var(--fox-muted); font-size:15px; line-height:1.4; }
+.foxwood-art-credits { color:var(--fox-muted); font-size:14px; }
+.app:has(> .learning-house:not([hidden])) {
+  display:grid; align-items:start; grid-template-columns:minmax(196px,.48fr) minmax(0,1fr); gap:24px;
+}
+body:not(.lumvee-quiz-embed) .app:has(.learning-house:not([hidden])) { max-width:1100px; }
+body:not(.lumvee-quiz-embed) .screen > .home-btn {
+  position:static; display:inline-flex; align-items:center; gap:8px; width:auto; height:auto; max-width:100%;
+  padding:8px 15px; margin:0 0 12px; font:600 16px var(--fox-title);
+  background:#fffdf6; color:var(--village-pine); border:1px solid #9eaf94; box-shadow:none;
+}
+body:not(.lumvee-quiz-embed) .screen .card:has(.top-bar) .mascot-wrap { display:none; }
+body:not(.lumvee-quiz-embed) .screen .mascot { max-height:98px; width:auto; max-width:100%; }
+body:not(.lumvee-quiz-embed) #screen-reading { max-width:780px; margin:auto; }
+body #screen-reading .reading-card { line-height:1.7; }
+#reading-exercise #reading-text { font-size:clamp(18px,2.6vw,22px); line-height:1.85; }
+#reading-year, #reading-parent summary { min-height:44px; }
+#reading-parent summary { align-content:center; }
+
+/* Use the same actions, feedback surfaces and lettering in child and family windows. */
+body :is(.card,.modal-card,.wa-modal) {
+  border:1px solid var(--village-line); border-radius:22px; box-shadow:var(--village-shadow);
+}
+body :is(.btn,.arithmetic-key,.choice-card,.wa-action,.bank-tile,.vocab-tile,.placed-tile) {
+  font-family:var(--fox-title); border-radius:12px;
+}
+body .btn.green, body .wa-action:not(.secondary):not(.danger) {
+  background:var(--village-pine); color:#fffdf2; border:1px solid #204932; box-shadow:0 3px #173c29;
+}
+body .btn.sun { background:#ffcf70; color:#493b1c; border:1px solid #b5934a; box-shadow:0 3px #cfac66; }
+body .btn.secondary, body .wa-action.secondary {
+  background:#fffaf0; color:var(--fox-ink); border:1px solid #9fb294; box-shadow:0 3px #c8d3bd;
+}
+body .wa-action.danger { background:#f9e4db; color:#782e23; border:1px solid #be8e7e; }
+body .choice-card small { display:block; font:700 14px/1.4 Nunito,system-ui,sans-serif; color:var(--fox-muted); margin-top:6px; }
+body :is(.hint-line,.fillblank-group-label,.wa-muted,.stat .lbl) { color:var(--fox-muted); }
+body .vocab-tile.matched::after { content:'✓'; color:#274634; }
+body :is(.stat,.pill,.stars-earned) { background:#edf0de; color:#344d39; }
+body .stars-row { font-size:clamp(17px,4.1vw,28px); letter-spacing:0; overflow-wrap:anywhere; }
+body .wa-modal { position:relative; }
+body .wa-modal h2 { padding-right:45px; }
+body .wa-modal h3 { margin-top:10px; }
+body .wa-modal [hidden] { display:none; }
+body .wa-status:empty { display:none; }
+@media(max-width:760px) {
+  .app:has(> .learning-house:not([hidden])) { display:block; }
+  .learning-house:not([hidden]) { display:flex; align-items:center; margin-bottom:12px; background:var(--house-tint); }
+  .learning-house .house-art { width:100px; flex:none; height:74px; }
+  .learning-house .house-caption { padding:8px 10px; }
+  .learning-house .house-caption span { display:none; }
+  .hero-copy { padding-inline:24px; }
+  .house-grid { gap:12px; }
+}
+@media(max-width:620px) {
+  body:not(.lumvee-quiz-embed) .app,.learning-header-inner { width:calc(100% - 28px); }
+  body:not(.lumvee-quiz-embed) .app { padding-top:14px; }
+  .learning-header-inner { min-height:52px; flex-wrap:wrap; gap:4px; padding:4px 0; }
+  .ministep-wordmark { height:43px; }
+  .home-links { order:3; width:100%; justify-content:space-evenly; border-top:1px solid var(--village-line); gap:2px; }
+  .home-links button { font-size:14px; padding:6px; white-space:normal; }
+  #wa-home-account { max-width:44%; font-size:14px; padding:6px 10px; }
+  .village-hero { flex-direction:column-reverse; align-items:stretch; min-height:0; border-radius:22px; }
+  .hero-landscape { position:relative; width:100%; height:145px; clip-path:none; }
+  .hero-landscape img { height:95%; right:14%; bottom:0; }
+  .hero-copy { width:auto; padding:17px 20px 22px; }
+  .hero-copy h1 { font-size:clamp(34px,8vw,44px); }
+  .hero-copy p { margin:10px 0 16px; font-size:16px; }
+  .directory-heading { flex-wrap:wrap; gap:10px; }
+  .house-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .house-art { height:108px; }
+  .house-caption { padding:10px 12px 14px; }
+  .house-caption strong { font-size:19px; overflow-wrap:anywhere; }
+  .house-caption span { font-size:14px; }
+  body:not(.lumvee-quiz-embed) .screen .choice-grid { grid-template-columns:repeat(auto-fit,minmax(min(115px,100%),1fr)) !important; }
+  body:not(.lumvee-quiz-embed) .screen:has(> .home-btn) .top-bar { padding-inline:0; }
+}
+
+.family-action-dialog {
+  width:min(420px, calc(100% - 28px)); max-height:88dvh; overflow:auto;
+  padding:24px; border:1px solid var(--village-line); border-radius:20px;
+  background:var(--fox-paper); color:var(--fox-ink); font:inherit;
+}
+.family-action-dialog::backdrop { background:#172a23a6; }
+.family-action-dialog h2 { margin:0 0 10px; }
+.family-action-dialog p { color:var(--fox-muted); }
+.family-action-dialog [hidden] { display:none; }

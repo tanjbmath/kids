@@ -40,7 +40,7 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 Amazing! You matched everything without any hints!",
     storyInstrTitle:"How to play", storyInstrBody:"Read the story and tap a word from the word bank below to fill in the next blank. Tap a filled blank to remove it. You have 2 tries per story!",
     storyStart:"Let's Play!", storyFillAll:"Fill in all five blanks first!",
-    quitConfirm:"Stop playing now? Your score so far will be saved.",
+    quitConfirm:"Finish this round now?",
     quitCancel:"Keep Playing", quitStop:"Stop",
     grades:{
       "A+":{emoji:"🏆",label:"A+",msg:"Excellent!"},
@@ -90,7 +90,7 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 Hebat! Anda padankan semuanya tanpa sebarang petunjuk!",
     storyInstrTitle:"Cara bermain", storyInstrBody:"Baca cerita itu dan ketik satu perkataan daripada bank perkataan di bawah untuk mengisi tempat kosong seterusnya. Ketik tempat kosong yang telah diisi untuk membuangnya. Anda ada 2 percubaan setiap cerita!",
     storyStart:"Jom Main!", storyFillAll:"Isi kelima-lima tempat kosong dahulu!",
-    quitConfirm:"Berhenti bermain sekarang? Markah anda setakat ini akan disimpan.",
+    quitConfirm:"Tamatkan pusingan ini sekarang?",
     quitCancel:"Terus Bermain", quitStop:"Berhenti",
     grades:{
       "A+":{emoji:"🏆",label:"A+",msg:"Cemerlang!"},
@@ -140,7 +140,7 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 太厉害了！你在没有任何提示的情况下完成了配对！",
     storyInstrTitle:"游戏玩法", storyInstrBody:"阅读故事,然后点击下面词语库中的词语,填入下一个空格。点击已填的空格可以将它移除。每个故事有两次机会!",
     storyStart:"开始游戏!", storyFillAll:"请先填满全部五个空格!",
-    quitConfirm:"现在要停止游戏吗?你目前的分数会被保存。",
+    quitConfirm:"现在要结束这一轮吗？",
     quitCancel:"继续游戏", quitStop:"停止",
     grades:{
       "A+":{emoji:"🏆",label:"A+",msg:"太优秀了！"},
@@ -6147,6 +6147,7 @@ function goTo(name){
   if(name==="math-language"){ state.mode="math"; }
   if(name==="math-year") renderMathYearGrid();
   if(name==="math-instructions") renderMathInstructions();
+  window.updateLearningHouse?.(name);
 }
 
 function renderLanguageGrid(){
@@ -6154,11 +6155,12 @@ function renderLanguageGrid(){
   grid.innerHTML = "";
   Object.keys(UI_TEXT).forEach(code=>{
     const t = UI_TEXT[code];
-    const div = document.createElement("div");
-    div.className = "choice-card" + (state.lang===code ? " selected":"");
-    div.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
-    div.onclick = ()=>{ state.lang = code; goTo("level"); };
-    grid.appendChild(div);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card" + (state.lang===code ? " selected":"");
+    button.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
+    button.onclick = ()=>{ state.lang = code; goTo("level"); };
+    grid.appendChild(button);
   });
 }
 
@@ -6167,9 +6169,9 @@ function renderLevelGrid(){
   document.getElementById("level-heading").textContent = t.pickLevel;
   const grid = document.getElementById("level-grid");
   grid.innerHTML = `
-    <div class="choice-card" onclick="goTo('fillblank-mode')"><span class="emoji">🧩</span>${t.fillBlankCard}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.fillBlankCardSub}</div></div>
-    <div class="choice-card" onclick="pickLevel(1)"><span class="emoji">🌱</span>${t.level1}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.level1sub}</div></div>
-    <div class="choice-card" onclick="pickLevel(2)"><span class="emoji">🌟</span>${t.level2}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.level2sub}</div></div>
+    <button type="button" class="choice-card" onclick="goTo('fillblank-mode')"><span class="emoji">🧩</span>${t.fillBlankCard}<small>${t.fillBlankCardSub}</small></button>
+    <button type="button" class="choice-card" onclick="pickLevel(1)"><span class="emoji">🌱</span>${t.level1}<small>${t.level1sub}</small></button>
+    <button type="button" class="choice-card" onclick="pickLevel(2)"><span class="emoji">🌟</span>${t.level2}<small>${t.level2sub}</small></button>
   `;
 }
 function pickLevel(lvl){ state.level = lvl; goTo("instructions"); }
@@ -6179,8 +6181,8 @@ function renderFillBlankModeGrid(){
   document.getElementById("fillblank-mode-heading").textContent = t.fillBlankModeHeading;
   const grid = document.getElementById("fillblank-mode-grid");
   grid.innerHTML = `
-    <div class="choice-card" onclick="pickFillBlankMode(1)"><span class="emoji">🔲</span>${t.fillBlankOne}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.fillBlankOneSub}</div></div>
-    <div class="choice-card" onclick="pickFillBlankMode(2)"><span class="emoji">🟪</span>${t.fillBlankTwo}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.fillBlankTwoSub}</div></div>
+    <button type="button" class="choice-card" onclick="pickFillBlankMode(1)"><span class="emoji">🔲</span>${t.fillBlankOne}<small>${t.fillBlankOneSub}</small></button>
+    <button type="button" class="choice-card" onclick="pickFillBlankMode(2)"><span class="emoji">🟪</span>${t.fillBlankTwo}<small>${t.fillBlankTwoSub}</small></button>
   `;
 }
 function pickFillBlankMode(n){ state.fillBlankCount = n; goTo("fillblank-instructions"); }
@@ -6205,15 +6207,16 @@ function renderVocabBaseGrid(){
   grid.innerHTML = "";
   Object.keys(UI_TEXT).forEach(code=>{
     const t = UI_TEXT[code];
-    const div = document.createElement("div");
-    div.className = "choice-card" + (state.baseLang===code ? " selected":"");
-    div.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
-    div.onclick = ()=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card" + (state.baseLang===code ? " selected":"");
+    button.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
+    button.onclick = ()=>{
       state.baseLang = code;
       if(state.targetLang===code){ state.targetLang = Object.keys(UI_TEXT).find(c=>c!==code); }
       goTo("vocab-target");
     };
-    grid.appendChild(div);
+    grid.appendChild(button);
   });
   document.getElementById("vocab-base-heading").textContent = UI_TEXT[state.baseLang].vocabPickBase;
 }
@@ -6225,11 +6228,12 @@ function renderVocabTargetGrid(){
   grid.innerHTML = "";
   Object.keys(UI_TEXT).filter(code=>code!==state.baseLang).forEach(code=>{
     const lt = UI_TEXT[code];
-    const div = document.createElement("div");
-    div.className = "choice-card" + (state.targetLang===code ? " selected":"");
-    div.innerHTML = `<span class="emoji">${lt.flag}</span>${lt.langName}`;
-    div.onclick = ()=>{ state.targetLang = code; goTo("vocab-instructions"); };
-    grid.appendChild(div);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card" + (state.targetLang===code ? " selected":"");
+    button.innerHTML = `<span class="emoji">${lt.flag}</span>${lt.langName}`;
+    button.onclick = ()=>{ state.targetLang = code; goTo("vocab-instructions"); };
+    grid.appendChild(button);
   });
 }
 
@@ -6614,11 +6618,12 @@ function renderStoryLanguageGrid(){
   grid.innerHTML = "";
   Object.keys(UI_TEXT).forEach(code=>{
     const t = UI_TEXT[code];
-    const div = document.createElement("div");
-    div.className = "choice-card" + (state.storyLang===code ? " selected":"");
-    div.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
-    div.onclick = ()=>{ state.storyLang = code; goTo("story-level"); };
-    grid.appendChild(div);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card" + (state.storyLang===code ? " selected":"");
+    button.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
+    button.onclick = ()=>{ state.storyLang = code; goTo("story-level"); };
+    grid.appendChild(button);
   });
 }
 
@@ -6627,8 +6632,8 @@ function renderStoryLevelGrid(){
   document.getElementById("story-level-heading").textContent = t.pickLevel;
   const grid = document.getElementById("story-level-grid");
   grid.innerHTML = `
-    <div class="choice-card" onclick="pickStoryLevel(1)"><span class="emoji">🌱</span>${t.level1}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.level1sub}</div></div>
-    <div class="choice-card" onclick="pickStoryLevel(2)"><span class="emoji">🌟</span>${t.level2}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.level2sub}</div></div>
+    <button type="button" class="choice-card" onclick="pickStoryLevel(1)"><span class="emoji">🌱</span>${t.level1}<small>${t.level1sub}</small></button>
+    <button type="button" class="choice-card" onclick="pickStoryLevel(2)"><span class="emoji">🌟</span>${t.level2}<small>${t.level2sub}</small></button>
   `;
 }
 function pickStoryLevel(lvl){ state.storyLevel = lvl; goTo("story-instructions"); }
@@ -7138,11 +7143,12 @@ function renderMathYearGrid(){
     ? ["一年级","二年级","三年级","四年级","五年级","六年级"]
     : ["Year 1","Year 2","Year 3","Year 4","Year 5","Year 6"];
   for(let y=1; y<=6; y++){
-    const div = document.createElement("div");
-    div.className = "choice-card";
-    div.innerHTML = '<span class="emoji">🧮</span>' + yearLabels[y-1];
-    div.onclick = ()=> pickMathYear(y);
-    grid.appendChild(div);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card";
+    button.innerHTML = '<span class="emoji">🧮</span>' + yearLabels[y-1];
+    button.onclick = ()=> pickMathYear(y);
+    grid.appendChild(button);
   }
 }
 
@@ -7648,17 +7654,23 @@ function openQuitModal(lang, actionFn){
   document.getElementById("quit-modal-cancel").textContent = t.quitCancel;
   document.getElementById("quit-modal-confirm").textContent = t.quitStop;
   pendingQuitAction = actionFn;
-  document.getElementById("quit-modal-overlay").classList.add("open");
+  const dialog = document.getElementById("quit-modal-overlay");
+  dialog.classList.add("open");
+  dialog.showModal();
 }
 
 function closeQuitModal(){
-  document.getElementById("quit-modal-overlay").classList.remove("open");
+  const dialog = document.getElementById("quit-modal-overlay");
+  dialog.close();
+  dialog.classList.remove("open");
   pendingQuitAction = null;
 }
 
 function confirmQuitNow(){
   const action = pendingQuitAction;
-  document.getElementById("quit-modal-overlay").classList.remove("open");
+  const dialog = document.getElementById("quit-modal-overlay");
+  dialog.close();
+  dialog.classList.remove("open");
   pendingQuitAction = null;
   if(action) action();
 }
@@ -7922,14 +7934,15 @@ function renderDetectiveLanguageGrid(){
   grid.innerHTML = "";
   Object.keys(UI_TEXT).forEach(code=>{
     const t = UI_TEXT[code];
-    const div = document.createElement("div");
-    div.className = "choice-card";
-    div.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
-    div.onclick = ()=>{
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice-card";
+    button.innerHTML = `<span class="emoji">${t.flag}</span>${t.langName}`;
+    button.onclick = ()=>{
       state.detectiveLang = code;
       goTo(code === "zh" ? "detective-instructions" : "detective-difficulty");
     };
-    grid.appendChild(div);
+    grid.appendChild(button);
   });
 }
 
@@ -7938,9 +7951,9 @@ function renderDetectiveDifficultyGrid(){
   document.getElementById("detective-difficulty-heading").textContent = t.detectiveDifficultyHeading;
   const grid = document.getElementById("detective-difficulty-grid");
   grid.innerHTML = `
-    <div class="choice-card" onclick="pickDetectiveDifficulty('easy')"><span class="emoji">🔍</span>${t.detectiveEasy}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.detectiveEasySub}</div></div>
-    <div class="choice-card" onclick="pickDetectiveDifficulty('medium')"><span class="emoji">🕵️</span>${t.detectiveMedium}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.detectiveMediumSub}</div></div>
-    <div class="choice-card" onclick="pickDetectiveDifficulty('hard')"><span class="emoji">🧩</span>${t.detectiveHard}<div style="font-size:12px; font-weight:600; margin-top:6px; color:#8b84b8;">${t.detectiveHardSub}</div></div>
+    <button type="button" class="choice-card" onclick="pickDetectiveDifficulty('easy')"><span class="emoji">🔍</span>${t.detectiveEasy}<small>${t.detectiveEasySub}</small></button>
+    <button type="button" class="choice-card" onclick="pickDetectiveDifficulty('medium')"><span class="emoji">🕵️</span>${t.detectiveMedium}<small>${t.detectiveMediumSub}</small></button>
+    <button type="button" class="choice-card" onclick="pickDetectiveDifficulty('hard')"><span class="emoji">🧩</span>${t.detectiveHard}<small>${t.detectiveHardSub}</small></button>
   `;
 }
 function pickDetectiveDifficulty(diff){ state.detectiveDifficulty = diff; goTo("detective-instructions"); }
@@ -8342,10 +8355,10 @@ function quitDetectiveGame(){
 function renderMathQuizYearGrid(){
   const grid = document.getElementById("mathquiz-year-grid");
   grid.innerHTML = `
-    <div class="choice-card" onclick="pickMathQuizYear('1')"><span class="emoji">🌱</span>一年级</div>
-    <div class="choice-card" onclick="pickMathQuizYear('2')"><span class="emoji">🌿</span>二年级</div>
-    <div class="choice-card" onclick="pickMathQuizYear('3')"><span class="emoji">🌳</span>三年级</div>
-    <div class="choice-card" onclick="pickMathQuizYear('all')"><span class="emoji">🎯</span>综合挑战</div>
+    <button type="button" class="choice-card" onclick="pickMathQuizYear('1')"><span class="emoji">🌱</span>一年级</button>
+    <button type="button" class="choice-card" onclick="pickMathQuizYear('2')"><span class="emoji">🌿</span>二年级</button>
+    <button type="button" class="choice-card" onclick="pickMathQuizYear('3')"><span class="emoji">🌳</span>三年级</button>
+    <button type="button" class="choice-card" onclick="pickMathQuizYear('all')"><span class="emoji">🎯</span>综合挑战</button>
   `;
 }
 function mathQuizPool(year, topic = ""){

@@ -708,3 +708,10 @@
 .mathquiz-options.has-picture-options .bank-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;overflow-wrap:anywhere;padding:10px 6px}
 .mathquiz-choice-image{display:block;width:80px;height:80px;max-width:100%;object-fit:contain}
 @media(max-width:420px){.mathquiz-visual-image{max-height:220px}.mathquiz-choice-image{width:68px;height:68px}}
+
+/* Native dialogs retain the existing full-viewport backdrop and scrollable card. */
+dialog.modal-overlay, dialog.wa-modal-backdrop {
+  box-sizing:border-box; width:100%; height:100%; max-width:none; max-height:none;
+  margin:0; border:0; color:inherit; font:inherit;
+}
+dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:transparent; }

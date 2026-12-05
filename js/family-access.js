@@ -52,8 +52,14 @@
     select.onchange = () => { save.disabled = select.value === row.mode; };
     save.onclick = async () => {
       const mode = select.value;
-      if(mode === "trial" && row.paid && !window.confirm("Set this paying family to trial? Their purchase record will be kept.")) return;
       const current = session;
+      if(mode === "trial" && row.paid){
+        const confirmed = await window.requestFamilyAction({
+          title:"Set this family to trial?", description:"Their purchase record will be kept.",
+          accept:"Set to trial", danger:true
+        });
+        if(confirmed === null || current !== session || !card.isConnected) return;
+      }
       select.disabled = save.disabled = true;
       try {
         const state = await call("familyAccessSet", activeUser, {uid:row.uid, mode, revision:row.revision});

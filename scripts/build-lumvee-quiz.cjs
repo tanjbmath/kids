@@ -28,13 +28,19 @@ const noAccountServices = [
   '<script src="js/reading-samples.js"></script>',
   '<script src="js/reading.js"></script>',
   forestTownScript,
+  '<script src="js/learning-houses.js"></script>',
   '<script src="js/family-access.js"></script>',
   '<script src="js/firebase.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>'
 ];
-let html = source.replace(/  <section class="screen" id="screen-reading">[\s\S]*?<\/section>/, "")
+let html = source
+  .replace(/<dialog class="family-action-dialog"[\s\S]*?<\/dialog>/, "")
+  .replace(/<header class="learning-header"[\s\S]*?<\/header>/, "")
+  .replace(/<aside id="learning-house"[\s\S]*?<\/aside>/, "")
+  .replace(/  <!-- WELCOME \/ LOGIN -->[\s\S]*?(?=  <!-- FOREST TOWN:)/, "")
+  .replace(/  <section class="screen" id="screen-reading">[\s\S]*?<\/section>/, "")
   .replace(/^.*onclick="openReading\(\)".*$/gm, "");
 for (const tag of noAccountServices) {
   if (!html.includes(tag)) throw new Error("MiniSTEP embed build script contract changed: " + tag);
@@ -47,7 +53,7 @@ window.WAStudent = {beginAttempt(){}, recordAttempt(){}};
 ${scriptTag.replace('js/app.js', 'js/app.js?v=' + version(app))}
 <script src="js/lumvee-bridge.js?v=${version(bridge)}"></script>`);
 html = html.replace("<body>", '<body class="lumvee-quiz-embed">');
-html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=arithmetic-entry-1">\n</head>`);
+html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=foxwood-workshops-1">\n</head>`);
 for (const id of [
   "screen-language", "screen-vocab-base", "screen-detective-language", "screen-arithmetic-operation", "screen-arithmetic-game", "screen-results"
 ]) {

@@ -73,7 +73,7 @@
   overflow-wrap: anywhere;
 }
 .lumvee-quiz-embed .hint-line {
-  color: #5b5487;
+  color: #526456;
   font-size: .9375rem;
   line-height: 1.25;
 }
@@ -184,3 +184,7 @@
   .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .btn-row { grid-row: 5; }
   .lumvee-quiz-embed #screen-game .card:has(#btn-next:not([style*="none"])) .sentence-trans { grid-row: 6; }
 }
+
+/* The compact back button retains its accessible name in the host frame. */
+.lumvee-quiz-embed .nav-label { display:none; }
+.lumvee-quiz-embed .stars-row { letter-spacing:0; overflow-wrap:anywhere; }
