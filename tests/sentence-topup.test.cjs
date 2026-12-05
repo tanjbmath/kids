@@ -26,12 +26,12 @@ function game(){
 }
 test("new Sentence Builder prompts are evenly split and distinct within each language",()=>{
   const {bank}=game();
-  for(const lv of levels) assert.equal(languages.reduce((total,l)=>total+bank[l][lv].length,0),501);
+  for(const lv of levels) assert.equal(languages.reduce((total,l)=>total+bank[l][lv].length,0),750);
   for(const l of languages){
     const seen=new Set(levels.flatMap(lv=>bank[l][lv].slice(0,oldSize)
       .flatMap(q=>[q.tokens,...(q.altTokens??[])]).map(key)));
     for(const lv of levels){
-      assert.equal(bank[l][lv].length,167);
+      assert.equal(bank[l][lv].length,250);
       for(const q of bank[l][lv].slice(oldSize)){
         assert.ok(q.topic);
         assert.ok(q.tokens.length>=(lv===1?4:6));
