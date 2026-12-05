@@ -87,8 +87,8 @@
   }
   function updateProfileButton(){
     const name = profile?.displayName;
-    $("wa-home-account").textContent = name ? "👤 " + name : (user ? "Choose child" : "👤 Parent login");
-    $("wa-town-account").textContent = name ? "👤 " + name : (user ? "Choose child" : "👤 Account");
+    $("wa-home-account").textContent = name ? name : (user ? "Choose child" : "👤 Parent login");
+    $("wa-town-account").textContent = name ? name : (user ? "Choose child" : "👤 Account");
   }
   function renderFamily(){
     show("family");
@@ -111,6 +111,9 @@
     slot=number; profile=roster.get(number);
     updateProfileButton();
     status("");
+    window.closeStudentPanel();
+  }
+  function openDashboard(){
     $("wa-welcome-name").textContent="Progress for "+profile.displayName;
     for(const id of ["wa-level","wa-xp","wa-attempts"]) $(id).textContent="…";
     for(const id of ["wa-badges","wa-game-stats","wa-recent-attempts"]) $(id).replaceChildren();
@@ -135,12 +138,15 @@
       for(const child of extra.docs){
         if(slots.includes(child.id) && child.id!=="1") roster.set(child.id,child.data());
       }
-      if(initial && roster.size===1) slot="1";
+      if(initial && roster.size===1) slot=roster.keys().next().value;
       if(!roster.has(slot)) slot=null;
       profile=roster.get(slot)||null;
       updateProfileButton();
       renderFamily();
-      if(initial && !slot) openPanel();
+      if(initial){
+        if(profile) window.closeStudentPanel();
+        else openPanel();
+      }
     }catch(e){
       if(request===revision){
         status("Could not load this family: "+e.message,true);
@@ -304,6 +310,7 @@
   window.WAStudent={beginAttempt,recordAttempt};
   window.openStudentPanel=()=>{
     openPanel();
+    if(profile) return openDashboard();
     if(user) return loadFamily();
     show("signin");
   };
@@ -331,10 +338,7 @@
   $("wa-cancel-add").onclick=()=>loadFamily();
   $("wa-family-logout").onclick=logout;
   $("wa-google-logout").onclick=logout;
-  $("wa-play-child").onclick=()=>{
-    window.closeStudentPanel();
-    if($("screen-welcome").classList.contains("active")) window.forestTownStart();
-  };
+  $("wa-play-child").onclick=window.closeStudentPanel;
   $("wa-refresh-dashboard").onclick=()=>refreshDashboard();
   function manageAccess(){
     if(!window.MiniSTEPAccess.canManage(user)) return;
