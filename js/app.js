@@ -324,7 +324,7 @@ const BANK = {
       {topic:"Kitchen", tokens:["A","ladle","hangs","beside","the","stove"]},
       {topic:"Household Items", tokens:["I","wipe","my","shoes","on","the","mat"]},
       {topic:"Musical Instruments", tokens:["She","plays","a","harmonica","softly"]},
-      {topic:"Nature", tokens:["A","firefly","rests","on","a","leaf"], translations:{"zh":"一只萤火虫停在叶子上"}}
+      {topic:"Nature", tokens:["A","firefly","rests","on","a","leaf"]}
     ],
     2:[
       {topic:"Family", tokens:["My","family","and","I","live","happily","together"]},
@@ -494,7 +494,7 @@ const BANK = {
       {topic:"Space", tokens:["We","drew","the","moon","as","it","looked","before","the","lunar","eclipse","began"]},
       {topic:"Recycling", tokens:["The","volunteers","rinsed","the","jars","before","placing","them","in","a","special","bin"]},
       {topic:"Sports", tokens:["The","goalkeeper","dived","because","the","ball","was","heading","towards","the","corner"]},
-      {topic:"Art", tokens:["The","artist","painted","over","the","mistake","after","the","first","layer","had","dried"], translations:{"ms":"Pelukis mengecat semula bahagian yang tersilap setelah lapisan pertama kering"}}
+      {topic:"Art", tokens:["The","artist","painted","over","the","mistake","after","the","first","layer","had","dried"]}
     ]
   },
   ms:{
@@ -666,7 +666,7 @@ const BANK = {
       {topic:"Kitchen", tokens:["Senduk","tergantung","di","tepi","dapur"]},
       {topic:"Household Items", tokens:["Saya","mengelap","kasut","pada","alas","pintu"]},
       {topic:"Musical Instruments", tokens:["Dia","meniup","harmonika","dengan","perlahan"]},
-      {topic:"Nature", tokens:["Seekor","kelip-kelip","hinggap","pada","daun"], translations:{"zh":"一只萤火虫停在叶子上"}}
+      {topic:"Nature", tokens:["Seekor","kelip-kelip","hinggap","pada","daun"]}
     ],
     2:[
       {topic:"Family", tokens:["Keluarga","saya","sangat","gembira","tinggal","bersama-sama"]},
@@ -835,7 +835,8 @@ const BANK = {
       {topic:"Space", tokens:["Kelas","itu","menggunakan","teleskop","untuk","mengkaji","kawah","besar","di","bulan"]},
       {topic:"Space", tokens:["Kami","melukis","rupa","bulan","sebelum","gerhana","bulan","bermula"]},
       {topic:"Recycling", tokens:["Sukarelawan","membilas","balang","sebelum","memasukkannya","ke","dalam","tong","khas"]},
-      {topic:"Sports", tokens:["Penjaga","gol","menerkam","kerana","bola","menuju","ke","penjuru","gol"]}
+      {topic:"Sports", tokens:["Penjaga","gol","menerkam","kerana","bola","menuju","ke","penjuru","gol"]},
+      {topic:"Art", tokens:["Pelukis","mengecat","semula","bahagian","yang","tersilap","setelah","lapisan","pertama","kering"]}
     ]
   },
   zh:{
@@ -1006,7 +1007,8 @@ const BANK = {
       {topic:"Transport", tokens:["那艘","白色的","帆船","驶过","码头"]},
       {topic:"Kitchen", tokens:["一把","汤勺","挂在","炉灶","旁边"]},
       {topic:"Household Items", tokens:["我","在","门垫","上","擦","鞋"]},
-      {topic:"Musical Instruments", tokens:["她","轻轻地","吹奏","口琴"]}
+      {topic:"Musical Instruments", tokens:["她","轻轻地","吹奏","口琴"]},
+      {topic:"Nature", tokens:["一只","萤火虫","停在","叶子","上"]}
     ],
     2:[
       {topic:"Family", tokens:["我的","家人","和","我","住在一起","很","开心"]},
@@ -1176,7 +1178,7 @@ const BANK = {
       {topic:"Space", tokens:["我们","画出","月食","开始","之前","月亮的","样子"]},
       {topic:"Recycling", tokens:["志愿者","先","冲洗","玻璃罐","再","把","它们","放进","专用的","桶里"]},
       {topic:"Sports", tokens:["守门员","飞身","扑救","因为","球","飞向了","球门的","角落"], altTokens:[["因为","球","飞向了","球门的","角落","守门员","飞身","扑救"]]},
-      {topic:"Art", tokens:["第一层颜料","干了","以后","画家","用","颜料","盖住了","画错的","地方"], translations:{"ms":"Pelukis mengecat semula bahagian yang tersilap setelah lapisan pertama kering"}}
+      {topic:"Art", tokens:["第一层颜料","干了","以后","画家","用","颜料","盖住了","画错的","地方"]}
     ]
   }
 };
@@ -7767,9 +7769,8 @@ function showSentenceTranslations(q){
   el.innerHTML = "";
   ["en","ms","zh"].filter(function(l){ return l !== state.lang; }).forEach(function(l){
     const tq = BANK[l][q.lv] && BANK[l][q.lv][q.idx];
-    // The final bilingual slot of each tier carries its third translation explicitly.
-    const txt = q.translations?.[l] ?? (tq ? sentenceText(tq.tokens, l) : "");
-    if(!txt) return;
+    if(!tq) return;
+    const txt = sentenceText(tq.tokens, l);
     const row = document.createElement("div");
     row.className = "trans-row";
     const flag = document.createElement("span");
