@@ -74,10 +74,15 @@ test("Three-card rounds reach every question without duplicates in the first dec
   assert.equal(new Set(pictures.slice(0,100)).size,100);
  }
 });
-test("Picture Pals is reachable from MiniSTEP Home without replacing any house",()=>{
+test("Picture Pal is a Words house card without replacing any existing destination",()=>{
  const home=read("index.html"),game=read(dir+"/index.html");
- assert.match(home,/href="assets\/picture-pals\/index\.html"/);
- assert.equal((home.match(/class="house-card"/g)||[]).length,6);
+ assert.match(home,/<a class="house-card" data-house="picture-pal" data-subject="Words" href="assets\/picture-pals\/index\.html">/);
+ assert.match(home,/<strong>Picture Pal<\/strong>/);
+ assert.match(game,/<h1>Picture Pal<\/h1>/);
+ assert.doesNotMatch(home,/picture-pals-entry/);
+ const sprite=fs.readFileSync(path.join(root,"assets/forest-town/buildings/picture-pal-home.webp"));
+ assert.ok(sprite.length>1000 && sprite.length<80000 && sprite.subarray(8,12).toString()==="WEBP");
+ assert.equal((home.match(/class="house-card"/g)||[]).length,7);
  assert.match(game,/href="\.\.\/\.\.\/"/);
  assert.match(game,/game\.js\?v=/);
  assert.doesNotMatch(game,/firebase|firestore|leaderboard/i);

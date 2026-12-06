@@ -158,8 +158,9 @@ Foxwood water is non-walkable; the painted bridge deck is the only walkable cros
 
 Solid painted scenery (fences, benches, lamp bases, large rocks, tree trunks, logs, stumps and raised planters) must also have ground-footprint collision geometry. Keep paths, building entrances and bridge crossings open; small decorative flowers and ordinary grass remain walkable. Revalidate obstacle coordinates whenever the terrain changes.
 
-## Picture Pals Year 1 bank
-Picture Pals is a separate home activity, not a Foxwood plot or a Lumvee quiz.
+## Picture Pal Year 1 bank
+Picture Pal has an illustrated tile in the Home game directory under Words;
+it is not a Foxwood map plot or a Lumvee quiz.
 Keep all three 100-question banks and their 100 distinct illustrations intact.
 Each language uses every illustration once per deck; use scene families to
 keep nearby questions varied.

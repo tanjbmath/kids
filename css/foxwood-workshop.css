@@ -301,3 +301,12 @@ body .wa-status:empty { display:none; }
 .family-action-dialog h2 { margin:0 0 10px; }
 .family-action-dialog p { color:var(--fox-muted); }
 .family-action-dialog [hidden] { display:none; }
+
+/* The Year 1 home tile sits with the other games without adding a map plot. */
+.house-card[data-house="picture-pal"] { --house-tint:#d6ebdf; text-decoration:none; }
+.picture-pal-portrait { position:relative; display:block; width:min(93%, 257px); aspect-ratio:512 / 336; }
+.picture-pal-portrait img { width:100%; height:100%; }
+.picture-pal-sign {
+  position:absolute; top:46%; left:52%; transform:translate(-50%,-50%);
+  white-space:nowrap; color:#4a2915; font:700 clamp(9px, 2vw, 15px)/1 var(--fox-title);
+}
