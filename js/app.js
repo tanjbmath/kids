@@ -46,7 +46,9 @@ const UI_TEXT = {
     storyCounter:"Story",
     storyBlank:"Blank",
     storyRevealed:"Answer shown:",
+    storySaveTile:"That word fits here, but another blank needs it. No marks lost.",
     storyTileCorrect:"Correct!",
+    storyAltCorrect:"That fits too!",
     storyComplete:"Story complete!",
     storyPointsLabel:"Story points left",
     storyTryAnother:"Try another word",
@@ -112,7 +114,9 @@ const UI_TEXT = {
     storyCounter:"Cerita",
     storyBlank:"Tempat kosong",
     storyRevealed:"Jawapan ditunjukkan:",
+    storySaveTile:"Perkataan ini sesuai di sini, tetapi diperlukan untuk tempat kosong lain. Tiada markah ditolak.",
     storyTileCorrect:"Betul!",
+    storyAltCorrect:"Jawapan itu juga sesuai!",
     storyComplete:"Cerita selesai!",
     storyPointsLabel:"Baki markah cerita",
     storyTryAnother:"Cuba perkataan lain",
@@ -178,7 +182,9 @@ const UI_TEXT = {
     storyCounter:"故事",
     storyBlank:"空格",
     storyRevealed:"正确答案：",
+    storySaveTile:"这个词也说得通，但另一个空格需要它。不扣分。",
     storyTileCorrect:"答对了！",
+    storyAltCorrect:"这个答案也可以！",
     storyComplete:"故事完成！",
     storyPointsLabel:"本篇剩余分数",
     storyTryAnother:"再选一个词语",
@@ -7048,7 +7054,7 @@ function storyBlankCount(level){ return level === 2 ? 8 : 5; }
 function fetchStoryPack(lang, level){
   const key = lang + "-" + level;
   if(!storyPacks.has(key)){
-    const path = "assets/story-blanks/" + key + ".json?v=two-story-1";
+    const path = "assets/story-blanks/" + key + ".json?v=two-story-2";
     const pending = fetch(path).then(response=>{
       if(!response.ok) throw Error("Story pack unavailable");
       return response.json();
@@ -7176,7 +7182,7 @@ function renderStoryText(){
       (index === state.storyWrongBlank ? " wrong" : "");
     el.textContent = placed ? placed.word : num + " ···";
     if(placed) {
-      el.title = q.explanations[String(num)];
+      el.title = placed.word === q.answers[String(num)] ? q.explanations[String(num)] : t.storyAltCorrect;
       if(placed.revealed) el.setAttribute("aria-label",t.storyRevealed + " " + placed.word);
     }
     if(!placed){
@@ -7210,6 +7216,41 @@ function renderStoryBank(){
   }
 }
 
+// Accept only the choices reviewed for this blank, never blanket synonyms.
+function storyTileFits(q,index,word){
+  const key = String(index+1);
+  return word === q.answers[key] || q.alternatives?.[key]?.includes(word) === true;
+}
+
+// Match physical tiles, not distinct words: separate copies can fill repeated
+// answers. Prefer the canonical answer when multiple complete plans exist.
+function planStoryAnswers(q,placed,bank,skip=-1,reservedId=-1){
+  const available = bank.filter(t=>!t.used && t.id !== reservedId);
+  const pending = placed.flatMap((value,index)=>value || index === skip ? [] : [index]);
+  const choices = pending.map(index=>available
+    .map((tile,pos)=>({tile,pos}))
+    .filter(({tile})=>storyTileFits(q,index,tile.word))
+    .sort((a,b)=>Number(b.tile.word===q.answers[String(index+1)])-Number(a.tile.word===q.answers[String(index+1)]))
+  );
+  const dead = new Set();
+  const plan = Array(placed.length).fill(null);
+  function assign(cursor,used){
+    if(cursor===pending.length) return true;
+    const key = cursor + ":" + used;
+    if(dead.has(key)) return false;
+    for(const {tile,pos} of choices[cursor]){
+      const bit = 1 << pos;
+      if(used & bit) continue;
+      plan[pending[cursor]] = tile;
+      if(assign(cursor+1,used|bit)) return true;
+    }
+    plan[pending[cursor]] = null;
+    dead.add(key);
+    return false;
+  }
+  return assign(0,0) ? plan : null;
+}
+
 function placeStoryTile(id, keyboard = false){
   if(state.storySettled) return;
   const tile = state.storyBank.find(t=>t.id === id);
@@ -7220,8 +7261,7 @@ function placeStoryTile(id, keyboard = false){
   const q = state.storyQuestions[state.storyIndex];
   const feedback = document.getElementById("story-feedback-line");
   const mascot = document.getElementById("mascot-story");
-  const answer = q.answers[String(index+1)];
-  if(tile.word !== answer){
+  if(!storyTileFits(q,index,tile.word)){
     const cost = Math.min(STORY_WRONG_TILE_COST,state.storyBlankMarks[index]);
     state.storyBlankMarks[index] -= cost;
     state.storyPoints -= cost;
@@ -7231,10 +7271,12 @@ function placeStoryTile(id, keyboard = false){
     feedback.className = "feedback-line no";
     playWrongSound();
     if(state.storyBlankMarks[index] === 0){
-      // Use the actual answer tile, including enough copies for repeated words.
-      const revealTile = state.storyBank.find(t=>!t.used && t.word === answer);
+      // An already accepted alternative may have used the canonical tile.
+      // Reveal a tile from a complete remaining solution instead.
+      const revealTile = planStoryAnswers(q,state.storyPlaced,state.storyBank)?.[index];
+      if(!revealTile) return; // Published packs must always have a complete plan.
       feedback.className = "feedback-line story-reveal";
-      feedback.textContent = t.storyRevealed + " " + answer;
+      feedback.textContent = t.storyRevealed + " " + revealTile.word;
       resolveStoryBlank(index,revealTile,true,keyboard);
     } else {
       state.storyWrongBlank = index;
@@ -7245,20 +7287,24 @@ function placeStoryTile(id, keyboard = false){
     return;
   }
 
+  if(q.alternatives && !planStoryAnswers(q,state.storyPlaced,state.storyBank,index,tile.id)){
+    state.storyWrongBlank = -1;
+    feedback.className = "feedback-line story-reveal";
+    feedback.textContent = t.storySaveTile;
+    renderStoryText();
+    return;
+  }
   mascot.classList.remove("sad");
   mascot.classList.add("happy");
   feedback.className = "feedback-line ok";
-  feedback.textContent = "✓ " + t.storyTileCorrect;
+  feedback.textContent = "✓ " + (tile.word === q.answers[String(index+1)] ? t.storyTileCorrect : t.storyAltCorrect);
   playCorrectSound();
   resolveStoryBlank(index,tile,false,keyboard);
 }
 
 function resolveStoryBlank(index,tile,revealed,keyboard){
-  if(tile) tile.used = true;
-  state.storyPlaced[index] = {
-    word: state.storyQuestions[state.storyIndex].answers[String(index+1)],
-    revealed
-  };
+  tile.used = true;
+  state.storyPlaced[index] = {word:tile.word,revealed};
   state.storyWrongBlank = -1;
   state.storySelectedBlank = state.storyPlaced.indexOf(null);
   updateStoryPoints();

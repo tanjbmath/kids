@@ -118,7 +118,7 @@ as new questions, and extend relevant regression tests before merging.
   and explanation. Use two stories per round, not a fixed truncation of the bank.
   Supply enough physical copies for words intentionally used more than once.
   Keep all eligible content accessible in each language pack under
-  `assets/story-blanks/`. Retain 100 or more stories per language and standard.
+  `assets/story-blanks/`. Retain 200 or more stories per language and standard.
   Existing former Standard 1 stories were moved into Standard 2 on request;
   preserve those IDs, original five keys, grammar metadata and the original plot.
 - Check each tile immediately when placed. Each blank starts at ten marks.
@@ -135,10 +135,15 @@ as new questions, and extend relevant regression tests before merging.
   blank. Check swaps and alternate full solutions, especially with synonyms,
   spelling variants, pronouns, interjections and particles. Add a concrete
   clue or replace the competing distractor if both readings are reasonable.
-  Do not mark a valid reading wrong just because the words were shuffled or
-  because the same word is keyed elsewhere. If genuinely equivalent answers
-  are part of a future exercise, support them explicitly and test each valid
-  arrangement rather than guessing from a blanket synonym rule.
+  Store deliberately accepted equivalents in each story's optional
+  `alternatives` map by blank number, using the exact visible tile text.
+  Keep the original answer as the primary key. Test both accepted reads
+  and swapped placements, preserving enough physical copies. Every declared
+  variant should be usable in at least one complete arrangement. If a valid
+  placement would leave no tile for another blank after previous answers,
+  return it with a no-penalty message. A reveal must use a tile from a
+  complete remaining arrangement. Never infer equivalents from a blanket
+  synonym rule.
 - Run `node --test tests/story-blanks.test.cjs` and the full MiniSTEP test suite.
   The tests verify structure, original IDs, tile counts, round selection,
   per-blank scoring, retries, single-blank reveal and the zero floor. Automated checks do not replace a language

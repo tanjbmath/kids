@@ -13,13 +13,14 @@ const packs = Object.fromEntries(lanes.flatMap(lang=>[1,2].map(level=>{
 })));
 const locked = JSON.parse(fs.readFileSync(path.join(__dirname,'story-blanks-legacy.json'),'utf8'));
 
-test('All 600 stories have valid grade, blank IDs, translations lanes and physical tiles',()=>{
+test('All 1,200 stories have valid levels, blank IDs, language packs and physical tiles',()=>{
   const ids=new Set();
+  const {game}=makeGame();
   for(const [key,stories] of Object.entries(packs)){
     const level=Number(key.at(-1));
     const n=level===1 ? 5 : 8;
-    assert.equal(stories.length,100,key);
-    assert.equal(new Set(stories.map(q=>q.story)).size,100,key);
+    assert.equal(stories.length,200,key);
+    assert.equal(new Set(stories.map(q=>q.story)).size,200,key);
     for(const row of stories){
       assert.ok(!ids.has(row.id),row.id);
       ids.add(row.id);
@@ -36,15 +37,36 @@ test('All 600 stories have valid grade, blank IDs, translations lanes and physic
         assert.ok(row.explanations[k].trim(),row.id);
         free.splice(i,1);
       }
-      assert.ok(free.every(word=>!Object.values(row.answers).includes(word)),row.id);
-      assert.ok(new Set(free).size===3,row.id+': distractors must be distinct');
+      for(const word of new Set(free)){
+        const copies=free.filter(w=>w===word).length;
+        const primary=Object.values(row.answers).includes(word);
+        const extraUses=Object.values(row.alternatives || {}).filter(values=>values.includes(word)).length;
+        assert.ok(primary ? copies<=extraUses : copies===1,row.id+': unsupported spare tile '+word);
+      }
+      if(row.alternatives){
+        const bank=row.word_bank.map((word,id)=>({word,id,used:false}));
+        for(const [slot,words] of Object.entries(row.alternatives)){
+          assert.ok(keys(n).includes(slot) && Array.isArray(words) && words.length,row.id);
+          assert.equal(new Set(words).size,words.length,row.id);
+          for(const word of words){
+            assert.notEqual(row.answers[slot],word,row.id);
+            const tile=bank.find(t=>t.word===word);
+            assert.ok(tile,row.id+': alternative unavailable: '+word);
+            assert.ok(game.planStoryAnswers(row,Array(n).fill(null),bank,Number(slot)-1,tile.id),
+              row.id+': alternative cannot be used in any complete arrangement: '+slot+' / '+word);
+          }
+        }
+      }
       assert.ok(row.hint.trim() && row.title.trim() && row.grammar_focus.trim() && row.learning_objective.trim(),row.id);
     }
   }
-  assert.equal(ids.size,600);
+  assert.equal(ids.size,1200);
 });
 
-test('Migrated stories retain all original IDs, learning objectives, five keys and feedback',()=>{
+test('Migrated stories retain IDs, learning objectives, original keys and unaudited feedback',()=>{
+  // Wording intentionally reviewed here to explain alternative readings
+  // or reflect a clarified clue. All other existing feedback stays exact.
+  const revisedFeedback={BM004:['1'],BM008:['1','2'],BM014:['4'],BM015:['1'],BM016:['1'],ZH008:['1','5'],ZH015:['2'],ZH019:['4']};
   for(const lang of lanes){
     for(const q of locked[lang]){
       const actual=packs[lang+'-2'].find(x=>x.id===q.id);
@@ -52,7 +74,7 @@ test('Migrated stories retain all original IDs, learning objectives, five keys a
       for(const k of ['title','difficulty','grammar_focus','learning_objective']) assert.equal(actual[k],q[k],q.id);
       for(const k of keys(5)){
         assert.equal(actual.answers[k],q.answers[k],q.id);
-        assert.equal(actual.explanations[k],q.explanations[k],q.id);
+        if(!revisedFeedback[q.id]?.includes(k)) assert.equal(actual.explanations[k],q.explanations[k],q.id);
       }
     }
   }
@@ -82,7 +104,7 @@ assert.ok(source.includes('function makeClouds('));
 const create = new Function('fetch',mock+source.slice(0,source.indexOf('function makeClouds('))+`
 goTo=activate; playCorrectSound=()=>{}; playWrongSound=()=>{};
 showStoryResults=()=>{completions.push(state.storyScore);activate("results");};
-return {startStoryGame, placeStoryTile, nextStoryQuestion, getEl, state, activate, completions};
+return {startStoryGame, placeStoryTile, nextStoryQuestion, planStoryAnswers, getEl, state, activate, completions};
 `);
 const makeGame = (fetchOverride) => {
   const requests=[];
@@ -103,17 +125,17 @@ function fill(game, except = -1){
   for(let x=0;x<Object.keys(q.answers).length && game.state.storySelectedBlank!==except;x++){
     const i=game.state.storySelectedBlank;
     if(i<0)return;
-    const tile=game.state.storyBank.find(tile=>!tile.used && tile.word===q.answers[String(i+1)]);
+    const tile=game.planStoryAnswers(q,game.state.storyPlaced,game.state.storyBank)?.[i];
     assert.ok(tile,q.id);
     game.placeStoryTile(tile.id);
   }
 }
 
 for(const lang of lanes) for(const level of [1,2]){
-  test(lang+' Standard '+level+' draws 2 per round and reaches all 100',async()=>{
+  test(lang+' Standard '+level+' draws 2 per round and reaches all 200',async()=>{
     const {game,start,requests}=makeGame();
     const seen=new Set();
-    for(let n=0;n<50;n++){
+    for(let n=0;n<100;n++){
       await start(lang,level);
       assert.equal(game.state.storyQuestions.length,2);
       for(const q of game.state.storyQuestions){
@@ -126,7 +148,7 @@ for(const lang of lanes) for(const level of [1,2]){
       }
       assert.equal(game.completions.at(-1),level === 1 ? 100 : 160);
     }
-    assert.equal(seen.size,100);
+    assert.equal(seen.size,200);
     assert.equal(requests.length,1,'Fetch only the requested pack, once per session');
     const prior=game.state.storyQuestions.map(q=>q.id);
     await start(lang,level);
@@ -205,6 +227,54 @@ test('A revealed answer consumes only one copy of an intentionally repeated tile
   fill(game);
   assert.equal(s.storyPlaced[3].word,word);
   assert.equal(s.storyPlaced[3].revealed,false);
+});
+
+
+test('Either reviewed route word can be accepted first; reveal uses the remaining valid tile',async()=>{
+  const [first,second]=packs['en-1'];
+  const q={...first,alternatives:{1:[first.answers[2]],2:[first.answers[1]]}};
+  const {game,start}=makeGame(async()=>({ok:true,json:async()=>[q,second]}));
+  await start();
+  const st=game.state;
+  if(st.storyQuestions[0].id!==q.id){fill(game);game.nextStoryQuestion();}
+  const get=w=>st.storyBank.find(t=>!t.used && t.word===w);
+  const alt=q.answers[2];
+  game.placeStoryTile(get(alt).id);
+  assert.deepEqual(st.storyPlaced[0],{word:alt,revealed:false});
+  assert.equal(st.storyBlankMarks[0],10);
+  assert.equal(st.storyWrongCount,0);
+  assert.match(game.getEl('story-feedback-line').textContent,/That fits too!/);
+  assert.equal(get(alt),undefined);
+  const wrong=st.storyBank.find(t=>!Object.values(q.answers).includes(t.word));
+  for(let n=0;n<5;n++)game.placeStoryTile(wrong.id);
+  assert.deepEqual(st.storyPlaced[1],{word:q.answers[1],revealed:true});
+  assert.match(game.getEl('story-feedback-line').textContent,new RegExp(q.answers[1],'i'));
+  fill(game);
+  assert.equal(st.storySettled,true);
+});
+
+test('A locally valid word that would block another blank is returned without penalty',async()=>{
+  const [first,second]=packs['en-1'];
+  const {1:a,2:b,3:c,4:d}=first.answers;
+  assert.equal(new Set([a,b,c,d]).size,4);
+  const q={...first,alternatives:{1:[b,c],2:[a],3:[d],4:[b]}};
+  const {game,start}=makeGame(async()=>({ok:true,json:async()=>[q,second]}));
+  await start();
+  const st=game.state;
+  if(st.storyQuestions[0].id!==q.id){fill(game);game.nextStoryQuestion();}
+  game.getEl('story-text').children.filter(n=>n.attrs).at(3).onclick({detail:1});
+  game.placeStoryTile(st.storyBank.find(t=>t.word===d).id);
+  const cTile=st.storyBank.find(t=>t.word===c);
+  game.placeStoryTile(cTile.id);
+  assert.equal(cTile.used,false);
+  assert.equal(st.storyPlaced[0],null);
+  assert.equal(st.storyBlankMarks[0],10);
+  assert.equal(st.storyWrongCount,0);
+  assert.match(game.getEl('story-feedback-line').textContent,/No marks lost/);
+  game.placeStoryTile(st.storyBank.find(t=>t.word===b).id);
+  assert.equal(st.storyPlaced[0].word,b);
+  fill(game);
+  assert.equal(st.storySettled,true);
 });
 
 test('A failed pack fetch can be retried without substituting another grade',async()=>{
