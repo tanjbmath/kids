@@ -20,9 +20,9 @@ const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, ""
   ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p).trim();
-test("approved math artwork covers 108 mandatory and 51 optional question IDs",()=>{
-  assert.equal(Object.keys(visuals).length,159);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,108);
+test("approved math artwork covers 113 mandatory and 51 optional question IDs",()=>{
+  assert.equal(Object.keys(visuals).length,164);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,113);
   assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,51);
   for(const [id,v] of Object.entries(visuals)){
     assert.ok(bank.some(q=>q.id===Number(id)),id);
@@ -71,10 +71,10 @@ test("the 215 legacy math records remain intact, including all 99 Year 3 questio
   assert.equal(all.length,215);
   assert.equal(crypto.createHash("sha256").update(JSON.stringify(all)).digest("hex"),"3782449c5d96326a5ceda030de1e875cdadd31e98252771c817c2f559b98a780");
 });
-test("both grades reach 100 with 84 original complete questions, and no Year 3 question is added",()=>{
+test("the 89 additions bring Years 1 and 2 to 105 and 100, with no Year 3 changes",()=>{
   const newQuestions=bank.filter(q=>q.id>=216);
-  assert.equal(newQuestions.length,84);
-  assert.equal(newQuestions.filter(q=>q.year===1).length,52);
+  assert.equal(newQuestions.length,89);
+  assert.equal(newQuestions.filter(q=>q.year===1).length,57);
   assert.equal(newQuestions.filter(q=>q.year===2).length,32);
   for(const q of newQuestions){
     assert.ok(q.scenario_zh && q.question_zh && q.explanation_zh);
@@ -104,4 +104,29 @@ test("new required visuals expose equivalent text if unavailable; optional hints
   render(q(192));const [toggle,img]=panel.children;
   assert.equal(scenario.hidden,false);assert.equal(img.src,undefined);
   toggle.onclick();assert.equal(img.src,"assets/math-quiz/q192.svg");
+});
+
+test("new Standard 1 money pictures show the exact denominations the questions count",()=>{
+  const seen=new Set();
+  for(let id=300;id<=304;id++){
+    const q=bank.find(q=>q.id===id);
+    const v=visuals[id];
+    assert.equal(q.year,1);
+    assert.equal(q.topic,"理财与RM货币");
+    assert.equal(v.mode,"required");
+    assert.equal(v.alt,q.scenario_zh);
+    const counts=Array.from(asset(v.asset).matchAll(/data-value="(\d+)"/g),m=>Number(m[1]));
+    assert.ok(counts.length>=2&&counts.length<=5);
+    const correct=q.options[q.correct_index];
+    const coin=correct.endsWith(" sen");
+    for(const value of counts)assert.ok((coin?[5,10,20,50]:[1,5,10]).includes(value));
+    const denom=(n)=>coin?n+" sen":"RM"+n;
+    const total=counts.reduce((a,b)=>a+b,0);
+    assert.ok(total<=(coin?100:10));
+    assert.equal(correct,denom(total));
+    assert.ok(q.scenario_zh.includes(counts.map(denom).join("、")));
+    const key=(coin?"sen:":"RM:")+counts.slice().sort((a,b)=>a-b).join(",");
+    assert.ok(!seen.has(key));
+    seen.add(key);
+  }
 });

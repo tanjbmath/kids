@@ -4775,7 +4775,12 @@ const MATH_QUESTION_BANK = [
   {"id":296,"year":2,"topic":"形状与空间","scenario_zh":"木块有 5 个平面：底面是一个正方形，其余 4 个面都是三角形，汇在同一个顶点。","question_zh":"这是什么立体图形？","options":["正方形底的棱锥","圆锥体","正方体","长方体"],"correct_index":0,"explanation_zh":"正方形底加上 4 个三角形侧面，组成正方形底的棱锥。"},
   {"id":297,"year":2,"topic":"形状与空间","scenario_zh":"图中 A 是三角形，B 是长方形，C 是圆形，D 是正方形。","question_zh":"哪个图形没有顶点，也没有直边？","options":["D","C","A","B"],"correct_index":1,"explanation_zh":"圆形的边是弯曲的，没有顶点和直边。"},
   {"id":298,"year":2,"topic":"数据处理","scenario_zh":"柱状图中，豆子 8 粒、南瓜 6 粒、向日葵 4 粒。","question_zh":"豆子比向日葵多几粒？","options":["6 粒","12 粒","4 粒","2 粒"],"correct_index":2,"explanation_zh":"豆子的柱到 8，向日葵的柱到 4，8 − 4 = 4。"},
-  {"id":299,"year":2,"topic":"数据处理","scenario_zh":"图书角的归还记录：故事书 7 本、漫画 4 本、图鉴 5 本。","question_zh":"漫画和图鉴一共有几本？","options":["11 本","12 本","16 本","9 本"],"correct_index":3,"explanation_zh":"漫画 4 本加图鉴 5 本，一共 9 本。"}
+  {"id":299,"year":2,"topic":"数据处理","scenario_zh":"图书角的归还记录：故事书 7 本、漫画 4 本、图鉴 5 本。","question_zh":"漫画和图鉴一共有几本？","options":["11 本","12 本","16 本","9 本"],"correct_index":3,"explanation_zh":"漫画 4 本加图鉴 5 本，一共 9 本。"},
+  {"id":300,"topic":"理财与RM货币","year":1,"scenario_zh":"丽文把存下的硬币摆在桌上。从左到右是：20 sen、10 sen、5 sen、10 sen。","question_zh":"图中的硬币合起来值多少？","options":["35 sen","40 sen","45 sen","55 sen"],"correct_index":2,"explanation_zh":"20 + 10 + 5 + 10 = 45（仙）。"},
+  {"id":301,"topic":"理财与RM货币","year":1,"scenario_zh":"阿杰把口袋里的硬币排成一排。从左到右是：50 sen、20 sen、10 sen、20 sen。","question_zh":"图中的硬币合起来值多少？","options":["100 sen","80 sen","90 sen","95 sen"],"correct_index":0,"explanation_zh":"50 + 20 + 10 + 20 = 100（仙）。"},
+  {"id":302,"topic":"理财与RM货币","year":1,"scenario_zh":"美玲想数一数储蓄罐里的硬币。从左到右是：5 sen、20 sen、10 sen、5 sen、20 sen。","question_zh":"图中的硬币合起来值多少？","options":["50 sen","55 sen","65 sen","60 sen"],"correct_index":3,"explanation_zh":"5 + 20 + 10 + 5 + 20 = 60（仙）。"},
+  {"id":303,"topic":"理财与RM货币","year":1,"scenario_zh":"阿米尔把收到的纸币摆在桌上。从左到右是：RM1、RM5、RM1。","question_zh":"图中的纸币合起来值多少？","options":["RM6","RM7","RM8","RM9"],"correct_index":1,"explanation_zh":"1 + 5 + 1 = 7（令吉）。"},
+  {"id":304,"topic":"理财与RM货币","year":1,"scenario_zh":"小安从储蓄袋里取出了两张纸币。从左到右是：RM5、RM5。","question_zh":"图中的纸币合起来值多少？","options":["RM5","RM8","RM10","RM9"],"correct_index":2,"explanation_zh":"5 + 5 = 10（令吉）。"}
 ];
 
 
@@ -9723,7 +9728,12 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "296": {"mode":"required","asset":"q296.svg","stem":"这是什么立体图形？"},
   "297": {"mode":"required","asset":"q297.svg","stem":"哪个图形没有顶点，也没有直边？"},
   "298": {"mode":"required","asset":"q298.svg","stem":"豆子比向日葵多几粒？"},
-  "299": {"mode":"required","asset":"q299.svg","stem":"漫画和图鉴一共有几本？"}
+  "299": {"mode":"required","asset":"q299.svg","stem":"漫画和图鉴一共有几本？"},
+  "300": {"mode":"required","asset":"q300.svg","stem":"图中的硬币合起来值多少？","alt":"丽文把存下的硬币摆在桌上。从左到右是：20 sen、10 sen、5 sen、10 sen。"},
+  "301": {"mode":"required","asset":"q301.svg","stem":"图中的硬币合起来值多少？","alt":"阿杰把口袋里的硬币排成一排。从左到右是：50 sen、20 sen、10 sen、20 sen。"},
+  "302": {"mode":"required","asset":"q302.svg","stem":"图中的硬币合起来值多少？","alt":"美玲想数一数储蓄罐里的硬币。从左到右是：5 sen、20 sen、10 sen、5 sen、20 sen。"},
+  "303": {"mode":"required","asset":"q303.svg","stem":"图中的纸币合起来值多少？","alt":"阿米尔把收到的纸币摆在桌上。从左到右是：RM1、RM5、RM1。"},
+  "304": {"mode":"required","asset":"q304.svg","stem":"图中的纸币合起来值多少？","alt":"小安从储蓄袋里取出了两张纸币。从左到右是：RM5、RM5。"}
 });
 const MATH_QUIZ_VISUAL_PATH = "assets/math-quiz/";
 
