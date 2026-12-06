@@ -18,3 +18,10 @@ reference for each new question. Some applications naturally draw on more than
 one skill. These are original practice items, not reproductions or a complete
 set of exercises for every learning standard. The existing 721 questions and
 their artwork remain intact; this mapping does not certify all legacy items.
+
+The expansion provides practice mapped to 30 Year 1, 41 Year 2, and 50 Year 3
+standards in the cited documents. The Year 2 legacy-bank audit identified direct
+items for the other four codes. Scope is assessed as practice coverage, not
+mastery: for example, selecting a correct tracing method (#888) does not assess
+whether a child can physically draw the shape, and recognizing a skip-count
+sequence (#827) does not assess pronunciation.
