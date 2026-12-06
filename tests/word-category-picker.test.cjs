@@ -10,11 +10,11 @@ function sandbox(){
  return x=>vm.runInContext(x,c);
 }
 const ev=sandbox();
-test("all 1,060 runtime tags match the audited word entries in exact order",()=>{
+test("all 1,192 runtime tags match the audited word entries in exact order",()=>{
  const audit=new Map(JSON.parse(read("data/vocab-grammar.json")).entries.map(r=>[JSON.stringify(r.slice(0,4)),r.slice(4)]));
  const rows=JSON.parse(ev("JSON.stringify(WORD_CLASS_ROWS)"));
  const bank=JSON.parse(ev("JSON.stringify(WORD_BANK)"));
- assert.equal(rows.length,1060);
+ assert.equal(rows.length,1192);
  assert.deepEqual(rows,bank.map(c=>audit.get(JSON.stringify([c.topic,c.en,c.ms,c.zh]))));
  assert.equal(ev('categoryCards("en","mixed") === WORD_BANK'),true);
  assert.equal(ev('categoryCards("ms","kata_majmuk").some(c=>c.ms==="matahari")'),true);
@@ -29,8 +29,8 @@ test("filtered translation decks keep ten distinct pairs and use only the target
   }
  }
 });
-test("small Detective categories do not leak other types or reduce the full-round rule",()=>{
- assert.equal(ev('state.detectiveLang="zh"; state.detectiveCategory="numeral"; detectiveDifficultyAllowed("easy")'),false);
+test("Detective categories preserve eligibility and the full-round rule",()=>{
+ assert.equal(ev('state.detectiveLang="zh"; state.detectiveCategory="numeral"; detectiveDifficultyAllowed("easy")'),true);
  assert.equal(ev('state.detectiveLang="en"; state.detectiveCategory="verb"; detectiveDifficultyAllowed("hard")'),true);
  assert.ok(ev('distinctCategoryDetective("en",3,"verb").every(c=>categoryCards("en","verb").includes(c) && buildDetectivePool("en",3).includes(c))'));
  assert.equal(ev('state.detectiveCategory="mixed"; detectiveDifficultyAllowed("hard")'),true);
@@ -42,4 +42,16 @@ test("both category pages render on the home site and are wired into the game fl
  assert.ok(html.indexOf("js/vocab-classes.js") < html.indexOf("js/app.js"));
  assert.match(app,/state\.vocabCategory = "mixed"; goTo\("vocab-category"\)/);
  assert.match(app,/state\.detectiveCategory = "mixed";[\s\S]*?goTo\("detective-category"\)/);
+});
+test("every displayed category fills an entire round in both games, including Hard",()=>{
+ for(const lang of ["en","ms","zh"]){
+  for(const cat of ev(`Object.keys(WORD_CATEGORY_LABELS["${lang}"]).filter(k=>categoryCards("${lang}",k).length)`)){
+   for(const base of ["en","ms","zh"].filter(x=>x!==lang)){
+    assert.ok(ev(`matchCategoryPairs("${base}","${lang}","${cat}").length`)>=10,[base,lang,cat].join(":"));
+   }
+   for(const n of lang==="zh"?[1]:[1,2,3]){
+    assert.ok(ev(`distinctCategoryDetective("${lang}",${n},"${cat}").length`)>=10,[lang,cat,n].join(":"));
+   }
+  }
+ }
 });

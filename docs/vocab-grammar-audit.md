@@ -81,63 +81,67 @@ The current bank favours nouns and verbs. Only four Chinese groups have ten elig
 - The appended cards are word-games-only: no Sentence Builder word-hint or distractor changes. Gameplay, difficulty definitions and scoring are unchanged, including the Lumvee embed.
 - Picture Pals is a separate Year 1 mode and does not draw from this bank.
 
-## Live picker pools (1,060 source cards)
+## Live picker pools (1,192 source cards)
 
-Word Match uses the **target language**. Counts are the maximum number of distinct playable pairs in that direction. Word Detective counts distinct eligible words, shown Easy / Medium / Hard (one Chinese ruleset). A picker option needs 10 items; words from smaller categories remain available in Mixed where the original rules allow. Malay compound and reduplicated forms can also appear in their primary word class.
+Word Match uses the **target language**. Counts are the maximum number of distinct playable pairs in that direction. Word Detective counts distinct eligible words, shown Easy / Medium / Hard (one Chinese ruleset). A picker option needs 10 items. The 132-card top-up makes every listed category playable, including Hard Word Detective where the language uses it. Malay compound and reduplicated forms can also appear in their primary word class.
 
 ### English
 
 | Category | Source cards | Match from MS | Match from ZH | Detective |
 | --- | ---: | ---: | ---: | ---: |
-| Mixed | 1060 | 1016 | 1022 | 1023 / 1021 / 951 |
-| Nouns | 685 | 668 | 674 | 674 / 674 / 636 |
-| Verbs | 222 | 202 | 202 | 203 / 203 / 187 |
-| Adjectives | 87 | 84 | 84 | 84 / 84 / 76 |
-| Adverbs | 22 | 22 | 22 | 22 / 21 / 19 |
+| Mixed | 1192 | 1148 | 1154 | 1155 / 1153 / 1078 |
+| Nouns | 694 | 677 | 683 | 683 / 683 / 645 |
+| Verbs | 229 | 209 | 209 | 210 / 210 / 194 |
+| Adjectives | 98 | 95 | 95 | 95 / 95 / 87 |
+| Adverbs | 36 | 36 | 36 | 36 / 35 / 33 |
 | Pronouns | 12 | 12 | 12 | 12 / 11 / 10 |
-| Number words | 10 | 10 | 10 | 10 / 10 / 6 |
-| Prepositions | 8 | 8 | 8 | 8 / 8 / 8 |
-| Conjunctions | 3 | 3 | 3 | 3 / 3 / 2 |
-| Determiners | 1 | 1 | 1 | 1 / 1 / 1 |
-| Interjections | 1 | 1 | 1 | 1 / 1 / 1 |
-| Expressions | 9 | 9 | 9 | 9 / 9 / 9 |
+| Number words | 22 | 22 | 22 | 22 / 22 / 18 |
+| Prepositions | 27 | 27 | 27 | 27 / 27 / 26 |
+| Conjunctions | 12 | 12 | 12 | 12 / 12 / 11 |
+| Determiners | 12 | 12 | 12 | 12 / 12 / 12 |
+| Interjections | 18 | 18 | 18 | 18 / 18 / 14 |
+| Expressions | 32 | 32 | 32 | 32 / 32 / 32 |
 
 ### Bahasa Melayu
 
 | Category | Source cards | Match from EN | Match from ZH | Detective |
 | --- | ---: | ---: | ---: | ---: |
-| Campuran | 1060 | 1016 | 1021 | 1027 / 1026 / 1007 |
-| Kata Nama | 691 | 674 | 675 | 675 / 674 / 657 |
-| Kata Kerja | 233 | 213 | 212 | 218 / 218 / 218 |
-| Kata Adjektif | 78 | 75 | 76 | 76 / 76 / 76 |
+| Campuran | 1192 | 1148 | 1153 | 1159 / 1158 / 1131 |
+| Kata Nama | 700 | 683 | 684 | 684 / 683 / 666 |
+| Kata Kerja | 240 | 220 | 219 | 225 / 225 / 225 |
+| Kata Adjektif | 89 | 86 | 87 | 87 / 87 / 87 |
 | Kata Majmuk | 186 | 185 | 185 | 185 / 185 / 185 |
-| Kata Ganda | 16 | 15 | 15 | 15 / 15 / 15 |
-| Kata Adverba | 20 | 20 | 20 | 20 / 20 / 20 |
-| Kata Bilangan | 11 | 11 | 11 | 11 / 11 / 10 |
-| Kata Ganti Nama | 13 | 13 | 13 | 13 / 13 / 12 |
-| Kata Sendi Nama | 1 | 1 | 1 | 1 / 1 / 1 |
-| Kata Hubung | 3 | 3 | 3 | 3 / 3 / 3 |
-| Kata Tugas Lain | 3 | 3 | 3 | 3 / 3 / 3 |
-| Kata Seru | 1 | 1 | 1 | 1 / 1 / 1 |
-| Kata Tanya | 6 | 6 | 6 | 6 / 6 / 5 |
-| Kata Arah | 7 | 7 | 7 | 7 / 7 / 7 |
-| Kata Bantu | 1 | 1 | 1 | 1 / 1 / 1 |
-| Kata Penguat | 1 | 1 | 1 | 1 / 1 / 1 |
-| Kata Penegas | 1 | 1 | 1 | 1 / 1 / 1 |
-| Ungkapan | 6 | 6 | 6 | 6 / 6 / 6 |
+| Kata Ganda | 17 | 16 | 16 | 16 / 16 / 16 |
+| Kata Adverba | 28 | 28 | 28 | 28 / 28 / 28 |
+| Kata Bilangan | 29 | 29 | 29 | 29 / 29 / 28 |
+| Kata Ganti Nama | 18 | 18 | 18 | 18 / 18 / 15 |
+| Kata Sendi Nama | 14 | 14 | 14 | 14 / 14 / 14 |
+| Kata Hubung | 13 | 13 | 13 | 13 / 13 / 13 |
+| Kata Tugas Lain | 15 | 15 | 15 | 15 / 15 / 15 |
+| Kata Seru | 17 | 17 | 17 | 17 / 17 / 11 |
+| Kata Tanya | 12 | 12 | 12 | 12 / 12 / 11 |
+| Kata Arah | 14 | 14 | 14 | 14 / 14 / 14 |
+| Kata Bantu | 13 | 13 | 13 | 13 / 13 / 13 |
+| Kata Penguat | 12 | 12 | 12 | 12 / 12 / 12 |
+| Kata Penegas | 12 | 12 | 12 | 12 / 12 / 12 |
+| Ungkapan | 29 | 29 | 29 | 29 / 29 / 29 |
 
 ### 中文
 
 | Category | Source cards | Match from EN | Match from MS | Detective |
 | --- | ---: | ---: | ---: | ---: |
-| 混合 | 1060 | 1022 | 1021 | 893 |
-| 名词 | 709 | 698 | 693 | 640 |
-| 动词 | 235 | 215 | 214 | 174 |
-| 形容词 | 58 | 55 | 56 | 34 |
-| 副词 | 7 | 7 | 7 | 5 |
-| 代词 | 15 | 15 | 15 | 14 |
-| 数词 | 10 | 10 | 10 | 0 |
-| 介词 | 2 | 2 | 2 | 2 |
-| 连词 | 2 | 2 | 2 | 2 |
-| 限定语 | 1 | 1 | 1 | 1 |
-| 短语 | 21 | 21 | 21 | 21 |
+| 混合 | 1192 | 1154 | 1153 | 1025 |
+| 名词 | 718 | 707 | 702 | 649 |
+| 动词 | 245 | 225 | 224 | 184 |
+| 形容词 | 69 | 66 | 67 | 45 |
+| 副词 | 23 | 23 | 23 | 21 |
+| 代词 | 16 | 16 | 16 | 15 |
+| 数词 | 22 | 22 | 22 | 12 |
+| 介词 | 16 | 16 | 16 | 16 |
+| 连词 | 13 | 13 | 13 | 13 |
+| 限定语 | 11 | 11 | 11 | 11 |
+| 叹词 | 17 | 17 | 17 | 17 |
+| 短语 | 42 | 42 | 42 | 42 |
+
+### Filling the short categories
+The 132 additional trilingual cards are word-games-only. Chinese Number Words now includes multi-character numbers such as 十一, 十九, and 二十一, so the original ten single-character numbers can stay in Word Match without changing Word Detective's puzzle rule. Malay cards use short examples when the meaning depends on context, e.g. *amat tinggi* and *cubalah kita*. The tags reflect the target expression in each example. See DBP on [Kata Penguat](https://prpm.dbp.gov.my/Cari1?d=175768&keyword=penguat), [Kata Penegas](https://prpm.dbp.gov.my/Cari1?d=73980&keyword=kata+penegas), and [Kata Seru](https://prpm.dbp.gov.my/Cari1?d=175768&keyword=aduh).
