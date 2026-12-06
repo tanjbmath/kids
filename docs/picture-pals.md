@@ -1,5 +1,5 @@
-# Picture Pals · Year 1
-MiniSTEP Home opens a separate picture, listening and word-choice activity; the six Foxwood destinations and the Lumvee quiz embed remain unchanged. This standalone activity is guest practice. It does not connect to Firebase accounts, award XP, or modify profile data.
+# Picture Pal · Year 1
+The Picture Pal house in MiniSTEP Home → Choose an adventure opens the picture, listening and word-choice activity; the six Foxwood destinations and the Lumvee quiz embed remain unchanged. This standalone activity is guest practice. It does not connect to Firebase accounts, award XP, or modify profile data.
 
 The English, Bahasa Melayu and simplified Chinese banks each contain 100 questions and share the same 100 carefully reviewed illustrations. Each question has its own illustration in its language. Illustrations belong to 25 scene families so nearby cards vary by theme. The exact wording and grammar task are localized: e.g. two visible books can teach counting in English, penjodoh bilangan in Malay and 量词 in Chinese. The sample questions from the approved preview are retained. Familiar objects, actions and relationships are used at Year 1 level.
 
