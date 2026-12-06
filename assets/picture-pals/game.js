@@ -28,11 +28,11 @@ function draw(k){
    const fresh=shuffled(bank[k]);
    game.deck=fresh.filter(r=>!avoid.has(r.id)).concat(fresh.filter(r=>avoid.has(r.id)));
   }
-  // Prefer different scenery without dropping deferred cards from the deck.
-  const i=game.deck.findIndex(r=>!scenes.has(r.scene));
+  // Prefer different scene families without dropping deferred cards from the deck.
+  const i=game.deck.findIndex(r=>!scenes.has(r.group));
   const [q]=game.deck.splice(i<0?0:i,1);
   opened.push({...q,choices:shuffled(q.choices)});
-  scenes.add(q.scene);avoid.add(q.id);
+  scenes.add(q.group);avoid.add(q.id);
  }
  Object.assign(game,{round:opened,step:0,wrong:-1,solved:false,ending:false});
 }

@@ -160,7 +160,9 @@ Solid painted scenery (fences, benches, lamp bases, large rocks, tree trunks, lo
 
 ## Picture Pals Year 1 bank
 Picture Pals is a separate home activity, not a Foxwood plot or a Lumvee quiz.
-Keep all three 100-question banks and existing illustrated scenes intact.
+Keep all three 100-question banks and their 100 distinct illustrations intact.
+Each language uses every illustration once per deck; use scene families to
+keep nearby questions varied.
 Write short, age-appropriate prompts and choices in the language children
 selected. Check each question, explanation, and alternative against the
 **actual visible artwork** after generation, especially counts, location,
