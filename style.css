@@ -748,3 +748,10 @@ dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:
 .picture-pals-entry span{font-size:.98rem;margin-top:4px}
 .picture-pals-entry a.btn{width:auto;text-decoration:none;text-align:center;min-width:140px;flex:none;font-size:1rem}
 @media(max-width:410px){.picture-pals-entry{flex-wrap:wrap}.picture-pals-entry a.btn{min-width:0;width:100%}}
+
+/* Shared word-type picker: original MiniSTEP buttons, sized for small screens. */
+.word-category-heading { text-align: center; }
+.word-category-grid.choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.word-category-grid .choice-card { min-width: 0; min-height: 62px; overflow-wrap: anywhere; padding: 10px 8px; }
+.word-category-grid .choice-card:first-child { grid-column: 1 / -1; }
+.word-category-grid .choice-card:disabled { opacity: .58; cursor: default; }

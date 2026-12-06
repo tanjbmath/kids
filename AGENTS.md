@@ -169,3 +169,12 @@ selected. Check each question, explanation, and alternative against the
 colour and visible actions. Include accurate, localized image descriptions.
 Keep short no-penalty rounds and preserve the other MiniSTEP games. Avoid new
 Firebase reads or writes for this guest practice activity.
+
+## Word Match and Word Detective category filters
+Mixed must retain the original full eligible pool. Filter by the target language
+in Word Match and by the selected language in Word Detective. Classify each
+form by its meaning on that card; Malay word-formation tags can overlap with
+part-of-speech tags. Keep runtime tags aligned to the audit and test every
+entry. A category and difficulty must have at least ten distinct playable
+items; never fill a short category with unrelated words. Keep existing
+scoring, round lengths, quiz access, and the Lumvee reward contract.
