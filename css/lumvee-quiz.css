@@ -130,7 +130,7 @@
 .lumvee-quiz-embed .lang-hint-icon { margin-left: 4px; }
 .lumvee-quiz-embed .lang-tooltip { top: auto; bottom: calc(100% + 3px); z-index: 10; }
 .lumvee-quiz-embed .vocab-tile:first-child .lang-tooltip { top: calc(100% + 3px); bottom: auto; }
-.lumvee-quiz-embed #vocab-review-list .rline { margin-bottom: 3px !important; }
+.lumvee-quiz-embed #vocab-review-list { gap: 4px; }
 
 .lumvee-quiz-embed .choice-grid,
 .lumvee-quiz-embed .demo-row { gap: 6px; margin-top: 8px; }

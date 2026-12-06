@@ -755,3 +755,24 @@ dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:
 .word-category-grid .choice-card { min-width: 0; min-height: 62px; overflow-wrap: anywhere; padding: 10px 8px; }
 .word-category-grid .choice-card:first-child { grid-column: 1 / -1; }
 .word-category-grid .choice-card:disabled { opacity: .58; cursor: default; }
+
+/* Keep the two words visually separate, even in a narrow embedded quiz. */
+#vocab-review-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.vocab-review-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: clamp(6px, 2vw, 14px);
+  align-items: center;
+  padding: 7px 10px;
+  border: 1px solid var(--pair-border);
+  border-bottom-width: 2px;
+  border-radius: 10px;
+  background: var(--pair-bg);
+  text-align: start;
+}
+.vocab-review-pair > span { min-width: 0; overflow-wrap: anywhere; }
+.vocab-review-link { font-size: 1.05em; line-height: 1; opacity: .72; }

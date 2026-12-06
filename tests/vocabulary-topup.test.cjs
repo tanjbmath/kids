@@ -102,3 +102,17 @@ test("the word-game-only additions leave all existing Sentence Builder hints unc
   assert.equal(sha("getTokenGloss('en','book');JSON.stringify(_glossFromBank)"),"becaf9eeda3ea04e18ac403cd5591f7bb32f8c7211b328de955aaa071e804628");
 });
 
+
+test("word-type top-up preserves every original card and adds unique trilingual matches",()=>{
+  const {bank}=game();
+  assert.equal(bank.length,1192);
+  const digest=require("node:crypto").createHash("sha256").update(JSON.stringify(bank.slice(0,1060))).digest("hex");
+  assert.equal(digest,"15b8de32938635d52a24045abf15155c509af8bb3fb64a2ef200bd2b01370f30");
+  for(const lang of ["en","ms","zh"]){
+    const words=new Set(bank.slice(0,1060).map(r=>r[lang].toLowerCase()));
+    for(const row of bank.slice(1060)){
+      assert.ok(row.wordGamesOnly && row[lang] && !words.has(row[lang].toLowerCase()), row[lang]);
+      words.add(row[lang].toLowerCase());
+    }
+  }
+});
