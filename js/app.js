@@ -7124,14 +7124,20 @@ function showVocabReview(){
   state.vocabPairs.forEach((pair, pairId)=>{
     const c = VOCAB_PAIR_COLORS[pairId % VOCAB_PAIR_COLORS.length];
     const row = document.createElement("div");
-    row.className = "rline";
-    row.style.background = c.bg;
-    row.style.borderColor = c.border;
-    row.style.borderBottom = "2px solid " + c.border;
-    row.style.borderRadius = "10px";
-    row.style.padding = "8px 12px";
-    row.style.marginBottom = "6px";
-    row.innerHTML = "<span>" + pair[state.baseLang] + "</span><span>" + pair[state.targetLang] + "</span>";
+    row.className = "vocab-review-pair";
+    row.style.setProperty("--pair-bg", c.bg);
+    row.style.setProperty("--pair-border", c.border);
+    const source = document.createElement("span");
+    source.lang = state.baseLang;
+    source.textContent = pair[state.baseLang];
+    const link = document.createElement("span");
+    link.className = "vocab-review-link";
+    link.setAttribute("aria-hidden", "true");
+    link.textContent = "↔";
+    const target = document.createElement("span");
+    target.lang = state.targetLang;
+    target.textContent = pair[state.targetLang];
+    row.append(source, link, target);
     listEl.appendChild(row);
   });
   document.getElementById("vocab-speech").textContent = t.vocabCorrectMsgs[Math.floor(Math.random()*t.vocabCorrectMsgs.length)];

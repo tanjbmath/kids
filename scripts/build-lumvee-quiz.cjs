@@ -53,7 +53,7 @@ window.WAStudent = {beginAttempt(){}, recordAttempt(){}};
 <script src="js/app.js?v=${version(app)}"></script>
 <script src="js/lumvee-bridge.js?v=${version(bridge)}"></script>`);
 html = html.replace("<body>", '<body class="lumvee-quiz-embed">');
-html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=foxwood-workshops-1">\n</head>`);
+html = html.replace("</head>", `<link rel="stylesheet" href="${layoutPath}?v=${version(fs.readFileSync(path.join(root, layoutPath)))}">\n</head>`);
 for (const id of [
   "screen-language", "screen-vocab-base", "screen-detective-language", "screen-arithmetic-operation", "screen-arithmetic-game", "screen-results"
 ]) {
