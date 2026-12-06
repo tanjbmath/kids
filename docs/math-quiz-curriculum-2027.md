@@ -16,3 +16,18 @@
 - [Official KPM notice for Year 2 KP2027 textbooks](https://www.moe.gov.my/index.php/iklan-tawaran-pelawaan-sebagai-penulis-pakej-buku-)
 
 Illustrations are original SVGs. Required diagrams render immediately and have text equivalents; optional hints load only when opened.
+
+## Follow-up: at least 30 questions per topic
+The figures above record the first 2027 curriculum/visual review. The follow-up keeps every question from that release and the illustrated Year 1 money draft, and raises the counts as follows:
+
+| Standard | Topic pools | Total questions | Notes |
+| --- | ---: | ---: | --- |
+| 1 | 6 | 181 | Whole numbers and basic operations stays at 31; all others reach 30. New practice follows KP2027. |
+| 2 | 7 | 210 | Each topic reaches 30. The existing fractions/decimals topic label is unchanged; no percentage questions are added at this standard. |
+| 3 | 9 | 271 | Fractions, decimals and percentages stays at 31; all others reach 30 under the existing Year 3 syllabus. The three number-related topic names remain separate. |
+
+Counting the five money questions in the earlier draft, this is an append-only change to the Math Quiz bank. New diagrams are original and only load for the selected question; required pictures include a readable text equivalent. Old content and visual mappings outside these additions are unchanged.
+
+
+## Follow-up: 50 questions in each basic-operations practice pool
+The combined whole-number/operations topics in Standards 1 and 2 now have 50 questions each, and the separate Basic Operations topic in Standard 3 also has 50. The separate applied whole-numbers-and-operations and 10,000-range topics in Standard 3 remain at 30. All other counts stay unchanged. New Standard 1 practice uses addition and subtraction within 30; Standards 2 and 3 cover the four operations at their corresponding curriculum levels. These 59 new exercises are self-contained in text and do not use images. The new totals are 200, 230 and 291 (721 overall).
