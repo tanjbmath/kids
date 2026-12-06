@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.join(__dirname,"..");
 const read = p => fs.readFileSync(path.join(root,p),"utf8");
 const app = vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "") +
-  ";({MATH_QUESTION_BANK,makeWordProblemRound,WORD_BANK,BANK,STORY_BANK,mathQuizPool})");
+  ";({MATH_QUESTION_BANK,makeWordProblemRound,WORD_BANK,BANK,mathQuizPool})");
 test("quiz choices, rounding and year filters", () => {
   const bank = app.MATH_QUESTION_BANK;
   assert.equal(new Set(bank.map(x=>x.id)).size,bank.length);
@@ -36,7 +36,8 @@ test("sentence, vocabulary and cloze bank integrity in all three languages", () 
   for(const lang of ["en","ms","zh"]){
     for(const word of app.WORD_BANK)assert.ok(word[lang].trim());
     for(const year of [1,2])for(const q of app.BANK[lang][year])assert.ok(q.tokens.length && q.tokens.every(t=>t.trim()));
-    for(const s of app.STORY_BANK[lang])for(const [key,word] of Object.entries(s.answers)){
+    const stories = [1,2].flatMap(level=>JSON.parse(read("assets/story-blanks/"+lang+"-"+level+".json")));
+    for(const s of stories)for(const [key,word] of Object.entries(s.answers)){
       assert.ok(s.word_bank.includes(word) && s.story.includes("____"+key+"____") && s.explanations[key]);
     }
   }

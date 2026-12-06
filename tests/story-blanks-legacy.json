@@ -1,0 +1,1268 @@
+{
+ "en": [
+  {
+   "id": "ENG001",
+   "title": "A Day at School",
+   "difficulty": 1,
+   "grammar_focus": "Noun",
+   "learning_objective": "Identify common nouns in simple sentences.",
+   "answers": {
+    "1": "school",
+    "2": "bag",
+    "3": "teacher",
+    "4": "ball",
+    "5": "mother"
+   },
+   "explanations": {
+    "1": "School is a noun naming the place children learn in.",
+    "2": "Bag is a noun naming a thing pupils carry.",
+    "3": "Teacher is a noun naming the person who teaches.",
+    "4": "Ball is a noun naming a thing used in games.",
+    "5": "Mother is a noun naming a family member."
+   }
+  },
+  {
+   "id": "ENG002",
+   "title": "Amirah's Pet Cat",
+   "difficulty": 2,
+   "grammar_focus": "Verb",
+   "learning_objective": "Identify action words (verbs) in simple sentences.",
+   "answers": {
+    "1": "greets",
+    "2": "run",
+    "3": "eats",
+    "4": "sleeps",
+    "5": "sits"
+   },
+   "explanations": {
+    "1": "Greets is a verb showing the action of saying hello.",
+    "2": "Run is a verb for moving quickly.",
+    "3": "Eats is a verb showing the action of having food.",
+    "4": "Sleeps is a verb meaning to rest.",
+    "5": "Sits is a verb meaning to stay in one place."
+   }
+  },
+  {
+   "id": "ENG003",
+   "title": "Fun at the Playground",
+   "difficulty": 3,
+   "grammar_focus": "Adjective",
+   "learning_objective": "Choose suitable adjectives to describe nouns.",
+   "answers": {
+    "1": "bright",
+    "2": "tall",
+    "3": "fast",
+    "4": "sweet",
+    "5": "happy"
+   },
+   "explanations": {
+    "1": "Bright describes how strongly the sun was shining.",
+    "2": "Tall describes the height of the slide.",
+    "3": "Fast describes how quickly the bicycle moved.",
+    "4": "Sweet describes the taste of the mangoes.",
+    "5": "Happy describes how the children felt."
+   }
+  },
+  {
+   "id": "ENG004",
+   "title": "Cleaning Day at Home",
+   "difficulty": 3,
+   "grammar_focus": "Preposition",
+   "learning_objective": "Use prepositions correctly to show position.",
+   "answers": {
+    "1": "on",
+    "2": "in",
+    "3": "inside",
+    "4": "beside",
+    "5": "under"
+   },
+   "explanations": {
+    "1": "On shows the shoes are placed on top of the rack.",
+    "2": "In is part of ‘in front of’, which tells us where the leaves fell.",
+    "3": "Inside shows the plates are placed within the cupboard.",
+    "4": "Beside shows Hafiz sits next to his father.",
+    "5": "Under shows the family rests below the fan."
+   }
+  },
+  {
+   "id": "ENG005",
+   "title": "Weekend with Grandma",
+   "difficulty": 1,
+   "grammar_focus": "Noun",
+   "learning_objective": "Identify singular nouns that name family members and things.",
+   "answers": {
+    "1": "grandma",
+    "2": "grandpa",
+    "3": "soup",
+    "4": "kite",
+    "5": "hug"
+   },
+   "explanations": {
+    "1": "Grandma is a noun naming a family member.",
+    "2": "Grandpa is a noun naming another family member.",
+    "3": "Soup is a noun naming a type of food.",
+    "4": "Kite is a noun naming a toy to play with.",
+    "5": "Hug is a noun naming a warm, loving action."
+   }
+  },
+  {
+   "id": "ENG006",
+   "title": "New Friend at Recycling Club",
+   "difficulty": 3,
+   "grammar_focus": "Noun",
+   "learning_objective": "Identify nouns that name people and things in a story.",
+   "answers": {
+    "1": "club",
+    "2": "friend",
+    "3": "bottles",
+    "4": "teacher",
+    "5": "bins"
+   },
+   "explanations": {
+    "1": "Club is a noun naming a group students join.",
+    "2": "Friend is a noun naming a person you know well.",
+    "3": "Bottles is a noun naming recyclable containers.",
+    "4": "Teacher is a noun naming the person who guides students.",
+    "5": "Bins is a noun naming containers used to store items."
+   }
+  },
+  {
+   "id": "ENG007",
+   "title": "Amira's Rainbow Smoothie",
+   "difficulty": 2,
+   "grammar_focus": "Verb",
+   "learning_objective": "Identify action words (verbs) that describe making food.",
+   "answers": {
+    "1": "puts",
+    "2": "adds",
+    "3": "presses",
+    "4": "pours",
+    "5": "shares"
+   },
+   "explanations": {
+    "1": "Puts shows the action of placing fruit into the blender.",
+    "2": "Adds shows the action of putting in more ingredients.",
+    "3": "Presses shows the action of pushing the button.",
+    "4": "Pours shows the action of moving liquid into a glass.",
+    "5": "Shares shows the action of giving some to someone else."
+   }
+  },
+  {
+   "id": "ENG008",
+   "title": "A Nature Journal for Class",
+   "difficulty": 3,
+   "grammar_focus": "Verb",
+   "learning_objective": "Identify verbs describing nature observation activities.",
+   "answers": {
+    "1": "watches",
+    "2": "collects",
+    "3": "takes",
+    "4": "compare",
+    "5": "checks"
+   },
+   "explanations": {
+    "1": "Watches shows the action of looking closely at the birds.",
+    "2": "Collects shows the action of gathering leaves.",
+    "3": "Takes shows the action of capturing photos.",
+    "4": "Compare shows the action of looking at differences together.",
+    "5": "Checks shows the action of reviewing the students' work."
+   }
+  },
+  {
+   "id": "ENG009",
+   "title": "Danish's New Bicycle",
+   "difficulty": 2,
+   "grammar_focus": "Adjective",
+   "learning_objective": "Choose suitable adjectives to describe a bicycle.",
+   "answers": {
+    "1": "new",
+    "2": "shiny",
+    "3": "soft",
+    "4": "blue",
+    "5": "modern"
+   },
+   "explanations": {
+    "1": "New describes something recently bought.",
+    "2": "Shiny describes something that reflects light brightly.",
+    "3": "Soft describes something comfortable to touch.",
+    "4": "Blue describes the colour of the bicycle.",
+    "5": "Modern describes something with a fresh, up-to-date design."
+   }
+  },
+  {
+   "id": "ENG010",
+   "title": "Our Green Community Day",
+   "difficulty": 3,
+   "grammar_focus": "Adjective",
+   "learning_objective": "Choose suitable adjectives to describe a community event.",
+   "answers": {
+    "1": "special",
+    "2": "colourful",
+    "3": "useful",
+    "4": "empty",
+    "5": "proud"
+   },
+   "explanations": {
+    "1": "Special describes an event that is not ordinary.",
+    "2": "Colourful describes something with many bright colours.",
+    "3": "Useful describes something that helps people.",
+    "4": "Empty describes bottles with nothing inside.",
+    "5": "Proud describes a good feeling after doing something helpful."
+   }
+  },
+  {
+   "id": "ENG011",
+   "title": "A Healthy Walk with Papa",
+   "difficulty": 2,
+   "grammar_focus": "Preposition",
+   "learning_objective": "Use prepositions correctly in simple sentences about daily activity.",
+   "answers": {
+    "1": "with",
+    "2": "past",
+    "3": "on",
+    "4": "at",
+    "5": "for"
+   },
+   "explanations": {
+    "1": "With shows Farid is walking together with his father.",
+    "2": "Past shows they are walking beyond the park.",
+    "3": "On shows where the number appears.",
+    "4": "At is used with an exact time.",
+    "5": "For shows the reason Farid jumps happily."
+   }
+  },
+  {
+   "id": "ENG012",
+   "title": "Keeping Our Classroom Clean",
+   "difficulty": 3,
+   "grammar_focus": "Preposition",
+   "learning_objective": "Use prepositions correctly to describe cleaning actions.",
+   "answers": {
+    "1": "on",
+    "2": "from",
+    "3": "with",
+    "4": "into",
+    "5": "before"
+   },
+   "explanations": {
+    "1": "On shows where the books are placed.",
+    "2": "From shows where the dust is swept away.",
+    "3": "With shows the tool used to wipe the board.",
+    "4": "Into shows where the rubbish is placed.",
+    "5": "Before shows when they wash their hands."
+   }
+  },
+  {
+   "id": "ENG013",
+   "title": "Fun at the School Carnival",
+   "difficulty": 2,
+   "grammar_focus": "Pronoun",
+   "learning_objective": "Identify subject pronouns that replace naming nouns.",
+   "answers": {
+    "1": "She",
+    "2": "He",
+    "3": "They",
+    "4": "It",
+    "5": "We"
+   },
+   "explanations": {
+    "1": "She replaces the name Sofia as the subject.",
+    "2": "He replaces the name Wong as the subject.",
+    "3": "They replaces the plural noun ‘band members’.",
+    "4": "It replaces the kite, a single thing.",
+    "5": "We is used when a group speaks about themselves."
+   }
+  },
+  {
+   "id": "ENG014",
+   "title": "Badminton Fever",
+   "difficulty": 3,
+   "grammar_focus": "Pronoun",
+   "learning_objective": "Identify pronouns replacing names of people and things.",
+   "answers": {
+    "1": "he",
+    "2": "she",
+    "3": "it",
+    "4": "them",
+    "5": "they"
+   },
+   "explanations": {
+    "1": "He replaces Hafiz as the subject of the sentence.",
+    "2": "She replaces Mei as the subject of the sentence.",
+    "3": "It replaces the racket, a single thing.",
+    "4": "Them replaces Hafiz and Mei together.",
+    "5": "They replaces Hafiz and Mei as the subject."
+   }
+  },
+  {
+   "id": "ENG015",
+   "title": "Practising for the School Concert",
+   "difficulty": 2,
+   "grammar_focus": "Adverb",
+   "learning_objective": "Identify adverbs that describe how an action is done.",
+   "answers": {
+    "1": "slowly",
+    "2": "gracefully",
+    "3": "carefully",
+    "4": "brightly",
+    "5": "daily"
+   },
+   "explanations": {
+    "1": "Slowly describes how Ellie stretches, not quickly.",
+    "2": "Gracefully describes how smoothly Ellie moves her arms.",
+    "3": "Carefully describes how the sister records the video.",
+    "4": "Brightly describes how happily Ellie smiles.",
+    "5": "Daily describes how often Ellie will practise."
+   }
+  },
+  {
+   "id": "ENG016",
+   "title": "A Rainy Day Adventure",
+   "difficulty": 3,
+   "grammar_focus": "Adverb",
+   "learning_objective": "Identify adverbs describing how something happens.",
+   "answers": {
+    "1": "heavily",
+    "2": "patiently",
+    "3": "loudly",
+    "4": "quickly",
+    "5": "slowly"
+   },
+   "explanations": {
+    "1": "Heavily describes how hard the rain was falling.",
+    "2": "Patiently describes how calmly Aiman was waiting.",
+    "3": "Loudly describes how noisy the thunder was.",
+    "4": "Quickly describes how fast Aiman closed the window.",
+    "5": "Slowly describes how gradually the sky became clear."
+   }
+  },
+  {
+   "id": "ENG017",
+   "title": "Helping a New Classmate",
+   "difficulty": 2,
+   "grammar_focus": "Conjunction",
+   "learning_objective": "Identify conjunctions that join words or ideas.",
+   "answers": {
+    "1": "and",
+    "2": "but",
+    "3": "or",
+    "4": "so",
+    "5": "because"
+   },
+   "explanations": {
+    "1": "And joins two describing words together.",
+    "2": "But shows a contrast between two ideas.",
+    "3": "Or shows a choice between two things.",
+    "4": "So shows a result of an action.",
+    "5": "Because gives the reason for a feeling."
+   }
+  },
+  {
+   "id": "ENG018",
+   "title": "Riding Safely to School",
+   "difficulty": 4,
+   "grammar_focus": "Conjunction",
+   "learning_objective": "Use conjunctions correctly to join ideas about safety.",
+   "answers": {
+    "1": "because",
+    "2": "Since",
+    "3": "until",
+    "4": "As",
+    "5": "so"
+   },
+   "explanations": {
+    "1": "Because gives the reason he wears a helmet.",
+    "2": "Since marks when his regular brake checks began.",
+    "3": "Until marks the point when he can stop waiting.",
+    "4": "As joins two actions happening at the same time.",
+    "5": "So that tells us why he turns on the light."
+   }
+  },
+  {
+   "id": "ENG019",
+   "title": "Our Little Vegetable Garden",
+   "difficulty": 2,
+   "grammar_focus": "Interjection",
+   "learning_objective": "Identify interjections that show strong feelings or reactions.",
+   "answers": {
+    "1": "Wow",
+    "2": "Ouch",
+    "3": "Oops",
+    "4": "Hooray",
+    "5": "Yum"
+   },
+   "explanations": {
+    "1": "Wow expresses amazement.",
+    "2": "Ouch shows that something hurt.",
+    "3": "Oops is used to acknowledge a mistake.",
+    "4": "Hooray is a cheer for something worth celebrating.",
+    "5": "Yum shows that food tastes good."
+   }
+  },
+  {
+   "id": "ENG020",
+   "title": "The Library Reading Challenge",
+   "difficulty": 3,
+   "grammar_focus": "Interjection",
+   "learning_objective": "Identify interjections that express excitement or surprise.",
+   "answers": {
+    "1": "Shh",
+    "2": "Oops",
+    "3": "Yikes",
+    "4": "Hooray",
+    "5": "Phew"
+   },
+   "explanations": {
+    "1": "Shh asks others to be quiet.",
+    "2": "Oops is used after noticing a mistake.",
+    "3": "Yikes shows a sudden fright.",
+    "4": "Hooray is a cheer for a win or a celebration.",
+    "5": "Phew shows relief when the worry is over."
+   }
+  }
+ ],
+ "ms": [
+  {
+   "id": "BM001",
+   "title": "Hari di Sekolah",
+   "difficulty": 1,
+   "grammar_focus": "Kata Nama",
+   "learning_objective": "Mengenal pasti kata nama am dalam ayat mudah.",
+   "answers": {
+    "1": "sekolah",
+    "2": "beg",
+    "3": "Cikgu",
+    "4": "bola",
+    "5": "ibu"
+   },
+   "explanations": {
+    "1": "Sekolah ialah kata nama tempat murid belajar.",
+    "2": "Beg ialah kata nama bagi benda yang dibawa murid.",
+    "3": "Cikgu ialah kata nama bagi orang yang mengajar.",
+    "4": "Bola ialah kata nama bagi benda permainan.",
+    "5": "Ibu ialah kata nama bagi ahli keluarga."
+   }
+  },
+  {
+   "id": "BM002",
+   "title": "Kucing Kesayangan Amirah",
+   "difficulty": 2,
+   "grammar_focus": "Kata Kerja",
+   "learning_objective": "Mengenal pasti kata kerja dalam ayat mudah.",
+   "answers": {
+    "1": "menyambut",
+    "2": "berlari",
+    "3": "makan",
+    "4": "tidur",
+    "5": "duduk"
+   },
+   "explanations": {
+    "1": "Menyambut ialah kata kerja bagi perbuatan menyapa seseorang.",
+    "2": "Berlari ialah kata kerja bagi perbuatan bergerak pantas.",
+    "3": "Makan ialah kata kerja bagi perbuatan menjamah makanan.",
+    "4": "Tidur ialah perbuatan berehat hingga tidak sedar dan boleh bermimpi.",
+    "5": "Duduk menerangkan kedudukan badan Coco semasa melihat Amirah."
+   }
+  },
+  {
+   "id": "BM003",
+   "title": "Seronoknya di Taman Permainan",
+   "difficulty": 3,
+   "grammar_focus": "Kata Adjektif",
+   "learning_objective": "Memilih kata adjektif yang sesuai untuk kata nama.",
+   "answers": {
+    "1": "terang",
+    "2": "tinggi",
+    "3": "pantas",
+    "4": "manis",
+    "5": "gembira"
+   },
+   "explanations": {
+    "1": "Terang menerangkan cahaya matahari yang kuat.",
+    "2": "Tinggi menerangkan ketinggian gelongsor itu.",
+    "3": "Pantas menerangkan kelajuan basikal itu.",
+    "4": "Manis menerangkan rasa mangga itu.",
+    "5": "Gembira menerangkan perasaan kanak-kanak itu."
+   }
+  },
+  {
+   "id": "BM004",
+   "title": "Hari Membersihkan Rumah",
+   "difficulty": 3,
+   "grammar_focus": "Kata Sendi Nama",
+   "learning_objective": "Menggunakan kata sendi nama dengan betul dalam ayat.",
+   "answers": {
+    "1": "di",
+    "2": "ke",
+    "3": "dari",
+    "4": "dengan",
+    "5": "untuk"
+   },
+   "explanations": {
+    "1": "Di menunjukkan kedudukan sesuatu tempat atau benda.",
+    "2": "Ke menunjukkan arah pergerakan ke sesuatu tempat.",
+    "3": "Dari menunjukkan permulaan atau asal sesuatu.",
+    "4": "Dengan menunjukkan seseorang bersama orang lain.",
+    "5": "Untuk menunjukkan tujuan atau penerima sesuatu."
+   }
+  },
+  {
+   "id": "BM005",
+   "title": "Hujung Minggu bersama Nenek",
+   "difficulty": 1,
+   "grammar_focus": "Kata Nama",
+   "learning_objective": "Mengenal pasti kata nama yang menamakan ahli keluarga dan benda.",
+   "answers": {
+    "1": "nenek",
+    "2": "atuk",
+    "3": "sup",
+    "4": "layang-layang",
+    "5": "pelukan"
+   },
+   "explanations": {
+    "1": "Nenek ialah kata nama bagi ahli keluarga.",
+    "2": "Atuk ialah kata nama bagi ahli keluarga yang lain.",
+    "3": "Sup ialah kata nama bagi sejenis makanan.",
+    "4": "Layang-layang ialah kata nama bagi mainan.",
+    "5": "Pelukan ialah kata nama bagi tindakan kasih sayang."
+   }
+  },
+  {
+   "id": "BM006",
+   "title": "Kawan Baru di Kelab Kitar Semula",
+   "difficulty": 3,
+   "grammar_focus": "Kata Kerja",
+   "learning_objective": "Mengenal pasti kata kerja dalam ayat cerita.",
+   "answers": {
+    "1": "menyertai",
+    "2": "bertemu",
+    "3": "mengumpul",
+    "4": "memuji",
+    "5": "mengisi"
+   },
+   "explanations": {
+    "1": "Menyertai ialah kata kerja bagi perbuatan menjadi ahli.",
+    "2": "Bertemu ialah kata kerja bagi perbuatan berjumpa seseorang.",
+    "3": "Mengumpul ialah kata kerja bagi perbuatan mengumpulkan barang.",
+    "4": "Memuji ialah kata kerja bagi perbuatan memberi pujian.",
+    "5": "Mengisi ialah kata kerja bagi perbuatan memenuhkan sesuatu."
+   }
+  },
+  {
+   "id": "BM007",
+   "title": "Smoothie Pelangi Amira",
+   "difficulty": 2,
+   "grammar_focus": "Kata Adjektif",
+   "learning_objective": "Memilih kata adjektif yang sesuai untuk menerangkan makanan.",
+   "answers": {
+    "1": "berwarna-warni",
+    "2": "segar",
+    "3": "lembut",
+    "4": "cantik",
+    "5": "sedap"
+   },
+   "explanations": {
+    "1": "Berwarna-warni menerangkan pelbagai warna smoothie.",
+    "2": "Segar menerangkan keadaan strawberi yang baru.",
+    "3": "Lembut menerangkan tekstur yogurt.",
+    "4": "Cantik menerangkan warna yang terhasil.",
+    "5": "Sedap menerangkan rasa minuman itu."
+   }
+  },
+  {
+   "id": "BM008",
+   "title": "Jurnal Alam untuk Kelas",
+   "difficulty": 3,
+   "grammar_focus": "Kata Sendi Nama",
+   "learning_objective": "Menggunakan kata sendi nama dengan betul dalam ayat.",
+   "answers": {
+    "1": "dari",
+    "2": "di",
+    "3": "dengan",
+    "4": "ke",
+    "5": "pada"
+   },
+   "explanations": {
+    "1": "Dari menunjukkan tempat Hana membuat pemerhatian.",
+    "2": "Di menunjukkan kedudukan sesuatu tempat.",
+    "3": "Dengan menunjukkan alat yang digunakan.",
+    "4": "Ke menunjukkan arah pergerakan ke suatu tempat.",
+    "5": "Pada digunakan sebelum waktu seperti pukul dua petang."
+   }
+  },
+  {
+   "id": "BM009",
+   "title": "Basikal Baharu Danish",
+   "difficulty": 2,
+   "grammar_focus": "Kata Tanya",
+   "learning_objective": "Mengenal pasti kata tanya yang sesuai dalam soalan.",
+   "answers": {
+    "1": "Apakah",
+    "2": "Bilakah",
+    "3": "Adakah",
+    "4": "Di manakah",
+    "5": "Siapakah"
+   },
+   "explanations": {
+    "1": "Apakah digunakan untuk bertanya tentang perkara, seperti warna.",
+    "2": "Bilakah digunakan untuk bertanya tentang waktu.",
+    "3": "Adakah digunakan untuk bertanya soalan ya atau tidak.",
+    "4": "Di manakah digunakan untuk bertanya tentang tempat.",
+    "5": "Siapakah digunakan untuk bertanya tentang orang."
+   }
+  },
+  {
+   "id": "BM010",
+   "title": "Hari Komuniti Hijau Kami",
+   "difficulty": 3,
+   "grammar_focus": "Kata Tanya",
+   "learning_objective": "Menggunakan kata tanya yang betul mengikut konteks ayat.",
+   "answers": {
+    "1": "Mengapakah",
+    "2": "Bagaimanakah",
+    "3": "Berapakah",
+    "4": "Bilakah",
+    "5": "Siapakah"
+   },
+   "explanations": {
+    "1": "Mengapakah digunakan untuk bertanya tentang sebab.",
+    "2": "Bagaimanakah digunakan untuk bertanya tentang cara.",
+    "3": "Berapakah digunakan untuk bertanya tentang jumlah.",
+    "4": "Bilakah digunakan untuk bertanya tentang waktu.",
+    "5": "Siapakah digunakan untuk bertanya tentang orang."
+   }
+  },
+  {
+   "id": "BM011",
+   "title": "Berjalan Sihat bersama Ayah",
+   "difficulty": 2,
+   "grammar_focus": "Kata Bilangan",
+   "learning_objective": "Mengenal pasti kata bilangan dalam ayat mudah.",
+   "answers": {
+    "1": "tujuh",
+    "2": "tiga",
+    "3": "dua",
+    "4": "dua",
+    "5": "lima"
+   },
+   "explanations": {
+    "1": "Tujuh ialah bilangan hari dalam seminggu.",
+    "2": "Tiga ialah bilangan hari yang disebut: Isnin, Rabu, dan Jumaat.",
+    "3": "Dua ialah bilangan kaki yang digunakan untuk berjalan.",
+    "4": "Dua ialah bilangan tangan yang dimiliki oleh Farid.",
+    "5": "Lima ialah bilangan jari pada sebelah tangan."
+   }
+  },
+  {
+   "id": "BM012",
+   "title": "Menjaga Kebersihan Kelas Kami",
+   "difficulty": 3,
+   "grammar_focus": "Kata Bilangan",
+   "learning_objective": "Menggunakan kata bilangan dengan tepat dalam ayat.",
+   "answers": {
+    "1": "empat",
+    "2": "dua",
+    "3": "tiga",
+    "4": "satu",
+    "5": "sepuluh"
+   },
+   "explanations": {
+    "1": "Dua buah tingkap di kiri dan dua buah di kanan menjadikan jumlahnya empat.",
+    "2": "Dua ialah bilangan tangan yang digunakan untuk memegang penyapu.",
+    "3": "Tiga ialah bilangan meja yang disebut: meja guru, meja ketua kelas, dan meja disiplin.",
+    "4": "Satu sahaja kerana kelas mereka sudah bersih.",
+    "5": "Sepuluh ialah jumlah jari pada kedua-dua belah tangan."
+   }
+  },
+  {
+   "id": "BM013",
+   "title": "Keseronokan di Karnival Sekolah",
+   "difficulty": 2,
+   "grammar_focus": "Kata Hubung",
+   "learning_objective": "Mengenal pasti kata hubung yang menyambungkan ayat.",
+   "answers": {
+    "1": "dan",
+    "2": "tetapi",
+    "3": "atau",
+    "4": "supaya",
+    "5": "kerana"
+   },
+   "explanations": {
+    "1": "Dan menyambungkan dua perkara dalam ayat.",
+    "2": "Tetapi menunjukkan percanggahan antara dua ayat.",
+    "3": "Atau menunjukkan pilihan antara dua benda.",
+    "4": "Supaya menunjukkan tujuan sesuatu perbuatan.",
+    "5": "Kerana memberikan sebab sesuatu perasaan."
+   }
+  },
+  {
+   "id": "BM014",
+   "title": "Demam Badminton",
+   "difficulty": 3,
+   "grammar_focus": "Kata Seru",
+   "learning_objective": "Mengenal pasti kata seru yang menunjukkan perasaan.",
+   "answers": {
+    "1": "Nah",
+    "2": "Aduh",
+    "3": "Alhamdulillah",
+    "4": "Eh",
+    "5": "Syabas"
+   },
+   "explanations": {
+    "1": "Nah digunakan semasa menghulurkan sesuatu kepada seseorang.",
+    "2": "Aduh menunjukkan rasa sakit.",
+    "3": "Alhamdulillah meluahkan rasa syukur kerana Hafiz tidak cedera.",
+    "4": "Eh menunjukkan rasa hairan kerana kok itu hilang.",
+    "5": "Syabas digunakan untuk mengucapkan tahniah atas kejayaan."
+   }
+  },
+  {
+   "id": "BM015",
+   "title": "Berlatih untuk Konsert Sekolah",
+   "difficulty": 2,
+   "grammar_focus": "Kata Perintah",
+   "learning_objective": "Mengenal pasti kata perintah dalam ayat arahan.",
+   "answers": {
+    "1": "Sila",
+    "2": "Jangan",
+    "3": "Biar",
+    "4": "Mari",
+    "5": "Jangan"
+   },
+   "explanations": {
+    "1": "Sila memberikan arahan dengan sopan.",
+    "2": "Jangan melarang sesuatu perbuatan.",
+    "3": "Biar bermaksud membenarkan Ellie minum dahulu.",
+    "4": "Mari mengajak orang lain bergerak bersama-sama.",
+    "5": "Jangan digunakan untuk mengingatkan adiknya supaya tidak terlupa."
+   }
+  },
+  {
+   "id": "BM016",
+   "title": "Petualangan Hari Hujan",
+   "difficulty": 4,
+   "grammar_focus": "Kata Bantu",
+   "learning_objective": "Mengenal pasti kata bantu dalam ayat mengenai cuaca.",
+   "answers": {
+    "1": "telah",
+    "2": "sedang",
+    "3": "mesti",
+    "4": "akan",
+    "5": "belum"
+   },
+   "explanations": {
+    "1": "Telah menunjukkan perbuatan lampau yang sudah berlaku.",
+    "2": "Sedang menunjukkan keadaan yang berlangsung ketika guruh berbunyi.",
+    "3": "Mesti menunjukkan sesuatu yang perlu dilakukan segera.",
+    "4": "Akan menunjukkan perkara yang dirancang untuk masa hadapan.",
+    "5": "Belum menunjukkan Aiman masih belum dapat bermain di luar."
+   }
+  },
+  {
+   "id": "BM017",
+   "title": "Membantu Kawan Baharu",
+   "difficulty": 2,
+   "grammar_focus": "Kata Penguat",
+   "learning_objective": "Mengenal pasti kata penguat yang menguatkan maksud ayat.",
+   "answers": {
+    "1": "terlalu",
+    "2": "sekali",
+    "3": "sedikit",
+    "4": "sungguh",
+    "5": "paling"
+   },
+   "explanations": {
+    "1": "Terlalu menunjukkan perasaan malu yang berlebihan sehingga Priya tidak dapat bercakap.",
+    "2": "Sekali hadir selepas kata adjektif untuk menguatkan maksudnya.",
+    "3": "Sedikit menunjukkan Priya hanya gementar pada tahap yang rendah.",
+    "4": "Sungguh menguatkan pujian dalam ayat seruan ini.",
+    "5": "Paling menunjukkan tahap tertinggi dalam perbandingan."
+   }
+  },
+  {
+   "id": "BM018",
+   "title": "Menunggang Basikal dengan Selamat",
+   "difficulty": 4,
+   "grammar_focus": "Kata Penegas",
+   "learning_objective": "Mengenal pasti kata penegas yang menegaskan maksud ayat.",
+   "answers": {
+    "1": "hanya",
+    "2": "lah",
+    "3": "kah",
+    "4": "sahaja",
+    "5": "memang"
+   },
+   "explanations": {
+    "1": "Hanya mengehadkan maksud kepada seorang. Frasa “bukan hanya” menunjukkan ada orang lain juga.",
+    "2": "Partikel -lah menegaskan bahawa Zheng Wei sendiri yang memeriksa brek.",
+    "3": "Partikel -kah menegaskan kata tanya mengapa.",
+    "4": "Sahaja mengehadkan apa yang dibawa kepada sebotol air.",
+    "5": "Memang menegaskan bahawa keselamatan benar-benar penting."
+   }
+  },
+  {
+   "id": "BM019",
+   "title": "Kebun Sayur Kecil Kami",
+   "difficulty": 2,
+   "grammar_focus": "Kata Nafi",
+   "learning_objective": "Mengenal pasti kata nafi yang menunjukkan penafian dalam ayat.",
+   "answers": {
+    "1": "belum",
+    "2": "tidak",
+    "3": "tidak",
+    "4": "tidak",
+    "5": "bukan"
+   },
+   "explanations": {
+    "1": "Belum menunjukkan sesuatu perkara belum berlaku lagi.",
+    "2": "Tidak menafikan kata adjektif 'berbahaya'.",
+    "3": "Tidak menafikan perbuatan akan layu.",
+    "4": "Tidak menafikan keperluan membeli sayur.",
+    "5": "Bukan menafikan kata nama 'makanan yang membosankan'."
+   }
+  },
+  {
+   "id": "BM020",
+   "title": "Cabaran Membaca di Perpustakaan",
+   "difficulty": 4,
+   "grammar_focus": "Kata Penjodoh Bilangan",
+   "learning_objective": "Mengenal pasti kata penjodoh bilangan yang sesuai dengan kata nama.",
+   "answers": {
+    "1": "buah",
+    "2": "helai",
+    "3": "buah",
+    "4": "batang",
+    "5": "buah"
+   },
+   "explanations": {
+    "1": "Buah ialah penjodoh bilangan bagi buku.",
+    "2": "Helai ialah penjodoh bilangan bagi kertas.",
+    "3": "Buah ialah penjodoh bilangan bagi kerusi.",
+    "4": "Batang ialah penjodoh bilangan bagi pensel.",
+    "5": "Buah ialah penjodoh bilangan bagi trofi."
+   }
+  }
+ ],
+ "zh": [
+  {
+   "id": "ZH001",
+   "title": "在学校的一天",
+   "difficulty": 1,
+   "grammar_focus": "名词",
+   "learning_objective": "认识句子中的名词。",
+   "answers": {
+    "1": "学校",
+    "2": "书包",
+    "3": "老师",
+    "4": "球",
+    "5": "妈妈"
+   },
+   "explanations": {
+    "1": "学校是名词,表示孩子们上学的地方。",
+    "2": "书包是名词,表示学生携带的物品。",
+    "3": "老师是名词,表示教导学生的人。",
+    "4": "球是名词,表示一种玩具。",
+    "5": "妈妈是名词,表示家庭成员。"
+   }
+  },
+  {
+   "id": "ZH002",
+   "title": "阿米拉的小猫",
+   "difficulty": 2,
+   "grammar_focus": "动词",
+   "learning_objective": "认识句子中的动词。",
+   "answers": {
+    "1": "迎接",
+    "2": "奔跑",
+    "3": "吃",
+    "4": "睡觉",
+    "5": "坐"
+   },
+   "explanations": {
+    "1": "迎接是动词,表示欢迎的动作。",
+    "2": "奔跑是动词,表示快速移动的动作。",
+    "3": "吃是动词,表示进食的动作。",
+    "4": "睡觉是动词,表示休息的动作。",
+    "5": "坐是动词,表示停留在一个地方的动作。"
+   }
+  },
+  {
+   "id": "ZH003",
+   "title": "游乐场的快乐时光",
+   "difficulty": 3,
+   "grammar_focus": "形容词",
+   "learning_objective": "选择合适的形容词描述名词。",
+   "answers": {
+    "1": "明亮",
+    "2": "高",
+    "3": "快",
+    "4": "甜",
+    "5": "开心"
+   },
+   "explanations": {
+    "1": "明亮描述太阳发出的强光。",
+    "2": "高描述滑梯的高度。",
+    "3": "快说明伟杰骑脚踏车的速度很快。",
+    "4": "甜描述芒果的味道。",
+    "5": "开心描述孩子们的心情。"
+   }
+  },
+  {
+   "id": "ZH004",
+   "title": "打扫的日子",
+   "difficulty": 3,
+   "grammar_focus": "介词",
+   "learning_objective": "正确使用介词表示位置或对象。",
+   "answers": {
+    "1": "在",
+    "2": "到",
+    "3": "从",
+    "4": "跟",
+    "5": "为"
+   },
+   "explanations": {
+    "1": "在表示鞋子所放的位置。",
+    "2": "到表示姐姐走的方向。",
+    "3": "从表示盘子拿出来的地方。",
+    "4": "跟表示哈菲和爸爸一起做事。",
+    "5": "为表示准备茶是为了谁。"
+   }
+  },
+  {
+   "id": "ZH005",
+   "title": "和奶奶一起的周末",
+   "difficulty": 1,
+   "grammar_focus": "名词",
+   "learning_objective": "认识名词表示家庭成员和物品。",
+   "answers": {
+    "1": "奶奶",
+    "2": "爷爷",
+    "3": "汤",
+    "4": "风筝",
+    "5": "拥抱"
+   },
+   "explanations": {
+    "1": "奶奶是名词,表示家庭成员。",
+    "2": "爷爷是名词,表示另一位家庭成员。",
+    "3": "汤是名词,表示一种食物。",
+    "4": "风筝是名词,表示一种玩具。",
+    "5": "拥抱是名词,表示表达爱的动作。"
+   }
+  },
+  {
+   "id": "ZH006",
+   "title": "回收俱乐部的新朋友",
+   "difficulty": 3,
+   "grammar_focus": "动词",
+   "learning_objective": "认识故事中的动词。",
+   "answers": {
+    "1": "加入",
+    "2": "认识",
+    "3": "收集",
+    "4": "表扬",
+    "5": "装满"
+   },
+   "explanations": {
+    "1": "加入是动词,表示成为其中一员。",
+    "2": "认识是动词,表示与人相识。",
+    "3": "收集是动词,表示把东西聚集起来。",
+    "4": "表扬是动词,表示给予赞美。",
+    "5": "装满是动词,表示把东西填满容器。"
+   }
+  },
+  {
+   "id": "ZH007",
+   "title": "阿米拉的彩虹果昔",
+   "difficulty": 2,
+   "grammar_focus": "形容词",
+   "learning_objective": "选择合适的形容词描述食物。",
+   "answers": {
+    "1": "五颜六色",
+    "2": "新鲜",
+    "3": "柔滑",
+    "4": "漂亮",
+    "5": "好喝"
+   },
+   "explanations": {
+    "1": "五颜六色描述果昔的多种颜色。",
+    "2": "新鲜描述草莓的新鲜状态。",
+    "3": "柔滑形容没有颗粒、顺滑的口感。",
+    "4": "漂亮形容杯子看起来很美。",
+    "5": "好喝描述饮料的味道。"
+   }
+  },
+  {
+   "id": "ZH008",
+   "title": "班级的自然日记",
+   "difficulty": 3,
+   "grammar_focus": "介词",
+   "learning_objective": "正确使用介词描述自然观察活动。",
+   "answers": {
+    "1": "从",
+    "2": "在",
+    "3": "用",
+    "4": "到",
+    "5": "于"
+   },
+   "explanations": {
+    "1": "从表示视线的出发点。",
+    "2": "在表示她捡树叶的地点。",
+    "3": "用表示卡文使用的工具。",
+    "4": "到用在“走”后面，表示到达的地点。",
+    "5": "于在通知中引出检查的日期。"
+   }
+  },
+  {
+   "id": "ZH009",
+   "title": "丹尼斯的新脚踏车",
+   "difficulty": 2,
+   "grammar_focus": "代词",
+   "learning_objective": "认识代词在句子中替代名词的用法。",
+   "answers": {
+    "1": "他",
+    "2": "它",
+    "3": "我",
+    "4": "我们",
+    "5": "你"
+   },
+   "explanations": {
+    "1": "他代替丹尼斯,是句子的主语。",
+    "2": "它代替脚踏车这个物品。",
+    "3": "我代替说话的人自己。",
+    "4": "我们代替说话者和其他人一起。",
+    "5": "你代替被称呼的对象。"
+   }
+  },
+  {
+   "id": "ZH010",
+   "title": "我们的绿色社区日",
+   "difficulty": 3,
+   "grammar_focus": "代词",
+   "learning_objective": "正确使用代词代替句子中的人物。",
+   "answers": {
+    "1": "我",
+    "2": "她",
+    "3": "他们",
+    "4": "大家",
+    "5": "我们"
+   },
+   "explanations": {
+    "1": "我代替说话者莎玛阿姨自己。",
+    "2": "她代替莎玛阿姨,是女性第三人称。",
+    "3": "他们指前面提到的几个男孩。",
+    "4": "大家指参加活动的每个人。",
+    "5": "我们指说话的代表和其他居民。"
+   }
+  },
+  {
+   "id": "ZH011",
+   "title": "和爸爸一起健康散步",
+   "difficulty": 2,
+   "grammar_focus": "副词",
+   "learning_objective": "认识副词描述动作发生的方式。",
+   "answers": {
+    "1": "热情",
+    "2": "慢慢",
+    "3": "认真",
+    "4": "静静",
+    "5": "猛地"
+   },
+   "explanations": {
+    "1": "热情地形容他向邻居打招呼时很亲切。",
+    "2": "慢慢地描述走路的速度。",
+    "3": "认真地描述数步数时的态度。",
+    "4": "静静地描述坐下休息的样子。",
+    "5": "猛地说明法里德受惊后突然跳了起来。"
+   }
+  },
+  {
+   "id": "ZH012",
+   "title": "保持教室清洁",
+   "difficulty": 3,
+   "grammar_focus": "副词",
+   "learning_objective": "正确使用副词描述打扫的动作。",
+   "answers": {
+    "1": "仔细",
+    "2": "用力",
+    "3": "干干净净",
+    "4": "迅速",
+    "5": "都"
+   },
+   "explanations": {
+    "1": "仔细地说明美玲一本一本地查看。",
+    "2": "用力地表示移动桌子时用了很大的力气。",
+    "3": "干干净净放在“擦得”后面，说明擦完的样子。",
+    "4": "迅速地说明班长动作很快。",
+    "5": "都表示每个人都洗了手。"
+   }
+  },
+  {
+   "id": "ZH013",
+   "title": "学校嘉年华的乐趣",
+   "difficulty": 2,
+   "grammar_focus": "连词",
+   "learning_objective": "认识连词连接句子中的想法。",
+   "answers": {
+    "1": "但是",
+    "2": "或者",
+    "3": "所以",
+    "4": "虽然",
+    "5": "如果"
+   },
+   "explanations": {
+    "1": "但是表示两件事之间的转折。",
+    "2": "或者表示两个选项可以任选一个。",
+    "3": "所以与因为搭配，引出结果。",
+    "4": "虽然与还是呼应，表示让步。",
+    "5": "如果与就搭配，引出可能发生的情况。"
+   }
+  },
+  {
+   "id": "ZH014",
+   "title": "羽毛球热",
+   "difficulty": 4,
+   "grammar_focus": "连词",
+   "learning_objective": "正确使用连词连接句子中的意思。",
+   "answers": {
+    "1": "所以",
+    "2": "而且",
+    "3": "除非",
+    "4": "虽然",
+    "5": "而是"
+   },
+   "explanations": {
+    "1": "所以引出喜欢羽毛球带来的结果。",
+    "2": "而且与不仅搭配，补充美玲的另一项本领。",
+    "3": "除非表示想进步就必须满足的条件。",
+    "4": "虽然与仍然呼应，说明困难没有改变结果。",
+    "5": "而是与没有呼应，说明他们实际做了什么。"
+   }
+  },
+  {
+   "id": "ZH015",
+   "title": "为学校演出练习",
+   "difficulty": 2,
+   "grammar_focus": "量词",
+   "learning_objective": "认识量词与名词搭配的用法。",
+   "answers": {
+    "1": "条",
+    "2": "双",
+    "3": "段",
+    "4": "张",
+    "5": "个"
+   },
+   "explanations": {
+    "1": "条是裙子常用的量词。",
+    "2": "双是鞋子常用的量词。",
+    "3": "段是视频常用的量词。",
+    "4": "张是奖状常用的量词。",
+    "5": "个是小时常用的量词。"
+   }
+  },
+  {
+   "id": "ZH016",
+   "title": "下雨天的冒险",
+   "difficulty": 3,
+   "grammar_focus": "量词",
+   "learning_objective": "正确使用量词描述天气现象。",
+   "answers": {
+    "1": "场",
+    "2": "个",
+    "3": "声",
+    "4": "扇",
+    "5": "道"
+   },
+   "explanations": {
+    "1": "场是雨常用的量词。",
+    "2": "个是小时常用的量词。",
+    "3": "声是雷声常用的量词。",
+    "4": "扇是窗户常用的量词。",
+    "5": "道是彩虹常用的量词。"
+   }
+  },
+  {
+   "id": "ZH017",
+   "title": "帮助新同学",
+   "difficulty": 2,
+   "grammar_focus": "疑问词",
+   "learning_objective": "认识疑问词在句子中提问的用法。",
+   "answers": {
+    "1": "谁",
+    "2": "什么",
+    "3": "什么时候",
+    "4": "哪里",
+    "5": "为什么"
+   },
+   "explanations": {
+    "1": "谁用来询问是哪个人。",
+    "2": "什么用来询问是何种事物。",
+    "3": "什么时候用来询问时间。",
+    "4": "哪里用来询问地点。",
+    "5": "为什么用来询问原因。"
+   }
+  },
+  {
+   "id": "ZH018",
+   "title": "安全骑脚踏车",
+   "difficulty": 3,
+   "grammar_focus": "疑问词",
+   "learning_objective": "正确使用疑问词提出关于安全的问题。",
+   "answers": {
+    "1": "为什么",
+    "2": "什么时候",
+    "3": "怎么",
+    "4": "哪个",
+    "5": "什么"
+   },
+   "explanations": {
+    "1": "为什么用来询问原因。",
+    "2": "什么时候用来询问时间。",
+    "3": "怎么用来询问方式或方法。",
+    "4": "哪个用来从两个地方中选一个。",
+    "5": "什么询问要用哪一种词语。"
+   }
+  },
+  {
+   "id": "ZH019",
+   "title": "我们的小菜园",
+   "difficulty": 2,
+   "grammar_focus": "叹词",
+   "learning_objective": "认识叹词表达强烈的感情。",
+   "answers": {
+    "1": "哇",
+    "2": "哎哟",
+    "3": "咦",
+    "4": "喂",
+    "5": "唉"
+   },
+   "explanations": {
+    "1": "哇表示惊叹。",
+    "2": "哎哟表示疼痛。",
+    "3": "咦表示心里有疑问。",
+    "4": "喂用来喊话，引起远处同学的注意。",
+    "5": "唉表示叹息。"
+   }
+  },
+  {
+   "id": "ZH020",
+   "title": "图书馆阅读挑战",
+   "difficulty": 4,
+   "grammar_focus": "助词",
+   "learning_objective": "认识助词在句子中表达语气的作用。",
+   "answers": {
+    "1": "了",
+    "2": "吗",
+    "3": "呢",
+    "4": "地",
+    "5": "吧"
+   },
+   "explanations": {
+    "1": "了放在动词后，表示阅读已经完成。",
+    "2": "吗放在问句末尾，提问时可以用是或不是来回答。",
+    "3": "呢放在省略内容的问句末尾，表示追问。",
+    "4": "地连接“慢慢”和动作“爬”，说明火星车爬得很慢。",
+    "5": "吧放在句末，表示提出建议。"
+   }
+  }
+ ]
+}

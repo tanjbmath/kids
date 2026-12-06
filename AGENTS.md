@@ -111,6 +111,44 @@ images only on request. Do not introduce unnecessary Firebase reads, writes or
 Storage transfers. Include visual assets and their mappings in the same change
 as new questions, and extend relevant regression tests before merging.
 
+## Story Blanks authoring and review
+- Keep each story's stable ID, language, standard, difficulty, and learning
+  objective unless the user specifically approves a change. Standard 1 stories should be very short, with five numbered blanks and eight tiles.
+  Standard 2 has eight numbered blanks and eleven tiles. Every blank needs a key
+  and explanation. Use two stories per round, not a fixed truncation of the bank.
+  Supply enough physical copies for words intentionally used more than once.
+  Keep all eligible content accessible in each language pack under
+  `assets/story-blanks/`. Retain 200 or more stories per language and standard.
+  Existing former Standard 1 stories were moved into Standard 2 on request;
+  preserve those IDs, original five keys, grammar metadata and the original plot.
+- Check each tile immediately when placed. Each blank starts at ten marks.
+  A wrong tile returns to the bank and costs two marks on the selected blank
+  only. At zero, reveal only that blank, reserve its answer tile and keep the
+  other blanks playable. Lock correct and revealed answers, preserve unused
+  copies for repeated words, and never penalize an unanswered blank.
+  Round maxima are 100 marks for Standard 1 and 160 for Standard 2.
+- Read the complete story with the answers filled in. Check natural, age-
+  appropriate English, Bahasa Melayu, or Chinese, including punctuation,
+  capitalization and the grade's grammar focus. Keep hints useful without
+  simply listing the answers. Explain why the answer fits the actual sentence.
+- Try **every other tile** in each blank, including tiles keyed to a different
+  blank. Check swaps and alternate full solutions, especially with synonyms,
+  spelling variants, pronouns, interjections and particles. Add a concrete
+  clue or replace the competing distractor if both readings are reasonable.
+  Store deliberately accepted equivalents in each story's optional
+  `alternatives` map by blank number, using the exact visible tile text.
+  Keep the original answer as the primary key. Test both accepted reads
+  and swapped placements, preserving enough physical copies. Every declared
+  variant should be usable in at least one complete arrangement. If a valid
+  placement would leave no tile for another blank after previous answers,
+  return it with a no-penalty message. A reveal must use a tile from a
+  complete remaining arrangement. Never infer equivalents from a blanket
+  synonym rule.
+- Run `node --test tests/story-blanks.test.cjs` and the full MiniSTEP test suite.
+  The tests verify structure, original IDs, tile counts, round selection,
+  per-blank scoring, retries, single-blank reveal and the zero floor. Automated checks do not replace a language
+  review of every revised or added story.
+
 ## Direct repository implementation
 For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
 

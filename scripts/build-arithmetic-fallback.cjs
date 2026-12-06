@@ -18,6 +18,8 @@ const shuffle=app.match(/function shuffle\(arr\)\{[\s\S]*?\n\}/)?.[0];
 if(!shuffle)throw Error("Missing shared shuffle");
 const text=vm.runInNewContext(app.replace(/makeClouds\(\);\s*$/,"")+";UI_TEXT.en");
 const ui={grades:text.grades,quitConfirm:"Stop playing now? Finish all 10 questions to earn Lumvee play time.",quitCancel:text.quitCancel,quitStop:text.quitStop};
+const appTag=html.match(/<script src="js\/app\.js(?:\?[^"]*)?"><\/script>/)?.[0];
+if(!appTag)throw Error("Arithmetic export could not find MiniSTEP app script tag");
 const nav=`function goTo(name){
  document.querySelectorAll('.screen').forEach(screen=>screen.classList.remove('active'));
  document.getElementById('screen-'+name).classList.add('active');
@@ -39,7 +41,7 @@ ${bridge}
 `;
 let screens=section(html,"  <!-- ARITHMETIC: OPERATION SELECT -->","  <!-- MATH: LANGUAGE SELECT -->")+
  section(html,"  <!-- RESULTS -->","\n</div>\n\n<!-- QUIT CONFIRMATION MODAL -->")+"</div>\n"+
- section(html,"<!-- QUIT CONFIRMATION MODAL -->",'<script src="js/app.js"></script>');
+ section(html,"<!-- QUIT CONFIRMATION MODAL -->",appTag);
 screens=screens.replaceAll("fox-math-quiz.png","fox-neutral.png").replace('onclick="startGame()"','onclick="startArithmeticGame()"').replace("goTo('level')","goTo('arithmetic-operation')");
 const page=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arithmetic Practice · Lumvee</title><link rel="stylesheet" href="arithmetic-snapshot.css?v=1"></head><body class="lumvee-quiz-embed"><div class="app">${screens}<div id="wa-profile-modal" hidden></div><script src="arithmetic-runtime.js?v=1"></script></body></html>\n`;
 const css=(read("style.css")+"\n"+read("css/lumvee-quiz.css")).replaceAll("url('assets/backgrounds/background.png')","none");
