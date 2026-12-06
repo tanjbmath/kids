@@ -1,0 +1,75 @@
+# Word Match and Word Detective grammar inventory
+
+This draft is data only. It does not change either quiz, their shared translations, or the Lumvee embed.
+
+Each card has a primary category for each language, based on its wording and intended sense, rather than its topic or a translation’s category. Fixed greetings belong to expressions. English “clean” is an adjective on a description card and a verb on an action card. Chinese 今天 and 红色 are time and colour nouns respectively.
+
+There are 1,000 source cards; 992 unique card anchors. Eight repeated source cards share the same classification, but all existing cards remain in the original bank. Unique written forms below are counted within each category; a spelling with two senses can appear in more than one category.
+
+Kata Majmuk describes how a word is formed, not its part of speech. For example, kereta api and matahari are also Kata Nama. This audit follows the [DBP explanation of Kata Majmuk](https://prpm.dbp.gov.my/Cari1?d=175768&keyword=kata+majmuk) and includes established terms, not every multiword phrase.
+
+For Word Match, future filters should use the **language being learned** (the target); for Word Detective, use its selected language. Match numbers are collision-free translation pairs; Detective numbers only include forms that meet the current puzzle length rule. Short categories must not silently pull outside their filter, and the Lumvee completion contract still requires ten items.
+
+## English
+
+Mixed: **1,000 cards**, **963 distinct forms**.
+
+| Category | Cards | Distinct forms | Match pairs by other language | Detective forms |
+| --- | ---: | ---: | --- | --- |
+| Noun | 672 | 661 | MS 655, ZH 661 | 661 / 661 / 623 |
+| Verb | 203 | 184 | MS 183, ZH 183 | 184 / 184 / 168 |
+| Adjective | 87 | 84 | MS 84, ZH 84 | 84 / 84 / 76 |
+| Adverb | 15 | 15 | MS 15, ZH 15 | 15 / 14 / 12 |
+| Numeral | 10 | 10 | MS 10, ZH 10 | 10 / 10 / 6 |
+| Expression | 6 | 6 | MS 6, ZH 6 | 6 / 6 / 6 |
+| Pronoun | 2 | 2 | MS 2, ZH 2 | 2 / 2 / 1 |
+| Preposition | 2 | 2 | MS 2, ZH 2 | 2 / 2 / 2 |
+| Conjunction | 1 | 1 | MS 1, ZH 1 | 1 / 1 / 0 |
+| Determiner | 1 | 1 | MS 1, ZH 1 | 1 / 1 / 1 |
+| Interjection | 1 | 1 | MS 1, ZH 1 | 1 / 1 / 1 |
+
+Detective counts are Easy / Medium / Hard.
+
+
+## Bahasa Melayu
+
+Mixed: **1,000 cards**, **967 distinct forms**.
+
+| Category | Cards | Distinct forms | Match pairs by other language | Detective forms |
+| --- | ---: | ---: | --- | --- |
+| Kata Nama | 678 | 662 | EN 661, ZH 662 | 662 / 661 / 644 |
+| Kata Kerja | 212 | 197 | EN 192, ZH 191 | 197 / 197 / 197 |
+| Kata Adjektif | 78 | 76 | EN 75, ZH 76 | 76 / 76 / 76 |
+| Kata Bilangan | 11 | 11 | EN 11, ZH 11 | 11 / 11 / 10 |
+| Kata Adverba | 7 | 7 | EN 7, ZH 7 | 7 / 7 / 7 |
+| Ungkapan | 5 | 5 | EN 5, ZH 5 | 5 / 5 / 5 |
+| Kata Ganti Nama | 3 | 3 | EN 3, ZH 3 | 3 / 3 / 2 |
+| Kata Tugas Lain | 3 | 3 | EN 3, ZH 3 | 3 / 3 / 3 |
+| Kata Sendi Nama | 1 | 1 | EN 1, ZH 1 | 1 / 1 / 1 |
+| Kata Hubung | 1 | 1 | EN 1, ZH 1 | 1 / 1 / 1 |
+| Kata Seru | 1 | 1 | EN 1, ZH 1 | 1 / 1 / 1 |
+
+Detective counts are Easy / Medium / Hard.
+
+Overlapping tags (distinct forms): Kata Majmuk 185, Kata Tanya 6, Kata Penguat 1, Kata Penegas 1, Kata Ganda 14, Kata Arah 7, Kata Bantu 1.
+
+
+## 中文
+
+Mixed: **1,000 cards**, **977 distinct forms**.
+
+| Category | Cards | Distinct forms | Match pairs by other language | Detective forms |
+| --- | ---: | ---: | --- | --- |
+| 名词 | 692 | 684 | EN 681, MS 676 | 623 |
+| 动词 | 216 | 201 | EN 196, MS 195 | 155 |
+| 形容词 | 58 | 58 | EN 55, MS 56 | 34 |
+| 表达／短语 | 11 | 11 | EN 11, MS 11 | 11 |
+| 数词 | 10 | 10 | EN 10, MS 10 | 0 |
+| 副词 | 6 | 6 | EN 6, MS 6 | 4 |
+| 代词 | 5 | 5 | EN 5, MS 5 | 4 |
+| 介词 | 1 | 1 | EN 1, MS 1 | 1 |
+| 限定语 | 1 | 1 | EN 1, MS 1 | 1 |
+
+## Follow-up
+
+The current bank favours nouns and verbs. Only four Chinese groups have ten eligible distinct Word Detective forms: 名词, 动词, 形容词 and 表达／短语. Chinese numerals in this bank are all one character and are not eligible for this existing puzzle style. Small categories can stay accessible in Mixed, or use consistently shorter rounds in the standalone app once approved.
