@@ -21,9 +21,9 @@ const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, ""
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p).trim();
 test("approved math artwork covers 319 mandatory and 51 optional question IDs",()=>{
-  assert.equal(Object.keys(visuals).length,370);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,319);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,51);
+  assert.equal(Object.keys(visuals).filter(id=>Number(id)<=721).length,370);
+  assert.equal(Object.entries(visuals).filter(([id,v])=>Number(id)<=721&&v.mode==="required").length,319);
+  assert.equal(Object.entries(visuals).filter(([id,v])=>Number(id)<=721&&v.mode==="optional").length,51);
   for(const [id,v] of Object.entries(visuals)){
     assert.ok(bank.some(q=>q.id===Number(id)),id);
     assert.match(asset(v.asset),/^<svg\b[\s\S]*<\/svg>$/);
@@ -71,8 +71,8 @@ test("the 215 legacy math records remain intact, including all 99 Year 3 questio
   assert.equal(all.length,215);
   assert.equal(crypto.createHash("sha256").update(JSON.stringify(all)).digest("hex"),"3782449c5d96326a5ceda030de1e875cdadd31e98252771c817c2f559b98a780");
 });
-test("new entries bring Years 1–3 to 200, 230 and 291",()=>{
-  const newQuestions=bank.filter(q=>q.id>=216);
+test("previous expansion brought Years 1–3 to 200, 230 and 291",()=>{
+  const newQuestions=bank.filter(q=>q.id>=216&&q.id<=721);
   assert.equal(newQuestions.length,506);
   assert.equal(newQuestions.filter(q=>q.year===1).length,152);
   assert.equal(newQuestions.filter(q=>q.year===2).length,162);
@@ -146,14 +146,14 @@ test("topic expansion leaves every one of the previous 304 prompts and answer ke
 
 test("new basic operations have correct answers and stay in each standard’s number range",()=>{
   const number=s=>Number(s.replace(/\s/g,""));
-  const added=bank.filter(q=>q.id>=663);
+  const added=bank.filter(q=>q.id>=663&&q.id<=721);
   assert.equal(added.length,59);
   const specs={1:{count:19,limit:30,topic:"整数与基本运算",ops:["+","−"]},2:{count:20,limit:1000,topic:"整数与基本运算",ops:["+","−","×","÷"]},3:{count:20,limit:10000,topic:"基本运算",ops:["+","−","×","÷"]}};
   for(const [yearText,spec] of Object.entries(specs)){
     const year=Number(yearText);
     const group=added.filter(q=>q.year===year);
     assert.equal(group.length,spec.count);
-    assert.equal(bank.filter(q=>q.year===year&&q.topic===spec.topic).length,50);
+    assert.equal(bank.filter(q=>q.id<=721&&q.year===year&&q.topic===spec.topic).length,50);
     const used=new Set(),operators=new Set();
     for(const q of group){
       assert.equal(q.topic,spec.topic);
@@ -176,4 +176,67 @@ test("new basic operations have correct answers and stay in each standard’s nu
     }
     assert.equal(operators.size,spec.ops.length);
   }
+});
+
+test("all original Math Quiz questions and visual mappings are byte-equivalent as data",()=>{
+ const crypto=require("node:crypto");
+ const hash=value=>crypto.createHash("sha256").update(JSON.stringify(value)).digest("hex");
+ assert.equal(hash(bank.filter(q=>q.id<=721)),"17b1329f802497976a4dfe203f1bc3755dabaf460d111c25bf90fe882698f82d");
+ assert.equal(hash(Object.fromEntries(Object.entries(visuals).filter(([id])=>Number(id)<=721))),"081695bdaac048038adfd93512cfc5ec05062d33f7c103ab30aa506696a15367");
+});
+test("Standards 2 and 3 gain exactly 100 new questions with 80 meaningful picture mappings",()=>{
+ assert.equal(bank.length,921);
+ assert.equal(new Set(bank.map(q=>q.id)).size,921);
+ assert.equal(Object.keys(visuals).length,530);
+ const drawings=new Set();
+ for(const [year,total,first] of [[2,330,822],[3,391,922]]){
+  const rows=bank.filter(q=>q.year===year);
+  assert.equal(rows.length,total);
+  const fresh=rows.filter(q=>q.id>=first&&q.id<first+100);
+  assert.equal(fresh.length,100);
+  assert.equal(fresh.filter(q=>visuals[q.id]).length,80);
+  for(const q of fresh){
+   assert.ok(q.scenario_zh&&q.question_zh&&q.explanation_zh);
+   assert.equal(new Set(q.options).size,4);
+   assert.ok(q.options[q.correct_index]);
+   const visual=visuals[q.id];
+   if(!visual)continue;
+   assert.equal(visual.mode,"required");
+   assert.equal(visual.stem,q.question_zh);
+   assert.ok(visual.alt);
+   const svg=asset(visual.asset);
+   assert.match(svg,/^<svg\b[^>]*viewBox="0 0 560 240"[\s\S]*<\/svg>$/);
+   assert.ok(!drawings.has(svg),"distinct inline data drawing for "+q.id);
+   drawings.add(svg);
+   const prepared=prepare(q,[1,3,2,0]);
+   render(prepared);
+   const panel=document.getElementById("mathquiz-visual");
+   const scenario=document.getElementById("mathquiz-scenario");
+   assert.equal(panel.hidden,false);
+   assert.equal(panel.children[0].src,"assets/math-quiz/"+visual.asset);
+   panel.children[0].onerror();
+   assert.equal(panel.hidden,true);
+   assert.equal(scenario.hidden,false);
+   assert.equal(scenario.textContent,visual.alt);
+  }
+ }
+ assert.equal(drawings.size,160);
+});
+
+test("each new question has an explicit KPM learning-standard reference",()=>{
+ const mapping=JSON.parse(read("docs/math-quiz-standards.json"));
+ assert.equal(Object.keys(mapping).length,200);
+ for(const q of bank.filter(q=>q.id>=722)){
+  const standard=mapping[q.id];
+  const codes=Array.isArray(standard)?standard:[standard];
+  assert.ok(codes.length);
+  for(const code of codes)assert.match(code,/^\d+\.\d+\.\d+$/);
+ }
+ assert.ok(bank.filter(q=>q.id>=922 && q.topic==="坐标" && visuals[q.id]).length>=5);
+});
+
+test("the Standard 1 expansion is intentionally absent from this release",()=>{
+ assert.equal(bank.filter(q=>q.year===1).length,200);
+ assert.ok(!bank.some(q=>q.id>=722 && q.id<=821));
+ assert.ok(!Object.keys(visuals).some(id=>+id>=722 && +id<=821));
 });
