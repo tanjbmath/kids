@@ -6,7 +6,7 @@
 <title>MiniSTEP — Learn Through Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=story-rounds-3">
+<link rel="stylesheet" href="style.css?v=word-types-1">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=3">
 
@@ -49,6 +49,10 @@
         <button type="button" class="btn green" id="foxwood-explore" onclick="forestTownStart()">Explore the village <span aria-hidden="true">→</span></button>
       </div>
       <div class="hero-landscape"><img src="assets/fox/fox-laugh.png" alt=""></div>
+    </div>
+    <div class="picture-pals-entry">
+      <div><strong>Picture Pals</strong><span>Year 1 · Look, listen and choose a word.</span></div>
+      <a class="btn green" href="assets/picture-pals/index.html">Play Picture Pals</a>
     </div>
     <div class="house-directory">
       <div class="directory-heading">
@@ -268,9 +272,18 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-detective-category" data-house="word-detective">
+    <button type="button" class="icon-btn home-btn" onclick="goTo('detective-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <div class="card">
+      <h2 class="word-category-heading" id="detective-category-heading">Choose a word type</h2>
+      <p class="tagline" id="detective-category-note"></p>
+      <div class="choice-grid word-category-grid" id="detective-category-grid"></div>
+    </div>
+  </section>
+
   <!-- WORD DETECTIVE: DIFFICULTY SELECT -->
   <section class="screen" id="screen-detective-difficulty" data-house="word-detective">
-    <button class="icon-btn home-btn" onclick="goTo('detective-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <button class="icon-btn home-btn" onclick="goTo('detective-category')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="detective-difficulty-heading">Choose your difficulty</h2>
@@ -388,9 +401,18 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-vocab-category" data-house="word-match">
+    <button type="button" class="icon-btn home-btn" onclick="goTo('vocab-target')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <div class="card">
+      <h2 class="word-category-heading" id="vocab-category-heading">Choose a word type</h2>
+      <p class="tagline" id="vocab-category-note"></p>
+      <div class="choice-grid word-category-grid" id="vocab-category-grid"></div>
+    </div>
+  </section>
+
   <!-- VOCAB: INSTRUCTIONS -->
   <section class="screen" id="screen-vocab-instructions" data-house="word-match">
-    <button class="icon-btn home-btn" onclick="goTo('vocab-target')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <button class="icon-btn home-btn" onclick="goTo('vocab-category')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-instr-title">How to play</h2>
@@ -662,7 +684,8 @@
   </div>
 </dialog>
 
-<script src="js/app.js?v=story-rounds-3"></script>
+<script src="js/vocab-classes.js?v=1"></script>
+<script src="js/app.js?v=word-types-1"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>

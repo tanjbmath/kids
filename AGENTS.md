@@ -157,3 +157,24 @@ Treat every fix request (including “fix it”) as authorization to implement t
 Foxwood water is non-walkable; the painted bridge deck is the only walkable crossing over the stream. Keep collision geometry in terrain-image coordinates and update it whenever terrain art changes. Preserve both joystick and keyboard movement and test a continuous bridge crossing plus shoreline collision.
 
 Solid painted scenery (fences, benches, lamp bases, large rocks, tree trunks, logs, stumps and raised planters) must also have ground-footprint collision geometry. Keep paths, building entrances and bridge crossings open; small decorative flowers and ordinary grass remain walkable. Revalidate obstacle coordinates whenever the terrain changes.
+
+## Picture Pals Year 1 bank
+Picture Pals is a separate home activity, not a Foxwood plot or a Lumvee quiz.
+Keep all three 100-question banks and their 100 distinct illustrations intact.
+Each language uses every illustration once per deck; use scene families to
+keep nearby questions varied.
+Write short, age-appropriate prompts and choices in the language children
+selected. Check each question, explanation, and alternative against the
+**actual visible artwork** after generation, especially counts, location,
+colour and visible actions. Include accurate, localized image descriptions.
+Keep short no-penalty rounds and preserve the other MiniSTEP games. Avoid new
+Firebase reads or writes for this guest practice activity.
+
+## Word Match and Word Detective category filters
+Mixed must retain the original full eligible pool. Filter by the target language
+in Word Match and by the selected language in Word Detective. Classify each
+form by its meaning on that card; Malay word-formation tags can overlap with
+part-of-speech tags. Keep runtime tags aligned to the audit and test every
+entry. A category and difficulty must have at least ten distinct playable
+items; never fill a short category with unrelated words. Keep existing
+scoring, round lengths, quiz access, and the Lumvee reward contract.

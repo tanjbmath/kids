@@ -740,3 +740,18 @@ dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:
   box-shadow:0 3px 0 #A56600;
 }
 #story-feedback-line.story-reveal { color:#825000; }
+
+/* Picture Pals is a separate, standalone Year 1 activity on Home. */
+.picture-pals-entry{margin:0 auto 16px;padding:14px 18px;max-width:900px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid #afc8ab;border-radius:18px;background:#e6f0d9;color:#25473d}
+.picture-pals-entry strong,.picture-pals-entry span{display:block}
+.picture-pals-entry strong{font-size:1.25rem;line-height:1.2}
+.picture-pals-entry span{font-size:.98rem;margin-top:4px}
+.picture-pals-entry a.btn{width:auto;text-decoration:none;text-align:center;min-width:140px;flex:none;font-size:1rem}
+@media(max-width:410px){.picture-pals-entry{flex-wrap:wrap}.picture-pals-entry a.btn{min-width:0;width:100%}}
+
+/* Shared word-type picker: original MiniSTEP buttons, sized for small screens. */
+.word-category-heading { text-align: center; }
+.word-category-grid.choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.word-category-grid .choice-card { min-width: 0; min-height: 62px; overflow-wrap: anywhere; padding: 10px 8px; }
+.word-category-grid .choice-card:first-child { grid-column: 1 / -1; }
+.word-category-grid .choice-card:disabled { opacity: .58; cursor: default; }
