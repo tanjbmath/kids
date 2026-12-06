@@ -16,3 +16,14 @@
 - [Official KPM notice for Year 2 KP2027 textbooks](https://www.moe.gov.my/index.php/iklan-tawaran-pelawaan-sebagai-penulis-pakej-buku-)
 
 Illustrations are original SVGs. Required diagrams render immediately and have text equivalents; optional hints load only when opened.
+
+## Follow-up: at least 30 questions per topic
+The figures above record the first 2027 curriculum/visual review. The follow-up keeps every question from that release and the illustrated Year 1 money draft, and raises the counts as follows:
+
+| Standard | Topic pools | Total questions | Notes |
+| --- | ---: | ---: | --- |
+| 1 | 6 | 181 | Whole numbers and basic operations stays at 31; all others reach 30. New practice follows KP2027. |
+| 2 | 7 | 210 | Each topic reaches 30. The existing fractions/decimals topic label is unchanged; no percentage questions are added at this standard. |
+| 3 | 9 | 271 | Fractions, decimals and percentages stays at 31; all others reach 30 under the existing Year 3 syllabus. The three number-related topic names remain separate. |
+
+Counting the five money questions in the earlier draft, this is an append-only change to the Math Quiz bank. New diagrams are original and only load for the selected question; required pictures include a readable text equivalent. Old content and visual mappings outside these additions are unchanged.

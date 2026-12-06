@@ -20,9 +20,9 @@ const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, ""
   ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p).trim();
-test("approved math artwork covers 113 mandatory and 51 optional question IDs",()=>{
-  assert.equal(Object.keys(visuals).length,164);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,113);
+test("approved math artwork covers 319 mandatory and 51 optional question IDs",()=>{
+  assert.equal(Object.keys(visuals).length,370);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,319);
   assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,51);
   for(const [id,v] of Object.entries(visuals)){
     assert.ok(bank.some(q=>q.id===Number(id)),id);
@@ -71,11 +71,12 @@ test("the 215 legacy math records remain intact, including all 99 Year 3 questio
   assert.equal(all.length,215);
   assert.equal(crypto.createHash("sha256").update(JSON.stringify(all)).digest("hex"),"3782449c5d96326a5ceda030de1e875cdadd31e98252771c817c2f559b98a780");
 });
-test("the 89 additions bring Years 1 and 2 to 105 and 100, with no Year 3 changes",()=>{
+test("new entries bring Years 1–3 to 181, 210 and 271",()=>{
   const newQuestions=bank.filter(q=>q.id>=216);
-  assert.equal(newQuestions.length,89);
-  assert.equal(newQuestions.filter(q=>q.year===1).length,57);
-  assert.equal(newQuestions.filter(q=>q.year===2).length,32);
+  assert.equal(newQuestions.length,447);
+  assert.equal(newQuestions.filter(q=>q.year===1).length,133);
+  assert.equal(newQuestions.filter(q=>q.year===2).length,142);
+  assert.equal(newQuestions.filter(q=>q.year===3).length,172);
   for(const q of newQuestions){
     assert.ok(q.scenario_zh && q.question_zh && q.explanation_zh);
     assert.ok(q.correct_index>=0 && q.correct_index<4);
@@ -129,4 +130,16 @@ test("new Standard 1 money pictures show the exact denominations the questions c
     assert.ok(!seen.has(key));
     seen.add(key);
   }
+});
+
+test("topic expansion leaves every one of the previous 304 prompts and answer keys intact",()=>{
+ const crypto=require("node:crypto");
+ const previous=bank.filter(q=>q.id<=304);
+ assert.equal(previous.length,304);
+ assert.equal(crypto.createHash("sha256").update(JSON.stringify(previous)).digest("hex"),"c207bcfd1d4b5ea1c41f706b434c6008e3acf9e48fde9edeed45762b5491d0a1");
+ for(const [y,start,end] of [[1,305,380],[2,381,490],[3,491,662]]) {
+  const pool=bank.filter(q=>q.id>=start && q.id<=end);
+  assert.equal(pool.length,end-start+1);
+  assert.ok(pool.every(q=>q.year===y));
+ }
 });
