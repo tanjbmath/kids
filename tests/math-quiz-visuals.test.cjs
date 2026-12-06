@@ -38,7 +38,8 @@ test("every answer stays keyed across every permutation, including illustrated c
   const permutations=a=>a.length?a.flatMap((x,i)=>permutations(a.filter((_,j)=>i!==j)).map(t=>[x,...t])):[[]];
   for(const q of bank)for(const order of permutations([0,1,2,3])){
     const p=prepare(q,order);
-    assert.equal(p.options[p.correct_index],q.options[q.correct_index]);
+    const guideLabels={255:["A","B","C","D"],343:["A","B","C","D"]};
+    assert.deepEqual(Array.from(p.options),order.map(i=>(guideLabels[q.id]||visuals[q.id]?.labels||q.options)[i]));
     assert.equal(p.correct_index,order.indexOf(q.correct_index));
     if(visuals[q.id]?.choices)for(let i=0;i<4;i++)assert.equal(p.optionImages[i],visuals[q.id].choices[order[i]]);
     else assert.equal(p.optionImages,null);
@@ -248,4 +249,34 @@ test("exactly the documented Standard 1 legacy IDs were revised; legacy count st
   if(log[q.id])assert.equal(mapping[q.id],log[q.id].code);
  }
  for(const id of [249,321])assert.match(visuals[id].stem,/上午/);
+});
+
+test("Year 1 reading refresh preserves the entire canonical math bank",()=>{
+  const crypto=require("node:crypto");
+  const hash=value=>crypto.createHash("sha256").update(value).digest("hex");
+  assert.equal(hash(JSON.stringify(bank)), "7f42a70a8395f34d4762ad76d18d08ade7153cd306309d53bcbfa8d4cbeb3223");
+  const question=id=>bank.find(x=>x.id===id);
+  const scenario=document.getElementById("mathquiz-scenario");
+  const panel=document.getElementById("mathquiz-visual");
+  for(const id of [65,154,255,343,819,820]){
+    const item=prepare(question(id),[2,0,3,1]);
+    assert.equal(item.visual.mode,"required");
+    assert.match(asset(item.visual.asset),/^<svg\b[\s\S]*<\/svg>$/);
+    render(item);
+    assert.equal(scenario.hidden,true);
+    assert.equal(panel.children[0].src,"assets/math-quiz/y1-guide-q"+id+".svg");
+    panel.children[0].onerror();
+    assert.equal(scenario.hidden,false);
+    assert.equal(scenario.textContent,item.visual.alt);
+  }
+  const number=prepare(question(218),[0,1,2,3]);
+  assert.equal(number.visual,null);
+  assert.equal(number.scenario_zh,"");
+  assert.equal(number.question_zh,"“十八”用数字怎么写？");
+  render(number);
+  assert.equal(scenario.hidden,true);
+  assert.equal(panel.hidden,true);
+  render(prepare(question(1),[0,1,2,3]));
+  assert.equal(scenario.hidden,false,"next question restores its visible scenario");
+  assert.equal(panel.children[1].src,undefined,"existing hint stays lazy");
 });

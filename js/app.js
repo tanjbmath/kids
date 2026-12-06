@@ -10188,12 +10188,80 @@ const MATH_QUIZ_VISUALS = Object.freeze({
 });
 const MATH_QUIZ_VISUAL_PATH = "assets/math-quiz/";
 
+// Shorter Year 1 display copy; the canonical question bank and answer keys stay intact.
+const MATH_QUIZ_YEAR_ONE_DISPLAY = Object.freeze({
+  "1": {"scenario":"小华有 17 颗弹珠，朋友又给他 11 颗。","stem":"现在一共有多少颗？"},
+  "4": {"scenario":"盒里有 9 支彩笔，老师送出 4 支。","stem":"哪道算式能算出剩下几支？"},
+  "15": {"scenario":"","stem":"44 的十位数字是几？"},
+  "20": {"scenario":"","stem":"4 □ 2 = 6。□ 里填什么符号？"},
+  "36": {"scenario":"小华有两枚 20 仙，小安有四枚 10 仙。","stem":"比一比，哪一句对？"},
+  "37": {"scenario":"","stem":"一枚 20 仙可以换成哪三枚硬币？"},
+  "56": {"scenario":"","stem":"一个星期有几天？"},
+  "65": {"scenario":"风筝日：上午 9 时画风筝，10 时放风筝，11 时收材料。","stem":"画完风筝后做什么？","visual":{"mode":"required","asset":"y1-guide-q65.svg","alt":"上午 9 时画风筝，10 时放风筝，11 时收材料。"}},
+  "121": {"scenario":"","stem":"95、94、93，接着倒数是几？"},
+  "122": {"scenario":"","stem":"27 − 14 = ?"},
+  "123": {"scenario":"","stem":"从小到大数，60 后面是几？"},
+  "141": {"scenario":"练习本 RM7，图画本 RM9。","stem":"哪样比较便宜？"},
+  "148": {"scenario":"早上做操，中午吃饭，晚上读故事。","stem":"哪项活动最晚？"},
+  "154": {"scenario":"用相同的回形针量书签：蓝 4 枚，红 7 枚，绿 4 枚。","stem":"哪两枚书签一样长？","visual":{"mode":"required","asset":"y1-guide-q154.svg","alt":"用相同的回形针量书签：蓝色 4 枚、红色 7 枚、绿色 4 枚。"}},
+  "218": {"scenario":"","stem":"“十八”用数字怎么写？"},
+  "219": {"scenario":"","stem":"64、46、60，哪个数最大？"},
+  "222": {"scenario":"","stem":"24、51、38，哪一组是从大到小排的？"},
+  "226": {"scenario":"","stem":"哪两个一位数合起来是 10？"},
+  "227": {"scenario":"","stem":"18 + 9 = ?"},
+  "229": {"scenario":"","stem":"30 − 8 = ?"},
+  "238": {"scenario":"弟弟没有铅笔了，也想买玩具车。钱只够买一样。","stem":"该先买什么？"},
+  "241": {"scenario":"","stem":"哪种图形没有角？"},
+  "252": {"scenario":"","stem":"十月的下一个月是几月？"},
+  "255": {"scenario":"用相同的积木量桌边的长度。","stem":"用积木量桌边，哪种排法正确？","visual":{"mode":"required","asset":"y1-guide-q255.svg","alt":"同样大小的积木：A 每块之间留空；B 有积木叠起来；C 从桌边中间开始排；D 从一端开始连着排到另一端。","labels":["A","B","C","D"]}},
+  "267": {"scenario":"","stem":"怎样找出全班最喜欢的水果？"},
+  "327": {"scenario":"太阳快下山了，家人准备吃晚饭。","stem":"这通常是什么时候？"},
+  "328": {"scenario":"","stem":"星期六的下一天是星期几？"},
+  "342": {"scenario":"","stem":"用什么工具量卡片有几厘米宽？"},
+  "343": {"scenario":"用相同的方块量画笔的长度。","stem":"用方块量画笔，哪种排法正确？","visual":{"mode":"required","asset":"y1-guide-q343.svg","alt":"同样大小的方块：A 把几块叠起来；B 每块之间留空；C 从画笔一端连着排到另一端；D 只在一端放一块。","labels":["A","B","C","D"]}},
+  "344": {"scenario":"甲纸条长 9 cm，乙长 4 cm。","stem":"甲比乙长几厘米？"},
+  "345": {"scenario":"","stem":"5 cm、2 cm、8 cm，从短到长排，哪个在中间？"},
+  "360": {"scenario":"","stem":"哪种图形有三条直边？"},
+  "361": {"scenario":"","stem":"哪种图形的边是弯的，没有角？"},
+  "362": {"scenario":"","stem":"哪种图形有四个角，四条边一样长？"},
+  "378": {"scenario":"","stem":"怎样知道全班同学是怎么来上学的？"},
+  "380": {"scenario":"每人投一票。小美把同一人的票记了两次。","stem":"该怎么改？"},
+  "665": {"scenario":"小宇用 16 块积木搭桥，再用 7 块做桥墩。","stem":"一共用了多少块？"},
+  "667": {"scenario":"","stem":"5 + 14 = ?"},
+  "668": {"scenario":"","stem":"23 + 6 = ?"},
+  "669": {"scenario":"","stem":"17 + 8 = ?"},
+  "670": {"scenario":"","stem":"3 + 26 = ?"},
+  "671": {"scenario":"","stem":"19 + 11 = ?"},
+  "677": {"scenario":"","stem":"22 − 7 = ?"},
+  "678": {"scenario":"","stem":"24 − 8 = ?"},
+  "679": {"scenario":"","stem":"29 − 5 = ?"},
+  "680": {"scenario":"","stem":"16 − 7 = ?"},
+  "681": {"scenario":"","stem":"19 − 0 = ?"},
+  "735": {"stem":"空格还要放几颗彩珠？"},
+  "791": {"stem":"每个圆点算 1 次。鼓的次数一栏填几？"},
+  "799": {"stem":"哪道算式能算出空位数？"},
+  "802": {"scenario":"","stem":"16 + 13 = ?"},
+  "803": {"scenario":"把 28 拆成 20 和 8。","stem":"28 − 9 = ?"},
+  "805": {"scenario":"左边有 14 本书，右边有 11 本。","stem":"一共多少本？"},
+  "807": {"scenario":"","stem":"从 46 往回数两步，停在几？"},
+  "809": {"scenario":"","stem":"RM1 和 RM5，哪张纸币面额较大？"},
+  "810": {"scenario":"","stem":"一枚 20 仙和一枚 10 仙，一共多少仙？"},
+  "814": {"scenario":"","stem":"哪种图形由三条直边围成？"},
+  "815": {"scenario":"","stem":"圆形有几个角？"},
+  "816": {"scenario":"","stem":"正方形有几条一样长的边？"},
+  "817": {"scenario":"甲绳长 9 厘米，乙绳长 6 厘米。","stem":"哪根较短？"},
+  "818": {"scenario":"用同样的积木量纸带：甲长 11 块，乙长 8 块。","stem":"哪条较长？"},
+  "819": {"scenario":"跳房子 5 票，捉迷藏 8 票，踢毽子 6 票。","stem":"哪种游戏的票数最多？","visual":{"mode":"required","asset":"y1-guide-q819.svg","alt":"游戏票数：跳房子 5 票、捉迷藏 8 票、踢毽子 6 票。"}},
+  "820": {"scenario":"橙子卖出 8 个，西瓜 2 个，芒果 6 个。","stem":"哪种水果卖出 6 个？","visual":{"mode":"required","asset":"y1-guide-q820.svg","alt":"水果卖出数量：橙子 8 个、西瓜 2 个、芒果 6 个。"}},
+});
+
 function prepareMathQuizQuestion(q, shuffledIdxs = shuffle([0,1,2,3])){
-  const visual = MATH_QUIZ_VISUALS[q.id] || null;
+  const display = q.year === 1 ? MATH_QUIZ_YEAR_ONE_DISPLAY[q.id] : null;
+  const visual = display?.visual || MATH_QUIZ_VISUALS[q.id] || null;
   const labels = visual?.labels || q.options;
   return {
     id:q.id, topic:q.topic, year:q.year, difficulty:q.difficulty,
-    scenario_zh:q.scenario_zh, question_zh:visual?.stem || q.question_zh,
+    scenario_zh:display?.scenario ?? q.scenario_zh, question_zh:display?.stem ?? (visual?.stem || q.question_zh),
     options:shuffledIdxs.map(i => labels[i]),
     correct_index:shuffledIdxs.indexOf(q.correct_index),
     explanation_zh:q.explanation_zh,
@@ -10207,7 +10275,7 @@ function renderMathQuizVisual(q){
   const panel = document.getElementById("mathquiz-visual");
   panel.replaceChildren();
   panel.hidden = true;
-  scenario.hidden = q.visual?.mode === "required";
+  scenario.hidden = q.visual?.mode === "required" || !q.scenario_zh.trim();
   if(!q.visual || q.optionImages) return;
   panel.hidden = false;
   const img = document.createElement("img");
