@@ -27,3 +27,7 @@ The figures above record the first 2027 curriculum/visual review. The follow-up 
 | 3 | 9 | 271 | Fractions, decimals and percentages stays at 31; all others reach 30 under the existing Year 3 syllabus. The three number-related topic names remain separate. |
 
 Counting the five money questions in the earlier draft, this is an append-only change to the Math Quiz bank. New diagrams are original and only load for the selected question; required pictures include a readable text equivalent. Old content and visual mappings outside these additions are unchanged.
+
+
+## Follow-up: 50 questions in each basic-operations practice pool
+The combined whole-number/operations topics in Standards 1 and 2 now have 50 questions each, and the separate Basic Operations topic in Standard 3 also has 50. The separate applied whole-numbers-and-operations and 10,000-range topics in Standard 3 remain at 30. All other counts stay unchanged. New Standard 1 practice uses addition and subtraction within 30; Standards 2 and 3 cover the four operations at their corresponding curriculum levels. These 59 new exercises are self-contained in text and do not use images. The new totals are 200, 230 and 291 (721 overall).

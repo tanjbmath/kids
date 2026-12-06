@@ -71,12 +71,12 @@ test("the 215 legacy math records remain intact, including all 99 Year 3 questio
   assert.equal(all.length,215);
   assert.equal(crypto.createHash("sha256").update(JSON.stringify(all)).digest("hex"),"3782449c5d96326a5ceda030de1e875cdadd31e98252771c817c2f559b98a780");
 });
-test("new entries bring Years 1–3 to 181, 210 and 271",()=>{
+test("new entries bring Years 1–3 to 200, 230 and 291",()=>{
   const newQuestions=bank.filter(q=>q.id>=216);
-  assert.equal(newQuestions.length,447);
-  assert.equal(newQuestions.filter(q=>q.year===1).length,133);
-  assert.equal(newQuestions.filter(q=>q.year===2).length,142);
-  assert.equal(newQuestions.filter(q=>q.year===3).length,172);
+  assert.equal(newQuestions.length,506);
+  assert.equal(newQuestions.filter(q=>q.year===1).length,152);
+  assert.equal(newQuestions.filter(q=>q.year===2).length,162);
+  assert.equal(newQuestions.filter(q=>q.year===3).length,192);
   for(const q of newQuestions){
     assert.ok(q.scenario_zh && q.question_zh && q.explanation_zh);
     assert.ok(q.correct_index>=0 && q.correct_index<4);
@@ -142,4 +142,38 @@ test("topic expansion leaves every one of the previous 304 prompts and answer ke
   assert.equal(pool.length,end-start+1);
   assert.ok(pool.every(q=>q.year===y));
  }
+});
+
+test("new basic operations have correct answers and stay in each standard’s number range",()=>{
+  const number=s=>Number(s.replace(/\s/g,""));
+  const added=bank.filter(q=>q.id>=663);
+  assert.equal(added.length,59);
+  const specs={1:{count:19,limit:30,topic:"整数与基本运算",ops:["+","−"]},2:{count:20,limit:1000,topic:"整数与基本运算",ops:["+","−","×","÷"]},3:{count:20,limit:10000,topic:"基本运算",ops:["+","−","×","÷"]}};
+  for(const [yearText,spec] of Object.entries(specs)){
+    const year=Number(yearText);
+    const group=added.filter(q=>q.year===year);
+    assert.equal(group.length,spec.count);
+    assert.equal(bank.filter(q=>q.year===year&&q.topic===spec.topic).length,50);
+    const used=new Set(),operators=new Set();
+    for(const q of group){
+      assert.equal(q.topic,spec.topic);
+      assert.equal(visuals[q.id],undefined,"these questions do not need an illustration");
+      const m=q.explanation_zh.match(/^([\d ]+) ([+−×÷]) ([\d ]+) = ([\d ]+)。$/);
+      assert.ok(m,q.explanation_zh);
+      const a=number(m[1]),op=m[2],b=number(m[3]),shown=number(m[4]);
+      assert.ok(spec.ops.includes(op));
+      operators.add(op);
+      const value=op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:a/b;
+      assert.ok(Number.isInteger(value)&&value>=0&&Math.max(a,b,value)<=spec.limit);
+      assert.equal(shown,value);
+      assert.equal(number(q.options[q.correct_index]),value);
+      assert.equal(new Set(q.options.map(number)).size,4);
+      if(year===2&&(op==="×"||op==="÷"))assert.ok((op==="×"?a<=9:value<=9)&&b<=9);
+      if(year===3&&(op==="×"||op==="÷"))assert.ok(b<=9||[10,100,1000].includes(b));
+      const args=op==="+"||op==="×"?[a,b].sort((x,y)=>x-y):[a,b];
+      const key=op+args.join(":");
+      assert.ok(!used.has(key));used.add(key);
+    }
+    assert.equal(operators.size,spec.ops.length);
+  }
 });

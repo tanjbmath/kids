@@ -18,8 +18,8 @@ test("quiz choices, rounding and year filters", () => {
   }
   assert.equal(app.mathQuizPool("1","数据处理").length,30);
   assert.equal(app.mathQuizPool("1","理财与RM货币").length,30);
-  assert.equal(app.mathQuizPool("all").length,662);
-  assert.deepEqual([1,2,3].map(year=>app.mathQuizPool(year).length),[181,210,271]);
+  assert.equal(app.mathQuizPool("all").length,721);
+  assert.deepEqual([1,2,3].map(year=>app.mathQuizPool(year).length),[200,230,291]);
   const rounded = bank.find(q=>q.id===129);
   assert.equal(rounded.options[rounded.correct_index],"70");
   for(const id of [66,67,68,69,70,71,72,73,74,115])assert.equal(bank.find(q=>q.id===id).year,3);
@@ -74,7 +74,7 @@ test("three free stories and nine distinct private stories have evidence and one
 });
 
 test("every existing topic reaches at least 30 without cutting larger pools",()=>{
- const expected=[{"整数与基本运算":31,"理财与RM货币":30,"时间与时刻":30,"形状与空间":30,"度量衡":30,"数据处理":30},{"整数与基本运算":30,"分数、小数与百分比":30,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30},{"整数与基本运算":30,"分数、小数与百分比":31,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30,"10,000以内的整数":30,"基本运算":30}];
+ const expected=[{"整数与基本运算":50,"理财与RM货币":30,"时间与时刻":30,"形状与空间":30,"度量衡":30,"数据处理":30},{"整数与基本运算":50,"分数、小数与百分比":30,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30},{"整数与基本运算":30,"分数、小数与百分比":31,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30,"10,000以内的整数":30,"基本运算":50}];
  for(const [i,topics] of expected.entries()){
   const pool=app.mathQuizPool(i+1);
   assert.equal(new Set(pool.map(q=>q.topic)).size,Object.keys(topics).length);
