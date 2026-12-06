@@ -1,0 +1,24 @@
+# Math Quiz: curriculum references for questions 822–1021
+
+This release adds Standard 2 and 3 questions based on the applicable
+**Dokumen Penjajaran KSSR (Semakan 2017), Edisi 3, Matematik Tahap I**.
+KP2027 starts with Standard 1 in primary school in 2027. Its Standard 1
+question changes are intentionally excluded from this release.
+
+- [KPM rollout statement](https://www.moe.gov.my/storage/files/shares/Kenyataan%20Media/KM2026/KM%20KPM%20Berhubung%20Kurikulum%20Baharu%20Mata%20Pelajaran%20Sejarah%20Sekolah%20Rendah%20Hanya%20Ditawarkan%20Kepada%20Murid%20Tahun%205%20Dan%20Tahun%206.pdf)
+- [KPM curriculum alignment circular](https://www.moe.gov.my/index.php/surat-siaran-kpm-bil-6-tahun-2024)
+- [BPK Level I Mathematics alignment, Malay PDF copy](https://ecentral.my/wp-content/uploads/2024/09/DOKUMEN-PENJAJARAN_KSSR-MATEMATIK-TAHAP-1_EDISI-3-compressed.pdf)
+- [Level I Mathematics alignment, Chinese PDF](https://drive.google.com/file/d/1Km3tEnqC36GPK2pl9uUbzwfJKo6N8sTJ/view?usp=sharing)
+
+The accompanying `math-quiz-standards.json` records a primary learning-standard
+reference for each new question. Some applications naturally draw on more than
+one skill. These are original practice items, not reproductions or a complete
+set of exercises for every learning standard. The existing 721 questions and
+their artwork remain intact; this mapping does not certify all legacy items.
+
+The expansion provides practice mapped to 41 Year 2 and 50 Year 3
+standards in the cited documents. The Year 2 legacy-bank audit identified direct
+items for the other four codes. Scope is assessed as practice coverage, not
+mastery: for example, selecting a correct tracing method (#888) does not assess
+whether a child can physically draw the shape, and recognizing a skip-count
+sequence (#827) does not assess pronunciation.
