@@ -25,3 +25,10 @@ items for the other four codes. Scope is assessed as practice coverage, not
 mastery: for example, selecting a correct tracing method (#888) does not assess
 whether a child can physically draw the shape, and recognizing a skip-count
 sequence (#827) does not assess pronunciation.
+
+
+The separate Year 1 legacy map covers all 200 original slots. The change log
+records the exact ID, prior classification and reason for each revised slot.
+Old illustrations were retained as source assets but are no longer linked
+where an in-scope replacement needed a different diagram. No other years were
+changed in the Year 1 update.

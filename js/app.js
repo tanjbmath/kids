@@ -2996,36 +2996,9 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "17 + 11 = 28。把两堆弹珠加起来就是答案。"
   },
-  {
-    id: 2,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "小华有 18 颗弹珠，他的朋友再给他 16 颗弹珠。",
-    question_zh: "小华现在一共有多少颗弹珠？",
-    options: ["35", "33", "2", "34"],
-    correct_index: 3,
-    explanation_zh: "18 + 16 = 34。把两堆弹珠加起来就是答案。"
-  },
-  {
-    id: 3,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "商店里原本有 32 个苹果，卖出了 5 个。",
-    question_zh: "商店里还剩下多少个苹果？",
-    options: ["28", "26", "37", "27"],
-    correct_index: 3,
-    explanation_zh: "32 - 5 = 27。原本的数量减去卖出的数量就是剩下的数量。"
-  },
-  {
-    id: 4,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "商店里原本有 62 个苹果，卖出了 43 个。",
-    question_zh: "商店里还剩下多少个苹果？",
-    options: ["20", "105", "18", "19"],
-    correct_index: 3,
-    explanation_zh: "62 - 43 = 19。原本的数量减去卖出的数量就是剩下的数量。"
-  },
+  {"id":2,"topic":"整数与基本运算","year":1,"scenario_zh":"甲盒有 3 枚纽扣，乙盒有 5 枚纽扣。把两盒纽扣倒在一起。","question_zh":"把两盒纽扣合在一起，哪一道算式正确？","options":["5 − 3 = 2","3 + 5 = 8","5 + 5 = 10","3 + 3 = 6"],"correct_index":1,"explanation_zh":"甲盒的 3 枚和乙盒的 5 枚合成 8 枚，用加法表示：3 + 5 = 8。"},
+  {"id":3,"topic":"整数与基本运算","year":1,"scenario_zh":"盘子上原有 7 块饼干，图中打叉的 3 块已经被取走。","question_zh":"打叉的饼干已取走。哪一道算式表示剩下的饼干？","options":["7 − 4 = 3","4 + 3 = 7","7 + 3 = 10","7 − 3 = 4"],"correct_index":3,"explanation_zh":"从 7 块中取走 3 块，要用减法。没有打叉的 4 块就是剩下的饼干。"},
+  {"id":4,"topic":"整数与基本运算","year":1,"scenario_zh":"盒里原本有 9 枝彩笔。老师把其中 4 枝给了同学。","question_zh":"要找出盒里还剩多少枝彩笔，应该用什么算式？","options":["9 + 4","9 − 4","4 + 4","9 − 5"],"correct_index":1,"explanation_zh":"拿走的 4 枝要从原来的 9 枝中减去，所以用 9 − 4。"},
   {
     id: 5,
     topic: "整数与基本运算",
@@ -3176,16 +3149,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "先算 9 × 3 = 27 棵，再减去枯萎的 3 棵：27 - 3 = 24。"
   },
-  {
-    id: 20,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "小华有 35 颗弹珠，他的朋友再给他 39 颗弹珠。",
-    question_zh: "小华现在一共有多少颗弹珠？",
-    options: ["75", "74", "84", "73"],
-    correct_index: 1,
-    explanation_zh: "35 + 39 = 74。把两堆弹珠加起来就是答案。"
-  },
+  {"id":20,"topic":"整数与基本运算","year":1,"scenario_zh":"盆里有 4 只玩具鸭，小安再放进去 2 只。老师把算式写成 4 □ 2 = 6。","question_zh":"方框里应该填哪个符号？","options":["＝","−","＋","×"],"correct_index":2,"explanation_zh":"再放进去表示增加，用加号，所以 4 + 2 = 6。"},
   {
     id: 21,
     topic: "分数、小数与百分比",
@@ -3336,26 +3300,8 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "要求 8 的 1/2，就是 8 ÷ 2 = 4。"
   },
-  {
-    id: 36,
-    topic: "理财与RM货币",
-    year: 1,
-    scenario_zh: "小明有 38 仙，妈妈再给他 10 仙。",
-    question_zh: "小明现在一共有多少仙？",
-    options: ["53仙", "28仙", "43仙", "48仙"],
-    correct_index: 3,
-    explanation_zh: "38 + 10 = 48。把两次得到的钱加起来，单位是仙。"
-  },
-  {
-    id: 37,
-    topic: "理财与RM货币",
-    year: 1,
-    scenario_zh: "小明有 39 仙，妈妈再给他 18 仙。",
-    question_zh: "小明现在一共有多少仙？",
-    options: ["52仙", "21仙", "62仙", "57仙"],
-    correct_index: 3,
-    explanation_zh: "39 + 18 = 57。把两次得到的钱加起来，单位是仙。"
-  },
+  {"id":36,"topic":"理财与RM货币","year":1,"scenario_zh":"小华有两枚 20 仙硬币，小安有四枚 10 仙硬币。","question_zh":"两个人的钱有什么关系？","options":["小华的钱较多","两人的钱一样多","小安的钱较多","两个人都没有钱"],"correct_index":1,"explanation_zh":"两枚 20 仙是 40 仙，四枚 10 仙也是 40 仙，所以总值相同。"},
+  {"id":37,"topic":"理财与RM货币","year":1,"scenario_zh":"小梅想把一枚 20 仙硬币换成三枚硬币，总值不能改变。","question_zh":"哪三枚硬币可以换到？","options":["10 仙、10 仙、5 仙","20 仙、5 仙、5 仙","10 仙、5 仙、5 仙","5 仙、5 仙、5 仙"],"correct_index":2,"explanation_zh":"10 仙和两枚 5 仙合起来正好是 20 仙。"},
   {
     id: 38,
     topic: "理财与RM货币",
@@ -3566,16 +3512,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 3,
     explanation_zh: "一天从午夜开始到第二天午夜结束，一共是24小时。"
   },
-  {
-    id: 59,
-    topic: "时间与时刻",
-    year: 1,
-    scenario_zh: "分针从12走回12，正好是一个小时。",
-    question_zh: "1个小时等于多少分钟？",
-    options: ["12分钟", "30分钟", "60分钟", "100分钟"],
-    correct_index: 2,
-    explanation_zh: "1小时 = 60分钟，这是时间单位的基本换算。"
-  },
+  {"id":59,"topic":"时间与时刻","year":1,"scenario_zh":"钟面上绿色的针较长，指向 12；红色的针较短，指向 3。","question_zh":"要知道钟面是几时正，应该看哪一根针指着 3？","options":["绿色的长针","两根针都指着 3","红色的短针","钟上没有针指着 3"],"correct_index":2,"explanation_zh":"短针是时针，指着 3；长针指着 12，钟面表示 3 时正。"},
   {
     id: 60,
     topic: "时间与时刻",
@@ -3626,16 +3563,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 1,
     explanation_zh: "早上7点是白天开始的时间，应该用“早上7时”来表示。"
   },
-  {
-    id: 65,
-    topic: "时间与时刻",
-    year: 1,
-    scenario_zh: "小华的早晨活动顺序是：7时00分刷牙，7时15分吃早餐，7时30分上学。",
-    question_zh: "小华完成刷牙后，接下来做什么？",
-    options: ["睡觉", "吃早餐", "刷牙", "上学"],
-    correct_index: 1,
-    explanation_zh: "根据时间顺序，刷牙（7时00分）之后是吃早餐（7时15分）。"
-  },
+  {"id":65,"topic":"时间与时刻","year":1,"scenario_zh":"风筝日的三项活动都在上午：9 时画风筝，10 时放风筝，11 时收好材料。","question_zh":"画好风筝后，接下来是哪项活动？","options":["收好材料","放风筝","画风筝","吃晚饭"],"correct_index":1,"explanation_zh":"画风筝在上午 9 时。下一项是上午 10 时放风筝。"},
   {
     id: 66,
     topic: "度量衡",
@@ -3866,26 +3794,8 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "正方形对折后两边一样大小、一样形状，所以是对称的图形。"
   },
-  {
-    id: 89,
-    topic: "形状与空间",
-    year: 1,
-    scenario_zh: "小猫站在桌子的左边，小狗站在桌子的右边。",
-    question_zh: "小狗站在桌子的哪一边？",
-    options: ["下面", "左边", "右边", "上面"],
-    correct_index: 2,
-    explanation_zh: "根据描述，小狗站在桌子的右边。"
-  },
-  {
-    id: 90,
-    topic: "形状与空间",
-    year: 1,
-    scenario_zh: "苹果放在盒子的里面，橙子放在盒子的旁边。",
-    question_zh: "橙子和盒子的位置关系是什么？",
-    options: ["在盒子上面", "在盒子里面", "在盒子下面", "在盒子旁边"],
-    correct_index: 3,
-    explanation_zh: "根据描述，橙子是放在盒子的旁边，不是里面。"
-  },
+  {"id":89,"topic":"形状与空间","year":1,"scenario_zh":"四张卡片：甲是长方形，乙是三角形，丙是正方形，丁是圆形。","question_zh":"哪张卡片上的图形有四条一样长的直边？","options":["甲","丙","丁","乙"],"correct_index":1,"explanation_zh":"丙是正方形。它的四条直边一样长。"},
+  {"id":90,"topic":"形状与空间","year":1,"scenario_zh":"小火车由一个三角形、两个长方形、一个正方形和三个圆形拼成。","question_zh":"这辆小火车的三个轮子用了什么形状？","options":["正方形","长方形","圆形","三角形"],"correct_index":2,"explanation_zh":"三个轮子都是圆形，圆形没有角。"},
   {
     id: 91,
     topic: "数据处理",
@@ -4188,26 +4098,8 @@ const MATH_QUESTION_BANK = [
     explanation_zh: "2 + 5 + 8 = 15。把三个班级的人数加起来。"
   }
 ,
-  {
-    id: 121,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "小鸟在树上有 21 只，又飞来了 11 只。",
-    question_zh: "树上现在一共有多少只小鸟？",
-    options: ["42", "33", "32", "31"],
-    correct_index: 2,
-    explanation_zh: "21 + 11 = 32。把原来的和飞来的加在一起。"
-  },
-  {
-    id: 122,
-    topic: "整数与基本运算",
-    year: 1,
-    scenario_zh: "盘子里有 44 颗草莓，弟弟吃了 21 颗。",
-    question_zh: "盘子里还剩下多少颗草莓？",
-    options: ["23", "33", "22", "24"],
-    correct_index: 0,
-    explanation_zh: "44 - 21 = 23。原来的数量减去吃掉的数量。"
-  },
+  {"id":121,"topic":"整数与基本运算","year":1,"scenario_zh":"老师从 95 开始倒数：95、94、93。","question_zh":"93 后面，老师会数哪个数？","options":["94","91","83","92"],"correct_index":3,"explanation_zh":"倒数时，每次数少 1，所以接着数 92。"},
+  {"id":122,"topic":"整数与基本运算","year":1,"scenario_zh":"写字板上有一道减法：27 − 14。","question_zh":"27 − 14 等于多少？","options":["11","13","17","23"],"correct_index":1,"explanation_zh":"27 有 2 个十和 7 个一。去掉 1 个十和 4 个一，还剩 1 个十和 3 个一，也就是 13。"},
   {
     id: 123,
     topic: "整数与基本运算",
@@ -4388,16 +4280,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "70 大于 20，所以小玲的钱比较多。"
   },
-  {
-    id: 141,
-    topic: "理财与RM货币",
-    year: 1,
-    scenario_zh: "小明有 76 仙，他买了一块饼干，花了 40 仙。",
-    question_zh: "小明还剩下多少仙？",
-    options: ["36仙", "41仙", "31仙", "116仙"],
-    correct_index: 0,
-    explanation_zh: "76 - 40 = 36。原本的钱减去花掉的钱。"
-  },
+  {"id":141,"topic":"理财与RM货币","year":1,"scenario_zh":"小卖部的练习本标价 RM7，图画本标价 RM9。","question_zh":"哪一样的价钱较低？","options":["练习本","图画本","两样一样贵","无法比较"],"correct_index":0,"explanation_zh":"RM7 比 RM9 少，所以练习本的价钱较低。"},
   {
     id: 142,
     topic: "理财与RM货币",
@@ -4458,16 +4341,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "根据描述，这是一天中的早上。"
   },
-  {
-    id: 148,
-    topic: "时间与时刻",
-    year: 1,
-    scenario_zh: "小明在比较两件事情所需要的时间：刷牙 和 睡觉。",
-    question_zh: "哪一件事情需要比较长的时间？",
-    options: ["刷牙", "无法比较", "一样长", "睡觉"],
-    correct_index: 3,
-    explanation_zh: "睡觉比刷牙需要更长的时间。"
-  },
+  {"id":148,"topic":"时间与时刻","year":1,"scenario_zh":"小慧在早上做操，中午吃午饭，晚上读故事。","question_zh":"这三项活动中，哪一项最晚？","options":["做操","吃午饭","同时开始","读故事"],"correct_index":3,"explanation_zh":"早上之后是中午，晚上更晚。三项活动中，读故事最晚。"},
   {
     id: 149,
     topic: "时间与时刻",
@@ -4518,26 +4392,8 @@ const MATH_QUESTION_BANK = [
     correct_index: 1,
     explanation_zh: "九月一共有 30 天。"
   },
-  {
-    id: 154,
-    topic: "度量衡",
-    year: 1,
-    scenario_zh: "小华在比较 汤匙 和 长颈鹿 的长度。",
-    question_zh: "哪一个比较长？",
-    options: ["长颈鹿", "一样长", "无法比较", "汤匙"],
-    correct_index: 0,
-    explanation_zh: "长颈鹿比汤匙长得多。"
-  },
-  {
-    id: 155,
-    topic: "度量衡",
-    year: 1,
-    scenario_zh: "小美把一张纸和一块石头分别放在天平的两端。放石头的一端沉了下去。",
-    question_zh: "哪一个比较重？",
-    options: ["石头", "纸张", "一样重", "无法比较"],
-    correct_index: 0,
-    explanation_zh: "天平向石头那一端倾斜，表示这块石头比这张纸重。"
-  },
+  {"id":154,"topic":"度量衡","year":1,"scenario_zh":"用同样长的回形针量三枚书签：蓝书签长 4 枚，红书签长 7 枚，绿书签长 4 枚。","question_zh":"哪两枚书签一样长？","options":["红书签和绿书签","蓝书签和绿书签","红书签和蓝书签","三枚书签都一样长"],"correct_index":1,"explanation_zh":"蓝书签和绿书签都和 4 枚回形针一样长，所以两枚书签一样长。"},
+  {"id":155,"topic":"度量衡","year":1,"scenario_zh":"直尺单位是厘米。红彩带的左端对准 2，右端对准 8。","question_zh":"红彩带长多少厘米？","options":["8 厘米","5 厘米","10 厘米","6 厘米"],"correct_index":3,"explanation_zh":"要数彩带两个端点之间的刻度间隔。从 2 到 8 有 6 个 1 厘米的间隔，所以彩带长 6 厘米。"},
   {
     id: 156,
     topic: "度量衡",
@@ -4638,16 +4494,7 @@ const MATH_QUESTION_BANK = [
     correct_index: 2,
     explanation_zh: "正方形有4个角，而圆形是弯曲的，没有角。"
   },
-  {
-    id: 166,
-    topic: "数据处理",
-    year: 1,
-    scenario_zh: "图表上每一个 🌸 图案代表 1 朵花。红花有 5 个图案，黄花有 2 个图案。",
-    question_zh: "红花和黄花一共有多少朵？",
-    options: ["3", "6", "7", "8"],
-    correct_index: 2,
-    explanation_zh: "5 + 2 = 7。把两种花的数量相加。"
-  },
+  {"id":166,"topic":"数据处理","year":1,"scenario_zh":"图表上每一个 🌸 图案代表 1 朵花。红花有 5 个图案，黄花有 2 个图案。","question_zh":"红花和黄花一共有多少朵？","options":["3","6","7","8"],"correct_index":2,"explanation_zh":"每个花朵图案代表 1 朵。把红花和黄花两行的图案一起数，共有 7 个图案，也就是 7 朵花。"},
   {
     id: 167,
     topic: "数据处理",
@@ -4929,9 +4776,9 @@ const MATH_QUESTION_BANK = [
     explanation_zh: "25% = 1/4，2 升的 1/4 是 0.5 升。2 - 0.5 + 0.3 = 1.8 升。"
   },
   {"id": 201, "topic": "度量衡", "year": 1, "scenario_zh": "美玲用同样大的回形针量书本的长度。她把回形针首尾相接，刚好排了 6 枚。", "question_zh": "这本书有多长？", "options": ["6 枚回形针长", "5 枚回形针长", "7 枚回形针长", "12 枚回形针长"], "correct_index": 0, "explanation_zh": "从头到尾刚好排了 6 枚，所以书长相当于 6 枚回形针。"},
-  {"id": 202, "topic": "度量衡", "year": 1, "scenario_zh": "用同一个小杯量水。红壶能装满 5 杯，蓝壶能装满 8 杯。", "question_zh": "哪一个水壶能装更多水？", "options": ["红壶", "蓝壶", "两个一样多", "两个都只能装一杯"], "correct_index": 1, "explanation_zh": "每杯一样多，8 杯比 5 杯多，所以蓝壶能装更多水。"},
+  {"id":202,"topic":"度量衡","year":1,"scenario_zh":"图中两座积木塔用同样高的积木搭成，底部在同一条线上。甲有 3 块，乙有 6 块。","question_zh":"每块积木一样高。甲塔再加几块，就和乙塔一样高？","options":["2 块","3 块","4 块","6 块"],"correct_index":1,"explanation_zh":"从下对齐，两座塔的前三层一样高。乙塔比甲塔多 3 层，所以甲要再加 3 块。"},
   {"id": 203, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ● 代表一票。\n木瓜　●●●\n香蕉　●●●●●\n西瓜　●●", "question_zh": "哪一种水果得到最多票？", "options": ["木瓜", "西瓜", "香蕉", "三种一样多"], "correct_index": 2, "explanation_zh": "香蕉有 5 个记号，木瓜有 3 个，西瓜有 2 个。5 票最多。"},
-  {"id": 204, "topic": "数据处理", "year": 1, "scenario_zh": "每个 ★ 代表一本书。\n小仪　★★\n小康　★★★★", "question_zh": "两人一共读了几本书？", "options": ["2 本", "3 本", "4 本", "6 本"], "correct_index": 3, "explanation_zh": "数出两行的星星，2 + 4 = 6。"},
+  {"id":204,"topic":"数据处理","year":1,"scenario_zh":"每个 ★ 代表一本书。\n小仪　★★\n小康　★★★★","question_zh":"两人一共读了几本书？","options":["2 本","3 本","4 本","6 本"],"correct_index":3,"explanation_zh":"每颗星代表 1 本书。先数完小仪那行，再接着数小康那行，一共数到 6 颗，所以两人一共读了 6 本书。"},
   {"id": 205, "topic": "度量衡", "year": 1, "scenario_zh": "用同样的积木量两支铅笔。红笔长 7 块积木，蓝笔长 4 块积木。", "question_zh": "红笔比蓝笔长多少块积木？", "options": ["3 块", "4 块", "7 块", "11 块"], "correct_index": 0, "explanation_zh": "用同一种积木量，7 − 4 = 3。"},
   {"id":206,"topic":"整数与基本运算","year":1,"scenario_zh":"从左边数，星星在第六个位置。图中共有八张卡片。","question_zh":"从左边数，星星排在第几个？","options":["第四个","第五个","第六个","第七个"],"correct_index":2,"explanation_zh":"从左边开始数，第六张卡片上有星星。"},
   {"id":207,"topic":"整数与基本运算","year":1,"scenario_zh":"一个数可以分成 8 和另一个数，这两个数合起来是 15。","question_zh":"图中问号代表什么数？","options":["6","7","8","9"],"correct_index":1,"explanation_zh":"8 + 7 = 15，所以另一个数是 7。"},
@@ -4976,7 +4823,7 @@ const MATH_QUESTION_BANK = [
   {"id":246,"topic":"时间与时刻","year":1,"scenario_zh":"钟面上的长针指着 12，短针指着 4。","question_zh":"钟面显示几点？","options":["12 时","5 时","4 时","3 时"],"correct_index":2,"explanation_zh":"长针在 12，是整点；短针在 4，就是 4 时。"},
   {"id":247,"topic":"时间与时刻","year":1,"scenario_zh":"钟面上的长针指着 12，短针指着 9。","question_zh":"钟面显示几点？","options":["8 时","9 时","10 时","12 时"],"correct_index":1,"explanation_zh":"短针指向 9，长针指向 12，所以是 9 时。"},
   {"id":248,"topic":"时间与时刻","year":1,"scenario_zh":"奶奶在下午 4 时到学校接小芳。","question_zh":"这件事发生在一天中的哪个时候？","options":["早上","中午","晚上","下午"],"correct_index":3,"explanation_zh":"下午 4 时是下午，不是中午或晚上。"},
-  {"id":249,"topic":"时间与时刻","year":1,"scenario_zh":"一天的记录是：8 时阅读，9 时画画，10 时整理。三件事都在上午。","question_zh":"哪项活动最早开始？","options":["整理","阅读","画画","同时开始"],"correct_index":1,"explanation_zh":"上午 8 时比 9 时和 10 时早。"},
+  {"id":249,"topic":"时间与时刻","year":1,"scenario_zh":"一天的记录是：8 时阅读，9 时画画，10 时整理。三件事都在上午。","question_zh":"三项活动都在上午。哪项最早开始？","options":["整理","阅读","画画","同时开始"],"correct_index":1,"explanation_zh":"上午 8 时比 9 时和 10 时早。"},
   {"id":250,"topic":"时间与时刻","year":1,"scenario_zh":"2027 年 1 月的月历上，18 日在星期一这一栏。","question_zh":"1 月 18 日是星期几？","options":["星期一","星期日","星期三","星期二"],"correct_index":0,"explanation_zh":"在月历上找到 18，再向上看，就知道是星期一。"},
   {"id":251,"topic":"时间与时刻","year":1,"scenario_zh":"今天是星期二。","question_zh":"昨天是星期几？","options":["星期日","星期三","星期一","星期五"],"correct_index":2,"explanation_zh":"星期二的前一天是星期一。"},
   {"id":252,"topic":"时间与时刻","year":1,"scenario_zh":"日历上的月份按一月、二月、三月……的顺序排列。","question_zh":"十月之后是哪个月？","options":["八月","十二月","九月","十一月"],"correct_index":3,"explanation_zh":"十月的下一个月是十一月，之后才是十二月。"},
@@ -5048,7 +4895,7 @@ const MATH_QUESTION_BANK = [
   {"id":318,"year":1,"topic":"时间与时刻","scenario_zh":"美玲吃晚饭时钟面的分针指向 12，时针指向 6。","question_zh":"钟面显示几点？","options":["7时","6时","5时","12时"],"correct_index":1,"explanation_zh":"分针指着 12，时针指着 6，所以是 6 时。"},
   {"id":319,"year":1,"topic":"时间与时刻","scenario_zh":"学校义卖开始时钟面的分针指向 12，时针指向 11。","question_zh":"钟面显示几点？","options":["12时","10时","11时","9时"],"correct_index":2,"explanation_zh":"分针指着 12，时针指着 11，所以是 11 时。"},
   {"id":320,"year":1,"topic":"时间与时刻","scenario_zh":"小明到图书馆时钟面的分针指向 12，时针指向 8。","question_zh":"钟面显示几点？","options":["9时","7时","12时","8时"],"correct_index":3,"explanation_zh":"分针指着 12，时针指着 8，所以是 8 时。"},
-  {"id":321,"year":1,"topic":"时间与时刻","scenario_zh":"左边钟面是 7 时，右边钟面是 10 时。两件事都在上午。","question_zh":"哪一个钟面显示的时间较早？","options":["左边","右边","同一时间","无法比较"],"correct_index":0,"explanation_zh":"上午 7 时比上午 10 时早。"},
+  {"id":321,"year":1,"topic":"时间与时刻","scenario_zh":"左边钟面是 7 时，右边钟面是 10 时。两件事都在上午。","question_zh":"两个钟面都表示上午。哪一个钟面的时间较早？","options":["左边","右边","同一时间","无法比较"],"correct_index":0,"explanation_zh":"上午 7 时比上午 10 时早。"},
   {"id":322,"year":1,"topic":"时间与时刻","scenario_zh":"小妮的上午活动：7 时起床，8 时吃早餐，10 时到公园。","question_zh":"吃早餐后，小妮做什么？","options":["起床","到公园","吃晚餐","睡觉"],"correct_index":1,"explanation_zh":"8 时吃早餐，接下来的活动是 10 时到公园。"},
   {"id":323,"year":1,"topic":"时间与时刻","scenario_zh":"2027 年 2 月的日历上，9 日在星期二这一栏。","question_zh":"看日历：2 月 9 日是星期几？","options":["星期三","星期四","星期二","星期五"],"correct_index":2,"explanation_zh":"找到 9 日，再往上看。它在星期二那一栏。"},
   {"id":324,"year":1,"topic":"时间与时刻","scenario_zh":"2027 年 6 月的日历上，24 日在星期四这一栏。","question_zh":"看日历：6 月 24 日是星期几？","options":["星期五","星期六","星期日","星期四"],"correct_index":3,"explanation_zh":"找到 24 日，再往上看。它在星期四那一栏。"},
@@ -5093,8 +4940,8 @@ const MATH_QUESTION_BANK = [
   {"id":363,"year":1,"topic":"数据处理","scenario_zh":"课间活动的图画统计图。每个圆形代表 1 票。画画有 3 个圆形，阅读有 5 个圆形，跳绳有 4 个圆形。","question_zh":"根据图，哪一项的数量最多？","options":["画画","跳绳","阅读","三项一样多"],"correct_index":2,"explanation_zh":"阅读有 5 个图形，图形数最多。"},
   {"id":364,"year":1,"topic":"数据处理","scenario_zh":"彩色气球的图画统计图。每个方格代表 1 个。红气球有 6 个方格，蓝气球有 4 个方格，黄气球有 2 个方格。","question_zh":"根据图，哪一项的数量最少？","options":["红气球","蓝气球","三项一样多","黄气球"],"correct_index":3,"explanation_zh":"黄气球有 2 个图形，图形数最少。"},
   {"id":365,"year":1,"topic":"数据处理","scenario_zh":"动物贴纸的图画统计图。每个星形代表 1 张。小猫有 3 个星形，小狗有 6 个星形，小兔有 4 个星形。","question_zh":"小狗贴纸有多少张？","options":["6 张","5 张","7 张","8 张"],"correct_index":0,"explanation_zh":"小狗一行有 6 个图形，每个代表 1 张，所以是 6 张。"},
-  {"id":366,"year":1,"topic":"数据处理","scenario_zh":"今天借书的图画统计图。每个圆形代表 1 本。童话有 4 个圆形，图鉴有 3 个圆形，儿歌有 5 个圆形。","question_zh":"童话和图鉴的数量合起来是多少？","options":["6 本","7 本","8 本","9 本"],"correct_index":1,"explanation_zh":"4 + 3 = 7，合起来是 7 本。"},
-  {"id":367,"year":1,"topic":"数据处理","scenario_zh":"做好的书签的图画统计图。每个方格代表 1 张。一组有 5 个方格，二组有 3 个方格，三组有 2 个方格。","question_zh":"一组比二组的数量多多少？","options":["1 张","3 张","2 张","4 张"],"correct_index":2,"explanation_zh":"5 − 3 = 2，相差 2 张。"},
+  {"id":366,"year":1,"topic":"数据处理","scenario_zh":"今天借书的图画统计图。每个圆形代表 1 本。童话有 4 个圆形，图鉴有 3 个圆形，儿歌有 5 个圆形。","question_zh":"童话和图鉴的数量合起来是多少？","options":["6 本","7 本","8 本","9 本"],"correct_index":1,"explanation_zh":"每个圆代表 1 本书。数完童话那行，再接着数图鉴那行，共有 7 个圆，表示 7 本书。"},
+  {"id":367,"year":1,"topic":"数据处理","scenario_zh":"做好的书签的图画统计图。每个方格代表 1 张。一组有 5 个方格，二组有 3 个方格，三组有 2 个方格。","question_zh":"一组比二组的数量多多少？","options":["1 张","3 张","2 张","4 张"],"correct_index":2,"explanation_zh":"每个方格代表 1 张书签。从两行左边开始，一格对一格配对。一组有 2 格没配到，所以一组多 2 张。"},
   {"id":368,"year":1,"topic":"数据处理","scenario_zh":"喜欢的水果的图画统计图。每个星形代表 10 票。山竹有 2 个星形，香蕉有 4 个星形，橙子有 3 个星形。","question_zh":"香蕉得到多少票？","options":["4 票","30 票","50 票","40 票"],"correct_index":3,"explanation_zh":"香蕉一行有 4 个图形，每个代表 10 票，所以是 40 票。"},
   {"id":369,"year":1,"topic":"数据处理","scenario_zh":"爱喝的饮料的图画统计图。每个方格代表 10 票。豆奶有 4 个方格，白开水有 6 个方格，牛奶有 3 个方格。","question_zh":"根据图，哪一项的数量最少？","options":["牛奶","豆奶","白开水","三项一样多"],"correct_index":0,"explanation_zh":"牛奶有 3 个图形，图形数最少。"},
   {"id":370,"year":1,"topic":"数据处理","scenario_zh":"盆栽记录的图画统计图。每个圆形代表 1 盆。兰花有 3 个圆形，薄荷有 3 个圆形，豆苗有 2 个圆形。","question_zh":"哪两项的数量一样？","options":["兰花和豆苗","兰花和薄荷","薄荷和豆苗","没有两项一样"],"correct_index":1,"explanation_zh":"兰花和薄荷都是 3 个图形，所以数量一样。"},
@@ -5102,8 +4949,8 @@ const MATH_QUESTION_BANK = [
   {"id":372,"year":1,"topic":"数据处理","scenario_zh":"捡到的贝壳的图画统计图。每个方格代表 1 枚。小欣有 1 个方格，阿里有 4 个方格，美玲有 6 个方格。","question_zh":"美玲捡了多少枚贝壳？","options":["5 枚","7 枚","8 枚","6 枚"],"correct_index":3,"explanation_zh":"美玲一行有 6 个图形，每个代表 1 枚，所以是 6 枚。"},
   {"id":373,"year":1,"topic":"数据处理","scenario_zh":"果园收成的图画统计图。每个圆形代表 10 个。木瓜有 2 个圆形，芒果有 5 个圆形，番石榴有 4 个圆形。","question_zh":"哪一项正好有 20 个？","options":["木瓜","芒果","番石榴","三项都有"],"correct_index":0,"explanation_zh":"每个图形代表 10 个，木瓜有 2 个图形，正好是 20 个。"},
   {"id":374,"year":1,"topic":"数据处理","scenario_zh":"送往学校的画册的图画统计图。每个方格代表 10 本。一年级有 4 个方格，二年级有 2 个方格，三年级有 4 个方格。","question_zh":"哪两项的数量一样？","options":["一年级和二年级","一年级和三年级","二年级和三年级","没有两项一样"],"correct_index":1,"explanation_zh":"一年级和三年级都是 4 个图形，所以数量一样。"},
-  {"id":375,"year":1,"topic":"数据处理","scenario_zh":"图书角值日的图画统计图。每个星形代表 1 本。小安有 2 个星形，小明有 3 个星形，小君有 6 个星形。","question_zh":"小安和小明的数量合起来是多少？","options":["4 本","6 本","5 本","7 本"],"correct_index":2,"explanation_zh":"2 + 3 = 5，合起来是 5 本。"},
-  {"id":376,"year":1,"topic":"数据处理","scenario_zh":"制作风车的图画统计图。每个圆形代表 1 个。红风车有 4 个圆形，蓝风车有 2 个圆形，绿风车有 5 个圆形。","question_zh":"红风车比蓝风车的数量多多少？","options":["1 个","3 个","4 个","2 个"],"correct_index":3,"explanation_zh":"4 − 2 = 2，相差 2 个。"},
+  {"id":375,"year":1,"topic":"数据处理","scenario_zh":"图书角值日的图画统计图。每个星形代表 1 本。小安有 2 个星形，小明有 3 个星形，小君有 6 个星形。","question_zh":"小安和小明的数量合起来是多少？","options":["4 本","6 本","5 本","7 本"],"correct_index":2,"explanation_zh":"每颗星代表 1 本书。先数完小安那行，再接着数小明那行，共有 5 颗星，表示 5 本书。"},
+  {"id":376,"year":1,"topic":"数据处理","scenario_zh":"制作风车的图画统计图。每个圆形代表 1 个。红风车有 4 个圆形，蓝风车有 2 个圆形，绿风车有 5 个圆形。","question_zh":"红风车比蓝风车的数量多多少？","options":["1 个","3 个","4 个","2 个"],"correct_index":3,"explanation_zh":"每个圆代表 1 个风车。把红风车和蓝风车两行的圆一个对一个配对，还留下 2 个没有配到的红风车。"},
   {"id":377,"year":1,"topic":"数据处理","scenario_zh":"图书节票数的图画统计图。每个星形代表 10 票。故事剧有 3 个星形，木偶剧有 6 个星形，朗诵有 2 个星形。","question_zh":"木偶剧得到多少票？","options":["60 票","6 票","50 票","70 票"],"correct_index":0,"explanation_zh":"木偶剧一行有 6 个图形，每个代表 10 票，所以是 60 票。"},
   {"id":378,"year":1,"topic":"数据处理","scenario_zh":"老师想知道大家怎样来上学：走路、坐巴士还是坐汽车。","question_zh":"哪一种方法最适合收集这项资料？","options":["只问值日生","请每位同学选自己来上学的方法","记录大家的鞋子颜色","用自己的上学方法代替全班"],"correct_index":1,"explanation_zh":"让每位同学选一次，可以记录全班实际的上学方法。"},
   {"id":379,"year":1,"topic":"数据处理","scenario_zh":"小惠想记录一星期内出现的晴天和雨天。","question_zh":"每天应该记录哪一项资料？","options":["自己的身高","书的页数","当天是晴还是雨","当天带了几枝笔"],"correct_index":2,"explanation_zh":"每天记录当天的天气，才能完成晴天和雨天的统计。"},
@@ -9821,7 +9668,6 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "194": {"mode":"optional","asset":"q194.svg","alt":"两条分数带同样长。第一条分成四格，涂了三格；第二条分成两半，标出擦掉的一半。"},
   "195": {"mode":"optional","asset":"q195.svg","alt":"一米长的彩带平分成十格，涂色7格。"},
   "201": {"mode":"required","asset":"q201.svg","stem":"这本书有多长？"},
-  "202": {"mode":"required","asset":"q202.svg","stem":"哪一个水壶能装更多水？"},
   "203": {"mode":"required","asset":"q203.svg","stem":"哪一种水果得到最多票？"},
   "204": {"mode":"required","asset":"q204.svg","stem":"两人一共读了几本书？"},
   "205": {"mode":"required","asset":"q205.svg","stem":"红笔比蓝笔长多少块积木？"},
@@ -9845,7 +9691,7 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "245": {"mode":"required","asset":"q245.svg","stem":"哪种图形在小船图案中出现了两次？"},
   "246": {"mode":"required","asset":"q246.svg","stem":"钟面显示几点？"},
   "247": {"mode":"required","asset":"q247.svg","stem":"钟面显示几点？"},
-  "249": {"mode":"required","asset":"q249.svg","stem":"哪项活动最早开始？"},
+  "249": {"mode":"required","asset":"q249.svg","stem":"三项活动都在上午。哪项最早开始？"},
   "250": {"mode":"required","asset":"q250.svg","stem":"1 月 18 日是星期几？"},
   "253": {"mode":"required","asset":"q253.svg","stem":"纸带有几个小方块那么长？"},
   "254": {"mode":"required","asset":"q254.svg","stem":"哪一条纸带较长？"},
@@ -9902,7 +9748,7 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "318": {"mode":"required","asset":"q318.svg","stem":"钟面显示几点？","alt":"美玲吃晚饭时钟面的分针指向 12，时针指向 6。"},
   "319": {"mode":"required","asset":"q319.svg","stem":"钟面显示几点？","alt":"学校义卖开始时钟面的分针指向 12，时针指向 11。"},
   "320": {"mode":"required","asset":"q320.svg","stem":"钟面显示几点？","alt":"小明到图书馆时钟面的分针指向 12，时针指向 8。"},
-  "321": {"mode":"required","asset":"q321.svg","stem":"哪一个钟面显示的时间较早？","alt":"左边钟面是 7 时，右边钟面是 10 时。两件事都在上午。"},
+  "321": {"mode":"required","asset":"q321.svg","stem":"两个钟面都表示上午。哪一个钟面的时间较早？","alt":"左边钟面是 7 时，右边钟面是 10 时。两件事都在上午。"},
   "322": {"mode":"required","asset":"q322.svg","stem":"吃早餐后，小妮做什么？","alt":"小妮的上午活动：7 时起床，8 时吃早餐，10 时到公园。"},
   "323": {"mode":"required","asset":"q323.svg","stem":"看日历：2 月 9 日是星期几？","alt":"2027 年 2 月的日历上，9 日在星期二这一栏。"},
   "324": {"mode":"required","asset":"q324.svg","stem":"看日历：6 月 24 日是星期几？","alt":"2027 年 6 月的日历上，24 日在星期四这一栏。"},
@@ -10332,6 +10178,13 @@ const MATH_QUIZ_VISUALS = Object.freeze({
   "999": {"mode":"required","asset":"q999.svg","stem":"圆形统计图中最大的扇形，与条形统计图中的哪个组别相对应？","alt":"两图使用同一组数据。A 蓝组有 8，在圆形统计图中也用同一字母标出；B 绿组有 6，在圆形统计图中也用同一字母标出；C 橙组有 12，在圆形统计图中也用同一字母标出。"},
   "1000": {"mode":"required","asset":"q1000.svg","stem":"把相同的记录归到一类，哪一类的票数最多？","alt":"每个记录代表一票：漫画、自然、故事、漫画、自然、故事、漫画、自然、故事、漫画、自然、故事、漫画、故事、漫画、故事、故事。"},
   "1001": {"mode":"required","asset":"q1001.svg","stem":"把相同的记录归到一类，哪一类的票数最多？","alt":"每个记录代表一票：书签、零钱袋、贴纸、书签、零钱袋、贴纸、书签、零钱袋、贴纸、书签、零钱袋、贴纸、零钱袋、贴纸、零钱袋、零钱袋。"},
+  "2": {"mode":"required","asset":"y1-kp2027-q2.svg","stem":"把两盒纽扣合在一起，哪一道算式正确？","alt":"盒甲有 3 枚纽扣，盒乙有 5 枚纽扣。现在要把两盒合在一起。"},
+  "3": {"mode":"required","asset":"y1-kp2027-q3.svg","stem":"打叉的饼干已取走。哪一道算式表示剩下的饼干？","alt":"盘里原有 7 块饼干，从左到右最后 3 块被打叉，表示取走。"},
+  "59": {"mode":"required","asset":"y1-kp2027-q59.svg","stem":"要知道钟面是几时正，应该看哪一根针指着 3？","alt":"绿色长针指向 12，红色短针指向 3。"},
+  "89": {"mode":"required","asset":"y1-kp2027-q89.svg","stem":"哪张卡片上的图形有四条一样长的直边？","alt":"甲是一个较宽的长方形，乙是三角形，丙是正方形，丁是圆形。"},
+  "90": {"mode":"required","asset":"y1-kp2027-q90.svg","stem":"这辆小火车的三个轮子用了什么形状？","alt":"小火车有三角形车头、长方形车身、正方形驾驶室，下面三个轮子的边都是弯的，没有直边或角。"},
+  "155": {"mode":"required","asset":"y1-kp2027-q155.svg","stem":"红彩带长多少厘米？","alt":"直尺显示厘米；彩带左端对准 2 厘米，右端对准 8 厘米。"},
+  "202": {"mode":"required","asset":"y1-kp2027-q202.svg","stem":"每块积木一样高。甲塔再加几块，就和乙塔一样高？","alt":"积木都一样高，两座塔从同一条底线向上搭。左边甲塔有 3 块，右边乙塔有 6 块。"},
 });
 const MATH_QUIZ_VISUAL_PATH = "assets/math-quiz/";
 
