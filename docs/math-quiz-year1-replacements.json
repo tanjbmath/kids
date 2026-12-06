@@ -1,0 +1,127 @@
+{
+  "2": {
+    "code": "2.1.1",
+    "reason": "Replaces an addition story whose result exceeded 30; directly assesses joining groups within 10.",
+    "prior_status": "out_of_scope"
+  },
+  "3": {
+    "code": "2.2.1",
+    "reason": "Replaces subtraction starting above 30 and preserves picture support while testing physical removal within 10.",
+    "prior_status": "out_of_scope"
+  },
+  "4": {
+    "code": "2.2.1",
+    "reason": "Replaces a minuend above 30 with a concept-first choice about removing a subset within 10.",
+    "prior_status": "out_of_scope"
+  },
+  "20": {
+    "code": "2.1.1",
+    "reason": "Replaces a sum above 30 with recognition of the addition sign within 10.",
+    "prior_status": "out_of_scope"
+  },
+  "36": {
+    "code": "3.2.3",
+    "reason": "Replaces odd-sen cash arithmetic with equal values represented by two different coin combinations.",
+    "prior_status": "out_of_scope"
+  },
+  "37": {
+    "code": "3.2.2",
+    "reason": "Replaces odd-sen cash arithmetic with same-value coin exchange within RM1.",
+    "prior_status": "out_of_scope"
+  },
+  "59": {
+    "code": "5.1.1",
+    "reason": "Replaces minutes-per-hour conversion with identifying the hour hand at an exact hour.",
+    "prior_status": "out_of_scope"
+  },
+  "65": {
+    "code": "5.1.2",
+    "reason": "Keeps in-scope sequence skill and replaces minute notation with whole-hour times.",
+    "prior_status": "review"
+  },
+  "89": {
+    "code": "4.1.1",
+    "reason": "Replaces left/right position with identifying a square by its sides.",
+    "prior_status": "out_of_scope"
+  },
+  "90": {
+    "code": "4.1.3",
+    "reason": "Replaces beside/inside position with identifying component shapes in a composed picture.",
+    "prior_status": "out_of_scope"
+  },
+  "121": {
+    "code": "1.1.1",
+    "reason": "Replaces sum above 30; adds direct descending one-by-one counting near 100, distinct from existing countdown at 46 or visual sequences.",
+    "prior_status": "out_of_scope"
+  },
+  "122": {
+    "code": "2.2.2",
+    "reason": "Replaces subtraction beyond 30 with an explicit tens-and-ones subtraction within 30.",
+    "prior_status": "out_of_scope"
+  },
+  "141": {
+    "code": "3.2.3",
+    "reason": "Replaces odd-sen cash spending with comparison of stated prices within RM10.",
+    "prior_status": "out_of_scope"
+  },
+  "148": {
+    "code": "5.1.2",
+    "reason": "Replaces qualitative elapsed-duration comparison with ordering activities across times of day.",
+    "prior_status": "out_of_scope"
+  },
+  "154": {
+    "code": "6.1.2",
+    "reason": "Replaces the giraffe/spoon ambiguity with a common nonstandard unit and equal-length comparison.",
+    "prior_status": "review"
+  },
+  "155": {
+    "code": "6.2.2",
+    "reason": "Replaces mass with measuring a length when the ruler does not start at 0.",
+    "prior_status": "out_of_scope"
+  },
+  "166": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  },
+  "202": {
+    "code": "6.1.2",
+    "reason": "Replaces capacity with comparing heights using a common nonstandard unit.",
+    "prior_status": "out_of_scope"
+  },
+  "204": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  },
+  "249": {
+    "code": "5.1.2",
+    "reason": "Retains exact clocks and restores the hidden all-morning premise to the visible question.",
+    "prior_status": "review"
+  },
+  "321": {
+    "code": "5.1.2",
+    "reason": "Retains exact clocks and restores the hidden all-morning premise to the visible question.",
+    "prior_status": "review"
+  },
+  "366": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  },
+  "367": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  },
+  "375": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  },
+  "376": {
+    "code": "7.1.4",
+    "reason": "Preserves the original picture, options and key but teaches reading one-to-one symbols without formal addition/subtraction.",
+    "prior_status": "review"
+  }
+}

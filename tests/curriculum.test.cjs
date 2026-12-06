@@ -18,8 +18,8 @@ test("quiz choices, rounding and year filters", () => {
   }
   assert.equal(app.mathQuizPool("1","数据处理").filter(q=>q.id<=721).length,30);
   assert.equal(app.mathQuizPool("1","理财与RM货币").filter(q=>q.id<=721).length,30);
-  assert.equal(app.mathQuizPool("all").length,921);
-  assert.deepEqual([1,2,3].map(year=>app.mathQuizPool(year).length),[200,330,391]);
+  assert.equal(app.mathQuizPool("all").length,1021);
+  assert.deepEqual([1,2,3].map(year=>app.mathQuizPool(year).length),[300,330,391]);
   const rounded = bank.find(q=>q.id===129);
   assert.equal(rounded.options[rounded.correct_index],"70");
   for(const id of [66,67,68,69,70,71,72,73,74,115])assert.equal(bank.find(q=>q.id===id).year,3);
