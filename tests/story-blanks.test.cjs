@@ -124,7 +124,7 @@ for(const lang of lanes) for(const level of [1,2]){
         assert.ok(game.state.storySettled,q.id);
         game.nextStoryQuestion();
       }
-      assert.equal(game.completions.at(-1),100);
+      assert.equal(game.completions.at(-1),level === 1 ? 100 : 160);
     }
     assert.equal(seen.size,100);
     assert.equal(requests.length,1,'Fetch only the requested pack, once per session');
@@ -142,6 +142,7 @@ test('A wrong tile is checked immediately, returned, and costs 2; correct tiles 
   const right=s.storyBank.find(t=>t.word===q.answers[1]);
   game.placeStoryTile(wrong.id);
   assert.equal(s.storyPoints,48);
+  assert.deepEqual(s.storyBlankMarks,[8,10,10,10,10]);
   assert.equal(s.storyPlaced[0],null);
   assert.equal(wrong.used,false);
   assert.match(game.getEl('story-feedback-line').textContent,/−2/);
@@ -163,18 +164,49 @@ test('A wrong tile is checked immediately, returned, and costs 2; correct tiles 
   game.nextStoryQuestion();
   assert.deepEqual(game.completions,[98]);
 });
-test('The score floors at zero, but the player can still complete the story',async()=>{
+test('Only an exhausted blank is revealed; all other marks stay available',async()=>{
   const {game,start}=makeGame();
   await start('zh',2);
-  const s=game.state,wrong=s.storyBank.find(t=>t.word!==s.storyQuestions[0].answers[1]);
-  for(let i=0;i<27;i++)game.placeStoryTile(wrong.id);
-  assert.equal(s.storyPoints,0);
-  assert.equal(s.storySelectedBlank,0);
+  const s=game.state, q=s.storyQuestions[0];
+  const wrong=s.storyBank.find(t=>!Object.values(q.answers).includes(t.word));
+  for(let i=0;i<5;i++)game.placeStoryTile(wrong.id);
+  assert.deepEqual(s.storyBlankMarks,[0,10,10,10,10,10,10,10]);
+  assert.equal(s.storyPoints,70);
+  assert.deepEqual(s.storyPlaced[0],{word:q.answers[1],revealed:true});
+  assert.equal(s.storyPlaced.filter(Boolean).length,1);
+  assert.equal(s.storyBank.filter(t=>t.used).length,1);
+  assert.equal(wrong.used,false);
+  assert.match(game.getEl('story-feedback-line').textContent,/正确答案：/);
+  assert.equal(s.storySelectedBlank,1);
   assert.equal(s.storySettled,false);
   fill(game);
+  assert.equal(s.storyScore,70);
   assert.equal(s.storyCorrectCount,1);
-  assert.equal(s.storyScore,0);
+  game.nextStoryQuestion();
+  assert.equal(s.storyPoints,80);
+  fill(game);
+  game.nextStoryQuestion();
+  assert.deepEqual(game.completions,[150]);
 });
+
+test('A revealed answer consumes only one copy of an intentionally repeated tile',async()=>{
+  const repeated=packs['ms-2'].find(q=>q.id==='BM011');
+  const other=packs['ms-2'].find(q=>q.id==='BM012');
+  const {game,start}=makeGame(async()=>({ok:true,json:async()=>[repeated,other]}));
+  await start('ms',2);
+  if(game.state.storyQuestions[0].id!==repeated.id){fill(game);game.nextStoryQuestion();}
+  const s=game.state;
+  const word=repeated.answers['3'];
+  game.getEl('story-text').children.filter(n=>n.attrs).at(2).onclick({detail:1});
+  const wrong=s.storyBank.find(t=>!Object.values(repeated.answers).includes(t.word));
+  for(let i=0;i<5;i++)game.placeStoryTile(wrong.id);
+  assert.equal(s.storyPlaced[2].revealed,true);
+  assert.equal(s.storyBank.filter(t=>!t.used && t.word===word).length,1);
+  fill(game);
+  assert.equal(s.storyPlaced[3].word,word);
+  assert.equal(s.storyPlaced[3].revealed,false);
+});
+
 test('A failed pack fetch can be retried without substituting another grade',async()=>{
   let call=0;
   const {game,start,requests}=makeGame(()=>++call===1?{ok:false}:{ok:true,json:async()=>packs['ms-2']});

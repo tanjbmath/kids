@@ -733,3 +733,10 @@ dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:
 @media (prefers-reduced-motion:reduce) {
   #story-text .story-blank.wrong { animation:none; }
 }
+
+#story-text .story-blank.revealed {
+  cursor:default;
+  border-color:#A56600;
+  box-shadow:0 3px 0 #A56600;
+}
+#story-feedback-line.story-reveal { color:#825000; }

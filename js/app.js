@@ -40,12 +40,12 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 Amazing! You matched everything without any hints!",
     storyInstrTitle:"How to play",
     storyStart:"Let's Play!",
-    storyInstrBody:"Read two stories. Tap a word to fill the highlighted blank, or tap a different blank first. Correct words stay. A mistake costs 2 points; try another word.",
+    storyInstrBody:"Read two stories. Tap a word to fill the highlighted blank, or tap a different blank first. Correct words stay. Each blank starts at 10 marks. Wrong words cost 2 marks on that blank only. At zero, that answer is shown.",
     storyLevel1Sub:"5 blanks per story",
     storyLevel2Sub:"8 blanks per story",
     storyCounter:"Story",
     storyBlank:"Blank",
-    storyChooseTile:"Choose a word",
+    storyRevealed:"Answer shown:",
     storyTileCorrect:"Correct!",
     storyComplete:"Story complete!",
     storyPointsLabel:"Story points left",
@@ -106,12 +106,12 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 Hebat! Anda padankan semuanya tanpa sebarang petunjuk!",
     storyInstrTitle:"Cara bermain",
     storyStart:"Jom Main!",
-    storyInstrBody:"Baca dua cerita. Ketik perkataan untuk mengisi tempat kosong yang ditandakan, atau pilih tempat kosong lain. Jawapan yang betul kekal. Jawapan yang salah menolak 2 markah; cuba perkataan lain.",
+    storyInstrBody:"Baca dua cerita. Ketik perkataan untuk mengisi tempat kosong yang ditandakan, atau pilih tempat kosong lain. Jawapan yang betul kekal. Setiap tempat kosong bernilai 10 markah. Jawapan yang salah menolak 2 markah untuk tempat kosong itu sahaja. Pada 0 markah, jawapan akan ditunjukkan.",
     storyLevel1Sub:"5 tempat kosong setiap cerita",
     storyLevel2Sub:"8 tempat kosong setiap cerita",
     storyCounter:"Cerita",
     storyBlank:"Tempat kosong",
-    storyChooseTile:"Pilih perkataan",
+    storyRevealed:"Jawapan ditunjukkan:",
     storyTileCorrect:"Betul!",
     storyComplete:"Cerita selesai!",
     storyPointsLabel:"Baki markah cerita",
@@ -172,12 +172,12 @@ const UI_TEXT = {
     vocabBonusReviewTitle:"🌟 太厉害了！你在没有任何提示的情况下完成了配对！",
     storyInstrTitle:"游戏玩法",
     storyStart:"开始游戏!",
-    storyInstrBody:"每轮读两个故事。点词语填入标出的空格，也可以先选别的空格。答对的词语会保留。每答错一次扣2分，可以再试。",
+    storyInstrBody:"每轮读两个故事。点词语填入标出的空格，也可以先选别的空格。答对的词语会保留。每个空格有10分，答错只扣该空格2分。扣完后只显示该空格的答案。",
     storyLevel1Sub:"每篇5个空格",
     storyLevel2Sub:"每篇8个空格",
     storyCounter:"故事",
     storyBlank:"空格",
-    storyChooseTile:"选一个词语",
+    storyRevealed:"正确答案：",
     storyTileCorrect:"答对了！",
     storyComplete:"故事完成！",
     storyPointsLabel:"本篇剩余分数",
@@ -6404,7 +6404,7 @@ let state = {
   vocabBonusActive:false, vocabBonusDone:false,
   // story blanks state
   storyLang:"en", storyLevel:1, storyQuestions:[], storyIndex:0,
-  storyPlaced:[], storyBank:[], storyPoints:50, storySelectedBlank:0, storyWrongBlank:-1, storySettled:false,
+  storyPlaced:[], storyBank:[], storyPoints:50, storyBlankMarks:[], storySelectedBlank:0, storyWrongBlank:-1, storySettled:false,
   storyCorrectCount:0, storyWrongCount:0, storyScore:0, storyMarksPerStory:50,
   // arithmetic practice state: only the current question is kept
   arithmeticOperation:"addition", arithmeticDifficulty:"easy", arithmeticIndex:0,
@@ -7039,6 +7039,7 @@ function renderStoryInstructions(){
 /* ---------------- STORY BLANKS: GAME LOGIC ---------------- */
 const STORY_ROUND_LENGTH = 2;
 const STORY_WRONG_TILE_COST = 2;
+const STORY_MARKS_PER_BLANK = 10;
 const storyPacks = new Map();
 const storyDecks = new Map();
 
@@ -7107,7 +7108,7 @@ async function startStoryGame(){
     state.storyCorrectCount = 0;
     state.storyWrongCount = 0;
     state.storyScore = 0;
-    state.storyMarksPerStory = 100 / STORY_ROUND_LENGTH;
+    state.storyMarksPerStory = storyBlankCount(level) * STORY_MARKS_PER_BLANK;
     goTo("story-game");
     loadStoryQuestion();
   } catch {
@@ -7124,6 +7125,10 @@ function updateStoryPoints(){
   const pill = document.getElementById("story-score-pill");
   pill.textContent = "🏅 " + points;
   pill.setAttribute("aria-label",t.storyPointsLabel + " " + points);
+  const active = state.storySelectedBlank;
+  document.getElementById("story-speech").textContent = active < 0
+    ? t.storyComplete
+    : t.storyBlank + " " + (active+1) + ": " + state.storyBlankMarks[active] + "/" + STORY_MARKS_PER_BLANK;
 }
 
 function loadStoryQuestion(){
@@ -7134,6 +7139,7 @@ function loadStoryQuestion(){
   state.storyWrongBlank = -1;
   state.storySelectedBlank = 0;
   state.storyPlaced = new Array(storyBlankCount(q.standard)).fill(null);
+  state.storyBlankMarks = state.storyPlaced.map(()=>STORY_MARKS_PER_BLANK);
   state.storyBank = shuffle(q.word_bank.map((w,i)=>({word:w,id:i,used:false})));
   document.getElementById("story-counter").textContent = t.storyCounter + " " + (state.storyIndex+1) + "/" + state.storyQuestions.length;
   document.getElementById("story-progress-fill").style.width = ((state.storyIndex)/state.storyQuestions.length*100)+"%";
@@ -7142,7 +7148,6 @@ function loadStoryQuestion(){
   const feedback = document.getElementById("story-feedback-line");
   feedback.textContent = "";
   feedback.className = "feedback-line";
-  document.getElementById("story-speech").textContent = t.storyChooseTile;
   document.getElementById("story-next-row").hidden = true;
   document.getElementById("story-word-bank").hidden = false;
   document.getElementById("story-hint-line").hidden = false;
@@ -7167,18 +7172,22 @@ function renderStoryText(){
     const placed = state.storyPlaced[index];
     const picked = !placed && index === state.storySelectedBlank;
     const el = document.createElement(placed ? "span" : "button");
-    el.className = "story-blank" + (placed ? " filled correct" : picked ? " selected" : "") +
+    el.className = "story-blank" + (placed ? (placed.revealed ? " filled revealed" : " filled correct") : picked ? " selected" : "") +
       (index === state.storyWrongBlank ? " wrong" : "");
     el.textContent = placed ? placed.word : num + " ···";
-    if(placed) el.title = q.explanations[String(num)];
+    if(placed) {
+      el.title = q.explanations[String(num)];
+      if(placed.revealed) el.setAttribute("aria-label",t.storyRevealed + " " + placed.word);
+    }
     if(!placed){
       el.type = "button";
-      el.setAttribute("aria-label",t.storyBlank + " " + num);
+      el.setAttribute("aria-label",t.storyBlank + " " + num + ", " + state.storyBlankMarks[index] + "/" + STORY_MARKS_PER_BLANK);
       el.setAttribute("aria-pressed",String(picked));
       el.onclick = event=>{
         if(state.storySettled) return;
         state.storySelectedBlank = index;
         state.storyWrongBlank = -1;
+        updateStoryPoints();
         renderStoryText();
         if(event.detail === 0) document.querySelector("#story-word-bank button:not(:disabled)")?.focus();
       };
@@ -7211,41 +7220,59 @@ function placeStoryTile(id, keyboard = false){
   const q = state.storyQuestions[state.storyIndex];
   const feedback = document.getElementById("story-feedback-line");
   const mascot = document.getElementById("mascot-story");
-  if(tile.word !== q.answers[String(index+1)]){
-    const cost = Math.min(STORY_WRONG_TILE_COST,state.storyPoints);
+  const answer = q.answers[String(index+1)];
+  if(tile.word !== answer){
+    const cost = Math.min(STORY_WRONG_TILE_COST,state.storyBlankMarks[index]);
+    state.storyBlankMarks[index] -= cost;
     state.storyPoints -= cost;
     state.storyWrongCount++;
-    state.storyWrongBlank = index;
     mascot.classList.remove("happy");
     mascot.classList.add("sad");
     feedback.className = "feedback-line no";
-    feedback.textContent = "↻ " + t.storyTryAnother + (cost ? " (−" + cost + " " + t.marksWord + ")" : "");
-    updateStoryPoints();
-    renderStoryText();
     playWrongSound();
+    if(state.storyBlankMarks[index] === 0){
+      // Use the actual answer tile, including enough copies for repeated words.
+      const revealTile = state.storyBank.find(t=>!t.used && t.word === answer);
+      feedback.className = "feedback-line story-reveal";
+      feedback.textContent = t.storyRevealed + " " + answer;
+      resolveStoryBlank(index,revealTile,true,keyboard);
+    } else {
+      state.storyWrongBlank = index;
+      feedback.textContent = "↻ " + t.storyTryAnother + " (−" + cost + " " + t.marksWord + ")";
+      updateStoryPoints();
+      renderStoryText();
+    }
     return;
   }
 
-  tile.used = true;
-  state.storyPlaced[index] = tile;
-  state.storyWrongBlank = -1;
-  state.storySelectedBlank = state.storyPlaced.indexOf(null);
   mascot.classList.remove("sad");
   mascot.classList.add("happy");
   feedback.className = "feedback-line ok";
   feedback.textContent = "✓ " + t.storyTileCorrect;
   playCorrectSound();
+  resolveStoryBlank(index,tile,false,keyboard);
+}
+
+function resolveStoryBlank(index,tile,revealed,keyboard){
+  if(tile) tile.used = true;
+  state.storyPlaced[index] = {
+    word: state.storyQuestions[state.storyIndex].answers[String(index+1)],
+    revealed
+  };
+  state.storyWrongBlank = -1;
+  state.storySelectedBlank = state.storyPlaced.indexOf(null);
+  updateStoryPoints();
   renderStoryText();
 
   if(state.storySelectedBlank === -1){
     state.storySettled = true;
     state.storyCorrectCount++;
     state.storyScore += state.storyPoints;
-    document.getElementById("story-speech").textContent = t.storyComplete;
+    document.getElementById("story-progress-fill").style.width = ((state.storyIndex+1)/state.storyQuestions.length*100)+"%";
     document.getElementById("story-word-bank").hidden = true;
     document.getElementById("story-hint-line").hidden = true;
-    feedback.textContent = "";
-    document.getElementById("story-progress-fill").style.width = ((state.storyIndex+1)/state.storyQuestions.length*100)+"%";
+    if(!revealed) document.getElementById("story-feedback-line").textContent = "";
+    const t = UI_TEXT[state.storyLang];
     const next = document.getElementById("btn-story-next");
     next.textContent = state.storyIndex+1 === state.storyQuestions.length ? t.storyResults : t.storyNext;
     document.getElementById("story-next-row").hidden = false;
@@ -7302,7 +7329,7 @@ function showStoryResults(){
   btn2.onclick = ()=>goTo("story-level");
   btn3.onclick = ()=>goTo("welcome");
 
-  window.WAStudent.recordAttempt({gameMode:"story-blanks",score:state.storyScore,maxScore:total||100,correct:state.storyCorrectCount,incorrect:state.storyWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"story-blanks",score:state.storyScore,maxScore:total||state.storyMarksPerStory * STORY_ROUND_LENGTH,correct:state.storyCorrectCount,incorrect:state.storyWrongCount,hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }

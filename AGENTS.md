@@ -121,10 +121,12 @@ as new questions, and extend relevant regression tests before merging.
   `assets/story-blanks/`. Retain 100 or more stories per language and standard.
   Existing former Standard 1 stories were moved into Standard 2 on request;
   preserve those IDs, original five keys, grammar metadata and the original plot.
-- Check each tile immediately when placed. The score starts at 50 per story;
-  mistakes cost two points up to the zero floor and return the tile. Never
-  penalize an empty blank or require a whole-story submit. Keep correct
-  tiles locked and allow a child to finish even after using all 50 points.
+- Check each tile immediately when placed. Each blank starts at ten marks.
+  A wrong tile returns to the bank and costs two marks on the selected blank
+  only. At zero, reveal only that blank, reserve its answer tile and keep the
+  other blanks playable. Lock correct and revealed answers, preserve unused
+  copies for repeated words, and never penalize an unanswered blank.
+  Round maxima are 100 marks for Standard 1 and 160 for Standard 2.
 - Read the complete story with the answers filled in. Check natural, age-
   appropriate English, Bahasa Melayu, or Chinese, including punctuation,
   capitalization and the grade's grammar focus. Keep hints useful without
@@ -139,7 +141,7 @@ as new questions, and extend relevant regression tests before merging.
   arrangement rather than guessing from a blanket synonym rule.
 - Run `node --test tests/story-blanks.test.cjs` and the full MiniSTEP test suite.
   The tests verify structure, original IDs, tile counts, round selection,
-  scoring, retries and the zero-point floor. Automated checks do not replace a language
+  per-blank scoring, retries, single-blank reveal and the zero floor. Automated checks do not replace a language
   review of every revised or added story.
 
 ## Direct repository implementation
