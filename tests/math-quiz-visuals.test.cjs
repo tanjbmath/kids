@@ -19,11 +19,11 @@ const document={getElementById(id){return elements[id]??=element();},createEleme
 const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "")+
   ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
-const asset=p=>read("assets/math-quiz/"+p);
-test("approved math artwork covers 49 mandatory and 23 optional question IDs",()=>{
-  assert.equal(Object.keys(visuals).length,72);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,49);
-  assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,23);
+const asset=p=>read("assets/math-quiz/"+p).trim();
+test("approved math artwork covers 108 mandatory and 51 optional question IDs",()=>{
+  assert.equal(Object.keys(visuals).length,159);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="required").length,108);
+  assert.equal(Object.values(visuals).filter(v=>v.mode==="optional").length,51);
   for(const [id,v] of Object.entries(visuals)){
     assert.ok(bank.some(q=>q.id===Number(id)),id);
     assert.match(asset(v.asset),/^<svg\b[\s\S]*<\/svg>$/);
@@ -63,4 +63,45 @@ test("KP2027 Year 1 additions have verified answer keys and picture support",()=
     assert.equal(visuals[q.id].mode,[209,210].includes(q.id)?"optional":"required");
     assert.ok(asset(visuals[q.id].asset).length>100);
   }
+});
+
+test("the 215 legacy math records remain intact, including all 99 Year 3 questions",()=>{
+  const crypto=require("node:crypto");
+  const all=bank.filter(q=>q.id<=215);
+  assert.equal(all.length,215);
+  assert.equal(crypto.createHash("sha256").update(JSON.stringify(all)).digest("hex"),"3782449c5d96326a5ceda030de1e875cdadd31e98252771c817c2f559b98a780");
+});
+test("both grades reach 100 with 84 original complete questions, and no Year 3 question is added",()=>{
+  const newQuestions=bank.filter(q=>q.id>=216);
+  assert.equal(newQuestions.length,84);
+  assert.equal(newQuestions.filter(q=>q.year===1).length,52);
+  assert.equal(newQuestions.filter(q=>q.year===2).length,32);
+  for(const q of newQuestions){
+    assert.ok(q.scenario_zh && q.question_zh && q.explanation_zh);
+    assert.ok(q.correct_index>=0 && q.correct_index<4);
+    assert.equal(new Set(q.options).size,4);
+  }
+  const count=(from,to,mode)=>Object.entries(visuals).filter(([id,v])=>id>=from && id<=to && v.mode===mode).length;
+  assert.equal(count(216,267,"required"),32);
+  assert.equal(count(216,267,"optional"),2);
+  assert.equal(count(268,299,"required"),20);
+  assert.equal(count(268,299,"optional"),2);
+});
+test("new required visuals expose equivalent text if unavailable; optional hints load only after a tap",()=>{
+  const q=id=>prepare(bank.find(x=>x.id===id),[0,1,2,3]);
+  const panel=document.getElementById("mathquiz-visual");
+  const scenario=document.getElementById("mathquiz-scenario");
+  for(const id of [153,170,201,203,263,286]){
+    const item=q(id);scenario.textContent=item.scenario_zh;render(item);
+    const img=panel.children[0];
+    assert.equal(scenario.hidden,true);
+    assert.equal(img.src,"assets/math-quiz/q"+id+".svg");
+    assert.equal(img.alt,item.visual.alt||item.scenario_zh);
+    img.onerror();
+    assert.equal(scenario.hidden,false);
+    assert.equal(scenario.textContent,item.visual.alt||item.scenario_zh);
+  }
+  render(q(192));const [toggle,img]=panel.children;
+  assert.equal(scenario.hidden,false);assert.equal(img.src,undefined);
+  toggle.onclick();assert.equal(img.src,"assets/math-quiz/q192.svg");
 });
