@@ -715,3 +715,21 @@ dialog.modal-overlay, dialog.wa-modal-backdrop {
   margin:0; border:0; color:inherit; font:inherit;
 }
 dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:transparent; }
+
+/* Story Blanks: a visible target plus inline, immediate feedback. */
+#story-text .story-blank.selected:not(.wrong) {
+  background:#FFF3D6;
+  border-color:#A56600;
+  box-shadow:0 3px 0 #A56600;
+}
+#story-text .story-blank.correct { cursor:default; }
+#story-text .story-blank:focus-visible {
+  outline:3px solid #6547BF;
+  outline-offset:3px;
+}
+#story-next-row[hidden], #story-word-bank[hidden], #story-hint-line[hidden], #story-load-message:empty { display:none; }
+#story-word-bank .bank-tile.used { transform:none; opacity:.25; }
+#story-text .story-blank { font-family:inherit; }
+@media (prefers-reduced-motion:reduce) {
+  #story-text .story-blank.wrong { animation:none; }
+}

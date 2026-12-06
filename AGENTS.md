@@ -113,9 +113,18 @@ as new questions, and extend relevant regression tests before merging.
 
 ## Story Blanks authoring and review
 - Keep each story's stable ID, language, standard, difficulty, and learning
-  objective unless the user specifically approves a change. Every story has
-  five numbered blanks, eight tiles, and a key and explanation for each blank.
+  objective unless the user specifically approves a change. Standard 1 stories should be very short, with five numbered blanks and eight tiles.
+  Standard 2 has eight numbered blanks and eleven tiles. Every blank needs a key
+  and explanation. Use two stories per round, not a fixed truncation of the bank.
   Supply enough physical copies for words intentionally used more than once.
+  Keep all eligible content accessible in each language pack under
+  `assets/story-blanks/`. Retain 100 or more stories per language and standard.
+  Existing former Standard 1 stories were moved into Standard 2 on request;
+  preserve those IDs, original five keys, grammar metadata and the original plot.
+- Check each tile immediately when placed. The score starts at 50 per story;
+  mistakes cost two points up to the zero floor and return the tile. Never
+  penalize an empty blank or require a whole-story submit. Keep correct
+  tiles locked and allow a child to finish even after using all 50 points.
 - Read the complete story with the answers filled in. Check natural, age-
   appropriate English, Bahasa Melayu, or Chinese, including punctuation,
   capitalization and the grade's grammar focus. Keep hints useful without
@@ -130,7 +139,7 @@ as new questions, and extend relevant regression tests before merging.
   arrangement rather than guessing from a blanket synonym rule.
 - Run `node --test tests/story-blanks.test.cjs` and the full MiniSTEP test suite.
   The tests verify structure, original IDs, tile counts, round selection,
-  scoring and reveal behavior. Automated checks do not replace a language
+  scoring, retries and the zero-point floor. Automated checks do not replace a language
   review of every revised or added story.
 
 ## Direct repository implementation

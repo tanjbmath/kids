@@ -6,7 +6,7 @@
 <title>MiniSTEP — Learn Through Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=story-rounds-1">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=3">
 
@@ -457,14 +457,7 @@
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="story-instr-title">How to play</h2>
       <p class="tagline" id="story-instr-text"></p>
-      <div class="demo-row">
-        <span class="demo-tile">sunny</span><span class="demo-tile">tall</span><span class="demo-tile">sweet</span>
-      </div>
-      <div class="arrow" style="text-align:center;">⬇ tap a word to fill the next blank ⬇</div>
-      <div class="demo-row">
-        <span class="demo-tile" style="background:#FFF3D6; box-shadow:0 4px 0 #D6A200;">____1____</span>
-        <span class="demo-tile" style="background:#EAFCF2; box-shadow:0 4px 0 #2A9E63;">sunny</span>
-      </div>
+      <p id="story-load-message" class="feedback-line no" role="status"></p>
       <div class="btn-row">
         <button class="btn green" id="btn-start-story" onclick="startStoryGame()">⭐ Let's Play!</button>
       </div>
@@ -476,20 +469,19 @@
     <button class="icon-btn home-btn" onclick="quitStoryGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
     <div class="card">
       <div class="top-bar">
-        <span class="pill" id="story-counter">Story 1/4</span>
+        <span class="pill" id="story-counter">Story 1/2</span>
         <div class="progress-track"><div class="progress-fill" id="story-progress-fill" style="width:0%"></div></div>
         <span class="pill stars-earned" id="story-score-pill">⭐ 0</span>
       </div>
       <div class="mascot-wrap"><img class="mascot" id="mascot-story" src="assets/fox/fox-story-blanks.png" data-base-src="assets/fox/fox-story-blanks.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <div class="speech" id="story-speech">Fill in the blanks!</div>
-      <h3 style="text-align:center;" id="story-title"></h3>
+      <h3 style="text-align:center;" id="story-title" tabindex="-1"></h3>
       <div class="story-text" id="story-text"></div>
       <div class="hint-line" id="story-hint-line"></div>
       <div class="word-bank" id="story-word-bank"></div>
-      <div class="feedback-line" id="story-feedback-line"></div>
-      <div class="btn-row">
-        <button class="btn sun" id="btn-story-check" onclick="checkStoryAnswer()">Check ✓</button>
-        <button class="btn secondary" id="btn-story-clear" onclick="clearStoryAnswer()">Clear ↺</button>
+      <div class="feedback-line" id="story-feedback-line" role="status" aria-live="polite"></div>
+      <div class="btn-row" id="story-next-row" hidden>
+        <button type="button" class="btn green" id="btn-story-next" onclick="nextStoryQuestion()">Next story →</button>
       </div>
     </div>
   </section>
@@ -670,7 +662,7 @@
   </div>
 </dialog>
 
-<script src="js/app.js"></script>
+<script src="js/app.js?v=story-rounds-1"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>

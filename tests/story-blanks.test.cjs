@@ -2,136 +2,193 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname, '../js/app.js'), 'utf8');
-const cloudStart = source.indexOf('function makeClouds(');
-assert.ok(cloudStart > 0);
+const root = path.join(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const lanes = ['en','ms','zh'];
+const keys = n => Array.from({length:n}, (_,i)=>String(i+1));
+const packs = Object.fromEntries(lanes.flatMap(lang=>[1,2].map(level=>{
+  const key=lang+'-'+level;
+  return [key, JSON.parse(fs.readFileSync(path.join(root,'assets/story-blanks',key+'.json'),'utf8'))];
+})));
+const locked = JSON.parse(fs.readFileSync(path.join(__dirname,'story-blanks-legacy.json'),'utf8'));
 
-// Test the actual bank, render/placement and grading functions without browser
-// audio, Firebase or animation timers. The production script is not modified.
-const makeGame = new Function("const elements=new Map(), queued=[]; const makeElement=()=>({style:{},children:[],classList:{add(){},remove(){}},appendChild(x){this.children.push(x)},set innerHTML(x){this.children=[]},setAttribute(){},addEventListener(){}});const document={getElementById(id){if(!elements.has(id))elements.set(id,makeElement());return elements.get(id)},createElement:makeElement,createTextNode:text=>({textContent:text}),querySelectorAll:()=>[],addEventListener(){}};const setTimeout=(fn,delay)=>queued.push({fn,delay});" + source.slice(0, cloudStart) + `
-goTo = () => {};
-playTapSound = () => {};
-playCorrectSound = () => {};
-playWrongSound = () => {};
-launchConfetti = () => {};
-let done = 0;
-showStoryResults = () => { done++; };
-return {bank: STORY_BANK, state, startStoryGame, placeStoryTile,
-  checkStoryAnswer, clearStoryAnswer, removeStoryTile, queued,
-  completed: () => done, getEl: id => document.getElementById(id)};
+test('All 600 stories have valid grade, blank IDs, translations lanes and physical tiles',()=>{
+  const ids=new Set();
+  for(const [key,stories] of Object.entries(packs)){
+    const level=Number(key.at(-1));
+    const n=level===1 ? 5 : 8;
+    assert.equal(stories.length,100,key);
+    assert.equal(new Set(stories.map(q=>q.story)).size,100,key);
+    for(const row of stories){
+      assert.ok(!ids.has(row.id),row.id);
+      ids.add(row.id);
+      assert.equal(row.standard,level,row.id);
+      assert.ok(row.difficulty>=1 && row.difficulty<=4,row.id);
+      assert.deepEqual(Array.from(row.story.matchAll(/____(\d)____/g),m=>m[1]),keys(n),row.id);
+      assert.deepEqual(Object.keys(row.answers),keys(n),row.id);
+      assert.deepEqual(Object.keys(row.explanations),keys(n),row.id);
+      assert.equal(row.word_bank.length,n+3,row.id);
+      const free=[...row.word_bank];
+      for(const k of keys(n)){
+        const i=free.indexOf(row.answers[k]);
+        assert.ok(i>=0,row.id+': missing physical tile for blank '+k);
+        assert.ok(row.explanations[k].trim(),row.id);
+        free.splice(i,1);
+      }
+      assert.ok(free.every(word=>!Object.values(row.answers).includes(word)),row.id);
+      assert.ok(new Set(free).size===3,row.id+': distractors must be distinct');
+      assert.ok(row.hint.trim() && row.title.trim() && row.grammar_focus.trim() && row.learning_objective.trim(),row.id);
+    }
+  }
+  assert.equal(ids.size,600);
+});
+
+test('Migrated stories retain all original IDs, learning objectives, five keys and feedback',()=>{
+  for(const lang of lanes){
+    for(const q of locked[lang]){
+      const actual=packs[lang+'-2'].find(x=>x.id===q.id);
+      assert.ok(actual,q.id);
+      for(const k of ['title','difficulty','grammar_focus','learning_objective']) assert.equal(actual[k],q[k],q.id);
+      for(const k of keys(5)){
+        assert.equal(actual.answers[k],q.answers[k],q.id);
+        assert.equal(actual.explanations[k],q.explanations[k],q.id);
+      }
+    }
+  }
+});
+
+const mock = `
+const elements = new Map();
+const makeEl = () => {
+  const classes = new Set();
+  return {style:{},children:[],attrs:{},
+    classList:{add(...v){v.forEach(x=>classes.add(x))},remove(...v){v.forEach(x=>classes.delete(x))},contains(x){return classes.has(x)}},
+    appendChild(child){this.children.push(child)},replaceChildren(){this.children=[]},
+    focus(){},scrollIntoView(){},setAttribute(k,v){this.attrs[k]=v}};
+};
+const getEl = id => {if(!elements.has(id)) elements.set(id,makeEl());return elements.get(id);};
+const document = {getElementById:getEl,createElement:makeEl,createTextNode:textContent=>({textContent}),
+  querySelector(){},querySelectorAll(){return []},addEventListener(){}};
+let completions = [];
+let current = "";
+let selected = "";
+function activate(name){
+  if(current) getEl("screen-"+current).classList.remove("active");
+  current=name; getEl("screen-"+name).classList.add("active");
+}
+`;
+assert.ok(source.includes('function makeClouds('));
+const create = new Function('fetch',mock+source.slice(0,source.indexOf('function makeClouds('))+`
+goTo=activate; playCorrectSound=()=>{}; playWrongSound=()=>{};
+showStoryResults=()=>{completions.push(state.storyScore);activate("results");};
+return {startStoryGame, placeStoryTile, nextStoryQuestion, getEl, state, activate, completions};
 `);
-
-const legacy = {"en":[["ENG001",1,1],["ENG002",1,2],["ENG003",2,3],["ENG004",2,3],["ENG005",1,1],["ENG006",2,3],["ENG007",1,2],["ENG008",2,3],["ENG009",1,2],["ENG010",1,3],["ENG011",1,2],["ENG012",1,3],["ENG013",2,2],["ENG014",2,3],["ENG015",1,2],["ENG016",1,3],["ENG017",2,2],["ENG018",2,4],["ENG019",2,2],["ENG020",2,3]],"ms":[["BM001",1,1],["BM002",1,2],["BM003",2,3],["BM004",1,3],["BM005",1,1],["BM006",2,3],["BM007",1,2],["BM008",1,3],["BM009",2,2],["BM010",2,3],["BM011",2,2],["BM012",2,3],["BM013",1,2],["BM014",2,3],["BM015",2,2],["BM016",1,4],["BM017",1,2],["BM018",1,4],["BM019",2,2],["BM020",2,4]],"zh":[["ZH001",1,1],["ZH002",1,2],["ZH003",2,3],["ZH004",1,3],["ZH005",1,1],["ZH006",2,3],["ZH007",1,2],["ZH008",2,3],["ZH009",1,2],["ZH010",2,3],["ZH011",1,2],["ZH012",1,3],["ZH013",2,2],["ZH014",2,4],["ZH015",1,2],["ZH016",1,3],["ZH017",2,2],["ZH018",2,3],["ZH019",2,2],["ZH020",2,4]]};
-const blanks = ['1', '2', '3', '4', '5'];
-
-function fill(game, q, wrong = false) {
-  const words = blanks.map(n => q.answers[n]);
-  if (wrong) words[0] = q.word_bank.find(w => !words.includes(w));
-  for (const word of words) {
-    const tile = game.state.storyBank.find(t => t.word === word && !t.used);
-    assert.ok(tile, q.id + ': missing tile ' + word);
+const makeGame = (fetchOverride) => {
+  const requests=[];
+  const game=create(async url=>{
+    requests.push(url);
+    if(fetchOverride) return fetchOverride(url);
+    const lanePath=url.match(/assets\/story-blanks\/([a-z]+-\d).json/)[1];
+    return {ok:true,json:async()=>structuredClone(packs[lanePath])};
+  });
+  const start=async(lang='en',level=1)=>{
+    game.state.storyLang=lang; game.state.storyLevel=level;
+    game.activate('story-instructions'); await game.startStoryGame();
+  };
+  return {game,requests,start};
+};
+function fill(game, except = -1){
+  const q=game.state.storyQuestions[game.state.storyIndex];
+  for(let x=0;x<Object.keys(q.answers).length && game.state.storySelectedBlank!==except;x++){
+    const i=game.state.storySelectedBlank;
+    if(i<0)return;
+    const tile=game.state.storyBank.find(tile=>!tile.used && tile.word===q.answers[String(i+1)]);
+    assert.ok(tile,q.id);
     game.placeStoryTile(tile.id);
   }
 }
 
-test('Story Blanks preserves original IDs, levels and language lanes', () => {
-  const {bank} = makeGame();
-  assert.deepEqual(Object.keys(bank).sort(), ['en', 'ms', 'zh']);
-  const ids = new Set();
-  for (const [lang, originals] of Object.entries(legacy)) {
-    for (const [id, standard, difficulty] of originals) {
-      const row = bank[lang].find(q => q.id === id);
-      assert.ok(row, id + ' must remain playable');
-      assert.equal(row.standard, standard, id);
-      assert.equal(row.difficulty, difficulty, id);
+for(const lang of lanes) for(const level of [1,2]){
+  test(lang+' Standard '+level+' draws 2 per round and reaches all 100',async()=>{
+    const {game,start,requests}=makeGame();
+    const seen=new Set();
+    for(let n=0;n<50;n++){
+      await start(lang,level);
+      assert.equal(game.state.storyQuestions.length,2);
+      for(const q of game.state.storyQuestions){
+        assert.equal(game.state.storyPlaced.length,level===1 ? 5 : 8);
+        assert.ok(!seen.has(q.id),q.id+' was repeated before the deck was exhausted');
+        seen.add(q.id);
+        fill(game);
+        assert.ok(game.state.storySettled,q.id);
+        game.nextStoryQuestion();
+      }
+      assert.equal(game.completions.at(-1),100);
     }
-    for (const q of bank[lang]) {
-      assert.ok(!ids.has(q.id), q.id + ' is duplicated');
-      ids.add(q.id);
-      assert.ok([1, 2].includes(q.standard), q.id);
-      for (const key of ['id', 'title', 'theme', 'grammar_focus', 'learning_objective', 'hint']) {
-        assert.ok(typeof q[key] === 'string' && q[key].trim(), q.id + ': ' + key);
-      }
-      assert.deepEqual(Array.from(q.story.matchAll(/____(\d)____/g), m => m[1]), blanks, q.id);
-      assert.deepEqual(Object.keys(q.answers), blanks, q.id);
-      assert.deepEqual(Object.keys(q.explanations), blanks, q.id);
-      assert.equal(q.word_bank.length, 8, q.id);
-      for (const word of q.word_bank) assert.ok(typeof word === 'string' && word.trim(), q.id);
-      const remaining = q.word_bank.slice();
-      for (const n of blanks) {
-        const i = remaining.indexOf(q.answers[n]);
-        assert.ok(i >= 0, q.id + ': tile unavailable for blank ' + n);
-        remaining.splice(i, 1);
-        assert.ok(q.explanations[n].trim(), q.id + ': missing explanation ' + n);
-      }
-      assert.ok(remaining.every(w => !Object.values(q.answers).includes(w)),
-        q.id + ': a distractor duplicates a keyed answer');
-    }
-  }
-});
-
-test('Known ambiguous or invalid items keep the corrected clues and keys', () => {
-  const {bank} = makeGame();
-  const byId = id => Object.values(bank).flat().find(q => q.id === id);
-  assert.match(byId('ENG018').story, /____2____ he learnt to ride last year, he has checked/);
-  assert.match(byId('ENG018').story, /____4____ he rides through the school gate/);
-  assert.ok(!byId('ENG019').word_bank.includes('Hurray'));
-  assert.equal(byId('BM010').answers[2], 'Bagaimanakah');
-  assert.ok(!byId('BM010').word_bank.includes('Kenapa'));
-  assert.match(byId('ZH008').story, /老师将____5____本周五检查/);
-  assert.match(byId('ZH012').story, /黑板擦得____3____/);
-  assert.equal(byId('ZH013').answers[5], '如果');
-});
-
-for (const lang of ['en', 'ms', 'zh']) {
-  for (const standard of [1, 2]) {
-    test(`${lang} Standard ${standard}: all stories can score full marks with shuffled tiles`, () => {
-      for (let repeat = 0; repeat < 12; repeat++) {
-        const g = makeGame();
-        const s = g.state;
-        s.storyLang = lang;
-        s.storyLevel = standard;
-        g.startStoryGame();
-        const expected = g.bank[lang].filter(row => row.standard === standard);
-        assert.deepEqual(s.storyQuestions.map(q => q.id).sort(), expected.map(q => q.id).sort());
-        for (const q of s.storyQuestions) {
-          fill(g, q);
-          g.checkStoryAnswer();
-          assert.equal(g.getEl('btn-story-check').disabled, true, q.id);
-          const advance = g.queued.shift();
-          assert.equal(advance.delay, 1800, q.id);
-          advance.fn();
-        }
-        assert.equal(g.completed(), 1);
-        assert.equal(s.storyCorrectCount, expected.length);
-        assert.ok(Math.abs(s.storyScore - s.storyMarksPerStory * expected.length) < 1e-8);
-      }
-    });
-  }
+    assert.equal(seen.size,100);
+    assert.equal(requests.length,1,'Fetch only the requested pack, once per session');
+    const prior=game.state.storyQuestions.map(q=>q.id);
+    await start(lang,level);
+    assert.ok(game.state.storyQuestions.every(q=>!prior.includes(q.id)));
+  });
 }
-
-test('One wrong try reduces marks; a second wrong try reveals the keyed answers', () => {
-  for (const correctOnRetry of [true, false]) {
-    const g = makeGame();
-    g.state.storyLang = 'en';
-    g.state.storyLevel = 1;
-    g.startStoryGame();
-    const q = g.state.storyQuestions[0];
-    fill(g, q, true);
-    g.checkStoryAnswer();
-    assert.equal(g.state.storyAttempts, 1);
-    assert.equal(g.state.storyScore, 0);
-    assert.equal(g.getEl('btn-story-check').disabled, false);
-    g.clearStoryAnswer();
-    fill(g, q, !correctOnRetry);
-    g.checkStoryAnswer();
-    assert.equal(g.getEl('btn-story-check').disabled, true);
-    if (correctOnRetry) {
-      assert.equal(g.state.storyScore, g.state.storyMarksPerStory - 2);
-    } else {
-      assert.equal(g.state.storyWrongCount, 1);
-      assert.equal(g.state.storyScore, 0);
-      assert.ok(g.queued.some(t => t.delay === 6000));
-    }
-  }
+test('A wrong tile is checked immediately, returned, and costs 2; correct tiles lock',async()=>{
+  const {game,start}=makeGame();
+  await start();
+  const s=game.state;
+  const q=s.storyQuestions[0];
+  const wrong=s.storyBank.find(t=>!Object.values(q.answers).includes(t.word));
+  const right=s.storyBank.find(t=>t.word===q.answers[1]);
+  game.placeStoryTile(wrong.id);
+  assert.equal(s.storyPoints,48);
+  assert.equal(s.storyPlaced[0],null);
+  assert.equal(wrong.used,false);
+  assert.match(game.getEl('story-feedback-line').textContent,/−2/);
+  assert.equal(game.getEl('story-score-pill').textContent,'🏅 48/50');
+  game.placeStoryTile(right.id);
+  assert.equal(s.storySelectedBlank,1);
+  assert.equal(s.storyPlaced[0].word,right.word);
+  assert.equal(right.used,true);
+  game.placeStoryTile(right.id);
+  assert.equal(s.storyPoints,48);
+  fill(game);
+  assert.equal(s.storyScore,48);
+  assert.equal(game.getEl('story-next-row').hidden,false);
+  game.placeStoryTile(wrong.id);
+  assert.equal(s.storyScore,48);
+  game.nextStoryQuestion();
+  assert.equal(s.storyPoints,50);
+  fill(game);
+  game.nextStoryQuestion();
+  assert.deepEqual(game.completions,[98]);
 });
+test('The score floors at zero, but the player can still complete the story',async()=>{
+  const {game,start}=makeGame();
+  await start('zh',2);
+  const s=game.state,wrong=s.storyBank.find(t=>t.word!==s.storyQuestions[0].answers[1]);
+  for(let i=0;i<27;i++)game.placeStoryTile(wrong.id);
+  assert.equal(s.storyPoints,0);
+  assert.equal(s.storySelectedBlank,0);
+  assert.equal(s.storySettled,false);
+  fill(game);
+  assert.equal(s.storyCorrectCount,1);
+  assert.equal(s.storyScore,0);
+});
+test('A failed pack fetch can be retried without substituting another grade',async()=>{
+  let call=0;
+  const {game,start,requests}=makeGame(()=>++call===1?{ok:false}:{ok:true,json:async()=>packs['ms-2']});
+  await start('ms',2);
+  assert.ok(game.getEl('story-load-message').textContent);
+  assert.equal(game.getEl('btn-start-story').disabled,false);
+  await start('ms',2);
+  assert.equal(game.getEl('story-load-message').textContent,'');
+  assert.equal(game.state.storyQuestions.length,2);
+  assert.ok(requests.every(path=>path.includes('ms-2.json')));
+});
+test('No deprecated submit/clear buttons or old five-blank-only instructions',()=>{
+  assert.doesNotMatch(html,/btn-story-(?:clear|check)/);
+  assert.match(html,/id="story-feedback-line" role="status" aria-live="polite"/);
+  assert.doesNotMatch(source,/checkStoryAnswer|storyFillAll|storyAttempts/);
+});
+
