@@ -1,6 +1,6 @@
 # Word Match and Word Detective grammar inventory
 
-This draft is data only. It does not change either quiz, their shared translations, or the Lumvee embed.
+This draft has no quiz screen or rules changes. Its first phase classified the original 1,000 cards; the second adds 60 distinct lower-primary cards to the two word games. The inventory tables below are the original audit baseline.
 
 Each card has a primary category for each language, based on its wording and intended sense, rather than its topic or a translation’s category. Fixed greetings belong to expressions. English “clean” is an adjective on a description card and a verb on an action card. Chinese 今天 and 红色 are time and colour nouns respectively.
 
@@ -73,3 +73,10 @@ Mixed: **1,000 cards**, **977 distinct forms**.
 ## Follow-up
 
 The current bank favours nouns and verbs. Only four Chinese groups have ten eligible distinct Word Detective forms: 名词, 动词, 形容词 and 表达／短语. Chinese numerals in this bank are all one character and are not eligible for this existing puzzle style. Small categories can stay accessible in Mixed, or use consistently shorter rounds in the standalone app once approved.
+
+## Lower-primary addition: 60 new cards
+- Card source totals: 1,060 entries, an additive extension of the original 1,000. Every new surface form is distinct in all three languages using the existing bank normalization.
+- Examples: underneath / di bawah / 底下; give back / pulangkan / 归还; one sheet of paper / sehelai kertas / 一张纸.
+- Each new card can be drawn in all six Word Match language directions and in at least the easiest Word Detective mode for its language. Existing spelling masks still decide harder-level eligibility; for example, English “we” is Easy-only.
+- The appended cards are word-games-only: no Sentence Builder word-hint or distractor changes. The two word games, screens, difficulty and scoring are unchanged, including the Lumvee embed.
+- A distinct Year 1 mode is being previewed separately and is not part of this draft.

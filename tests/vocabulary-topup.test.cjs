@@ -83,3 +83,22 @@ test("new entries fit Word Detective in all supported language difficulty pools"
     }
   }
 });
+
+test("the lower-primary batch adds 60 cards and preserves every earlier card",()=>{
+  const {bank}=game();
+  const sha=value=>require("node:crypto").createHash("sha256").update(JSON.stringify(value)).digest("hex");
+  assert.equal(sha(Array.from(bank.slice(0,1000))),"f7dd13f6b590d2ab4c5b95bd9f977a32c12e53235d68c46b9077f2f79b5d0442");
+  const batch=bank.slice(1000,1060);
+  assert.equal(batch.length,60);
+  assert.ok(batch.every(row=>row.wordGamesOnly===true));
+  assert.ok(batch.some(row=>row.en==="one sheet of paper"&&row.ms==="sehelai kertas"&&row.zh==="一张纸"));
+  assert.ok(batch.some(row=>row.en==="give back"&&row.ms==="pulangkan"&&row.zh==="归还"));
+});
+
+test("the word-game-only additions leave all existing Sentence Builder hints unchanged",()=>{
+  const {context}=game();
+  const sha=source=>require("node:crypto").createHash("sha256").update(vm.runInContext(source,context)).digest("hex");
+  assert.equal(sha("JSON.stringify(TOKEN_CATEGORY)"),"8c6342c3b4f42e7337fac0ae471e054b95797f3652689b0e06e56e37146870ef");
+  assert.equal(sha("getTokenGloss('en','book');JSON.stringify(_glossFromBank)"),"becaf9eeda3ea04e18ac403cd5591f7bb32f8c7211b328de955aaa071e804628");
+});
+
