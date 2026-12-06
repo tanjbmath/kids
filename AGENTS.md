@@ -111,6 +111,28 @@ images only on request. Do not introduce unnecessary Firebase reads, writes or
 Storage transfers. Include visual assets and their mappings in the same change
 as new questions, and extend relevant regression tests before merging.
 
+## Story Blanks authoring and review
+- Keep each story's stable ID, language, standard, difficulty, and learning
+  objective unless the user specifically approves a change. Every story has
+  five numbered blanks, eight tiles, and a key and explanation for each blank.
+  Supply enough physical copies for words intentionally used more than once.
+- Read the complete story with the answers filled in. Check natural, age-
+  appropriate English, Bahasa Melayu, or Chinese, including punctuation,
+  capitalization and the grade's grammar focus. Keep hints useful without
+  simply listing the answers. Explain why the answer fits the actual sentence.
+- Try **every other tile** in each blank, including tiles keyed to a different
+  blank. Check swaps and alternate full solutions, especially with synonyms,
+  spelling variants, pronouns, interjections and particles. Add a concrete
+  clue or replace the competing distractor if both readings are reasonable.
+  Do not mark a valid reading wrong just because the words were shuffled or
+  because the same word is keyed elsewhere. If genuinely equivalent answers
+  are part of a future exercise, support them explicitly and test each valid
+  arrangement rather than guessing from a blanket synonym rule.
+- Run `node --test tests/story-blanks.test.cjs` and the full MiniSTEP test suite.
+  The tests verify structure, original IDs, tile counts, round selection,
+  scoring and reveal behavior. Automated checks do not replace a language
+  review of every revised or added story.
+
 ## Direct repository implementation
 For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
 

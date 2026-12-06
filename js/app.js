@@ -6320,7 +6320,7 @@ const STORY_BANK = {
       id:"ENG001", title:"A Day at School", standard:1, difficulty:1,
       theme:"School", grammar_focus:"Noun",
       learning_objective:"Identify common nouns in simple sentences.",
-      story:"Ravi and Mei Ling go to ____1____ every morning. They carry a ____2____ and a pencil case. Their ____3____ smiles and greets the class. At recess, they play with a ____4____ in the field. After school, Mei Ling sees her mum at the gate and runs to her ____5____.",
+      story:"Ravi and Mei Ling go to ____1____ every morning. They put their books inside a ____2____ with two shoulder straps. Their ____3____ smiles and greets the class. At recess, they kick a ____4____ in the field. After school, Mei Ling sees her ____5____ at the gate and calls, ‘Mum!’",
       word_bank:["teacher","book","bag","friend","school","ball","canteen","mother"],
       answers:{"1":"school","2":"bag","3":"teacher","4":"ball","5":"mother"},
       explanations:{
@@ -6336,7 +6336,7 @@ const STORY_BANK = {
       id:"ENG002", title:"Amirah's Pet Cat", standard:1, difficulty:2,
       theme:"Animals", grammar_focus:"Verb",
       learning_objective:"Identify action words (verbs) in simple sentences.",
-      story:"Amirah has a small cat named Coco. Every morning, Coco ____1____ Amirah at the door. Coco likes to ____2____ around the garden and chase butterflies. At noon, Coco ____3____ her food quickly. In the afternoon, Coco ____4____ under the mango tree. At night, Coco ____5____ next to Amirah on the bed.",
+      story:"Amirah has a small cat named Coco. Every morning, Coco ____1____ Amirah at the door. Coco likes to ____2____ around the garden and chase butterflies. At noon, Coco ____3____ her food quickly. In the afternoon, Coco ____4____ for an hour and dreams about butterflies under the mango tree. At night, Coco ____5____ up straight next to Amirah on the bed.",
       word_bank:["greets","flies","run","swims","eats","sleeps","reads","sits"],
       answers:{"1":"greets","2":"run","3":"eats","4":"sleeps","5":"sits"},
       explanations:{
@@ -6352,8 +6352,8 @@ const STORY_BANK = {
       id:"ENG003", title:"Fun at the Playground", standard:2, difficulty:3,
       theme:"Playground", grammar_focus:"Adjective",
       learning_objective:"Choose suitable adjectives to describe nouns.",
-      story:"On Saturday, Farah and her friends went to the playground near their house. The sun was ____1____, and the sky was clear. Farah climbed up a ____2____ slide and laughed loudly. Her friend Wei Jie rode a ____3____ bicycle around the park. Later, they shared some ____4____ mangoes under a shady tree. Everyone felt ____5____ after a wonderful afternoon of play.",
-      word_bank:["bright","heavy","tall","loud","fast","sweet","empty","happy"],
+      story:"On Saturday, Farah and her friends went to the playground near their house. The sun was ____1____, and the sky was clear. Farah climbed up a ____2____ slide with a very long ladder and laughed loudly. Her friend Wei Jie rode a ____3____ bicycle that raced past the others. Later, they shared some ____4____ mangoes that tasted like honey under a shady tree. Everyone felt ____5____ and wanted to play again after a wonderful afternoon of play.",
+      word_bank:["bright","sour","tall","salty","fast","sweet","sad","happy"],
       answers:{"1":"bright","2":"tall","3":"fast","4":"sweet","5":"happy"},
       explanations:{
         "1":"Bright describes how strongly the sun was shining.",
@@ -6368,12 +6368,12 @@ const STORY_BANK = {
       id:"ENG004", title:"Cleaning Day at Home", standard:2, difficulty:3,
       theme:"Home", grammar_focus:"Preposition",
       learning_objective:"Use prepositions correctly to show position.",
-      story:"Every Saturday, Hafiz helps his family clean the house. He puts his shoes ____1____ the shoe rack neatly. His sister sweeps the leaves ____2____ the garden. Their mother places clean plates ____3____ the cupboard. Hafiz then sits ____4____ his father to fold the clothes. Later, the family rests ____5____ the cool fan and enjoys a cup of tea together.",
-      word_bank:["on","between","in","above","inside","beside","behind","under"],
+      story:"Every Saturday, Hafiz helps his family clean the house. He puts his shoes ____1____ the shoe rack neatly. His sister sweeps the leaves that fell ____2____ front of the house. Their mother places clean plates ____3____ the cupboard and shuts its doors. Hafiz then sits ____4____ his father to fold the clothes. Later, the family rests directly ____5____ the ceiling fan and enjoys a cup of tea together.",
+      word_bank:["on","between","in","through","inside","beside","across","under"],
       answers:{"1":"on","2":"in","3":"inside","4":"beside","5":"under"},
       explanations:{
         "1":"On shows the shoes are placed on top of the rack.",
-        "2":"In shows where the leaves are found.",
+        "2":"In is part of ‘in front of’, which tells us where the leaves fell.",
         "3":"Inside shows the plates are placed within the cupboard.",
         "4":"Beside shows Hafiz sits next to his father.",
         "5":"Under shows the family rests below the fan."
@@ -6384,7 +6384,7 @@ const STORY_BANK = {
       id:"ENG005", title:"Weekend with Grandma", standard:1, difficulty:1,
       theme:"Family", grammar_focus:"Noun",
       learning_objective:"Identify singular nouns that name family members and things.",
-      story:"Every weekend, Aiman visits his ____1____ in the village. She lives near a small river with his ____2____. His grandma cooks a tasty ____3____ for lunch. After eating, Aiman and his cousin play with a ____4____ in the yard. Before going home, Aiman gives his grandma a big ____5____.",
+      story:"Every weekend, Aiman visits his ____1____ in the village. She lives near a small river with his ____2____, whom he calls Grandad. His grandma cooks a tasty ____3____ that they eat with a spoon. After eating, Aiman and his cousin fly a ____4____ in the yard. Before going home, Aiman gives his grandma a big ____5____.",
       word_bank:["grandma", "uncle", "grandpa", "soup", "biscuit", "kite", "ball", "hug"],
       answers:{"1": "grandma", "2": "grandpa", "3": "soup", "4": "kite", "5": "hug"},
       explanations:{
@@ -6400,7 +6400,7 @@ const STORY_BANK = {
       id:"ENG006", title:"New Friend at Recycling Club", standard:2, difficulty:3,
       theme:"Friends", grammar_focus:"Noun",
       learning_objective:"Identify nouns that name people and things in a story.",
-      story:"Last month, Wei Jie joined the school's recycling ____1____ after class. There, he met a new ____2____ named Deva who also loved protecting the environment. Every Friday, they collected empty ____3____ and old newspapers together. Their ____4____ praised them for keeping the school clean. By the end of the term, they had filled three big ____5____ with recyclable items.",
+      story:"Last month, Wei Jie joined the school's recycling ____1____ after class. There, he met a new ____2____ named Deva who also loved protecting the environment. Every Friday, they collected empty ____3____ and old newspapers together. Their science ____4____ praised them for keeping the school clean. By the end of the term, they had filled three big recycling ____5____ with recyclable items.",
       word_bank:["club", "driver", "friend", "bottles", "banana", "teacher", "chair", "bins"],
       answers:{"1": "club", "2": "friend", "3": "bottles", "4": "teacher", "5": "bins"},
       explanations:{
@@ -6416,8 +6416,8 @@ const STORY_BANK = {
       id:"ENG007", title:"Amira's Rainbow Smoothie", standard:1, difficulty:2,
       theme:"Food", grammar_focus:"Verb",
       learning_objective:"Identify action words (verbs) that describe making food.",
-      story:"On Sunday morning, Amira wants to make a colourful smoothie. She ____1____ some strawberries and bananas into the blender. Then she ____2____ a spoon of yogurt on top. Amira ____3____ the blender button and watches the fruits mix together. She ____4____ the smoothie into a tall glass. Finally, she ____5____ the yummy drink with her little brother.",
-      word_bank:["puts", "throws", "adds", "kicks", "presses", "jumps", "pours", "shares"],
+      story:"On Sunday morning, Amira wants to make a colourful smoothie. She ____1____ some strawberries and bananas into the blender without spilling any. Then she ____2____ a spoonful of yoghurt to the fruit. Amira ____3____ the blender button and watches the fruits mix together. She ____4____ the smoothie into a tall glass. Finally, she ____5____ the yummy drink with her little brother.",
+      word_bank:["puts","peels","adds","kicks","presses","jumps","pours","shares"],
       answers:{"1": "puts", "2": "adds", "3": "presses", "4": "pours", "5": "shares"},
       explanations:{
         "1":"Puts shows the action of placing fruit into the blender.",
@@ -6432,7 +6432,7 @@ const STORY_BANK = {
       id:"ENG008", title:"A Nature Journal for Class", standard:2, difficulty:3,
       theme:"Nature", grammar_focus:"Verb",
       learning_objective:"Identify verbs describing nature observation activities.",
-      story:"For their science project, Hana and her classmates started keeping a nature journal. Every morning, Hana ____1____ the birds outside her window and writes down what she sees. During recess, she ____2____ interesting leaves and presses them between paper. Her friend Kavin ____3____ photos of clouds with his tablet. Later, they ____4____ their notes together at the library table. Their teacher ____5____ their journals and gives helpful comments every week.",
+      story:"For their science project, Hana and her classmates started keeping a nature journal. Every morning, Hana ____1____ the birds outside her window and writes down what she sees. During recess, she ____2____ interesting leaves and presses them between sheets of paper. Her friend Kavin ____3____ photos of clouds with his tablet. Later, they ____4____ their notes together at the library table. Their teacher ____5____ their journals and gives helpful comments every week.",
       word_bank:["watches", "swims", "collects", "cooks", "takes", "paints", "compare", "checks"],
       answers:{"1": "watches", "2": "collects", "3": "takes", "4": "compare", "5": "checks"},
       explanations:{
@@ -6448,7 +6448,7 @@ const STORY_BANK = {
       id:"ENG009", title:"Danish's New Bicycle", standard:1, difficulty:2,
       theme:"Transport", grammar_focus:"Adjective",
       learning_objective:"Choose suitable adjectives to describe a bicycle.",
-      story:"Danish got a ____1____ bicycle for his birthday. It has ____2____ wheels that shine in the sun. The seat is very ____3____ and comfortable to sit on. Danish rides his ____4____ bicycle around the quiet park every evening. His friends say it looks very ____5____ compared to the old one.",
+      story:"Danish got a brand-____1____ bicycle for his birthday. It has ____2____ wheels that shine in the sun. The seat is very ____3____ like a cushion to sit on. Danish rides his sky-____4____ bicycle around the quiet park every evening. His friends say its new design looks ____5____ rather than old-fashioned.",
       word_bank:["new", "heavy", "shiny", "noisy", "soft", "broken", "blue", "modern"],
       answers:{"1": "new", "2": "shiny", "3": "soft", "4": "blue", "5": "modern"},
       explanations:{
@@ -6464,8 +6464,8 @@ const STORY_BANK = {
       id:"ENG010", title:"Our Green Community Day", standard:1, difficulty:3,
       theme:"Community", grammar_focus:"Adjective",
       learning_objective:"Choose suitable adjectives to describe a community event.",
-      story:"Last Saturday, the whole neighbourhood joined a ____1____ clean-up event near the park. The volunteers wore ____2____ gloves and carried large bags. Puan Salmah brought a ____3____ poster explaining how to recycle properly. The children found many ____4____ bottles scattered along the road. By evening, everyone felt ____5____ about keeping their community clean and green.",
-      word_bank:["special", "angry", "colourful", "broken", "useful", "noisy", "empty", "proud"],
+      story:"Last Saturday, the whole neighbourhood joined a ____1____ clean-up event held just once a year. The volunteers wore ____2____ gloves striped in red, yellow and green and carried large bags. Puan Salmah brought a ____3____ poster that showed which bin each item should go in. The children found many ____4____ bottles with nothing inside. By evening, everyone felt ____5____ of what they had achieved.",
+      word_bank:["special","angry","colourful","wet","useful","sleepy","empty","proud"],
       answers:{"1": "special", "2": "colourful", "3": "useful", "4": "empty", "5": "proud"},
       explanations:{
         "1":"Special describes an event that is not ordinary.",
@@ -6480,14 +6480,14 @@ const STORY_BANK = {
       id:"ENG011", title:"A Healthy Walk with Papa", standard:1, difficulty:2,
       theme:"Health", grammar_focus:"Preposition",
       learning_objective:"Use prepositions correctly in simple sentences about daily activity.",
-      story:"Every evening, Farid walks ____1____ his father around the neighbourhood. They walk ____2____ the small park near their house. Farid counts his steps ____3____ his father's fitness watch. They stop ____4____ a bench to drink water. After the walk, Farid jumps ____5____ joy.",
+      story:"Every evening, Farid walks ____1____ his father around the neighbourhood. They walk ____2____ the park gates without going into the park. The step count appears ____3____ the screen of his father's fitness watch. They stop to drink water ____4____ exactly five o’clock. After the walk, Farid jumps ____5____ joy.",
       word_bank:["with", "under", "past", "between", "on", "behind", "at", "for"],
       answers:{"1": "with", "2": "past", "3": "on", "4": "at", "5": "for"},
       explanations:{
         "1":"With shows Farid is walking together with his father.",
         "2":"Past shows they are walking beyond the park.",
-        "3":"On shows where Farid counts his steps.",
-        "4":"At shows the exact spot where they stop.",
+        "3":"On shows where the number appears.",
+        "4":"At is used with an exact time.",
         "5":"For shows the reason Farid jumps happily."
       },
       hint:"Look for small words that connect the sentence's meaning."
@@ -6512,13 +6512,13 @@ const STORY_BANK = {
       id:"ENG013", title:"Fun at the School Carnival", standard:2, difficulty:2,
       theme:"Festivals", grammar_focus:"Pronoun",
       learning_objective:"Identify subject pronouns that replace naming nouns.",
-      story:"Today is the school carnival, and Sofia is very excited. ____1____ runs to the game booths with her friends. Her friend Wong brought some snacks, and ____2____ shares them with everyone. The school band sets up their instruments, and ____3____ play a cheerful tune. Sofia wins a small kite, and ____4____ flies high in the wind. At the end of the day, Sofia and her friends say, \"____5____ had a wonderful carnival together!\"",
+      story:"Today is the school carnival, and Sofia is very excited. ____1____ runs to the game booths with her friends. Her friend Wong has brought some snacks. ____2____ shares them with everyone. The band members set up their instruments. ____3____ play a cheerful tune. Sofia wins a small kite during a game. ____4____ flies high in the wind. At the end of the day, Sofia and her friends say, \"____5____ had a wonderful carnival together!\"",
       word_bank:["She", "Him", "He", "Her", "They", "Them", "It", "We"],
       answers:{"1": "She", "2": "He", "3": "They", "4": "It", "5": "We"},
       explanations:{
         "1":"She replaces the name Sofia as the subject.",
         "2":"He replaces the name Wong as the subject.",
-        "3":"They replaces the school band as the subject.",
+        "3":"They replaces the plural noun ‘band members’.",
         "4":"It replaces the kite, a single thing.",
         "5":"We is used when a group speaks about themselves."
       },
@@ -6544,7 +6544,7 @@ const STORY_BANK = {
       id:"ENG015", title:"Practising for the School Concert", standard:1, difficulty:2,
       theme:"Hobbies", grammar_focus:"Adverb",
       learning_objective:"Identify adverbs that describe how an action is done.",
-      story:"Every day after school, Ellie practises her dance moves for the concert. She stretches ____1____ before starting. Ellie moves her arms ____2____ to the music. Her little sister records the dance ____3____ on a tablet. Ellie smiles ____4____ when she finishes her routine. She promises to practise ____5____ so she can perform her best at the concert.",
+      story:"Every day after school, Ellie practises her dance moves for the concert. She counts to ten during each stretch so she can stretch ____1____ before starting. Ellie moves her arms ____2____ in smooth arcs to the music. Her little sister records the dance ____3____ on a tablet so nobody is cut out of the frame. Ellie smiles ____4____, showing all her teeth, when she finishes her routine. She promises to practise ____5____, not just once a week, so she can perform her best at the concert.",
       word_bank:["slowly", "loudly", "gracefully", "angrily", "carefully", "rarely", "brightly", "daily"],
       answers:{"1": "slowly", "2": "gracefully", "3": "carefully", "4": "brightly", "5": "daily"},
       explanations:{
@@ -6560,7 +6560,7 @@ const STORY_BANK = {
       id:"ENG016", title:"A Rainy Day Adventure", standard:1, difficulty:3,
       theme:"Weather", grammar_focus:"Adverb",
       learning_objective:"Identify adverbs describing how something happens.",
-      story:"This morning, the rain fell ____1____ over the whole town. Aiman waited ____2____ at the window for the rain to stop. Suddenly, the thunder roared ____3____ and startled his little brother. Aiman ____4____ closed the window to keep the rain out. By the afternoon, the sky ____5____ turned clear and bright again.",
+      story:"This morning, the rain fell ____1____ and soon filled the drains. Aiman waited ____2____ at the window for the rain to stop, without complaining. Suddenly, the thunder roared ____3____, shaking the windows and startling his little brother. Aiman ____4____ shut the window in one swift move to keep the rain out. By the afternoon, the sky ____5____ cleared, one grey cloud at a time, and became bright again.",
       word_bank:["heavily", "happily", "patiently", "softly", "loudly", "rarely", "quickly", "slowly"],
       answers:{"1": "heavily", "2": "patiently", "3": "loudly", "4": "quickly", "5": "slowly"},
       explanations:{
@@ -6576,8 +6576,8 @@ const STORY_BANK = {
       id:"ENG017", title:"Helping a New Classmate", standard:2, difficulty:2,
       theme:"Kindness", grammar_focus:"Conjunction",
       learning_objective:"Identify conjunctions that join words or ideas.",
-      story:"Today, a new student named Priya joined the class. She looked shy ____1____ nervous on her first day. Priya wanted to join the game, ____2____ she did not know the rules yet. She could choose to play hopscotch ____3____ skipping rope. Amir explained the rules slowly, ____4____ Priya understood them quickly. Priya felt happy ____5____ she had made a new friend.",
-      word_bank:["and", "if", "but", "nor", "or", "while", "so", "because"],
+      story:"Today, a new student named Priya joined the class. She looked shy ____1____ nervous on her first day. Priya wanted to join the game, ____2____ she did not know the rules yet. She could choose to play either hopscotch ____3____ a skipping game. Amir explained the rules slowly, ____4____ Priya understood them quickly. Priya felt happy ____5____ she had made a new friend.",
+      word_bank:["and","if","but","nor","or","unless","so","because"],
       answers:{"1": "and", "2": "but", "3": "or", "4": "so", "5": "because"},
       explanations:{
         "1":"And joins two describing words together.",
@@ -6592,49 +6592,49 @@ const STORY_BANK = {
       id:"ENG018", title:"Riding Safely to School", standard:2, difficulty:4,
       theme:"Safety", grammar_focus:"Conjunction",
       learning_objective:"Use conjunctions correctly to join ideas about safety.",
-      story:"Zheng Wei always wears a helmet ____1____ it protects his head. He checks his brakes every morning, ____2____ safety comes first. Zheng Wei waits at the traffic light ____3____ it turns green. He rides slowly near the school gate ____4____ many students are walking there. Zheng Wei reminds his friends to ride safely, ____5____ everyone can go home without accidents.",
-      word_bank:["because", "unless", "since", "though", "until", "whenever", "as", "so"],
-      answers:{"1": "because", "2": "since", "3": "until", "4": "as", "5": "so"},
+      story:"Zheng Wei wears a helmet not for style but ____1____ it protects his head. ____2____ he learnt to ride last year, he has checked his brakes every morning. He waits at the crossing ____3____ the light turns green, not a moment less. ____4____ he rides through the school gate, he waves to the guard at the same time. At dusk, Zheng Wei turns on his light ____5____ that other people can see him.",
+      word_bank:["because","unless","Since","though","until","whether","As","so"],
+      answers:{"1":"because","2":"Since","3":"until","4":"As","5":"so"},
       explanations:{
-        "1":"Because gives the reason the helmet is worn.",
-        "2":"Since means 'because' and gives a reason for checking brakes.",
-        "3":"Until shows waiting up to a point in time.",
-        "4":"As means 'because' and explains why he rides slowly.",
-        "5":"So shows the result of riding safely."
+        "1":"Because gives the reason he wears a helmet.",
+        "2":"Since marks when his regular brake checks began.",
+        "3":"Until marks the point when he can stop waiting.",
+        "4":"As joins two actions happening at the same time.",
+        "5":"So that tells us why he turns on the light."
       },
-      hint:"Look for small words that connect two ideas or reasons."
+      hint:"Look for a reason, a starting time, an ending point, two actions at once, or a purpose."
     },
     {
       id:"ENG019", title:"Our Little Vegetable Garden", standard:2, difficulty:2,
       theme:"Garden", grammar_focus:"Interjection",
       learning_objective:"Identify interjections that show strong feelings or reactions.",
-      story:"Mrs. Tan's class started a small vegetable garden behind the school. \"____1____! Look at these tiny seeds,\" said Aisyah happily. \"____2____! I found a worm in the soil,\" shouted Kumar. After watering the plants every day, tiny green shoots appeared. \"____3____! Our plants are growing so fast,\" cheered the class. \"____4____! It's finally time to harvest,\" said the teacher. \"____5____! This tastes delicious,\" said Aisyah with a big smile.",
-      word_bank:["Wow", "Ouch", "Oh", "Alas", "Hooray", "Oops", "Yay", "Hurray"],
-      answers:{"1": "Wow", "2": "Oh", "3": "Hooray", "4": "Yay", "5": "Hurray"},
+      story:"Mrs. Tan's class started a small vegetable garden. “____1____! That pumpkin is bigger than my schoolbag,” said Aisyah in amazement. “____2____! I pricked my finger on a thorn,” cried Kumar. Aisyah put seeds in the wrong pot. “____3____! That was an accident. I'll move them,” she said. Weeks later, the class cheered, “____4____! Our tomatoes are finally ready to pick!” They shared them at lunch. “____5____! This tastes delicious,” said Aisyah.",
+      word_bank:["Wow","Shh","Ouch","Alas","Oops","Phew","Hooray","Yum"],
+      answers:{"1":"Wow","2":"Ouch","3":"Oops","4":"Hooray","5":"Yum"},
       explanations:{
-        "1":"Wow shows surprise and excitement about the seeds.",
-        "2":"Oh shows a sudden feeling of surprise.",
-        "3":"Hooray shows joy about the growing plants.",
-        "4":"Yay shows happiness about the harvest time.",
-        "5":"Hurray shows joy about tasting the vegetables."
+        "1":"Wow expresses amazement.",
+        "2":"Ouch shows that something hurt.",
+        "3":"Oops is used to acknowledge a mistake.",
+        "4":"Hooray is a cheer for something worth celebrating.",
+        "5":"Yum shows that food tastes good."
       },
-      hint:"Look for short words that show strong feelings."
+      hint:"Match each exclamation to what happened: a surprise, pain, a mistake, a celebration, or a tasty bite."
     },
     {
       id:"ENG020", title:"The Library Reading Challenge", standard:2, difficulty:3,
       theme:"Library", grammar_focus:"Interjection",
       learning_objective:"Identify interjections that express excitement or surprise.",
-      story:"The school library started a new reading challenge this term. \"____1____! I already finished five books,\" said Mei Ling proudly. \"____2____! You are reading so fast,\" said her friend Arjun. When Mei Ling found a book about space, she gasped, \"____3____! This looks amazing.\" \"____4____! Mei Ling has won the prize,\" the students cheered. Mei Ling smiled and whispered, \"____5____! I love reading so much.\"",
-      word_bank:["Wow", "Alas", "Whoa", "Oops", "Ooh", "Yikes", "Hooray", "Yay"],
-      answers:{"1": "Wow", "2": "Whoa", "3": "Ooh", "4": "Hooray", "5": "Yay"},
+      story:"The library started a reading challenge. “____1____! Keep your voices down,” the librarian whispered. Arjun looked at the time. “____2____! I forgot I was meant to be in class two minutes ago,” he said. Mei Ling leapt back when a big paper shark popped out of a book. “____3____! That scared me!” she cried. At the end of the challenge, the class shouted, “____4____! Mei Ling won the prize!” Mei Ling let out a breath. “____5____! I was so nervous. I'm glad the results are out,” she said.",
+      word_bank:["Shh","Alas","Oops","Hello","Yikes","Yum","Hooray","Phew"],
+      answers:{"1":"Shh","2":"Oops","3":"Yikes","4":"Hooray","5":"Phew"},
       explanations:{
-        "1":"Wow shows pride and excitement about finishing books.",
-        "2":"Whoa shows surprise at how fast Mei Ling reads.",
-        "3":"Ooh shows curiosity and interest about the book.",
-        "4":"Hooray shows joy about winning the prize.",
-        "5":"Yay shows happiness about loving to read."
+        "1":"Shh asks others to be quiet.",
+        "2":"Oops is used after noticing a mistake.",
+        "3":"Yikes shows a sudden fright.",
+        "4":"Hooray is a cheer for a win or a celebration.",
+        "5":"Phew shows relief when the worry is over."
       },
-      hint:"Look for short words that show excitement or surprise."
+      hint:"Think about what each person is doing or feeling: asking for quiet, noticing a mistake, getting a fright, cheering, or feeling relieved."
     }
   ],
   ms: [
@@ -6642,7 +6642,7 @@ const STORY_BANK = {
       id:"BM001", title:"Hari di Sekolah", standard:1, difficulty:1,
       theme:"Sekolah", grammar_focus:"Kata Nama",
       learning_objective:"Mengenal pasti kata nama am dalam ayat mudah.",
-      story:"Ali dan Mei Ling pergi ke ____1____ setiap pagi. Mereka membawa ____2____ dan kotak pensel. ____3____ mereka tersenyum dan menyapa kelas. Semasa rehat, mereka bermain dengan ____4____ di padang. Selepas sekolah, mereka pulang bersama ____5____ mereka.",
+      story:"Ali dan Mei Ling pergi ke ____1____ setiap pagi. Mereka memasukkan buku ke dalam ____2____ yang bertali bahu. ____3____ mereka tersenyum dan menyapa kelas. Semasa rehat, mereka menendang ____4____ di padang. Selepas sekolah, mereka pulang bersama ____5____ yang mereka panggil ‘Mak’.",
       word_bank:["Cikgu","buku","beg","kawan","sekolah","bola","kantin","ibu"],
       answers:{"1":"sekolah","2":"beg","3":"Cikgu","4":"bola","5":"ibu"},
       explanations:{
@@ -6658,15 +6658,15 @@ const STORY_BANK = {
       id:"BM002", title:"Kucing Kesayangan Amirah", standard:1, difficulty:2,
       theme:"Haiwan", grammar_focus:"Kata Kerja",
       learning_objective:"Mengenal pasti kata kerja dalam ayat mudah.",
-      story:"Amirah mempunyai seekor kucing kecil bernama Coco. Setiap pagi, Coco ____1____ Amirah di pintu. Coco suka ____2____ di sekeliling taman dan mengejar rama-rama. Pada tengah hari, Coco ____3____ makanannya dengan pantas. Pada waktu petang, Coco ____4____ di bawah pokok mangga. Pada waktu malam, Coco ____5____ di sebelah Amirah di atas katil.",
+      story:"Amirah mempunyai seekor kucing kecil bernama Coco. Setiap pagi, Coco ____1____ Amirah di pintu. Coco suka ____2____ di sekeliling taman dan mengejar rama-rama. Pada tengah hari, Coco ____3____ makanannya dengan pantas. Pada waktu petang, Coco ____4____ sehingga bermimpi di bawah pokok mangga. Pada waktu malam, Coco ____5____ tegak sambil melihat Amirah membaca buku di sebelahnya.",
       word_bank:["menyambut","terbang","berlari","berenang","makan","tidur","membaca","duduk"],
       answers:{"1":"menyambut","2":"berlari","3":"makan","4":"tidur","5":"duduk"},
       explanations:{
         "1":"Menyambut ialah kata kerja bagi perbuatan menyapa seseorang.",
         "2":"Berlari ialah kata kerja bagi perbuatan bergerak pantas.",
         "3":"Makan ialah kata kerja bagi perbuatan menjamah makanan.",
-        "4":"Tidur ialah kata kerja bagi perbuatan berehat.",
-        "5":"Duduk ialah kata kerja bagi perbuatan kekal di satu tempat."
+        "4":"Tidur ialah perbuatan berehat hingga tidak sedar dan boleh bermimpi.",
+        "5":"Duduk menerangkan kedudukan badan Coco semasa melihat Amirah."
       },
       hint:"Cari perkataan yang menunjukkan perbuatan Coco."
     },
@@ -6674,8 +6674,8 @@ const STORY_BANK = {
       id:"BM003", title:"Seronoknya di Taman Permainan", standard:2, difficulty:3,
       theme:"Taman Permainan", grammar_focus:"Kata Adjektif",
       learning_objective:"Memilih kata adjektif yang sesuai untuk kata nama.",
-      story:"Pada hari Sabtu, Farah dan rakan-rakannya pergi ke taman permainan berhampiran rumah mereka. Matahari kelihatan ____1____ dan langit cerah. Farah memanjat gelongsor yang ____2____ sambil ketawa. Rakannya, Wei Jie, menunggang basikal yang ____3____ di taman itu. Kemudian, mereka berkongsi mangga yang ____4____ di bawah pokok yang teduh. Semua orang berasa ____5____ selepas petang yang indah bermain bersama.",
-      word_bank:["terang","berat","tinggi","bising","pantas","manis","kosong","gembira"],
+      story:"Pada hari Sabtu, Farah dan rakan-rakannya pergi ke taman permainan berhampiran rumah mereka. Matahari kelihatan ____1____ dan langit cerah. Farah menaiki tangga yang panjang untuk sampai ke puncak gelongsor yang ____2____. Rakannya, Wei Jie, menunggang basikal yang ____3____ sehingga dia dapat memintas rakan-rakannya. Kemudian, mereka berkongsi mangga yang rasanya ____4____ seperti madu di bawah pokok yang teduh. Semua orang berasa ____5____ selepas petang yang indah bermain bersama.",
+      word_bank:["terang","masam","tinggi","masin","pantas","manis","sedih","gembira"],
       answers:{"1":"terang","2":"tinggi","3":"pantas","4":"manis","5":"gembira"},
       explanations:{
         "1":"Terang menerangkan cahaya matahari yang kuat.",
@@ -6690,8 +6690,8 @@ const STORY_BANK = {
       id:"BM004", title:"Hari Membersihkan Rumah", standard:1, difficulty:3,
       theme:"Rumah", grammar_focus:"Kata Sendi Nama",
       learning_objective:"Menggunakan kata sendi nama dengan betul dalam ayat.",
-      story:"Setiap hari Sabtu, Hafiz membantu keluarganya membersihkan rumah. Dia meletakkan kasutnya ____1____ rak kasut dengan kemas. Kakaknya berjalan ____2____ taman untuk menyapu daun-daun kering. Ibu mereka mengambil pinggan bersih ____3____ almari untuk makan malam. Hafiz kemudian melipat baju ____4____ ayahnya sambil berbual. Selepas itu, mereka menyediakan teh ____5____ semua ahli keluarga.",
-      word_bank:["di","oleh","ke","pada","dari","dengan","akan","untuk"],
+      story:"Setiap hari Sabtu, Hafiz membantu keluarganya membersihkan rumah. Dia meletakkan kasutnya ____1____ rak kasut dengan kemas. Kakaknya menuju ____2____ taman untuk menyapu daun kering. Ibu mereka mengambil pinggan bersih ____3____ almari untuk makan malam. Hafiz kemudian melipat baju ____4____ ayahnya sambil berbual. Selepas itu, mereka menyediakan teh ____5____ semua ahli keluarga.",
+      word_bank:["di","oleh","ke","tentang","dari","dengan","akan","untuk"],
       answers:{"1":"di","2":"ke","3":"dari","4":"dengan","5":"untuk"},
       explanations:{
         "1":"Di menunjukkan kedudukan sesuatu tempat atau benda.",
@@ -6706,7 +6706,7 @@ const STORY_BANK = {
       id:"BM005", title:"Hujung Minggu bersama Nenek", standard:1, difficulty:1,
       theme:"Keluarga", grammar_focus:"Kata Nama",
       learning_objective:"Mengenal pasti kata nama yang menamakan ahli keluarga dan benda.",
-      story:"Setiap hujung minggu, Aiman melawat ____1____ di kampung. Nenek tinggal berhampiran sungai kecil bersama ____2____. Nenek memasak ____3____ yang sedap untuk makan tengah hari. Selepas makan, Aiman dan sepupunya bermain dengan ____4____ di halaman rumah. Sebelum pulang, Aiman memberikan neneknya ____5____ yang hangat.",
+      story:"Setiap hujung minggu, Aiman melawat ____1____ di kampung. Nenek tinggal berhampiran sungai kecil bersama ____2____, iaitu datuk Aiman. Nenek memasak ____3____ yang dihirup oleh Aiman dengan sudu. Selepas makan, Aiman dan sepupunya menerbangkan ____4____ di halaman rumah. Sebelum pulang, Aiman memberikan neneknya ____5____ yang hangat.",
       word_bank:["nenek", "pakcik", "atuk", "sup", "biskut", "layang-layang", "bola", "pelukan"],
       answers:{"1": "nenek", "2": "atuk", "3": "sup", "4": "layang-layang", "5": "pelukan"},
       explanations:{
@@ -6722,7 +6722,7 @@ const STORY_BANK = {
       id:"BM006", title:"Kawan Baru di Kelab Kitar Semula", standard:2, difficulty:3,
       theme:"Kawan-kawan", grammar_focus:"Kata Kerja",
       learning_objective:"Mengenal pasti kata kerja dalam ayat cerita.",
-      story:"Bulan lepas, Wei Jie ____1____ kelab kitar semula selepas waktu sekolah. Di sana, dia ____2____ seorang kawan baru bernama Deva yang turut menyayangi alam sekitar. Setiap hari Jumaat, mereka ____3____ botol kosong dan surat khabar lama bersama-sama. Guru mereka ____4____ usaha mereka menjaga kebersihan sekolah. Pada akhir penggal, mereka telah ____5____ tiga bakul besar dengan bahan kitar semula.",
+      story:"Bulan lepas, Wei Jie ____1____ kelab kitar semula selepas waktu sekolah. Di sana, dia ____2____ dengan seorang kawan baharu bernama Deva yang turut menyayangi alam sekitar. Setiap hari Jumaat, mereka ____3____ botol kosong dan surat khabar lama bersama-sama. Guru mereka ____4____ usaha mereka menjaga kebersihan sekolah. Pada akhir penggal, mereka telah ____5____ tiga bakul besar dengan bahan kitar semula.",
       word_bank:["menyertai", "berenang", "bertemu", "memasak", "mengumpul", "melukis", "memuji", "mengisi"],
       answers:{"1": "menyertai", "2": "bertemu", "3": "mengumpul", "4": "memuji", "5": "mengisi"},
       explanations:{
@@ -6738,7 +6738,7 @@ const STORY_BANK = {
       id:"BM007", title:"Smoothie Pelangi Amira", standard:1, difficulty:2,
       theme:"Makanan", grammar_focus:"Kata Adjektif",
       learning_objective:"Memilih kata adjektif yang sesuai untuk menerangkan makanan.",
-      story:"Pada pagi Ahad, Amira ingin membuat smoothie yang ____1____. Dia mencampurkan strawberi yang ____2____ dan pisang ke dalam pengisar. Yogurt yang ____3____ ditambah di atasnya. Amira menekan butang dan melihat warna yang ____4____ terhasil. Adiknya berkata minuman itu kelihatan sangat ____5____.",
+      story:"Pada pagi Ahad, Amira ingin membuat minuman buah yang ____1____ seperti pelangi. Dia mencampurkan strawberi yang baru dipetik dan masih ____2____ bersama pisang ke dalam pengisar. Dia menambah yogurt yang bertekstur ____3____, tidak berketul. Amira menekan butang dan melihat warna ungu yang ____4____ dan menarik perhatian. Adiknya berkata minuman itu sangat ____5____ selepas dia mencubanya.",
       word_bank:["berwarna-warni", "berat", "segar", "kotor", "lembut", "bising", "cantik", "sedap"],
       answers:{"1": "berwarna-warni", "2": "segar", "3": "lembut", "4": "cantik", "5": "sedap"},
       explanations:{
@@ -6754,15 +6754,15 @@ const STORY_BANK = {
       id:"BM008", title:"Jurnal Alam untuk Kelas", standard:1, difficulty:3,
       theme:"Alam Semula Jadi", grammar_focus:"Kata Sendi Nama",
       learning_objective:"Menggunakan kata sendi nama dengan betul dalam ayat.",
-      story:"Untuk projek sains, Hana dan rakan-rakan sekelasnya menulis jurnal alam. Setiap pagi, Hana memerhati burung ____1____ tingkap biliknya. Semasa rehat, dia mengutip daun ____2____ halaman sekolah. Kawannya, Kavin, mengambil gambar awan ____3____ tabletnya. Kemudian, mereka pergi ____4____ perpustakaan untuk berbincang. Guru mereka menyemak jurnal itu ____5____ setiap hari Jumaat.",
+      story:"Untuk projek sains, Hana dan rakan-rakan sekelasnya menulis jurnal alam. Setiap pagi, Hana memerhati burung ____1____ dalam biliknya tanpa keluar ke halaman. Semasa rehat, dia mengutip daun ____2____ halaman sekolah. Kawannya, Kavin, mengambil gambar awan ____3____ tabletnya. Kemudian, mereka pergi ____4____ perpustakaan untuk berbincang. Guru mereka menyemak jurnal itu ____5____ pukul dua petang setiap hari Jumaat.",
       word_bank:["dari", "oleh", "di", "untuk", "dengan", "akan", "ke", "pada"],
       answers:{"1": "dari", "2": "di", "3": "dengan", "4": "ke", "5": "pada"},
       explanations:{
-        "1":"Dari menunjukkan arah permulaan pandangan Hana.",
+        "1":"Dari menunjukkan tempat Hana membuat pemerhatian.",
         "2":"Di menunjukkan kedudukan sesuatu tempat.",
         "3":"Dengan menunjukkan alat yang digunakan.",
         "4":"Ke menunjukkan arah pergerakan ke suatu tempat.",
-        "5":"Pada menunjukkan waktu sesuatu perkara berlaku."
+        "5":"Pada digunakan sebelum waktu seperti pukul dua petang."
       },
       hint:"Cari kata kecil yang menunjukkan tempat, arah, atau waktu."
     },
@@ -6770,15 +6770,15 @@ const STORY_BANK = {
       id:"BM009", title:"Basikal Baharu Danish", standard:2, difficulty:2,
       theme:"Pengangkutan", grammar_focus:"Kata Tanya",
       learning_objective:"Mengenal pasti kata tanya yang sesuai dalam soalan.",
-      story:"Danish mendapat basikal baharu untuk hari lahirnya. Ibunya bertanya, \"____1____ warna basikal ini?\" Danish menjawab, \"Warnanya biru.\" Kakaknya bertanya, \"____2____ awak dapat basikal ini?\" Danish berkata, \"Semasa hari lahir saya semalam.\" Rakannya bertanya, \"____3____ awak menunggang basikal ke sekolah setiap hari?\" Danish menjawab, \"Ya, setiap pagi.\" Ayahnya bertanya, \"____4____ basikal ini disimpan?\" Danish berkata, \"Di ruang tamu.\" Adiknya bertanya, \"____5____ yang membeli basikal ini?\" Danish tersenyum dan berkata, \"Ayah dan ibu saya.\"",
-      word_bank:["Apa", "Mengapa", "Bila", "Bagaimana", "Adakah", "Berapa", "Di mana", "Siapa"],
-      answers:{"1": "Apa", "2": "Bila", "3": "Adakah", "4": "Di mana", "5": "Siapa"},
+      story:"Danish mendapat basikal baharu untuk hari lahirnya. Ibunya bertanya, \"____1____ warna basikal ini?\" Danish menjawab, \"Warnanya biru.\" Kakaknya bertanya, \"____2____ awak menerima basikal ini?\" Danish berkata, \"Semasa hari lahir saya semalam.\" Rakannya bertanya, \"____3____ awak menunggang basikal ke sekolah setiap hari?\" Danish menjawab, \"Ya, setiap pagi.\" Ayahnya bertanya, \"____4____ basikal ini disimpan?\" Danish berkata, \"Di ruang tamu.\" Adiknya bertanya, \"____5____ yang membeli basikal ini?\" Danish tersenyum dan berkata, \"Ayah dan ibu saya.\"",
+      word_bank:["Apakah","Mengapa","Bilakah","Bagaimana","Adakah","Berapa","Di manakah","Siapakah"],
+      answers:{"1":"Apakah","2":"Bilakah","3":"Adakah","4":"Di manakah","5":"Siapakah"},
       explanations:{
-        "1":"Apa digunakan untuk bertanya tentang benda atau perkara.",
-        "2":"Bila digunakan untuk bertanya tentang waktu.",
+        "1":"Apakah digunakan untuk bertanya tentang perkara, seperti warna.",
+        "2":"Bilakah digunakan untuk bertanya tentang waktu.",
         "3":"Adakah digunakan untuk bertanya soalan ya atau tidak.",
-        "4":"Di mana digunakan untuk bertanya tentang tempat.",
-        "5":"Siapa digunakan untuk bertanya tentang orang."
+        "4":"Di manakah digunakan untuk bertanya tentang tempat.",
+        "5":"Siapakah digunakan untuk bertanya tentang orang."
       },
       hint:"Cari kata yang digunakan untuk bertanya soalan."
     },
@@ -6786,15 +6786,15 @@ const STORY_BANK = {
       id:"BM010", title:"Hari Komuniti Hijau Kami", standard:2, difficulty:3,
       theme:"Komuniti", grammar_focus:"Kata Tanya",
       learning_objective:"Menggunakan kata tanya yang betul mengikut konteks ayat.",
-      story:"Pada hari Sabtu lepas, seluruh kejiranan menyertai program membersihkan kawasan taman. Seorang wartawan bertanya kepada Puan Salmah, \"____1____ program ini dianjurkan?\" Puan Salmah menjawab, \"Untuk menjaga alam sekitar.\" Seorang kanak-kanak bertanya, \"____2____ kita perlu memakai sarung tangan?\" Ibunya menjawab, \"Supaya tangan kita bersih dan selamat.\" Seorang lagi bertanya, \"____3____ banyak botol yang telah dikutip?\" Ketua program menjawab, \"Lebih daripada seratus botol.\" Wartawan itu bertanya lagi, \"____4____ program seperti ini dianjurkan?\" Puan Salmah menjawab, \"Setiap bulan.\" Akhirnya, seorang murid bertanya, \"____5____ yang mencipta poster kitar semula itu?\" Puan Salmah tersenyum dan berkata, \"Saya sendiri.\"",
-      word_bank:["Mengapa", "Apa", "Kenapa", "Bagaimana", "Berapa", "Di mana", "Bila", "Siapa"],
-      answers:{"1": "Mengapa", "2": "Kenapa", "3": "Berapa", "4": "Bila", "5": "Siapa"},
+      story:"Pada hari Sabtu lepas, seluruh kejiranan menyertai program membersihkan kawasan taman. Seorang wartawan bertanya kepada Puan Salmah, \"____1____ program ini dianjurkan?\" Puan Salmah menjawab, \"Untuk menjaga alam sekitar.\" Seorang kanak-kanak bertanya, \"____2____ cara kita melindungi tangan semasa mengutip sampah?\" Ibunya menjawab, \"Kita memakai sarung tangan.\" Seorang lagi bertanya, \"____3____ botol yang telah dikutip?\" Ketua program menjawab, \"Lebih daripada seratus botol.\" Wartawan itu bertanya lagi, \"____4____ program seperti ini dianjurkan?\" Puan Salmah menjawab, \"Setiap bulan.\" Akhirnya, seorang murid bertanya, \"____5____ yang mencipta poster kitar semula itu?\" Puan Salmah tersenyum dan berkata, \"Saya sendiri.\"",
+      word_bank:["Mengapakah","Apa","Bagaimanakah","Adakah","Berapakah","Di mana","Bilakah","Siapakah"],
+      answers:{"1":"Mengapakah","2":"Bagaimanakah","3":"Berapakah","4":"Bilakah","5":"Siapakah"},
       explanations:{
-        "1":"Mengapa digunakan untuk bertanya sebab sesuatu perkara.",
-        "2":"Kenapa turut bermaksud 'mengapa' untuk bertanya sebab.",
-        "3":"Berapa digunakan untuk bertanya bilangan atau jumlah.",
-        "4":"Bila digunakan untuk bertanya waktu sesuatu berlaku.",
-        "5":"Siapa digunakan untuk bertanya tentang orang."
+        "1":"Mengapakah digunakan untuk bertanya tentang sebab.",
+        "2":"Bagaimanakah digunakan untuk bertanya tentang cara.",
+        "3":"Berapakah digunakan untuk bertanya tentang jumlah.",
+        "4":"Bilakah digunakan untuk bertanya tentang waktu.",
+        "5":"Siapakah digunakan untuk bertanya tentang orang."
       },
       hint:"Cari kata yang digunakan untuk memulakan soalan."
     },
@@ -6802,7 +6802,7 @@ const STORY_BANK = {
       id:"BM011", title:"Berjalan Sihat bersama Ayah", standard:2, difficulty:2,
       theme:"Kesihatan", grammar_focus:"Kata Bilangan",
       learning_objective:"Mengenal pasti kata bilangan dalam ayat mudah.",
-      story:"Farid suka berjalan kaki bersama ayahnya setiap minggu. Dalam seminggu ada ____1____ hari, tetapi Farid hanya berjalan pada hari Isnin, Rabu, dan Jumaat sahaja, iaitu sebanyak ____2____ hari. Semasa berjalan, Farid menggunakan ____3____ kaki untuk melangkah ke hadapan. Dia juga menggenggam tangan ayahnya dengan salah satu daripada ____4____ tangannya. Selepas penat berjalan, Farid mengira jarinya yang berjumlah ____5____ jari pada satu tangan sambil berehat.",
+      story:"Farid suka berjalan kaki bersama ayahnya setiap minggu. Dalam seminggu ada ____1____ hari, tetapi Farid hanya berjalan pada hari Isnin, Rabu dan Jumaat, iaitu sebanyak ____2____ hari. Semasa berjalan, Farid menggunakan ____3____ kaki untuk melangkah ke hadapan. Dia juga menggenggam tangan ayahnya dengan salah satu daripada ____4____ tangannya. Semasa berehat, Farid mengira ____5____ jari pada sebelah tangannya.",
       word_bank:["tujuh", "enam", "tiga", "dua", "dua", "lapan", "sepuluh", "lima"],
       answers:{"1": "tujuh", "2": "tiga", "3": "dua", "4": "dua", "5": "lima"},
       explanations:{
@@ -6818,7 +6818,7 @@ const STORY_BANK = {
       id:"BM012", title:"Menjaga Kebersihan Kelas Kami", standard:2, difficulty:3,
       theme:"Kebersihan", grammar_focus:"Kata Bilangan",
       learning_objective:"Menggunakan kata bilangan dengan tepat dalam ayat.",
-      story:"Setiap hari Jumaat, murid Kelas 2 Bestari membersihkan kelas bersama-sama. Ali membersihkan dua buah tingkap di sebelah kiri dan dua buah lagi di sebelah kanan, menjadikan jumlahnya ____1____ buah tingkap. Dia menggunakan ____2____ tangan untuk memegang penyapu dengan kemas. Mei mengelap meja guru, meja ketua kelas, dan meja disiplin, iaitu sebanyak ____3____ buah meja kesemuanya. Farah membuang sampah menggunakan ____4____ beg sahaja kerana kelas mereka sudah bersih. Selepas itu, semua murid mencuci tangan sambil mengira jari mereka yang berjumlah ____5____ jari pada kedua-dua belah tangan.",
+      story:"Setiap hari Jumaat, murid Kelas 2 Bestari membersihkan kelas bersama-sama. Ali membersihkan dua buah tingkap di sebelah kiri dan dua buah lagi di sebelah kanan, menjadikan jumlahnya ____1____ buah tingkap. Dia memegang penyapu dengan tangan kiri dan tangan kanan, iaitu dengan ____2____ belah tangan. Mei mengelap meja guru, meja ketua kelas, dan meja disiplin, iaitu sebanyak ____3____ buah meja kesemuanya. Farah membuang sampah menggunakan ____4____ beg sahaja. Semua sampah muat dalam beg itu tanpa memerlukan beg kedua. Selepas itu, semua murid mencuci tangan dan mengira ____5____ jari pada kedua-dua belah tangan.",
       word_bank:["empat", "enam", "dua", "tiga", "lapan", "satu", "tujuh", "sepuluh"],
       answers:{"1": "empat", "2": "dua", "3": "tiga", "4": "satu", "5": "sepuluh"},
       explanations:{
@@ -6834,8 +6834,8 @@ const STORY_BANK = {
       id:"BM013", title:"Keseronokan di Karnival Sekolah", standard:1, difficulty:2,
       theme:"Karnival Sekolah", grammar_focus:"Kata Hubung",
       learning_objective:"Mengenal pasti kata hubung yang menyambungkan ayat.",
-      story:"Hari ini ialah karnival sekolah, ____1____ Sofia berasa sangat teruja. Dia ingin bermain permainan gelung ____2____ dia tidak mempunyai wang lagi. Sofia boleh memilih untuk membeli aiskrim ____3____ air botol sejuk. Rakannya menerangkan cara bermain perlahan-lahan ____4____ Sofia memahaminya dengan cepat. Sofia berasa gembira ____5____ dia dapat berkawan dengan ramai orang baharu hari ini.",
-      word_bank:["dan", "walaupun", "tetapi", "jika", "atau", "sambil", "supaya", "kerana"],
+      story:"Hari ini ialah karnival sekolah, ____1____ Sofia berasa sangat teruja. Dia mahu bermain permainan baling gelang percuma, ____2____ dia masih belum tahu peraturannya. Sofia boleh memilih untuk membeli aiskrim ____3____ air botol sejuk. Rakannya menerangkan cara bermain satu demi satu ____4____ Sofia dapat memahami peraturan permainan. Sofia berasa gembira ____5____ dia dapat berkawan dengan ramai orang baharu hari ini.",
+      word_bank:["dan","sementara","tetapi","jika","atau","sambil","supaya","kerana"],
       answers:{"1": "dan", "2": "tetapi", "3": "atau", "4": "supaya", "5": "kerana"},
       explanations:{
         "1":"Dan menyambungkan dua perkara dalam ayat.",
@@ -6850,47 +6850,47 @@ const STORY_BANK = {
       id:"BM014", title:"Demam Badminton", standard:2, difficulty:3,
       theme:"Sukan", grammar_focus:"Kata Seru",
       learning_objective:"Mengenal pasti kata seru yang menunjukkan perasaan.",
-      story:"Sejak akhir-akhir ini, badminton menjadi sukan kegemaran murid-murid di Malaysia. \"____1____! Hafiz baru sahaja memenangi perlawanan itu,\" kata rakannya dengan gembira. Semasa berlatih, kok badminton terlepas dari tangannya. \"____2____! Hampir terkena kepala saya,\" kata Hafiz sambil ketawa. Kakaknya, Mei, turut bermain badminton bersamanya. \"____3____! Pukulan kamu semakin kuat,\" puji Mei. Jurulatih mereka sentiasa sabar mengajar teknik baharu. \"____4____! Terima kasih banyak, cikgu,\" kata Hafiz dengan ikhlas. Pada hari pertandingan sekolah, seluruh kelas bersorak, \"____5____! Hafiz dan Mei menang!\"",
-      word_bank:["Wah", "Nah", "Aduh", "Cis", "Amboi", "Eh", "Oh", "Syabas"],
-      answers:{"1": "Wah", "2": "Aduh", "3": "Amboi", "4": "Oh", "5": "Syabas"},
+      story:"Hafiz dan Mei berlatih badminton. “____1____, ambil raket ini,” kata Mei sambil menghulurkan raket kepada Hafiz. “____2____, sakitnya jari saya!” kata Hafiz selepas terkena raket. Jurulatih melihat Hafiz masih boleh menggerakkan jarinya. “____3____, kamu masih boleh menggerakkan jari,” katanya sambil menarik nafas lega. “____4____, di manakah kok saya? Tadi ada di sini,” tanya Mei dengan hairan. Pada hari pertandingan sekolah, jurulatih berkata, “____5____! Kamu berdua berjaya memenangi perlawanan!”",
+      word_bank:["Nah","Aduhai","Aduh","Hai","Alhamdulillah","Selamat tinggal","Eh","Syabas"],
+      answers:{"1":"Nah","2":"Aduh","3":"Alhamdulillah","4":"Eh","5":"Syabas"},
       explanations:{
-        "1":"Wah menunjukkan perasaan teruja dan gembira.",
-        "2":"Aduh menunjukkan perasaan terkejut atau sakit sedikit.",
-        "3":"Amboi menunjukkan perasaan kagum dengan pujian.",
-        "4":"Oh menunjukkan perasaan terharu dan bersyukur.",
-        "5":"Syabas menunjukkan tahniah atau pujian atas kejayaan."
+        "1":"Nah digunakan semasa menghulurkan sesuatu kepada seseorang.",
+        "2":"Aduh menunjukkan rasa sakit.",
+        "3":"Alhamdulillah meluahkan rasa syukur kerana Hafiz tidak cedera.",
+        "4":"Eh menunjukkan rasa hairan kerana kok itu hilang.",
+        "5":"Syabas digunakan untuk mengucapkan tahniah atas kejayaan."
       },
-      hint:"Cari kata pendek yang menunjukkan perasaan seseorang."
+      hint:"Perhatikan perbuatan dan perasaan: menghulurkan barang, sakit, lega, hairan atau mengucapkan tahniah."
     },
     {
       id:"BM015", title:"Berlatih untuk Konsert Sekolah", standard:2, difficulty:2,
       theme:"Hobi", grammar_focus:"Kata Perintah",
       learning_objective:"Mengenal pasti kata perintah dalam ayat arahan.",
-      story:"Ellie berlatih menari setiap hari selepas sekolah untuk konsert. \"____1____ regangkan badan dahulu sebelum menari,\" kata kakaknya. \"____2____ gerakkan tangan awak dengan perlahan,\" kata ibunya. Adik Ellie merakam video tarian itu menggunakan tablet. Ellie berkata kepada adiknya, \"____3____ gerakkan tablet itu terlalu banyak.\" \"____4____ kita berehat sebentar sebelum makan malam,\" kata ayahnya. Sebelum tidur, Ellie berkata kepada dirinya sendiri, \"____5____ kita berlatih lagi esok supaya lebih baik.\"",
-      word_bank:["Sila", "Usah", "Tolong", "Biar", "Jangan", "Janganlah", "Marilah", "Jom"],
-      answers:{"1": "Sila", "2": "Tolong", "3": "Jangan", "4": "Marilah", "5": "Jom"},
+      story:"Ellie berlatih menari untuk konsert. Sebelum latihan, kakaknya menunjuk ke sebuah kerusi dan berkata, “____1____ duduk sementara saya pasang muzik.” Adik Ellie memegang tablet. Kakaknya berkata, “____2____ gerakkan tablet itu semasa merakam.” Apabila Ellie mahu berehat, kakaknya berkata, “____3____ Ellie minum dahulu. Kita tunggu dia.” Ayah Ellie menunjuk ke meja makan. “____4____ kita ke dapur untuk makan malam,” katanya. Sebelum pulang, Ellie mengingatkan adiknya, “____5____ lupa bawa tablet esok!”",
+      word_bank:["Sila","Sudah","Jangan","Syabas","Biar","Tidak","Mari","Jangan"],
+      answers:{"1":"Sila","2":"Jangan","3":"Biar","4":"Mari","5":"Jangan"},
       explanations:{
-        "1":"Sila digunakan untuk memberi arahan dengan sopan.",
-        "2":"Tolong digunakan untuk meminta bantuan dengan sopan.",
-        "3":"Jangan digunakan untuk melarang sesuatu perbuatan.",
-        "4":"Marilah digunakan untuk mengajak seseorang bersama-sama.",
-        "5":"Jom digunakan untuk mengajak seseorang secara santai."
+        "1":"Sila memberikan arahan dengan sopan.",
+        "2":"Jangan melarang sesuatu perbuatan.",
+        "3":"Biar bermaksud membenarkan Ellie minum dahulu.",
+        "4":"Mari mengajak orang lain bergerak bersama-sama.",
+        "5":"Jangan digunakan untuk mengingatkan adiknya supaya tidak terlupa."
       },
-      hint:"Cari kata yang digunakan untuk memberi arahan atau ajakan."
+      hint:"Bezakan arahan sopan, larangan, izin dan ajakan. Ada kata yang digunakan dua kali."
     },
     {
       id:"BM016", title:"Petualangan Hari Hujan", standard:1, difficulty:4,
       theme:"Cuaca", grammar_focus:"Kata Bantu",
       learning_objective:"Mengenal pasti kata bantu dalam ayat mengenai cuaca.",
-      story:"Pagi ini, hujan ____1____ turun dengan lebat di seluruh bandar. Aiman ____2____ menunggu di tingkap sehingga hujan berhenti. Tiba-tiba, guruh berbunyi kuat dan Aiman ____3____ menutup telinganya. Dia ____4____ menutup tingkap supaya hujan tidak masuk. Menjelang petang, langit ____5____ menjadi cerah dan terang semula.",
-      word_bank:["telah", "bukan", "sedang", "tidak", "mahu", "jangan", "akan", "mungkin"],
-      answers:{"1": "telah", "2": "sedang", "3": "mahu", "4": "akan", "5": "mungkin"},
+      story:"Semalam, hujan ____1____ turun sebelum Aiman tiba di rumah. Pagi ini, Aiman ____2____ membaca buku apabila bunyi guruh mengganggunya. Air mula masuk melalui tingkap. “Kita ____3____ menutup tingkap sekarang juga,” kata kakaknya. Ibu berjanji bahawa mereka ____4____ keluar esok jika cuaca baik. Aiman ingin bermain di luar, tetapi setakat ini dia ____5____ dapat berbuat demikian kerana hujan masih lebat.",
+      word_bank:["telah","ialah","sedang","adalah","mesti","dengan","akan","belum"],
+      answers:{"1":"telah","2":"sedang","3":"mesti","4":"akan","5":"belum"},
       explanations:{
-        "1":"Telah menunjukkan sesuatu perkara sudah berlaku.",
-        "2":"Sedang menunjukkan perbuatan yang sedang berlangsung.",
-        "3":"Mahu menunjukkan kehendak untuk melakukan sesuatu.",
-        "4":"Akan menunjukkan perkara yang bakal berlaku.",
-        "5":"Mungkin menunjukkan kemungkinan sesuatu perkara berlaku."
+        "1":"Telah menunjukkan perbuatan lampau yang sudah berlaku.",
+        "2":"Sedang menunjukkan keadaan yang berlangsung ketika guruh berbunyi.",
+        "3":"Mesti menunjukkan sesuatu yang perlu dilakukan segera.",
+        "4":"Akan menunjukkan perkara yang dirancang untuk masa hadapan.",
+        "5":"Belum menunjukkan Aiman masih belum dapat bermain di luar."
       },
       hint:"Cari kata kecil yang membantu kata kerja dalam ayat."
     },
@@ -6898,45 +6898,45 @@ const STORY_BANK = {
       id:"BM017", title:"Membantu Kawan Baharu", standard:1, difficulty:2,
       theme:"Kebaikan", grammar_focus:"Kata Penguat",
       learning_objective:"Mengenal pasti kata penguat yang menguatkan maksud ayat.",
-      story:"Hari ini, seorang murid baharu bernama Priya menyertai kelas mereka. Priya berasa ____1____ malu pada hari pertamanya. Amir tersenyum dan berasa ____2____ gembira dapat mengenali kawan baharu. Priya berasa ____3____ takut kerana tidak tahu peraturan permainan itu. Amir menerangkan peraturan dengan ____4____ sabar. Menjelang waktu rehat, Priya berasa ____5____ gembira kerana mempunyai kawan baharu.",
-      word_bank:["sangat", "terlalu", "amat", "begitu", "sedikit", "nian", "sungguh", "paling"],
-      answers:{"1": "sangat", "2": "amat", "3": "sedikit", "4": "sungguh", "5": "paling"},
+      story:"Priya baru menyertai kelas. Pada mulanya, dia ____1____ malu untuk memperkenalkan dirinya sehingga dia tidak dapat bercakap. Amir mengajaknya bermain congkak dan berkata, “Permainan ini mudah ____2____!” Priya masih ____3____ gementar, tetapi tidaklah sampai mahu menangis. “____4____ sabarnya Amir ketika mengajar kamu!” puji guru. Menjelang waktu rehat, bagi Priya, bermain congkak ialah aktiviti yang ____5____ menyeronokkan antara semua aktiviti pagi itu.",
+      word_bank:["terlalu","selalu","sekali","tidak","sedikit","lagi","sungguh","paling"],
+      answers:{"1":"terlalu","2":"sekali","3":"sedikit","4":"sungguh","5":"paling"},
       explanations:{
-        "1":"Sangat menguatkan maksud perasaan malu.",
-        "2":"Amat menguatkan maksud perasaan gembira.",
-        "3":"Sedikit menunjukkan tahap perasaan takut yang rendah.",
-        "4":"Sungguh menguatkan maksud sifat sabar.",
-        "5":"Paling menunjukkan tahap tertinggi sesuatu perasaan."
+        "1":"Terlalu menunjukkan perasaan malu yang berlebihan sehingga Priya tidak dapat bercakap.",
+        "2":"Sekali hadir selepas kata adjektif untuk menguatkan maksudnya.",
+        "3":"Sedikit menunjukkan Priya hanya gementar pada tahap yang rendah.",
+        "4":"Sungguh menguatkan pujian dalam ayat seruan ini.",
+        "5":"Paling menunjukkan tahap tertinggi dalam perbandingan."
       },
-      hint:"Cari kata yang menguatkan maksud kata adjektif dalam ayat."
+      hint:"Lihat kedudukan kata penguat dan bezakan tahap yang rendah, berlebihan atau tertinggi."
     },
     {
       id:"BM018", title:"Menunggang Basikal dengan Selamat", standard:1, difficulty:4,
       theme:"Keselamatan", grammar_focus:"Kata Penegas",
       learning_objective:"Mengenal pasti kata penegas yang menegaskan maksud ayat.",
-      story:"Zheng Wei ____1____ memakai topi keledar setiap kali menunggang basikal ke sekolah. Dia ____2____ memeriksa brek sebelum keluar dari rumah. Zheng Wei ____3____ berhenti di lampu isyarat sehingga bertukar hijau. Dia berhati-hati ____4____ berhampiran pintu pagar sekolah kerana ramai murid berjalan. Rakan-rakannya ____5____ mengikut nasihat keselamatan Zheng Wei setiap hari.",
-      word_bank:["memang", "hanya", "juga", "malah", "pun", "sememangnya", "sahaja", "sesungguhnya"],
-      answers:{"1": "memang", "2": "juga", "3": "pun", "4": "sahaja", "5": "sesungguhnya"},
+      story:"Zheng Wei memeriksa brek sebelum berbasikal. Bukan ____1____ Zheng Wei yang memakai topi keledar; rakan-rakannya juga memakainya. “Siapa yang memeriksa brek ini?” tanya ayahnya. “Saya____2____ yang memeriksanya,” jawab Zheng Wei. “Mengapa____3____ kita perlu berhenti di lampu merah?” tanya adiknya. “Kerana kita perlu menunggu giliran,” jawabnya. Dia tidak membawa beg yang berat; dia membawa sebotol air ____4____. Ayahnya mengingatkan mereka bahawa keselamatan ____5____ penting, bukan perkara remeh.",
+      word_bank:["hanya","bahawa","lah","terhadap","kah","ialah","sahaja","memang"],
+      answers:{"1":"hanya","2":"lah","3":"kah","4":"sahaja","5":"memang"},
       explanations:{
-        "1":"Memang menegaskan kebenaran sesuatu perkara.",
-        "2":"Juga menegaskan tambahan kepada perbuatan yang sama.",
-        "3":"Pun menegaskan tindakan yang turut dilakukan.",
-        "4":"Sahaja menegaskan bahawa itu sesuatu yang mudah dilakukan.",
-        "5":"Sesungguhnya menegaskan kebenaran dan kesungguhan perbuatan."
+        "1":"Hanya mengehadkan maksud kepada seorang. Frasa “bukan hanya” menunjukkan ada orang lain juga.",
+        "2":"Partikel -lah menegaskan bahawa Zheng Wei sendiri yang memeriksa brek.",
+        "3":"Partikel -kah menegaskan kata tanya mengapa.",
+        "4":"Sahaja mengehadkan apa yang dibawa kepada sebotol air.",
+        "5":"Memang menegaskan bahawa keselamatan benar-benar penting."
       },
-      hint:"Cari kata yang menegaskan maksud dalam ayat."
+      hint:"Cari penegas yang mengehadkan maksud atau memberikan penekanan. Ada partikel yang dicantumkan dengan perkataan sebelumnya."
     },
     {
       id:"BM019", title:"Kebun Sayur Kecil Kami", standard:2, difficulty:2,
       theme:"Kebun", grammar_focus:"Kata Nafi",
       learning_objective:"Mengenal pasti kata nafi yang menunjukkan penafian dalam ayat.",
-      story:"Kelas Puan Tan menanam kebun sayur kecil di belakang sekolah. Aisyah berkata, \"Benih ini ____1____ besar lagi, tetapi ia akan membesar tidak lama lagi.\" Kumar menjumpai seekor cacing dalam tanah dan berkata, \"Cacing ini ____2____ berbahaya.\" Cikgu berkata, \"Ini ____3____ mustahil jika kita rajin menyiram air.\" Apabila tomato bertukar merah, cikgu berkata, \"Sayur ini ____4____ perlu dibeli lagi kerana kita menanamnya sendiri.\" Selepas memasak sayur itu bersama, Aisyah berkata, \"Ini ____5____ makanan yang membosankan, malah sangat sedap!\"",
+      story:"Kelas Puan Tan menanam kebun sayur kecil di belakang sekolah. Aisyah berkata, \"Benih ini ____1____ besar lagi, tetapi ia akan membesar tidak lama lagi.\" Kumar menjumpai seekor cacing dalam tanah dan berkata, \"Cacing ini ____2____ berbahaya.\" Cikgu berkata, \"Pokok ini ____3____ akan layu jika kita rajin menyiramnya.\" Apabila tomato bertukar merah, cikgu berkata, \"Sayur ini ____4____ perlu dibeli lagi kerana kita menanamnya sendiri.\" Selepas memasak sayur itu bersama, Aisyah berkata, \"Ini ____5____ makanan yang membosankan, malah sangat sedap!\"",
       word_bank:["belum", "tidak", "tidak", "tidak", "bukan", "enggan", "jangan", "tiada"],
       answers:{"1": "belum", "2": "tidak", "3": "tidak", "4": "tidak", "5": "bukan"},
       explanations:{
         "1":"Belum menunjukkan sesuatu perkara belum berlaku lagi.",
         "2":"Tidak menafikan kata adjektif 'berbahaya'.",
-        "3":"Tidak menafikan kata adjektif 'mustahil'.",
+        "3":"Tidak menafikan perbuatan akan layu.",
         "4":"Tidak menafikan keperluan membeli sayur.",
         "5":"Bukan menafikan kata nama 'makanan yang membosankan'."
       },
@@ -6947,7 +6947,7 @@ const STORY_BANK = {
       theme:"Perpustakaan", grammar_focus:"Kata Penjodoh Bilangan",
       learning_objective:"Mengenal pasti kata penjodoh bilangan yang sesuai dengan kata nama.",
       story:"Perpustakaan sekolah menganjurkan cabaran membaca pada penggal ini. Mei Ling telah membaca lima ____1____ buku dalam masa sebulan. Arjun pula mengumpul tiga ____2____ kertas nota untuk ulasannya. Pustakawan menyediakan sepuluh ____3____ kerusi baharu untuk sudut bacaan. Setiap murid menerima dua ____4____ pensel sebagai hadiah penyertaan. Pada akhir cabaran, Mei Ling menerima satu ____5____ trofi kecil atas pencapaiannya.",
-      word_bank:["buah", "ekor", "helai", "orang", "buah", "keping", "batang", "buah"],
+      word_bank:["buah","ekor","helai","orang","buah","pasang","batang","buah"],
       answers:{"1": "buah", "2": "helai", "3": "buah", "4": "batang", "5": "buah"},
       explanations:{
         "1":"Buah ialah penjodoh bilangan bagi buku.",
@@ -6964,7 +6964,7 @@ const STORY_BANK = {
       id:"ZH001", title:"在学校的一天", standard:1, difficulty:1,
       theme:"学校", grammar_focus:"名词",
       learning_objective:"认识句子中的名词。",
-      story:"小明和美玲每天早上去____1____。他们带着____2____和铅笔盒。____3____微笑着向大家问好。下课时,他们在操场上一起玩____4____。放学后,他们和____5____一起走路回家。",
+      story:"小明和美玲每天早上去____1____。他们把书和铅笔盒装进有两条肩带的____2____。____3____微笑着向大家问好。下课时，他们在操场上一起踢____4____。放学后，美玲看到____5____来接她，高兴地喊了一声“妈！”",
       word_bank:["老师","书","书包","朋友","学校","球","食堂","妈妈"],
       answers:{"1":"学校","2":"书包","3":"老师","4":"球","5":"妈妈"},
       explanations:{
@@ -6980,7 +6980,7 @@ const STORY_BANK = {
       id:"ZH002", title:"阿米拉的小猫", standard:1, difficulty:2,
       theme:"动物", grammar_focus:"动词",
       learning_objective:"认识句子中的动词。",
-      story:"阿米拉有一只小猫,名叫可可。每天早上,可可都会在门口____1____阿米拉。可可喜欢在花园里____2____,追蝴蝶。中午,可可很快地____3____食物。下午,可可在芒果树下____4____。晚上,可可____5____在阿米拉的床边。",
+      story:"阿米拉有一只小猫，名叫可可。每天早上，可可都会在门口____1____阿米拉。可可喜欢在花园里____2____，追蝴蝶。中午，可可很快地____3____食物。下午，可可在芒果树下____4____，还打起了呼噜。晚上，可可端端正正地____5____在床边，抬头看着阿米拉。",
       word_bank:["迎接","飞","奔跑","游泳","吃","睡觉","阅读","坐"],
       answers:{"1":"迎接","2":"奔跑","3":"吃","4":"睡觉","5":"坐"},
       explanations:{
@@ -6996,13 +6996,13 @@ const STORY_BANK = {
       id:"ZH003", title:"游乐场的快乐时光", standard:2, difficulty:3,
       theme:"游乐场", grammar_focus:"形容词",
       learning_objective:"选择合适的形容词描述名词。",
-      story:"星期六,华拉和朋友们去了家附近的游乐场。太阳很____1____,天空很晴朗。华拉爬上一个____2____的滑梯,开心地笑了。她的朋友伟杰骑着一辆____3____的脚踏车在公园里转圈。后来,他们在树荫下分享了____4____的芒果。经过愉快的下午,大家都感到很____5____。",
-      word_bank:["明亮","重","高","吵","快","甜","空","开心"],
+      story:"星期六，华拉和朋友们去了家附近的游乐场。阳光很____1____，天空也很晴朗。华拉爬了很久的梯子，才到达很____2____的滑梯顶端，开心地笑了。她的朋友伟杰把脚踏车骑得很____3____，一下子就超过了朋友。后来，他们在树荫下分享了像蜜一样____4____的芒果。经过愉快的下午，大家都感到很____5____。",
+      word_bank:["明亮","酸","高","咸","快","甜","难过","开心"],
       answers:{"1":"明亮","2":"高","3":"快","4":"甜","5":"开心"},
       explanations:{
         "1":"明亮描述太阳发出的强光。",
         "2":"高描述滑梯的高度。",
-        "3":"快描述脚踏车行驶的速度。",
+        "3":"快说明伟杰骑脚踏车的速度很快。",
         "4":"甜描述芒果的味道。",
         "5":"开心描述孩子们的心情。"
       },
@@ -7012,7 +7012,7 @@ const STORY_BANK = {
       id:"ZH004", title:"打扫的日子", standard:1, difficulty:3,
       theme:"家", grammar_focus:"介词",
       learning_objective:"正确使用介词表示位置或对象。",
-      story:"每个星期六,哈菲都会帮忙家人打扫房子。他把鞋子整齐地放____1____鞋架上。姐姐走____2____花园去打扫落叶。妈妈____3____橱柜里拿出干净的盘子准备晚餐。哈菲然后____4____爸爸一起把衣服叠好。打扫后,他们____5____大家准备了一壶热茶。",
+      story:"每个星期六，哈菲都会帮忙家人打扫房子。他把鞋子整齐地放____1____鞋架上。姐姐走____2____花园去打扫落叶。妈妈____3____橱柜里拿出干净的盘子准备晚餐。然后，哈菲____4____爸爸一起把衣服叠好。打扫后，他们____5____大家准备了一壶热茶。",
       word_bank:["在","被","到","把","从","跟","对","为"],
       answers:{"1":"在","2":"到","3":"从","4":"跟","5":"为"},
       explanations:{
@@ -7028,7 +7028,7 @@ const STORY_BANK = {
       id:"ZH005", title:"和奶奶一起的周末", standard:1, difficulty:1,
       theme:"家庭", grammar_focus:"名词",
       learning_objective:"认识名词表示家庭成员和物品。",
-      story:"每个周末,阿明都会去乡下探望____1____。奶奶和____2____住在小河边。奶奶会煮好喝的____3____给大家吃午饭。吃完饭后,阿明和表哥在院子里一起玩____4____。回家前,阿明给了奶奶一个大大的____5____。",
+      story:"每个周末，阿明都会去乡下探望____1____。奶奶和爸爸的父亲，也就是阿明的____2____，一起住在小河边。奶奶会煮一锅好喝的____3____，阿明用勺子喝了两碗。吃完饭后，阿明和表哥在院子里一起放____4____，看着它迎风飞上天空。回家前，阿明给了奶奶一个大大的____5____。",
       word_bank:["奶奶", "叔叔", "爷爷", "汤", "饼干", "风筝", "球", "拥抱"],
       answers:{"1": "奶奶", "2": "爷爷", "3": "汤", "4": "风筝", "5": "拥抱"},
       explanations:{
@@ -7044,7 +7044,7 @@ const STORY_BANK = {
       id:"ZH006", title:"回收俱乐部的新朋友", standard:2, difficulty:3,
       theme:"朋友", grammar_focus:"动词",
       learning_objective:"认识故事中的动词。",
-      story:"上个月,伟杰放学后____1____了学校的回收俱乐部。在那里,他____2____了一位名叫德瓦的新朋友,他也很喜欢保护环境。每个星期五,他们一起____3____空瓶子和旧报纸。老师____4____了他们保持学校清洁的努力。学期结束时,他们已经____5____了三大篮子的回收物品。",
+      story:"上个月，伟杰放学后____1____了学校的回收俱乐部。在那里，他____2____了一位名叫德瓦的新朋友，他也很喜欢保护环境。每个星期五，他们一起____3____空瓶子和旧报纸。老师____4____了他们保持学校清洁的努力。学期结束时，他们已经用回收物品____5____了三个大篮子。",
       word_bank:["加入", "游泳", "认识", "做饭", "收集", "画画", "表扬", "装满"],
       answers:{"1": "加入", "2": "认识", "3": "收集", "4": "表扬", "5": "装满"},
       explanations:{
@@ -7060,14 +7060,14 @@ const STORY_BANK = {
       id:"ZH007", title:"阿米拉的彩虹果昔", standard:1, difficulty:2,
       theme:"食物", grammar_focus:"形容词",
       learning_objective:"选择合适的形容词描述食物。",
-      story:"星期天早上,阿米拉想做一杯____1____的果昔。她把____2____的草莓和香蕉放进搅拌机里。接着,她加入____3____的酸奶。阿米拉按下按钮,看到____4____的颜色出现了。弟弟说这杯饮料看起来非常____5____。",
+      story:"星期天早上，阿米拉想做一杯____1____的果昔，每一层的颜色都不一样。她把刚摘下的____2____草莓和香蕉放进搅拌机里。她又加了酸奶，让果昔喝起来____3____，没有颗粒。她把果昔倒进一个____4____的杯子里，杯上的蝴蝶花纹很好看。弟弟喝了一口，说这杯果昔真____5____！",
       word_bank:["五颜六色", "沉重", "新鲜", "肮脏", "柔滑", "吵闹", "漂亮", "好喝"],
       answers:{"1": "五颜六色", "2": "新鲜", "3": "柔滑", "4": "漂亮", "5": "好喝"},
       explanations:{
         "1":"五颜六色描述果昔的多种颜色。",
         "2":"新鲜描述草莓的新鲜状态。",
-        "3":"柔滑描述酸奶的口感。",
-        "4":"漂亮描述果昔出现的颜色。",
+        "3":"柔滑形容没有颗粒、顺滑的口感。",
+        "4":"漂亮形容杯子看起来很美。",
         "5":"好喝描述饮料的味道。"
       },
       hint:"想一想可以用来描述食物的词语。"
@@ -7076,15 +7076,15 @@ const STORY_BANK = {
       id:"ZH008", title:"班级的自然日记", standard:2, difficulty:3,
       theme:"大自然", grammar_focus:"介词",
       learning_objective:"正确使用介词描述自然观察活动。",
-      story:"为了科学作业,哈娜和同学们开始写自然日记。每天早上,哈娜____1____窗边观察小鸟。课间休息时,她____2____校园里捡树叶。她的朋友卡文____3____平板电脑拍下云朵的照片。后来,他们____4____图书馆的桌子讨论笔记。老师每个星期____5____检查他们的日记。",
+      story:"为了完成科学作业，哈娜和同学们开始写自然日记。每天早上，哈娜____1____窗内往外望，观察窗外的小鸟。课间，她____2____操场旁捡树叶，不用离开校园。卡文____3____平板电脑拍下云朵的照片。放学后，他们走____4____图书馆去讨论笔记。张贴的通知上写着：“老师将____5____本周五检查自然日记。”",
       word_bank:["从", "被", "在", "对", "用", "把", "到", "于"],
       answers:{"1": "从", "2": "在", "3": "用", "4": "到", "5": "于"},
       explanations:{
-        "1":"从表示哈娜观察的起点位置。",
+        "1":"从表示视线的出发点。",
         "2":"在表示她捡树叶的地点。",
         "3":"用表示卡文使用的工具。",
-        "4":"到表示他们前往的地方。",
-        "5":"于表示老师检查的时间。"
+        "4":"到用在“走”后面，表示到达的地点。",
+        "5":"于在通知中引出检查的日期。"
       },
       hint:"找出表示地点、工具或时间的小词语。"
     },
@@ -7092,8 +7092,8 @@ const STORY_BANK = {
       id:"ZH009", title:"丹尼斯的新脚踏车", standard:1, difficulty:2,
       theme:"交通工具", grammar_focus:"代词",
       learning_objective:"认识代词在句子中替代名词的用法。",
-      story:"丹尼斯过生日得到了一辆新脚踏车。____1____很喜欢这辆车。妈妈说这辆车很漂亮,____2____也很安全。姐姐说:\"____3____也想要一辆一样的车。\"朋友们说:\"____4____都想和丹尼斯一起骑车。\"爸爸说:\"____5____要记得戴头盔哦。\"",
-      word_bank:["他", "她", "它", "他们", "我", "你们", "我们", "你"],
+      story:"丹尼斯过生日得到了一辆新脚踏车。____1____很喜欢这辆车。妈妈说：“这不只是一辆漂亮的脚踏车，骑起来也很安全。____2____的刹车很好用。”姐姐说：“____3____也想要一辆一样的车。”朋友们说：“____4____都想和丹尼斯一起骑车。”爸爸单独提醒丹尼斯：“____5____骑车时要记得戴头盔哦。”",
+      word_bank:["他","她","它","他们","我","自己","我们","你"],
       answers:{"1": "他", "2": "它", "3": "我", "4": "我们", "5": "你"},
       explanations:{
         "1":"他代替丹尼斯,是句子的主语。",
@@ -7108,15 +7108,15 @@ const STORY_BANK = {
       id:"ZH010", title:"我们的绿色社区日", standard:2, difficulty:3,
       theme:"社区", grammar_focus:"代词",
       learning_objective:"正确使用代词代替句子中的人物。",
-      story:"上星期六,整个社区一起参加了清洁公园的活动。莎玛阿姨说:\"____1____希望大家爱护环境。\"一位记者问她关于活动的事,____2____很有耐心地一一解答。孩子们捡到很多空瓶子,____3____把瓶子放进回收箱里。莎玛阿姨看着大家的努力,____4____都感到非常骄傲。到了傍晚,居民们说:\"____5____明年还要再举办一次!\"",
+      story:"上星期六，整个社区参加了清洁公园的活动。莎玛阿姨对记者说：“这个主意是____1____想出来的。”记者接着问阿姨一个问题，____2____很有耐心地回答。几个男孩捡起空瓶子后先去洗手。记者看着男孩走远，说：“____3____去洗手了，只剩下我们在这里。”____4____都为公园变得更干净而开心，一个人也不例外。社区代表说：“我是这里的居民。____5____明年还要再办一次！”",
       word_bank:["我", "你", "她", "他", "他们", "它", "大家", "我们"],
       answers:{"1": "我", "2": "她", "3": "他们", "4": "大家", "5": "我们"},
       explanations:{
         "1":"我代替说话者莎玛阿姨自己。",
         "2":"她代替莎玛阿姨,是女性第三人称。",
-        "3":"他们代替孩子们,是复数。",
-        "4":"大家代替所有参与的人。",
-        "5":"我们代替居民们自己。"
+        "3":"他们指前面提到的几个男孩。",
+        "4":"大家指参加活动的每个人。",
+        "5":"我们指说话的代表和其他居民。"
       },
       hint:"找出可以代替人物名称的词语。"
     },
@@ -7124,15 +7124,15 @@ const STORY_BANK = {
       id:"ZH011", title:"和爸爸一起健康散步", standard:1, difficulty:2,
       theme:"健康", grammar_focus:"副词",
       learning_objective:"认识副词描述动作发生的方式。",
-      story:"每天傍晚,法里德都会和爸爸____1____地散步。他们____2____地绕着附近的公园走一圈。法里德____3____地数着自己的步数。走累了,他们就____4____地坐在长椅上喝水。散步后,法里德____5____地跳了起来,感觉很开心。",
-      word_bank:["开心", "生气", "慢慢", "吵闹", "认真", "懒惰", "静静", "高兴"],
-      answers:{"1": "开心", "2": "慢慢", "3": "认真", "4": "静静", "5": "高兴"},
+      story:"每天傍晚，法里德和爸爸先走到公园门口，____1____地向门口的邻居打招呼。他们不赶时间，便____2____地绕着公园走了一圈。法里德为了记录步数，____3____地数着，一步也没漏掉。走累了，他们就____4____地坐在长椅上，让耳朵休息一下。后来，一只松鼠从脚边窜过，法里德吓得____5____跳了起来。",
+      word_bank:["热情","生气","慢慢","吵闹","认真","用力","静静","猛地"],
+      answers:{"1":"热情","2":"慢慢","3":"认真","4":"静静","5":"猛地"},
       explanations:{
-        "1":"开心地描述散步时快乐的心情。",
+        "1":"热情地形容他向邻居打招呼时很亲切。",
         "2":"慢慢地描述走路的速度。",
         "3":"认真地描述数步数时的态度。",
         "4":"静静地描述坐下休息的样子。",
-        "5":"高兴地描述跳起来时的心情。"
+        "5":"猛地说明法里德受惊后突然跳了起来。"
       },
       hint:"找出描述动作是怎样进行的词语。"
     },
@@ -7140,55 +7140,55 @@ const STORY_BANK = {
       id:"ZH012", title:"保持教室清洁", standard:1, difficulty:3,
       theme:"清洁", grammar_focus:"副词",
       learning_objective:"正确使用副词描述打扫的动作。",
-      story:"每个星期五,二年级的同学们一起打扫教室。美玲____1____地把书本放整齐。阿里____2____地扫地,直到地板干净为止。华拉____3____地擦黑板。班长____4____地把垃圾拿到外面的垃圾桶。之后,大家____5____地洗手,准备上课。",
-      word_bank:["仔细", "懒惰", "用力", "粗心", "认真", "缓慢", "迅速", "干净"],
-      answers:{"1": "仔细", "2": "用力", "3": "认真", "4": "迅速", "5": "干净"},
+      story:"每个星期五，同学们一起打扫教室。美玲____1____地查看每本书的书脊，确保没有放错一本。阿里____2____地移动卡住的桌子，手都酸了。华拉把黑板擦得____3____，一点粉笔灰都没有留下。上课铃快响了，班长____4____地提着垃圾袋跑向垃圾桶。最后，大家____5____洗手，没有一个人漏掉这一步。",
+      word_bank:["仔细","懒惰","用力","粗心","干干净净","缓慢","迅速","都"],
+      answers:{"1":"仔细","2":"用力","3":"干干净净","4":"迅速","5":"都"},
       explanations:{
-        "1":"仔细地描述整理书本的态度。",
-        "2":"用力地描述扫地的力度。",
-        "3":"认真地描述擦黑板的态度。",
-        "4":"迅速地描述丢垃圾的速度。",
-        "5":"干净地描述洗手的方式。"
+        "1":"仔细地说明美玲一本一本地查看。",
+        "2":"用力地表示移动桌子时用了很大的力气。",
+        "3":"干干净净放在“擦得”后面，说明擦完的样子。",
+        "4":"迅速地说明班长动作很快。",
+        "5":"都表示每个人都洗了手。"
       },
-      hint:"找出描述动作方式的词语。"
+      hint:"留意词语的位置：有的说明动作是怎样做的，有的说明做完的结果。"
     },
     {
       id:"ZH013", title:"学校嘉年华的乐趣", standard:2, difficulty:2,
       theme:"学校嘉年华", grammar_focus:"连词",
       learning_objective:"认识连词连接句子中的想法。",
-      story:"今天是学校嘉年华,苏菲亚感到非常兴奋。她想玩游戏摊位,____1____她还没有零用钱了。她可以选择买冰淇淋,____2____买一瓶冷饮。朋友慢慢地讲解游戏规则,____3____苏菲亚很快就明白了。苏菲亚感到开心,____4____她认识了很多新朋友。她还想留到最后,____5____舞台表演还没有开始。",
-      word_bank:["但是", "虽然", "或者", "不但", "所以", "除非", "因为", "由于"],
-      answers:{"1": "但是", "2": "或者", "3": "所以", "4": "因为", "5": "由于"},
+      story:"今天是学校嘉年华，苏菲亚很兴奋。她想玩收费的游戏，____1____她的零用钱已经花光了。朋友提议：“如果只能选一项，我们可以去看免费表演，____2____参加免费的寻宝游戏。”因为朋友讲得很清楚，____3____苏菲亚一下子就明白了规则。____4____下了小雨，他们还是玩得很开心。苏菲亚对朋友说：“____5____雨越下越大，我们就到礼堂去。”",
+      word_bank:["但是","并且","或者","不但","所以","除非","虽然","如果"],
+      answers:{"1":"但是","2":"或者","3":"所以","4":"虽然","5":"如果"},
       explanations:{
         "1":"但是表示两件事之间的转折。",
-        "2":"或者表示两个选择之一。",
-        "3":"所以表示因果关系的结果。",
-        "4":"因为说明感到开心的原因。",
-        "5":"由于说明还想留下的原因。"
+        "2":"或者表示两个选项可以任选一个。",
+        "3":"所以与因为搭配，引出结果。",
+        "4":"虽然与还是呼应，表示让步。",
+        "5":"如果与就搭配，引出可能发生的情况。"
       },
-      hint:"找出连接句子两部分的词语。"
+      hint:"留意互相搭配的词语，如“因为……所以……”和“如果……就……”。"
     },
     {
       id:"ZH014", title:"羽毛球热", standard:2, difficulty:4,
       theme:"体育", grammar_focus:"连词",
       learning_objective:"正确使用连词连接句子中的意思。",
-      story:"最近,羽毛球在马来西亚学生中非常受欢迎。哈菲兹喜欢看羽毛球比赛,____1____他每天下午都会练习。他的姐姐美玲也喜欢这项运动,____2____常常和他一起打双打。他们的教练拉曼先生很有耐心,____3____他总是教他们新技巧。哈菲兹买了一支很轻的新球拍,____4____他挥拍更快了。在校运会上,哈菲兹和美玲配合得很好,____5____大家都为他们鼓掌。",
-      word_bank:["所以", "虽然", "而且", "除非", "因此", "不但", "于是", "从而"],
-      answers:{"1": "所以", "2": "而且", "3": "因此", "4": "于是", "5": "从而"},
+      story:"哈菲兹喜欢看羽毛球比赛，____1____每天下午都练球。美玲不仅会打单打，____2____会和他打双打。教练提醒他们：“____3____肯练习，否则就很难进步。”____4____练球很累，他们仍然每天坚持。比赛结束后，他们没有马上回家，____5____留下来帮忙收拾球场。",
+      word_bank:["所以","直到","而且","以便","除非","跟着","虽然","而是"],
+      answers:{"1":"所以","2":"而且","3":"除非","4":"虽然","5":"而是"},
       explanations:{
-        "1":"所以表示练习是喜欢比赛的结果。",
-        "2":"而且表示补充说明姐姐也喜欢这项运动。",
-        "3":"因此表示教练教新技巧的结果。",
-        "4":"于是表示买了新球拍之后发生的事。",
-        "5":"从而表示配合得好带来的结果。"
+        "1":"所以引出喜欢羽毛球带来的结果。",
+        "2":"而且与不仅搭配，补充美玲的另一项本领。",
+        "3":"除非表示想进步就必须满足的条件。",
+        "4":"虽然与仍然呼应，说明困难没有改变结果。",
+        "5":"而是与没有呼应，说明他们实际做了什么。"
       },
-      hint:"找出连接句子前后两部分意思的词语。"
+      hint:"找出和“不仅”、“否则”、“仍然”或“没有”呼应的词语。"
     },
     {
       id:"ZH015", title:"为学校演出练习", standard:1, difficulty:2,
       theme:"兴趣爱好", grammar_focus:"量词",
       learning_objective:"认识量词与名词搭配的用法。",
-      story:"艾莉每天放学后都练习跳舞,准备学校的表演。她有一____1____漂亮的舞裙。老师给了她一____2____新的舞鞋。妹妹用平板电脑录下了一____3____舞蹈视频。艾莉的房间里挂着一____4____奖状,是去年比赛得到的。她答应自己每天都要练习一____5____小时。",
+      story:"艾莉每天放学后都练习跳舞，准备学校的表演。她有一____1____漂亮的舞裙。老师给了她一____2____新的舞鞋，左脚和右脚各一只。妹妹用平板电脑录下了一____3____舞蹈视频。艾莉的房间里挂着一____4____奖状，是去年比赛得到的。她答应自己每天都要练习一____5____小时。",
       word_bank:["条", "只", "双", "本", "段", "辆", "张", "个"],
       answers:{"1": "条", "2": "双", "3": "段", "4": "张", "5": "个"},
       explanations:{
@@ -7204,8 +7204,8 @@ const STORY_BANK = {
       id:"ZH016", title:"下雨天的冒险", standard:1, difficulty:3,
       theme:"天气", grammar_focus:"量词",
       learning_objective:"正确使用量词描述天气现象。",
-      story:"今天早上,一____1____大雨笼罩了整座城市。阿米恩在窗边等了一____2____小时,希望雨能停。突然,一____3____响雷把弟弟吓了一跳。阿米恩连忙关上一____4____窗户,不让雨水打进来。到了下午,天空出现了一____5____彩虹,大家都很开心。",
-      word_bank:["场", "只", "个", "条", "声", "本", "扇", "道"],
+      story:"今天早上，一____1____大雨笼罩了整座城市。阿米恩在窗边等了一____2____小时，希望雨能停。突然，一____3____响雷把弟弟吓了一跳。阿米恩连忙关上一____4____窗户，不让雨水打进来。到了下午，天空出现了一____5____彩虹，大家都很开心。",
+      word_bank:["场","只","个","件","声","本","扇","道"],
       answers:{"1": "场", "2": "个", "3": "声", "4": "扇", "5": "道"},
       explanations:{
         "1":"场是雨常用的量词。",
@@ -7220,8 +7220,8 @@ const STORY_BANK = {
       id:"ZH017", title:"帮助新同学", standard:2, difficulty:2,
       theme:"善良", grammar_focus:"疑问词",
       learning_objective:"认识疑问词在句子中提问的用法。",
-      story:"今天班上来了一位新同学,名叫普里雅。老师问大家:\"____1____愿意帮助普里雅认识学校?\"阿米尔举手说:\"我愿意!\"普里雅小声问阿米尔:\"这是____2____地方?\"阿米尔说:\"这是图书馆。\"普里雅又问:\"我们____3____去操场?\"阿米尔说:\"下课后就去。\"普里雅问:\"操场在____4____?\"阿米尔说:\"在教室后面。\"普里雅笑着问:\"你____5____这么友善?\"阿米尔说:\"因为我喜欢交朋友。\"",
-      word_bank:["谁", "怎么样", "什么", "多少", "什么时候", "几点", "哪里", "为什么"],
+      story:"今天班上来了一位新同学，名叫普里雅。老师问大家：“____1____愿意帮助普里雅认识学校？”阿米尔举手说：“我愿意！”普里雅小声问阿米尔：“这是____2____地方？”阿米尔说：“这是图书馆。”普里雅又问：“我们____3____去操场？”阿米尔说：“下课后就去。”普里雅问：“操场在____4____？”阿米尔说：“在教室后面。”普里雅笑着问：“你____5____这么友善？”阿米尔说：“因为我喜欢交朋友。”",
+      word_bank:["谁","怎么样","什么","多少","什么时候","几位","哪里","为什么"],
       answers:{"1": "谁", "2": "什么", "3": "什么时候", "4": "哪里", "5": "为什么"},
       explanations:{
         "1":"谁用来询问是哪个人。",
@@ -7236,15 +7236,15 @@ const STORY_BANK = {
       id:"ZH018", title:"安全骑脚踏车", standard:2, difficulty:3,
       theme:"安全", grammar_focus:"疑问词",
       learning_objective:"正确使用疑问词提出关于安全的问题。",
-      story:"郑伟每天骑脚踏车上学。妈妈问他:\"你____1____要戴头盔?\"郑伟说:\"因为头盔可以保护我的头部。\"爸爸问:\"你____2____检查刹车?\"郑伟说:\"昨天晚上检查过了。\"朋友问:\"你过马路的时候____3____过马路?\"郑伟说:\"我会等到绿灯才走。\"老师问全班:\"校门口____4____地方最需要小心?\"郑伟举手说:\"车子多的地方。\"妈妈最后问:\"你今天骑车是____5____感觉?\"郑伟笑着说:\"很安全,也很开心!\"",
-      word_bank:["为什么", "谁", "什么时候", "多少", "怎么", "哪里", "哪个", "什么"],
+      story:"郑伟每天骑脚踏车上学。妈妈问他：“你____1____要戴头盔？”郑伟说：“因为头盔可以保护我的头部。”爸爸问：“你____2____检查刹车？”郑伟说：“昨天晚上检查过了。”朋友问：“你____3____才能安全地过马路？”郑伟说：“我会等到绿灯才走。”老师问全班：“校门口有两个地方，一个车少，一个车多。____4____地方最需要小心？”郑伟举手说：“车子多的地方。”妈妈最后问：“你今天骑车的感觉可以用____5____词来形容？”郑伟笑着说：“很安全，也很开心！”",
+      word_bank:["为什么","谁","什么时候","多长","怎么","几辆","哪个","什么"],
       answers:{"1": "为什么", "2": "什么时候", "3": "怎么", "4": "哪个", "5": "什么"},
       explanations:{
         "1":"为什么用来询问原因。",
         "2":"什么时候用来询问时间。",
         "3":"怎么用来询问方式或方法。",
-        "4":"哪个用来询问是哪一个选择。",
-        "5":"什么用来询问是什么事物或感觉。"
+        "4":"哪个用来从两个地方中选一个。",
+        "5":"什么询问要用哪一种词语。"
       },
       hint:"找出用来提问的词语。"
     },
@@ -7252,33 +7252,33 @@ const STORY_BANK = {
       id:"ZH019", title:"我们的小菜园", standard:2, difficulty:2,
       theme:"花园", grammar_focus:"叹词",
       learning_objective:"认识叹词表达强烈的感情。",
-      story:"陈老师的班级在学校后面种了一个小菜园。\"____1____!这些种子好小啊,\"爱莎高兴地说。同学们一起种了番茄、辣椒和菠菜。\"____2____!我在土里发现了一条蚯蚓,\"库马叫道。每天浇水后,绿色的嫩芽渐渐长出来了。\"____3____!我们的植物长得好快,\"同学们欢呼道。番茄变红的那天,大家都很兴奋。\"____4____!终于可以收成了,\"老师说。最后,大家一起煮了这些蔬菜。\"____5____!味道真好吃,\"爱莎笑着说。",
-      word_bank:["哇", "哎呀", "哦", "唉", "太好了", "咦", "耶", "嗯"],
-      answers:{"1": "哇", "2": "哦", "3": "太好了", "4": "耶", "5": "嗯"},
+      story:"陈老师的班级在学校后面种了一个小菜园。“____1____！这个南瓜竟然比我的头还大！”爱莎瞪大眼睛喊道。库马被叶子边的小刺扎到，叫了一声：“____2____！我的手指好疼。”他仔细看了看土壤，又问：“____3____？泥土上怎么有一个小洞？”另一边，有个同学没注意脚边的蜗牛。陈老师朝远处的同学喊道：“____4____！那位同学，先别踩下去！”最后，爱莎不小心碰倒了空花盆，库马叹了口气：“____5____，我们又得收拾地面了。”",
+      word_bank:["哇","嗯","哎哟","嘘","咦","再见","喂","唉"],
+      answers:{"1":"哇","2":"哎哟","3":"咦","4":"喂","5":"唉"},
       explanations:{
-        "1":"哇表示看到种子时的惊喜。",
-        "2":"哦表示发现蚯蚓时的惊讶。",
-        "3":"太好了表示植物长得快的喜悦。",
-        "4":"耶表示收成时的开心。",
-        "5":"嗯表示品尝食物时满足的感觉。"
+        "1":"哇表示惊叹。",
+        "2":"哎哟表示疼痛。",
+        "3":"咦表示心里有疑问。",
+        "4":"喂用来喊话，引起远处同学的注意。",
+        "5":"唉表示叹息。"
       },
-      hint:"找出表达强烈感情的短词语。"
+      hint:"留意人物是惊叹、喊疼、觉得奇怪、喊人，还是在叹气。"
     },
     {
       id:"ZH020", title:"图书馆阅读挑战", standard:2, difficulty:4,
       theme:"图书馆", grammar_focus:"助词",
       learning_objective:"认识助词在句子中表达语气的作用。",
-      story:"学校图书馆这学期举办了阅读挑战。美玲骄傲地说:\"我已经读完五本书____1____!\"她的朋友阿俊看着排行榜,吃惊地说:\"你读得真快____2____!\"美玲找到一本关于太空的书,兴奋地说:\"这本书看起来很有趣____3____!\"后来,图书馆员宣布了本月的最佳读者。\"美玲赢得了奖品____4____!\"同学们欢呼道。美玲微笑着轻声说:\"我们一起去借书____5____。\"",
-      word_bank:["了", "吗", "啊", "呗", "呢", "嘛", "呀", "吧"],
-      answers:{"1": "了", "2": "啊", "3": "呢", "4": "呀", "5": "吧"},
+      story:"学校图书馆举办了阅读挑战。美玲翻到故事的最后一页，说：“我读完____1____第一本书，下一本想借一本关于太空的。”阿俊问：“你也喜欢看太空故事____2____？”美玲指着桌上的两本书，说：“这本讲月球。另一本____3____？”阿俊说：“另一本讲火星。书上说，火星车慢慢____4____爬上了山坡。”美玲建议：“我们一起去借书____5____。”",
+      word_bank:["了","们","吗","所","呢","着","地","吧"],
+      answers:{"1":"了","2":"吗","3":"呢","4":"地","5":"吧"},
       explanations:{
-        "1":"了表示动作已经完成。",
-        "2":"啊表示惊讶或感叹的语气。",
-        "3":"呢表示轻松说明的语气。",
-        "4":"呀表示开心或惊喜的语气。",
-        "5":"吧表示建议或商量的语气。"
+        "1":"了放在动词后，表示阅读已经完成。",
+        "2":"吗放在问句末尾，提问时可以用是或不是来回答。",
+        "3":"呢放在省略内容的问句末尾，表示追问。",
+        "4":"地连接“慢慢”和动作“爬”，说明火星车爬得很慢。",
+        "5":"吧放在句末，表示提出建议。"
       },
-      hint:"找出放在句子末尾表达语气的词语。"
+      hint:"留意词语在句中的位置：动作后、问句末尾、动作前，还是建议的末尾。"
     }
   ]
 };
