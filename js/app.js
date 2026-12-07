@@ -6978,10 +6978,21 @@ function renderVocabTargetGrid(){
   });
 }
 
+const MINISTEP_VOCAB_PAIRS = 8;
+const LUMVEE_VOCAB_PAIRS = 10;
+const MINI_VOCAB_UI = {
+  en:{instructions:"Tap a word, then tap its translation. Match 8 pairs. Play well to unlock the no-hint bonus!", start:"Round 1 · With hints", bonus:"Bonus · No hints", matched:"Matched", select:"Select a word to use hints.", listen:"🔊 Listen", translate:"🌐 Translation", close:"Hide translation", hearHint:"🔊 Hear translation"},
+  ms:{instructions:"Ketik perkataan, kemudian ketik terjemahannya. Padankan 8 pasangan. Padankan dengan baik untuk membuka bonus tanpa petunjuk!", start:"Pusingan 1 · Dengan petunjuk", bonus:"Bonus · Tanpa petunjuk", matched:"Padanan", select:"Pilih perkataan untuk petunjuk.", listen:"🔊 Dengar", translate:"🌐 Terjemahan", close:"Sembunyikan terjemahan", hearHint:"🔊 Dengar terjemahan"},
+  zh:{instructions:"点击一个词，再点击它的翻译。配对 8 对。表现出色即可解锁无提示奖励回合！", start:"第一回合 · 有提示", bonus:"奖励回合 · 无提示", matched:"已配对", select:"先选一个词语，再用提示。", listen:"🔊 听词语", translate:"🌐 看翻译", close:"收起翻译", hearHint:"🔊 听翻译"}
+};
+function vocabIsLumvee(){
+  return document.body?.classList.contains("lumvee-quiz-embed") === true;
+}
+
 function renderVocabInstructions(){
   const t = UI_TEXT[state.baseLang];
   document.getElementById("vocab-instr-title").textContent = t.vocabInstrTitle;
-  document.getElementById("vocab-instr-text").textContent = t.vocabInstrBody;
+  document.getElementById("vocab-instr-text").textContent = vocabIsLumvee() ? t.vocabInstrBody : MINI_VOCAB_UI[state.baseLang].instructions;
   document.getElementById("btn-start-vocab").textContent = "⭐ " + t.vocabStart;
   const demo = categoryCards(state.targetLang, state.vocabCategory)[0] || WORD_BANK[0];
   const demoRow = document.getElementById("vocab-demo-row");
@@ -7066,6 +7077,7 @@ function speakTileWord(pair){
   speechSynthesis.speak(utterance);
 }
 function startVocabGame(){
+  const pairCount = vocabIsLumvee() ? LUMVEE_VOCAB_PAIRS : MINISTEP_VOCAB_PAIRS;
   const usedBase = new Set(), usedTarget = new Set(), pool = [];
   for(const entry of state.vocabCategory && state.vocabCategory !== "mixed"
     ? matchCategoryPairs(state.baseLang, state.targetLang, state.vocabCategory, true) : shuffle(WORD_BANK)){
@@ -7074,9 +7086,9 @@ function startVocabGame(){
     pool.push(entry);
     usedBase.add(base);
     usedTarget.add(target);
-    if(pool.length === 10) break;
+    if(pool.length === pairCount) break;
   }
-  if(pool.length < 10) { goTo("vocab-category"); return; }
+  if(pool.length < pairCount) { goTo("vocab-category"); return; }
   state.vocabPairs = pool;
   state.leftTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.baseLang], matched:false})));
   state.rightTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.targetLang], matched:false})));
@@ -7087,7 +7099,7 @@ function startVocabGame(){
   state.vocabWrong = 0;
   state.vocabFirstTry = 0;
   state.vocabRetried = 0;
-  state.vocabMarksPerPair = Math.round((50/pool.length) * 10) / 10; // hinted round contributes up to 50 marks
+  state.vocabMarksPerPair = 50 / pool.length; // hinted round contributes up to 50 marks
   state.vocabTotalPossible = 100; // fixed total: hinted round 50 + no-hints round 50
   state.vocabHintsDisabled = false;
   state.vocabBonusEligible = false;
@@ -7103,9 +7115,15 @@ function startVocabGame(){
 }
 
 function updateVocabTopBar(){
-  document.getElementById("vocab-counter").textContent = `Matched ${state.matchedCount}/10`;
-  document.getElementById("vocab-progress-fill").style.width = (state.matchedCount/10*100)+"%";
-  document.getElementById("vocab-score-pill").textContent = "🏅 " + state.vocabScore + "/100";
+  const embedded = vocabIsLumvee();
+  const t = MINI_VOCAB_UI[state.baseLang];
+  document.getElementById("vocab-counter").textContent = `${embedded ? "Matched" : t.matched} ${state.matchedCount}/${state.vocabPairs.length}`;
+  document.getElementById("vocab-progress-fill").style.width = (state.matchedCount/state.vocabPairs.length*100)+"%";
+  const first = !state.vocabHintsDisabled;
+  document.getElementById("vocab-score-pill").textContent = "🏅 " + state.vocabScore + "/" + (!embedded && first ? 50 : 100);
+  const phase = document.getElementById("vocab-phase");
+  phase.hidden = embedded;
+  phase.textContent = first ? t.start : t.bonus;
 }
 
 const VOCAB_PAIR_COLORS = [
@@ -7121,7 +7139,81 @@ const VOCAB_PAIR_COLORS = [
   {bg:"#E9ECFF", border:"#6C7BFF"}
 ];
 
+function renderMiniVocabHelp(){
+  const box = document.getElementById("vocab-help");
+  const entry = document.getElementById("vocab-help-word");
+  const listen = document.getElementById("vocab-help-listen");
+  const translate = document.getElementById("vocab-help-translate");
+  const gloss = document.getElementById("vocab-help-gloss");
+  const glossWord = document.getElementById("vocab-help-gloss-word");
+  const hearGloss = document.getElementById("vocab-help-hear-gloss");
+  const t = MINI_VOCAB_UI[state.baseLang];
+  const selection = state.selection;
+  const left = selection?.side === "left";
+  const tile = (left ? state.leftTiles : state.rightTiles)[selection?.idx];
+  const pair = tile ? state.vocabPairs[tile.pairId] : null;
+  const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+  box.hidden = state.vocabHintsDisabled;
+  gloss.hidden = true;
+  entry.textContent = tile?.word || t.select;
+  entry.lang = left ? state.baseLang : (tile ? state.targetLang : state.baseLang);
+  listen.textContent = t.listen;
+  listen.hidden = !supportsSpeech;
+  listen.disabled = !pair;
+  listen.onclick = () => { if(tile) speakSentence(tile.word, entry.lang); };
+  translate.disabled = !pair;
+  translate.textContent = t.translate;
+  translate.setAttribute("aria-expanded","false");
+  translate.onclick = () => {
+    if(!pair) return;
+    gloss.hidden = !gloss.hidden;
+    translate.textContent = gloss.hidden ? t.translate : t.close;
+    translate.setAttribute("aria-expanded",String(!gloss.hidden));
+  };
+  const hintLang = ["en","ms","zh"].find(lang => lang !== state.baseLang && lang !== state.targetLang);
+  glossWord.textContent = pair ? getHintWord(pair) : "";
+  glossWord.lang = hintLang || "";
+  hearGloss.textContent = t.hearHint;
+  hearGloss.hidden = !supportsSpeech;
+  hearGloss.onclick = () => { if(pair) speakSentence(getHintWord(pair), hintLang); };
+}
+
+function renderMiniVocabBoard(){
+  for(const [side,tiles] of [["left",state.leftTiles],["right",state.rightTiles]]){
+    const col = document.getElementById("vocab-col-"+side);
+    const lang = side === "left" ? state.baseLang : state.targetLang;
+    col.replaceChildren(...tiles.map((tile,idx)=>{
+      const button = document.createElement("button");
+      const selected = state.selection?.side === side && state.selection.idx === idx;
+      button.type = "button";
+      button.className = "vocab-tile" + (tile.matched ? " matched" : "") + (selected ? " selected" : "");
+      button.lang = lang;
+      button.textContent = tile.word;
+      button.disabled = tile.matched;
+      button.setAttribute("aria-pressed",String(selected));
+      if(tile.matched){
+        const c = VOCAB_PAIR_COLORS[tile.pairId % VOCAB_PAIR_COLORS.length];
+        button.style.background = c.bg;
+        button.style.borderColor = c.border;
+        button.style.boxShadow = "0 3px 0 " + c.border;
+      }
+      button.onclick = (e) => {
+        selectVocabTile(side, idx);
+        if(e.detail === 0){
+          const current = col.children[idx];
+          if(current && !current.disabled) current.focus();
+          else col.querySelector("button:not(:disabled)")?.focus();
+        }
+      };
+      return button;
+    }));
+  }
+  renderMiniVocabHelp();
+}
+
 function renderVocabBoard(){
+  if(!vocabIsLumvee()) return renderMiniVocabBoard();
   const leftCol = document.getElementById("vocab-col-left");
   const rightCol = document.getElementById("vocab-col-right");
   leftCol.innerHTML = "";
@@ -7261,6 +7353,7 @@ function selectVocabTile(side, idx){
 function showVocabReview(){
   const t = UI_TEXT[state.baseLang];
   document.getElementById("vocab-grid-wrap").style.display = "none";
+  document.getElementById("vocab-help").hidden = true;
   document.getElementById("vocab-review-wrap").style.display = "";
   document.getElementById("vocab-review-title").textContent =
     state.vocabBonusDone ? t.vocabBonusReviewTitle : t.vocabReviewTitle;
@@ -7312,7 +7405,7 @@ function startVocabBonusRound(){
   document.getElementById("vocab-grid-wrap").style.display = "";
   document.getElementById("vocab-review-wrap").style.display = "none";
   const banner = document.getElementById("vocab-bonus-banner");
-  banner.style.display = "";
+  banner.style.display = vocabIsLumvee() ? "" : "none";
   banner.textContent = t.vocabBonusBanner;
   renderVocabBoard();
   updateVocabTopBar();
@@ -7485,9 +7578,18 @@ function updateStoryPoints(){
   pill.textContent = "🏅 " + points;
   pill.setAttribute("aria-label",t.storyPointsLabel + " " + points);
   const active = state.storySelectedBlank;
-  document.getElementById("story-speech").textContent = active < 0
+  const label = active < 0
     ? t.storyComplete
     : t.storyBlank + " " + (active+1) + ": " + state.storyBlankMarks[active] + "/" + STORY_MARKS_PER_BLANK;
+  document.getElementById("story-speech").textContent = label;
+  document.getElementById("story-tray-heading").textContent = label;
+  const raw = state.storyQuestions[state.storyIndex]?.story || "";
+  const marker = "____" + (active+1) + "____";
+  const sentences = typeof Intl.Segmenter === "function"
+    ? Array.from(new Intl.Segmenter(state.storyLang, {granularity:"sentence"}).segment(raw), row=>row.segment)
+    : raw.split(/(?<=[。！？!?]|[.])\s*/);
+  const sentence = active < 0 ? "" : sentences.find(part=>part.includes(marker)) || raw;
+  document.getElementById("story-tray-context").textContent = active < 0 ? "" : sentence.trim().replace(/____(\d)____/g, (_, n)=>state.storyPlaced[+n-1]?.word || (+n === active+1 ? "[" + n + " …]" : "…"));
 }
 
 function loadStoryQuestion(){
@@ -7544,6 +7646,7 @@ function renderStoryText(){
       el.setAttribute("aria-pressed",String(picked));
       el.onclick = event=>{
         if(state.storySettled) return;
+        if(state.storySelectedBlank !== index) document.getElementById("story-feedback-line").textContent = "";
         state.storySelectedBlank = index;
         state.storyWrongBlank = -1;
         updateStoryPoints();
@@ -7872,7 +7975,9 @@ function loadArithmeticQuestion(){
   document.getElementById("arithmetic-feedback").textContent = "";
   document.getElementById("arithmetic-feedback").className = "feedback-line";
   document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=false);
-  document.getElementById("btn-arithmetic-check").disabled = false;
+  const check = document.getElementById("btn-arithmetic-check");
+  check.disabled = false;
+  check.hidden = false;
   document.getElementById("btn-arithmetic-next").style.display = "none";
   updateArithmeticProgress();
   document.getElementById("arithmetic-answer").focus({preventScroll:true});
@@ -7896,13 +8001,27 @@ function enterArithmeticKey(key){
   }
 }
 
+function arithmeticRetryTip(operation, difficulty){
+  switch(operation){
+    case "addition": return difficulty === "easy"
+      ? "Start at the bigger number and count on."
+      : "Break the number you are adding into hundreds, tens and ones.";
+    case "subtraction": return difficulty === "easy"
+      ? "Start at the first number and count back."
+      : "Subtract in parts: hundreds, then tens, then ones.";
+    case "multiplication": return "Think of equal groups. Count the same amount in each group.";
+    case "division": return "Make equal groups of the second number. Count how many groups fit.";
+    default: return "Take it one step at a time.";
+  }
+}
+
 function checkArithmeticAnswer(){
   if(state.arithmeticResolved || state.arithmeticFinished || !state.arithmeticQuestion) return;
   const input = document.getElementById("arithmetic-answer");
   const feedback = document.getElementById("arithmetic-feedback");
   if(!/^[0-9]+$/.test(input.value)){
     feedback.className = "feedback-line no";
-    feedback.textContent = "Enter your answer using the number pad first!";
+    feedback.textContent = "Enter your answer using the number pad.";
     return;
   }
   const q = state.arithmeticQuestion;
@@ -7925,9 +8044,12 @@ function checkArithmeticAnswer(){
       document.getElementById("mascot-arithmetic").classList.add("sad");
       resolveArithmeticQuestion();
     } else {
-      feedback.textContent = "Try again! You have 1 try left for 5 marks.";
+      feedback.className = "feedback-line arithmetic-retry";
+      feedback.textContent = arithmeticRetryTip(q.operation, state.arithmeticDifficulty) + " 1 try left · 5 marks.";
       input.value = "";
       input.focus({preventScroll:true});
+      // Bring the retry advice into view without shifting the keypad on wider screens.
+      feedback.scrollIntoView?.({block:"nearest"});
     }
   }
 }
@@ -7935,7 +8057,9 @@ function checkArithmeticAnswer(){
 function resolveArithmeticQuestion(){
   state.arithmeticResolved = true;
   document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=true);
-  document.getElementById("btn-arithmetic-check").disabled = true;
+  const check = document.getElementById("btn-arithmetic-check");
+  check.disabled = true;
+  check.hidden = true;
   const next = document.getElementById("btn-arithmetic-next");
   next.textContent = state.arithmeticIndex === state.arithmeticTotalQuestions - 1 ? "See Results ▶" : "Next ▶";
   next.style.display = "";

@@ -57,9 +57,9 @@ test("new entries can appear in Word Match for every language pair",()=>{
       chosen=row;
       context.startVocabGame();
       assert.equal(state.vocabPairs[0],row);
-      assert.equal(state.vocabPairs.length,10);
-      assert.equal(new Set(state.leftTiles.map(tile=>tile.word)).size,10);
-      assert.equal(new Set(state.rightTiles.map(tile=>tile.word)).size,10);
+      assert.equal(state.vocabPairs.length,8);
+      assert.equal(new Set(state.leftTiles.map(tile=>tile.word)).size,8);
+      assert.equal(new Set(state.rightTiles.map(tile=>tile.word)).size,8);
     }
   }
 });
@@ -113,6 +113,47 @@ test("word-type top-up preserves every original card and adds unique trilingual 
     for(const row of bank.slice(1060)){
       assert.ok(row.wordGamesOnly && row[lang] && !words.has(row[lang].toLowerCase()), row[lang]);
       words.add(row[lang].toLowerCase());
+    }
+  }
+});
+
+test("Word Match uses eight pairs standalone, preserves ten in Lumvee, and scores both rounds exactly",()=>{
+  for(const embedded of [false,true]){
+    const {context,state}=game();
+    context.document.body={classList:{contains: name=>embedded && name==="lumvee-quiz-embed"}};
+    context.document.getElementById=()=>({style:{},children:[],classList:{add(){},remove(){}}});
+    context.window.location={search:""};
+    context.URLSearchParams=URLSearchParams;
+    for(const fn of ["playTapSound","playMatchSound","playWrongSound","launchConfetti","setTimeout"]) context[fn]=()=>{};
+    state.baseLang="en";
+    state.targetLang="ms";
+    const pairCount=embedded?10:8;
+    for(const mistakes of [false,true]){
+      const match=()=>{
+        for(let pair=0;pair<pairCount;pair++){
+          context.selectVocabTile("left",state.leftTiles.findIndex(x=>x.pairId===pair));
+          context.selectVocabTile("right",state.rightTiles.findIndex(x=>x.pairId===pair));
+        }
+      };
+      context.startVocabGame();
+      assert.equal(state.vocabPairs.length,pairCount);
+      assert.equal(state.vocabMarksPerPair,50/pairCount);
+      if(mistakes){
+        context.selectVocabTile("left",state.leftTiles.findIndex(x=>x.pairId===0));
+        context.selectVocabTile("right",state.rightTiles.findIndex(x=>x.pairId===1));
+      }
+      match();
+      assert.equal(state.matchedCount,pairCount);
+      assert.equal(state.vocabScore,mistakes?46:50);
+      assert.equal(state.vocabBonusEligible,true);
+      context.startVocabBonusRound();
+      assert.equal(state.leftTiles.length,pairCount);
+      assert.equal(state.rightTiles.length,pairCount);
+      assert.equal(state.vocabHintsDisabled,true);
+      match();
+      assert.equal(state.matchedCount,pairCount);
+      assert.equal(state.vocabScore,mistakes?96:100);
+      assert.equal(state.vocabBonusDone,true);
     }
   }
 });

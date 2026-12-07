@@ -294,3 +294,22 @@ test('No deprecated submit/clear buttons or old five-blank-only instructions',()
   assert.doesNotMatch(source,/checkStoryAnswer|storyFillAll|storyAttempts/);
 });
 
+
+test('active sentence tray follows an out-of-order blank and does not change its marks', async()=>{
+  const {game,start}=makeGame();
+  await start('ms',2);
+  const context=game.getEl('story-tray-context');
+  const title=game.getEl('story-tray-heading');
+  assert.match(context.textContent,/\[1 …\]/);
+  const blanks=game.getEl('story-text').children.filter(el=>typeof el.onclick==='function');
+  blanks[7].onclick({detail:1});
+  assert.match(context.textContent,/\[8 …\]/);
+  assert.match(title.textContent,/8: 10\/10/);
+  assert.equal(game.state.storySelectedBlank,7);
+  const q=game.state.storyQuestions[0];
+  const valid=[q.answers['8'],...(q.alternatives?.['8']??[])];
+  game.placeStoryTile(game.state.storyBank.find(t=>!valid.includes(t.word)).id);
+  assert.match(title.textContent,/8: 8\/10/);
+  assert.equal(game.state.storyBlankMarks[0],10);
+  assert.match(context.textContent,/\[8 …\]/);
+});

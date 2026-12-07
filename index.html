@@ -6,7 +6,7 @@
 <title>MiniSTEP — Learn Through Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=math-y3-clarity-1">
+<link rel="stylesheet" href="style.css?v=play-clarity-1">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=picture-pal-house-2">
 
@@ -436,6 +436,18 @@
       <div class="mascot-wrap"><img class="mascot" id="mascot-vocab" src="assets/fox/fox-word-match.png" data-base-src="assets/fox/fox-word-match.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <div class="speech" id="vocab-speech">Tap a word, then tap its match!</div>
       <div id="vocab-bonus-banner" class="hint-line" style="display:none; text-align:center; background:#FFF3D6; border:2px dashed #E8A33D; border-radius:14px; padding:8px 12px; margin-bottom:10px; font-weight:800; color:#8a5a12;"></div>
+      <p id="vocab-phase" class="vocab-phase" hidden></p>
+      <div id="vocab-help" class="vocab-help" hidden>
+        <span id="vocab-help-word" class="vocab-help-word"></span>
+        <div class="vocab-help-actions">
+          <button type="button" class="vocab-help-btn" id="vocab-help-listen"></button>
+          <button type="button" class="vocab-help-btn" id="vocab-help-translate" aria-controls="vocab-help-gloss" aria-expanded="false"></button>
+        </div>
+        <div id="vocab-help-gloss" class="vocab-help-gloss" hidden>
+          <span id="vocab-help-gloss-word" aria-live="polite"></span>
+          <button type="button" class="vocab-help-btn" id="vocab-help-hear-gloss"></button>
+        </div>
+      </div>
       <div class="vocab-grid" id="vocab-grid-wrap">
         <div class="vocab-col" id="vocab-col-left"></div>
         <div class="vocab-col" id="vocab-col-right"></div>
@@ -500,8 +512,12 @@
       <h3 style="text-align:center;" id="story-title" tabindex="-1"></h3>
       <div class="story-text" id="story-text"></div>
       <div class="hint-line" id="story-hint-line"></div>
-      <div class="word-bank" id="story-word-bank"></div>
-      <div class="feedback-line" id="story-feedback-line" role="status" aria-live="polite"></div>
+      <div id="story-tray">
+        <p id="story-tray-heading" aria-live="polite"></p>
+        <p id="story-tray-context"></p>
+        <div class="word-bank" id="story-word-bank"></div>
+        <div class="feedback-line" id="story-feedback-line" role="status" aria-live="polite"></div>
+      </div>
       <div class="btn-row" id="story-next-row" hidden>
         <button type="button" class="btn green" id="btn-story-next" onclick="nextStoryQuestion()">Next story →</button>
       </div>
@@ -578,11 +594,11 @@
         <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('0')">0</button>
         <button type="button" class="arithmetic-key" onclick="enterArithmeticKey('backspace')" aria-label="Delete last digit">⌫</button>
       </div>
-      <div class="feedback-line" id="arithmetic-feedback" role="status" aria-live="polite"></div>
-      <div class="btn-row">
-        <button class="btn sun" id="btn-arithmetic-check" onclick="checkArithmeticAnswer()">Check ✓</button>
-        <button class="btn green" id="btn-arithmetic-next" onclick="nextArithmeticQuestion()" style="display:none;">Next ▶</button>
+      <div class="btn-row arithmetic-actions">
+        <button type="button" class="btn sun" id="btn-arithmetic-check" onclick="checkArithmeticAnswer()">Check ✓</button>
+        <button type="button" class="btn green" id="btn-arithmetic-next" onclick="nextArithmeticQuestion()" style="display:none;">Next ▶</button>
       </div>
+      <div class="feedback-line" id="arithmetic-feedback" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
   </section>
 
@@ -685,7 +701,7 @@
 </dialog>
 
 <script src="js/vocab-classes.js?v=2"></script>
-<script src="js/app.js?v=math-y3-clarity-1"></script>
+<script src="js/app.js?v=play-clarity-1"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>

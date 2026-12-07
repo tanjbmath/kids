@@ -429,3 +429,26 @@ test('multiplication keeps every allowed fact, but counts reversed operands as o
   g.context.pickArithmeticOperation('multiplication');
   assert.match(g.el('arithmetic-difficulty-grid').children[2].innerHTML,/Factors from 2 to 12/);
 });
+
+test('one action stays by the keypad and a retry coaches without giving away the current equation',()=>{
+  const markup=html.slice(html.indexOf('class="arithmetic-numpad"'),html.indexOf('<!-- MATH: LANGUAGE SELECT -->'));
+  assert.ok(markup.indexOf('arithmetic-actions') < markup.indexOf('id="arithmetic-feedback"'));
+  const g=game();
+  for(const [operation,tip] of [['addition',/count on/],['subtraction',/count back/],['multiplication',/equal groups/],['division',/groups fit/]]){
+    g.start(operation,'easy');
+    const q=g.state.arithmeticQuestion;
+    assert.equal(g.el('btn-arithmetic-check').hidden,false);
+    assert.equal(g.el('arithmetic-feedback').textContent,'');
+    g.answer(9999);
+    assert.match(g.el('arithmetic-feedback').textContent,tip);
+    assert.match(g.el('arithmetic-feedback').textContent,/1 try left · 5 marks/);
+    assert.ok(!g.el('arithmetic-feedback').textContent.includes('= '+q.answer));
+    assert.equal(g.el('btn-arithmetic-check').hidden,false);
+    g.answer(9999);
+    assert.ok(g.el('arithmetic-feedback').textContent.includes('= '+q.answer));
+    assert.equal(g.el('btn-arithmetic-check').hidden,true);
+    assert.equal(g.el('btn-arithmetic-next').style.display,'');
+    g.context.nextArithmeticQuestion();
+    assert.equal(g.el('btn-arithmetic-check').hidden,false);
+  }
+});
