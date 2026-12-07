@@ -42,7 +42,7 @@ test("Picture Pals has 100 valid and illustrated questions in each language",()=
  assert.equal(b.ms.find(q=>q.prompt==="Apakah yang Sara buat?").answer,"membaca");
  assert.equal(b.zh.find(q=>q.prompt==="两___书。").answer,"本");
 });
-test("Three-card rounds reach every question without duplicates in the first deck",()=>{
+test("Five-card rounds reach every question without duplicates in the first deck",()=>{
  const ctx=setup();
  class E{constructor(){this.children=[];this.attrs={};}
    addEventListener(){}
@@ -61,12 +61,12 @@ test("Three-card rounds reach every question without duplicates in the first dec
  for(const l of langs){
   games[l].deck=[];games[l].round=[];
   const seen=[],pictures=[];
-  for(let i=0;i<34;i++){
+  for(let i=0;i<21;i++){
    draw(l);
    const round=games[l].round;
-   assert.equal(round.length,3);
-   assert.equal(new Set(round.map(q=>q.id)).size,3);
-   if(i<25) assert.equal(new Set(round.map(q=>q.group)).size,3);
+   assert.equal(round.length,5);
+   assert.equal(new Set(round.map(q=>q.id)).size,5);
+   if(i<15) assert.equal(new Set(round.map(q=>q.group)).size,5);
    pictures.push(...round.map(q=>q.scene));
    seen.push(...round.map(q=>q.id));
   }
@@ -83,7 +83,7 @@ test("Picture Pal is a Words house card without replacing any existing destinati
  const sprite=fs.readFileSync(path.join(root,"assets/forest-town/buildings/picture-pal-home.webp"));
  assert.ok(sprite.length>1000 && sprite.length<80000 && sprite.subarray(8,12).toString()==="WEBP");
  assert.equal((home.match(/class="house-card"/g)||[]).length,7);
- assert.match(game,/href="\.\.\/\.\.\/"/);
+ assert.match(game,/<a class="home-button" id="done-home" href="\.\.\/\.\.\/"/);
  assert.match(game,/game\.js\?v=/);
  assert.doesNotMatch(game,/firebase|firestore|leaderboard/i);
 });

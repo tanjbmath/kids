@@ -3,11 +3,11 @@
 const bank=window.PICTURE_PALS_BANK;
 const sceneNames=window.PICTURE_PALS_SCENES;
 const prefix="./art/";
-const roundSize=3;
+const roundSize=5;
 const ui={
- en:{badge:"YEAR 1",subtitle:"Look, listen, then pick a word.",picture:"Picture",listen:"Listen",next:"Next picture",finish:"Finish",again:"Play again",correct:"You found it!",wrong:"Try again. ",pick:"Pick the word that fits.",done:"You did it!",doneCopy:"Three pictures explored. Great looking and listening!",home:"MiniSTEP home"},
- ms:{badge:"TAHUN 1",subtitle:"Lihat, dengar, kemudian pilih.",picture:"Gambar",listen:"Dengar",next:"Gambar seterusnya",finish:"Tamat",again:"Main semula",correct:"Betul!",wrong:"Cuba lagi. ",pick:"Pilih perkataan yang sesuai.",done:"Syabas!",doneCopy:"Tiga gambar sudah diterokai. Bagus!",home:"Laman utama MiniSTEP"},
- zh:{badge:"一年级",subtitle:"看一看，听一听，选一选。",picture:"图片",listen:"听一听",next:"下一张图",finish:"完成",again:"再玩一次",correct:"答对了！",wrong:"再试一试。",pick:"选出合适的词。",done:"你完成了！",doneCopy:"你看完了三张图，真棒！",home:"回到 MiniSTEP 主页"}
+ en:{badge:"YEAR 1",subtitle:"Look, listen, then pick a word.",picture:"Picture",listen:"Listen",next:"Next picture",finish:"Finish",again:"Play again",correct:"You found it!",wrong:"Try again. ",pick:"Pick the word that fits.",done:"You did it!",doneCopy:"You explored five pictures!",home:"MiniSTEP home",back:"Back to Home"},
+ ms:{badge:"TAHUN 1",subtitle:"Lihat, dengar, kemudian pilih.",picture:"Gambar",listen:"Dengar",next:"Gambar seterusnya",finish:"Tamat",again:"Main semula",correct:"Betul!",wrong:"Cuba lagi. ",pick:"Pilih perkataan yang sesuai.",done:"Syabas!",doneCopy:"Kamu sudah meneroka lima gambar!",home:"Laman utama MiniSTEP",back:"Kembali ke laman utama"},
+ zh:{badge:"一年级",subtitle:"看一看，听一听，选一选。",picture:"图片",listen:"听一听",next:"下一张图",finish:"完成",again:"再玩一次",correct:"答对了！",wrong:"再试一试。",pick:"选出合适的词。",done:"你完成了！",doneCopy:"你看完了五张图，真棒！",home:"回到 MiniSTEP 主页",back:"返回主页"}
 };
 const get=id=>document.getElementById(id);
 const games=Object.fromEntries(Object.keys(ui).map(k=>[k,{deck:[],round:[],step:0,wrong:-1,solved:false,ending:false}]));
@@ -41,9 +41,9 @@ function render(){
  if(!g.round.length)draw(lang);
  const q=g.round[g.step];
  document.documentElement.lang=lang==="zh"?"zh-Hans":lang;
- for(const [id,label] of [["badge",t.badge],["subtitle",t.subtitle],["listen-label",t.listen],["done-title",t.done],["done-copy",t.doneCopy],["restart",t.again],["home-link",t.home]])get(id).textContent=label;
+ for(const [id,label] of [["badge",t.badge],["subtitle",t.subtitle],["listen-label",t.listen],["done-title",t.done],["done-copy",t.doneCopy],["restart",t.again],["home-link",t.home],["done-home-label",t.back]])get(id).textContent=label;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
- get("turn").hidden=g.ending;get("done").hidden=!g.ending;
+ get("turn").hidden=g.ending;get("done").hidden=!g.ending;get("home-note").hidden=g.ending;
  if(g.ending)return;
  get("progress").textContent=t.picture+" "+(g.step+1)+" / "+g.round.length;
  get("steps").replaceChildren(...g.round.map((_,i)=>{
@@ -85,7 +85,7 @@ function answer(i){
 get("next").onclick=()=>{
  const g=games[lang];
  if(!g.solved)return;
- if(g.step===g.round.length-1){g.ending=true;render();get("restart").focus({preventScroll:true});return;}
+ if(g.step===g.round.length-1){g.ending=true;render();get("done-title").focus();return;}
  g.step++;g.solved=false;g.wrong=-1;render();get("prompt").focus({preventScroll:true});
 };
 get("restart").onclick=()=>{draw(lang);render();get("prompt").focus({preventScroll:true});};
