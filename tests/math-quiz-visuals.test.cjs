@@ -17,7 +17,7 @@ function element(){
 }
 const document={getElementById(id){return elements[id]??=element();},createElement(){return element();}};
 const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "")+
-  ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
+  ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,MATH_QUIZ_YEAR_TWO_DISPLAY,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p).trim();
 const beforeY1=new Set([2,3,4,20,36,37,59,65,89,90,121,122,141,148,154,155,166,202,204,249,321,366,367,375,376]);
@@ -279,4 +279,61 @@ test("Year 1 reading refresh preserves the entire canonical math bank",()=>{
   render(prepare(question(1),[0,1,2,3]));
   assert.equal(scenario.hidden,false,"next question restores its visible scenario");
   assert.equal(panel.children[1].src,undefined,"existing hint stays lazy");
+});
+
+test("Year 2 reading audit shortens all 40 longer items and keeps the original keys",()=>{
+  const chars=s=>[...(s||"").replace(/[^\p{L}\p{N}]/gu,"")].length;
+  const yearTwo=bank.filter(q=>q.year===2);
+  const originalLength=q=>chars(visuals[q.id]?.stem||q.question_zh)+(visuals[q.id]?.mode==="required"?0:chars(q.scenario_zh));
+  const longer=yearTwo.filter(q=>originalLength(q)>=30);
+  assert.equal(longer.length,40);
+  assert.equal(Object.values(api.MATH_QUIZ_YEAR_TWO_DISPLAY).filter(q=>q.stem).length,73);
+  for(const raw of longer){
+    const q=prepare(raw,[2,0,3,1]);
+    const length=chars(q.question_zh)+(q.visual?.mode==="required"?0:chars(q.scenario_zh));
+    assert.ok(length<originalLength(raw),raw.id+" did not shorten");
+    assert.equal(q.options[q.correct_index],raw.options[raw.correct_index]);
+  }
+});
+test("Year 2 guides load and fall back on errors, keeping the fraction guide optional",()=>{
+  const q=id=>prepare(bank.find(q=>q.id===id),[0,1,2,3]);
+  const panel=document.getElementById("mathquiz-visual");
+  const scenario=document.getElementById("mathquiz-scenario");
+  const idToAnswer={93:"红色",94:"羽毛球",97:"19",98:"15",119:"蓝色",120:"15",168:"苹果",454:"大于 1 m",457:"少于 2 L",268:"326"};
+  for(const [id,expected] of Object.entries(idToAnswer)){
+    const v=q(Number(id));
+    assert.equal(v.options[v.correct_index],expected);
+    assert.equal(v.visual.mode,"required");
+    assert.equal(v.visual.asset,id==="268"?"q268.svg":"y2-guide-q"+id+".svg");
+    assert.match(asset(v.visual.asset),/^<svg\b[\s\S]*<\/svg>$/);
+    render(v);
+    assert.equal(scenario.hidden,true);
+    assert.ok(panel.children[0].src.endsWith(v.visual.asset));
+    panel.children[0].onerror();
+    assert.equal(panel.hidden,true);
+    assert.equal(scenario.hidden,false);
+    assert.equal(scenario.textContent,v.visual.alt);
+  }
+  const v=q(907);
+  assert.equal(v.visual.mode,"optional");
+  assert.equal(v.options[v.correct_index],"弟弟");
+  render(v);
+  assert.equal(scenario.hidden,false);
+  const [toggle,img]=panel.children;
+  assert.equal(img.src,undefined);
+  toggle.onclick();
+  assert.match(img.src,/y2-guide-q907\.svg$/);
+  img.onerror();
+  assert.equal(scenario.textContent,v.visual.alt);
+  assert.equal(scenario.hidden,false);
+});
+test("tallies describe five marks per complete 正 and keep their marked answer",()=>{
+  for(const [id,n] of [[95,19],[96,11]]){
+    const raw=bank.find(q=>q.id===id);
+    const q=prepare(raw,[0,1,2,3]);
+    assert.equal(q.options[q.correct_index],String(n));
+    assert.match(q.explanation_zh,/一个完整的“正”字代表 5 个/);
+    assert.ok(q.explanation_zh.includes("一共是 "+n+" 个"));
+    assert.equal((asset(q.visual.asset).match(/<line /g)||[]).length,n);
+  }
 });

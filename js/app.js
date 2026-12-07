@@ -10255,8 +10255,88 @@ const MATH_QUIZ_YEAR_ONE_DISPLAY = Object.freeze({
   "820": {"scenario":"橙子卖出 8 个，西瓜 2 个，芒果 6 个。","stem":"哪种水果卖出 6 个？","visual":{"mode":"required","asset":"y1-guide-q820.svg","alt":"水果卖出数量：橙子 8 个、西瓜 2 个、芒果 6 个。"}},
 });
 
+// Year 2 reading and visual support; canonical questions and answer keys stay intact.
+const MATH_QUIZ_YEAR_TWO_DISPLAY = Object.freeze({
+  "5": {"scenario":"周六借出 452 本书，周日借出 379 本。","stem":"两天共借出多少本？"},
+  "6": {"scenario":"周六借出 421 本书，周日借出 242 本。","stem":"两天共借出多少本？"},
+  "7": {"scenario":"农场有 674 只鸡，卖了 242 只。","stem":"还剩多少只鸡？"},
+  "16": {"scenario":"","stem":"932 的百位数字是几？"},
+  "17": {"scenario":"","stem":"755 和 800，哪项比较正确？"},
+  "38": {"scenario":"铅笔 RM5.10，笔记本 RM2.10。","stem":"两样一共多少钱？"},
+  "39": {"scenario":"铅笔 RM6.55，笔记本 RM4.55。","stem":"两样一共多少钱？"},
+  "43": {"scenario":"","stem":"RM6 等于多少仙？"},
+  "44": {"scenario":"","stem":"RM4 等于多少仙？"},
+  "45": {"scenario":"","stem":"400 仙等于多少令吉？"},
+  "46": {"scenario":"","stem":"300 仙等于多少令吉？"},
+  "47": {"scenario":"面包 RM2.51，牛奶 RM4.67。","stem":"哪一句对？"},
+  "57": {"scenario":"","stem":"一年有几个月？"},
+  "58": {"scenario":"","stem":"一天有多少小时？"},
+  "64": {"scenario":"小明在早晨七点起床。","stem":"哪一个时间写法正确？"},
+  "75": {"scenario":"两条绳子分别长 77 cm 和 60 cm。","stem":"接起来有多长？"},
+  "77": {"scenario":"","stem":"量教室的长度，用什么单位最合适？"},
+  "78": {"scenario":"","stem":"苹果的重量用什么单位表示最合适？"},
+  "79": {"scenario":"","stem":"量一杯水的容量，用什么单位最合适？"},
+  "93": {"scenario":"","stem":"哪种颜色的票数最多？","visual":{"mode":"required","asset":"y2-guide-q93.svg","alt":"颜色票数：红色 8、蓝色 4、绿色 7。"}},
+  "94": {"scenario":"","stem":"哪种运动最少人喜欢？","visual":{"mode":"required","asset":"y2-guide-q94.svg","alt":"运动人数：足球 8、篮球 9、羽毛球 7。"}},
+  "95": {"explanation":"一个完整的“正”字代表 5 个。3 个“正”字加上 4 笔，一共是 19 个。"},
+  "96": {"explanation":"一个完整的“正”字代表 5 个。2 个“正”字加上 1 笔，一共是 11 个。"},
+  "97": {"scenario":"","stem":"三个班共有多少人参赛？","visual":{"mode":"required","asset":"y2-guide-q97.svg","alt":"班级参赛人数：一班 5、二班 8、三班 6。"}},
+  "98": {"scenario":"","stem":"三个班共有多少人参赛？","visual":{"mode":"required","asset":"y2-guide-q98.svg","alt":"班级参赛人数：一班 5、二班 7、三班 3。"}},
+  "103": {"scenario":"","stem":"715 和 734，哪项比较正确？"},
+  "114": {"scenario":"两杯果汁分别有 427 mL 和 275 mL。","stem":"一共有多少毫升？"},
+  "116": {"scenario":"两条绳子分别长 29 cm 和 53 cm。","stem":"接起来有多长？"},
+  "119": {"scenario":"","stem":"哪种颜色的票数最多？","visual":{"mode":"required","asset":"y2-guide-q119.svg","alt":"颜色票数：红色 7、蓝色 9、绿色 5。"}},
+  "120": {"scenario":"","stem":"三个班共有多少人参赛？","visual":{"mode":"required","asset":"y2-guide-q120.svg","alt":"班级参赛人数：一班 2、二班 5、三班 8。"}},
+  "125": {"scenario":"游乐场周六有 524 位游客，周日有 348 位。","stem":"两天共有多少位游客？"},
+  "132": {"scenario":"饼干平均分成 4 份，小华吃了 1 份。","stem":"他吃了几分之几？"},
+  "142": {"scenario":"小华有 1 枚 50 仙、1 枚 20 仙和 3 枚 10 仙。","stem":"一共多少仙？"},
+  "143": {"scenario":"妈妈有 4 张 RM1 和 3 张 RM5。","stem":"一共有多少钱？"},
+  "156": {"scenario":"","stem":"量一本书的厚度，用什么单位最合适？"},
+  "168": {"scenario":"","stem":"哪种水果最少人喜欢？","visual":{"mode":"required","asset":"y2-guide-q168.svg","alt":"水果人数：苹果 9、香蕉 11、西瓜 10。"}},
+  "268": {"scenario":"","stem":"这些积木表示哪个数？","visual":{"mode":"required","asset":"q268.svg","alt":"有 3 块百格板、2 根十格条和 6 个小方块。"}},
+  "269": {"scenario":"","stem":"538 里的 3 表示多少？"},
+  "270": {"scenario":"","stem":"每次加 5：340、345、350、□、360。□ 里填几？"},
+  "271": {"scenario":"三个班各捐了 185 本、204 本和 137 本书。","stem":"一共捐了多少本？"},
+  "273": {"scenario":"有 703 根冰棒棍，先用 168 根，再用 95 根。","stem":"还剩多少根？"},
+  "384": {"scenario":"","stem":"407 的百位、十位和个位各表示多少？"},
+  "385": {"scenario":"","stem":"391、319、913、931，哪个最小？"},
+  "390": {"scenario":"有 867 个果实，先运走 240 个，再运走 310 个。","stem":"还剩多少个？"},
+  "405": {"scenario":"","stem":"把 1/10 写成小数，是多少？"},
+  "408": {"scenario":"","stem":"0.4、0.2、0.9、0.6，哪个最小？"},
+  "437": {"scenario":"","stem":"1 小时等于多少分钟？"},
+  "439": {"scenario":"","stem":"“下午三时零五分”怎么写？"},
+  "454": {"scenario":"","stem":"书架 B 大约有多高？","visual":{"mode":"required","asset":"y2-guide-q454.svg","alt":"书架 A 高约 1 米。图中两座书架放在同一条地面上，B 明显比 A 高。"}},
+  "457": {"scenario":"","stem":"小杯大约能装多少水？","visual":{"mode":"required","asset":"y2-guide-q457.svg","alt":"水壶容量约 2 升；图中的小杯明显比水壶装得少。"}},
+  "684": {"scenario":"","stem":"407 + 186 = ?"},
+  "685": {"scenario":"","stem":"539 + 267 = ?"},
+  "686": {"scenario":"","stem":"333 + 449 = ?"},
+  "689": {"scenario":"","stem":"901 − 476 = ?"},
+  "690": {"scenario":"","stem":"750 − 285 = ?"},
+  "691": {"scenario":"","stem":"863 − 197 = ?"},
+  "694": {"scenario":"","stem":"9 × 3 = ?"},
+  "695": {"scenario":"","stem":"7 × 9 = ?"},
+  "696": {"scenario":"","stem":"8 × 4 = ?"},
+  "699": {"scenario":"","stem":"56 ÷ 8 = ?"},
+  "700": {"scenario":"","stem":"45 ÷ 5 = ?"},
+  "701": {"scenario":"","stem":"28 ÷ 4 = ?"},
+  "902": {"scenario":"仓库有 385 个空罐，又收到 247 个。","stem":"现在有多少个？"},
+  "905": {"scenario":"","stem":"407 里的 4 表示多少？"},
+  "906": {"scenario":"","stem":"0.2 和 0.5，哪个较大？"},
+  "907": {"scenario":"两张纸一样大。小安用了 1/4，弟弟用了 3/4。","stem":"谁用得较多？","visual":{"mode":"optional","asset":"y2-guide-q907.svg","alt":"两条一样长的纸带，各分成 4 等份。小安涂了 1 格，弟弟涂了 3 格。"}},
+  "908": {"scenario":"","stem":"把 7/10 写成小数，是多少？"},
+  "911": {"scenario":"小琪有 RM45。她买了 RM19 的笔袋和 RM16 的彩笔。","stem":"还剩多少钱？"},
+  "912": {"scenario":"","stem":"“上午七点二十分”怎么写？"},
+  "913": {"scenario":"","stem":"一天有多少小时？"},
+  "914": {"scenario":"","stem":"1 小时等于多少分钟？"},
+  "917": {"scenario":"两袋米看起来一样大，其中一袋重 4 千克。","stem":"用什么量另一袋的重量？"},
+  "918": {"scenario":"","stem":"哪个立体图形有六个一样大的正方形面？"},
+  "919": {"scenario":"","stem":"四条边一样长，四个角都是直角。这是什么图形？"},
+  "921": {"scenario":"有些同学既带伞又穿雨衣。","stem":"怎样记录才不会把同一个人算两次？"},
+});
+
 function prepareMathQuizQuestion(q, shuffledIdxs = shuffle([0,1,2,3])){
-  const display = q.year === 1 ? MATH_QUIZ_YEAR_ONE_DISPLAY[q.id] : null;
+  const display = q.year === 1 ? MATH_QUIZ_YEAR_ONE_DISPLAY[q.id]
+    : q.year === 2 ? MATH_QUIZ_YEAR_TWO_DISPLAY[q.id] : null;
   const visual = display?.visual || MATH_QUIZ_VISUALS[q.id] || null;
   const labels = visual?.labels || q.options;
   return {
@@ -10264,7 +10344,7 @@ function prepareMathQuizQuestion(q, shuffledIdxs = shuffle([0,1,2,3])){
     scenario_zh:display?.scenario ?? q.scenario_zh, question_zh:display?.stem ?? (visual?.stem || q.question_zh),
     options:shuffledIdxs.map(i => labels[i]),
     correct_index:shuffledIdxs.indexOf(q.correct_index),
-    explanation_zh:q.explanation_zh,
+    explanation_zh:display?.explanation ?? q.explanation_zh,
     visual,
     optionImages:visual?.choices ? shuffledIdxs.map(i => visual.choices[i]) : null
   };
@@ -10286,7 +10366,7 @@ function renderMathQuizVisual(q){
     if(!img.isConnected) return;
     if(q.visual.alt) scenario.textContent = q.visual.alt;
     panel.hidden = true;
-    scenario.hidden = false;
+    scenario.hidden = !(q.visual.alt || q.scenario_zh).trim();
   };
   const loadImage = () => {
     if(!img.hasAttribute("src")) img.src = MATH_QUIZ_VISUAL_PATH + q.visual.asset;
