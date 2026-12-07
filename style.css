@@ -832,26 +832,33 @@ body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-phase{
   width:fit-content;margin:0 auto 8px;padding:4px 10px;border-radius:999px;
   background:#e6f2df;border:1px solid #bfd3b9;color:#24493b;font-size:14px;font-weight:850
 }
-body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-help{
-  position:sticky;top:6px;z-index:3;display:grid;gap:5px;padding:6px 8px;
-  border:1px solid #b8cbb4;border-radius:12px;background:#f4f8ed;color:#24493b;
-  box-shadow:0 2px 0 #d5dfcd
+#vocab-phase[hidden],#vocab-help:not([open]),#vocab-help [hidden]{display:none!important}
+#vocab-help{
+  width:min(380px,calc(100% - 28px));box-sizing:border-box;padding:14px;
+  border:2px solid #99b497;border-radius:17px;background:#f4f8ed;color:#24493b;
+  box-shadow:0 5px 0 #748f70;display:grid;gap:9px;overflow:auto
 }
-#vocab-phase[hidden],#vocab-help[hidden],#vocab-help [hidden]{display:none!important}
-#vocab-help .vocab-help-word{font-size:15px;font-weight:800;text-align:center;overflow-wrap:anywhere}
-#vocab-help .vocab-help-actions,#vocab-help .vocab-help-gloss{
-  display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;text-align:center
+#vocab-help::backdrop{background:#25372f55}
+#vocab-help .vocab-help-head,#vocab-help .vocab-help-gloss{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap
 }
-#vocab-help .vocab-help-btn{
-  min-height:44px;min-width:44px;max-width:100%;padding:5px 9px;
+#vocab-help .vocab-help-word{margin:0;font-size:22px;line-height:1.2;overflow-wrap:anywhere}
+#vocab-help .vocab-help-btn,.vocab-tile-hint{
+  min-height:44px;min-width:44px;padding:5px 9px;max-width:100%;
   border:1px solid #829d86;border-radius:9px;background:#fffdf7;color:#234839;
-  font-family:inherit;font-size:14px;line-height:1.25;font-weight:800;
+  font-family:inherit;font-size:15px;line-height:1.25;font-weight:800;
   overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation
 }
-#vocab-help .vocab-help-btn[aria-expanded="true"]{background:#dfedda}
-#vocab-help .vocab-help-btn:disabled{opacity:.68;cursor:default}
-#vocab-help .vocab-help-btn:focus-visible{outline:3px solid #426b51;outline-offset:2px}
-#vocab-help .vocab-help-gloss{border-top:1px solid #c5d6bf;padding-top:5px;font-weight:850;font-size:17px;overflow-wrap:anywhere}
+#vocab-help #vocab-help-close{background:#e1eed8}
+#vocab-help .vocab-help-gloss{border-top:1px solid #bdcdb6;padding-top:9px}
+#vocab-help-gloss-label{display:block;font-size:13px;font-weight:750}
+#vocab-help-gloss-word{display:block;font-size:20px;overflow-wrap:anywhere}
+.vocab-tile-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:stretch;gap:4px;min-width:0}
+.vocab-tile-row .vocab-tile{min-width:0}
+.vocab-tile-hint{padding:0;background:#f1f7e9;font-size:17px}
+.vocab-tile-hint:disabled{visibility:hidden}
+#vocab-help .vocab-help-btn:focus-visible,.vocab-tile-hint:focus-visible{outline:3px solid #426b51;outline-offset:1px}
+@media(max-width:600px){#vocab-help{margin:auto auto 20px}}
 body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-grid{gap:8px;margin-top:12px}
 body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-col{gap:7px}
 body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile{
@@ -859,5 +866,5 @@ body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile{
 }
 body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile:focus-visible{outline:3px solid #426b51;outline-offset:2px}
 @media(max-width:420px){
-  body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile{font-size:17px}
+  body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile{font-size:17px} #screen-vocab-game .vocab-tile-row .vocab-tile{padding-inline:4px;font-size:16px}
 }

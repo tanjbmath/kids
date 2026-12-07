@@ -6,7 +6,7 @@
 <title>MiniSTEP — Learn Through Play</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=play-clarity-1">
+<link rel="stylesheet" href="style.css?v=play-clarity-2">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=picture-pal-house-2">
 
@@ -437,17 +437,17 @@
       <div class="speech" id="vocab-speech">Tap a word, then tap its match!</div>
       <div id="vocab-bonus-banner" class="hint-line" style="display:none; text-align:center; background:#FFF3D6; border:2px dashed #E8A33D; border-radius:14px; padding:8px 12px; margin-bottom:10px; font-weight:800; color:#8a5a12;"></div>
       <p id="vocab-phase" class="vocab-phase" hidden></p>
-      <div id="vocab-help" class="vocab-help" hidden>
-        <span id="vocab-help-word" class="vocab-help-word"></span>
-        <div class="vocab-help-actions">
-          <button type="button" class="vocab-help-btn" id="vocab-help-listen"></button>
-          <button type="button" class="vocab-help-btn" id="vocab-help-translate" aria-controls="vocab-help-gloss" aria-expanded="false"></button>
+      <dialog id="vocab-help" class="vocab-help" aria-labelledby="vocab-help-word">
+        <div class="vocab-help-head">
+          <h2 id="vocab-help-word" class="vocab-help-word"></h2>
+          <button type="button" id="vocab-help-close" class="vocab-help-btn" autofocus></button>
         </div>
-        <div id="vocab-help-gloss" class="vocab-help-gloss" hidden>
-          <span id="vocab-help-gloss-word" aria-live="polite"></span>
+        <button type="button" class="vocab-help-btn" id="vocab-help-listen"></button>
+        <div class="vocab-help-gloss">
+          <div><span id="vocab-help-gloss-label"></span><strong id="vocab-help-gloss-word"></strong></div>
           <button type="button" class="vocab-help-btn" id="vocab-help-hear-gloss"></button>
         </div>
-      </div>
+      </dialog>
       <div class="vocab-grid" id="vocab-grid-wrap">
         <div class="vocab-col" id="vocab-col-left"></div>
         <div class="vocab-col" id="vocab-col-right"></div>
@@ -701,7 +701,7 @@
 </dialog>
 
 <script src="js/vocab-classes.js?v=2"></script>
-<script src="js/app.js?v=play-clarity-1"></script>
+<script src="js/app.js?v=play-clarity-2"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>

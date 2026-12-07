@@ -7111,7 +7111,7 @@ function startVocabGame(){
   document.getElementById("vocab-bonus-banner").style.display = "none";
   renderVocabBoard();
   updateVocabTopBar();
-  document.getElementById("vocab-speech").textContent = UI_TEXT[state.baseLang].vocabHint;
+  document.getElementById("vocab-speech").textContent = vocabIsLumvee() ? UI_TEXT[state.baseLang].vocabHint : MINI_VOCAB_HINT_UI[state.baseLang].how;
 }
 
 function updateVocabTopBar(){
@@ -7139,44 +7139,40 @@ const VOCAB_PAIR_COLORS = [
   {bg:"#E9ECFF", border:"#6C7BFF"}
 ];
 
-function renderMiniVocabHelp(){
+const MINI_VOCAB_HINT_UI = {
+  en:{hint:"Word hint", done:"Done", meaning:"Translation", how:"Tap words to match. Tap 🔊 for a hint."},
+  ms:{hint:"Petunjuk perkataan", done:"Selesai", meaning:"Terjemahan", how:"Ketik perkataan untuk memadankan. Ketik 🔊 untuk petunjuk."},
+  zh:{hint:"词语提示", done:"完成", meaning:"翻译", how:"点击词语配对，点击 🔊 查看提示。"}
+};
+function openMiniVocabHelp(tile, lang){
+  if(state.vocabHintsDisabled || tile.matched) return;
+  const pair = state.vocabPairs[tile.pairId];
+  if(!pair) return;
   const box = document.getElementById("vocab-help");
   const entry = document.getElementById("vocab-help-word");
   const listen = document.getElementById("vocab-help-listen");
-  const translate = document.getElementById("vocab-help-translate");
-  const gloss = document.getElementById("vocab-help-gloss");
   const glossWord = document.getElementById("vocab-help-gloss-word");
   const hearGloss = document.getElementById("vocab-help-hear-gloss");
+  const done = document.getElementById("vocab-help-close");
   const t = MINI_VOCAB_UI[state.baseLang];
-  const selection = state.selection;
-  const left = selection?.side === "left";
-  const tile = (left ? state.leftTiles : state.rightTiles)[selection?.idx];
-  const pair = tile ? state.vocabPairs[tile.pairId] : null;
+  const hints = MINI_VOCAB_HINT_UI[state.baseLang];
   const supportsSpeech = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
-
-  box.hidden = state.vocabHintsDisabled;
-  gloss.hidden = true;
-  entry.textContent = tile?.word || t.select;
-  entry.lang = left ? state.baseLang : (tile ? state.targetLang : state.baseLang);
+  const hintLang = ["en","ms","zh"].find(key => key !== state.baseLang && key !== state.targetLang);
+  const hintWord = getHintWord(pair);
+  entry.textContent = tile.word;
+  entry.lang = lang;
+  done.textContent = hints.done;
+  done.onclick = () => box.close();
   listen.textContent = t.listen;
   listen.hidden = !supportsSpeech;
-  listen.disabled = !pair;
-  listen.onclick = () => { if(tile) speakSentence(tile.word, entry.lang); };
-  translate.disabled = !pair;
-  translate.textContent = t.translate;
-  translate.setAttribute("aria-expanded","false");
-  translate.onclick = () => {
-    if(!pair) return;
-    gloss.hidden = !gloss.hidden;
-    translate.textContent = gloss.hidden ? t.translate : t.close;
-    translate.setAttribute("aria-expanded",String(!gloss.hidden));
-  };
-  const hintLang = ["en","ms","zh"].find(lang => lang !== state.baseLang && lang !== state.targetLang);
-  glossWord.textContent = pair ? getHintWord(pair) : "";
+  listen.onclick = () => speakSentence(tile.word, lang);
+  document.getElementById("vocab-help-gloss-label").textContent = hints.meaning;
+  glossWord.textContent = hintWord;
   glossWord.lang = hintLang || "";
   hearGloss.textContent = t.hearHint;
   hearGloss.hidden = !supportsSpeech;
-  hearGloss.onclick = () => { if(pair) speakSentence(getHintWord(pair), hintLang); };
+  hearGloss.onclick = () => speakSentence(hintWord, hintLang);
+  box.showModal();
 }
 
 function renderMiniVocabBoard(){
@@ -7201,15 +7197,26 @@ function renderMiniVocabBoard(){
       button.onclick = (e) => {
         selectVocabTile(side, idx);
         if(e.detail === 0){
-          const current = col.children[idx];
+          const current = col.querySelectorAll(".vocab-tile")[idx];
           if(current && !current.disabled) current.focus();
-          else col.querySelector("button:not(:disabled)")?.focus();
+          else col.querySelector(".vocab-tile:not(:disabled)")?.focus();
         }
       };
-      return button;
+      if(state.vocabHintsDisabled) return button;
+      const row = document.createElement("div");
+      row.className = "vocab-tile-row";
+      const hint = document.createElement("button");
+      hint.type = "button";
+      hint.className = "vocab-tile-hint";
+      hint.textContent = "🔊";
+      hint.setAttribute("aria-label", MINI_VOCAB_HINT_UI[state.baseLang].hint + ": " + tile.word);
+      hint.setAttribute("aria-haspopup","dialog");
+      hint.disabled = tile.matched;
+      hint.onclick = () => openMiniVocabHelp(tile, lang);
+      row.append(button, hint);
+      return row;
     }));
   }
-  renderMiniVocabHelp();
 }
 
 function renderVocabBoard(){
@@ -7343,8 +7350,12 @@ function selectVocabTile(side, idx){
     // flash mismatch styling briefly on both tiles
     state.selection = null;
     renderVocabBoard();
-    const leftEl = document.getElementById("vocab-col-left").children[leftIdx];
-    const rightEl = document.getElementById("vocab-col-right").children[rightIdx];
+    const matchTile = (col, index) => {
+      const element = document.getElementById("vocab-col-" + col).children[index];
+      return element?.classList.contains("vocab-tile-row") ? element.firstElementChild : element;
+    };
+    const leftEl = matchTile("left",leftIdx);
+    const rightEl = matchTile("right",rightIdx);
     if(leftEl) leftEl.classList.add("mismatch");
     if(rightEl) rightEl.classList.add("mismatch");
   }
@@ -7353,7 +7364,8 @@ function selectVocabTile(side, idx){
 function showVocabReview(){
   const t = UI_TEXT[state.baseLang];
   document.getElementById("vocab-grid-wrap").style.display = "none";
-  document.getElementById("vocab-help").hidden = true;
+  const hintDialog = document.getElementById("vocab-help");
+  if(hintDialog?.open) hintDialog.close();
   document.getElementById("vocab-review-wrap").style.display = "";
   document.getElementById("vocab-review-title").textContent =
     state.vocabBonusDone ? t.vocabBonusReviewTitle : t.vocabReviewTitle;
