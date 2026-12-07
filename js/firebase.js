@@ -39,6 +39,35 @@
   }
   const slots = ["1", "2", "3", "4"];
   let roster = new Map(), slot = null, revision = 0, attempt = null, creationId = null;
+  const picturePalResumeKey = "ministep.picture-pal.resume";
+  function rememberPicturePalChild(event){
+    if(event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try{
+      if(user && profile && slots.includes(slot)){
+        sessionStorage.setItem(picturePalResumeKey, JSON.stringify({uid:user.uid, slot, creationId:profile.creationId ?? null}));
+      }else sessionStorage.removeItem(picturePalResumeKey);
+    }catch{} // Storage may be disabled; the regular family picker still works.
+  }
+  function takePicturePalReturn(){
+    const url = new URL(location.href);
+    const marked = url.searchParams.get("picture-pal") === "return";
+    const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+    if(marked){
+      url.searchParams.delete("picture-pal");
+      history.replaceState(history.state, "", url);
+    }
+    try{
+      const saved = sessionStorage.getItem(picturePalResumeKey);
+      sessionStorage.removeItem(picturePalResumeKey);
+      return marked || back ? JSON.parse(saved) : null;
+    }catch{ return null; }
+  }
+  function picturePalChild(resume, uid, family){
+    if(!resume || resume.uid !== uid || !slots.includes(resume.slot)) return null;
+    const saved = family.get(resume.slot);
+    return saved && (saved.creationId ?? null) === resume.creationId ? resume.slot : null;
+  }
+  document.querySelector('a[data-house="picture-pal"]')?.addEventListener("click", rememberPicturePalChild);
   function childRef(uid, number){
     const first = db.collection("students").doc(uid);
     return number === "1" ? first : first.collection("children").doc(number);
@@ -120,7 +149,7 @@
     show("dashboard");
     refreshDashboard(profile);
   }
-  async function loadFamily(initial=false){
+  async function loadFamily(initial=false, picturePalReturn=null){
     if(!user) return;
     const uid=user.uid, request=++revision;
     const root=childRef(uid,"1");
@@ -138,7 +167,10 @@
       for(const child of extra.docs){
         if(slots.includes(child.id) && child.id!=="1") roster.set(child.id,child.data());
       }
-      if(initial && roster.size===1) slot=roster.keys().next().value;
+      if(initial){
+        slot = picturePalChild(picturePalReturn, uid, roster);
+        if(!slot && roster.size===1) slot=roster.keys().next().value;
+      }
       if(!roster.has(slot)) slot=null;
       profile=roster.get(slot)||null;
       updateProfileButton();
@@ -364,6 +396,7 @@
     auth=firebase.auth(); db=firebase.firestore();
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
     auth.onAuthStateChanged(next=>{
+      const picturePalReturn = takePicturePalReturn();
       if($("family-action-dialog").open) $("family-action-dialog").close("cancel");
       ++revision;
       $("wa-admin-profiles").replaceChildren();
@@ -371,7 +404,7 @@
         $(id).hidden=!window.MiniSTEPAccess.canManage(next);
       user=next; slot=null; profile=null; attempt=null; creationId=null; roster=new Map();
       status(""); updateProfileButton(); show("signin");
-      if(user) loadFamily(true);
+      if(user) loadFamily(true, picturePalReturn);
     });
   }catch(e){status("Firebase could not initialise: "+e.message,true);}
 })();

@@ -24,13 +24,15 @@ const scriptTag = source.match(/<script src="js\/app\.js(?:\?[^"]*)?"><\/script>
 if (!scriptTag) throw new Error("MiniSTEP app script location changed");
 const forestTownScript = source.match(/<script src="js\/forest-town\.js(?:\?[^"]*)?"><\/script>/)?.[0];
 if (!forestTownScript) throw new Error("MiniSTEP forest town script location changed");
+const firebaseScript = source.match(/<script src="js\/firebase\.js(?:\?[^"]*)?"><\/script>/)?.[0];
+if (!firebaseScript) throw new Error("MiniSTEP Firebase script location changed");
 const noAccountServices = [
   '<script src="js/reading-samples.js"></script>',
   '<script src="js/reading.js"></script>',
   forestTownScript,
   '<script src="js/learning-houses.js"></script>',
   '<script src="js/family-access.js"></script>',
-  '<script src="js/firebase.js"></script>',
+  firebaseScript,
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>',
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>'

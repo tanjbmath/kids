@@ -63,7 +63,7 @@ test("embed view remains generated from current MiniSTEP assets, without Firebas
     assert.ok(html.search(/href="style\.css(?:\?[^"]*)?"/) < html.indexOf('css/lumvee-quiz.css?'));
     assert.ok(!fs.readFileSync(path.join(root,"index.html"),"utf8").includes('css/lumvee-quiz.css'));
     assert.ok(html.includes('window.WAStudent = {beginAttempt(){}, recordAttempt(){}}'));
-    assert.ok(!html.includes('src="js/firebase.js"'));
+    assert.doesNotMatch(html, /src="js\/firebase\.js(?:\?[^"]*)?"/);
     assert.ok(!html.includes('js/forest-town.js'));
     assert.doesNotMatch(html,/js\/learning-houses\.js|id="learning-header"|id="family-action-dialog"/);
     assert.doesNotMatch(html,/foxwood-3d\.(?:bundle\.mjs|css)/, 'the Lumvee embed must not load MiniSTEP’s 3D village');
