@@ -5,7 +5,7 @@ const sceneNames=window.PICTURE_PALS_SCENES;
 const prefix="./art/";
 const refreshedArtwork = /^(?:ball|reading|books|[a-f][1-4])-[234]$/;
 function pictureSource(scene){
- return prefix+scene+".webp"+(refreshedArtwork.test(scene)?"?v=kawaii-1":"");
+ return prefix+scene+".webp"+(refreshedArtwork.test(scene)?"?v=picture-scenes-2":"");
 }
 const roundSize=5;
 const embedded = window.parent && window.parent !== window &&
