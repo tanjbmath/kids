@@ -9257,16 +9257,19 @@ function renderMathQuizYearGrid(){
     <button type="button" class="choice-card" onclick="pickMathQuizYear('all')"><span class="emoji">🎯</span>综合挑战</button>
   `;
 }
+function mathQuizTopic(q){
+  return (q.year === 3 && MATH_QUIZ_YEAR_THREE_DISPLAY[q.id]?.topic) || q.topic;
+}
 function mathQuizPool(year, topic = ""){
-  return MATH_QUESTION_BANK.filter(q => (year === "all" || q.year === Number(year)) && (!topic || q.topic === topic));
+  return MATH_QUESTION_BANK.filter(q => (year === "all" || q.year === Number(year)) && (!topic || mathQuizTopic(q) === topic));
 }
 function pickMathQuizYear(year){
   state.mathQuizYear = year;
   const selector = document.getElementById("mathquiz-topic");
   selector.replaceChildren(new Option("综合练习", ""));
   const pool = mathQuizPool(year);
-  for(const topic of new Set(pool.map(q => q.topic))){
-    const count = Math.min(10, pool.filter(q => q.topic === topic).length);
+  for(const topic of new Set(pool.map(mathQuizTopic))){
+    const count = Math.min(10, pool.filter(q => mathQuizTopic(q) === topic).length);
     selector.add(new Option(topic + "（" + count + "题）", topic));
   }
   goTo("mathquiz-instructions");
@@ -10334,20 +10337,157 @@ const MATH_QUIZ_YEAR_TWO_DISPLAY = Object.freeze({
   "921": {"scenario":"有些同学既带伞又穿雨衣。","stem":"怎样记录才不会把同一个人算两次？"},
 });
 
+// Year 3 revisions overlay stable IDs; original bank and artwork remain intact.
+const MATH_QUIZ_YEAR_THREE_DISPLAY = Object.freeze({
+  10: {"scenario": "把 24 支铅笔平分给 3 人。","stem": "每人分到几支？"},
+  11: {"scenario": "把 77 支铅笔平分给 7 人。","stem": "每人分到几支？"},
+  14: {"scenario": "把 64 个橙子平均放进 8 篮。","stem": "每篮有几个？"},
+  18: {"scenario": "苗圃原有 240 棵树苗，添了 85 棵，送出 67 棵。","stem": "还剩几棵？","options": ["248","258","268","392"],"correct": 1,"explanation": "240 + 85 − 67 = 258（棵）。","visual": null},
+  19: {"scenario": "园里有 438 棵树，移走 107 棵，新种了 79 棵。","stem": "现在有几棵树？","options": ["252","410","424","466"],"correct": 1,"explanation": "438 − 107 + 79 = 410（棵）。","visual": null},
+  26: {"scenario": "小美吃了蛋糕的 2/4，哥哥吃了 1/4。","stem": "两人共吃了整块蛋糕的几分之几？"},
+  27: {"scenario": "小美吃了蛋糕的 1/5，哥哥吃了 2/5。","stem": "两人共吃了整块蛋糕的几分之几？"},
+  28: {"scenario": "","stem": "6.8 的十分位上是哪个数字？"},
+  30: {"scenario": "小华用了 0.24 kg 面团，又加了 0.36 kg。","stem": "一共用了多少千克面团？","options": ["0.12 kg","0.50 kg","0.60 kg","0.62 kg"],"correct": 2,"explanation": "0.24 + 0.36 = 0.60（kg）。","visual": null},
+  31: {"scenario": "一张纸先涂红了整张的 0.19，再涂蓝了另一部分，占整张的 0.47。","stem": "两种颜色共占整张纸的多少？","options": ["0.28","0.56","0.66","0.76"],"correct": 2,"explanation": "0.19 + 0.47 = 0.66，所以共涂了整张彩纸的 0.66。","visual": null},
+  34: {"scenario": "一张纸平均分成 8 格，涂了 2 格。","stem": "哪个分数和涂色部分相等？","options": ["1/2","1/3","1/4","3/8"],"correct": 2,"explanation": "涂色占 2/8；分子和分母都除以 2，得到 1/4。","visual": {"mode": "optional","asset": "y3-guide-q34.svg","alt": "一张纸平均分成 8 格，涂了 2 格。"}},
+  35: {"scenario": "一条丝带剪去全长的 1/6，又剪去 2/6。","stem": "一共剪去全长的几分之几？","options": ["1/6","2/6","3/6","5/6"],"correct": 2,"explanation": "分母都是 6，分子相加：1/6 + 2/6 = 3/6。","visual": {"mode": "optional","asset": "y3-guide-q35.svg","alt": "一条丝带剪去全长的 1/6，又剪去 2/6。"}},
+  40: {"scenario": "玩具售价 RM5.65，付 RM6.00。","stem": "找回多少钱？"},
+  41: {"scenario": "玩具售价 RM5.10，付 RM7.00。","stem": "找回多少钱？"},
+  42: {"scenario": "玩具售价 RM8.40，付 RM11.00。","stem": "找回多少钱？"},
+  60: {"scenario": "小华从下午 2 时做到下午 5 时。","stem": "功课做了几小时？"},
+  61: {"scenario": "小华从下午 4 时做到晚上 7 时。","stem": "功课做了几小时？"},
+  102: {"scenario": "把 70 支铅笔平分给 7 人。","stem": "每人分到几支？"},
+  104: {"scenario": "苗圃把树苗装成 8 盘，每盘 18 株。再平均分给 6 组。","stem": "每组分到几株？","options": ["21","24","27","48"],"correct": 1,"explanation": "8 × 18 = 144，144 ÷ 6 = 24（株）。","visual": null},
+  106: {"scenario": "量杯有 0.84 L 水，用去 0.37 L。","stem": "还剩多少升？","options": ["0.43 L","0.47 L","0.51 L","0.57 L"],"correct": 1,"explanation": "0.84 − 0.37 = 0.47（L）。","visual": null},
+  107: {"scenario": "蛋糕涂了 6/9 的表面。","stem": "6/9 的最简分数是哪个？","options": ["1/2","2/3","3/4","4/9"],"correct": 1,"explanation": "6 和 9 都除以 3，得到 2/3。","visual": {"mode": "optional","asset": "y3-guide-q107.svg","alt": "蛋糕涂了 6/9 的表面。"}},
+  108: {"scenario": "玩具售价 RM2.45，付 RM5.00。","stem": "找回多少钱？"},
+  112: {"scenario": "小华从下午 3 时做到下午 5 时。","stem": "功课做了几小时？"},
+  127: {"scenario": "把 24 本书平均放在 6 个书架。","stem": "每个书架放几本？"},
+  128: {"scenario": "面包店烤了 9 盘蛋糕，每盘 12 个。平均装入 6 箱。","stem": "每箱装几个？","options": ["12","15","18","24"],"correct": 2,"explanation": "9 × 12 ÷ 6 = 18（个）。","visual": null},
+  133: {"scenario": "比萨平分成 8 片，小明吃了 6 片。","stem": "还剩下整个比萨的几分之几？"},
+  134: {"scenario": "小美有 7/8 条巧克力，送出 2/8 条。","stem": "还剩多少条？"},
+  135: {"scenario": "","stem": "哪个分数和 1/2 相等？"},
+  138: {"scenario": "一张纸原先涂了 7/10，擦掉整张纸的 4/10。","stem": "涂色部分还占几分之几？","options": ["1/10","2/10","3/10","4/10"],"correct": 2,"explanation": "7/10 − 4/10 = 3/10。","visual": {"mode": "optional","asset": "y3-guide-q138.svg","alt": "一张纸原先涂了 7/10，擦掉整张纸的 4/10。"}},
+  144: {"scenario": "橡皮擦 RM2.20，尺 RM3.18。","stem": "两件共花多少钱？"},
+  145: {"scenario": "午餐售价 RM5.75，付 RM10。","stem": "找回多少钱？"},
+  146: {"scenario": "小玲每周存 RM7，共存了 8 周。","stem": "她存了多少钱？"},
+  157: {"scenario": "每瓶水有 250 mL。","stem": "6 瓶共有多少 mL？"},
+  158: {"scenario": "米重 2 kg，盐重 300 g。","stem": "两样共重多少克？"},
+  159: {"scenario": "丝带长 2 m，剪去 50 cm。","stem": "还剩多少厘米？"},
+  164: {"scenario": "立体图形的两个底面都是三角形。","stem": "这个立体图形有几条棱？","options": ["5 条","6 条","8 条","9 条"],"correct": 3,"explanation": "两个三角形各有 3 条棱，另有 3 条棱把它们连起来：3 + 3 + 3 = 9。","visual": {"mode": "required","asset": "y3-guide-q164.svg","alt": "三棱柱的两个三角形底面分别有三条棱，并有对应的棱把两个底面连起来。"}},
+  174: {"scenario": "","stem": "把 4 809、4 089、4 890 和 4 098 由小到大排列。"},
+  177: {"scenario": "图书馆有 398 本故事书和 205 本科学书。","stem": "两种书合计约有几本？"},
+  179: {"scenario": "数字卡：0、2、5、8。每张只用一次。","stem": "最大能组成哪个四位数？"},
+  180: {"scenario": "上午有 2 486 人，下午有 1 897 人。","stem": "全天总人数四舍五入到千位是多少？"},
+  181: {"scenario": "文具店两天分别卖出 3 786 和 2 459 支铅笔。","stem": "共卖出几支？"},
+  183: {"scenario": "书店原有 1 250 本练习簿，进货 875 本，卖出 630 本。","stem": "现在有几本？"},
+  184: {"scenario": "工厂每天做 248 个玩具。","stem": "7 天共做了几个？"},
+  185: {"scenario": "把 3 275 张贴纸平分给 10 组。","stem": "每组几张？余几张？"},
+  186: {"scenario": "原有 4 500 张彩纸，用了 1 280 张和 975 张。","stem": "还剩几张？"},
+  188: {"scenario": "有 1 250 本故事书，售出 368 本和 427 本。","stem": "还剩几本？"},
+  189: {"scenario": "8 箱铅笔，每箱 24 支，平分给 6 组。","stem": "每组几支？"},
+  190: {"scenario": "礼堂有 7 个班，每班 30 人。每 6 人坐一张桌子。","stem": "一共需要几张桌子？","options": ["30","32","35","42"],"correct": 2,"explanation": "7 × 30 = 210，210 ÷ 6 = 35（张）。","visual": null},
+  193: {"scenario": "一盒有 5 颗巧克力，两人各吃了 2 颗和 1 颗。","stem": "共吃了整盒的几分之几？"},
+  194: {"scenario": "一张纸涂了 3/4，擦去整张纸的 1/2。","stem": "还有几分之几涂着颜色？","options": ["1/4","3/8","1/2","2/3"]},
+  196: {"topic": "理财与RM货币"},
+  199: {"scenario": "彩带长 3.5 米，先用 1.25 米，再用 0.75 米。","stem": "还剩几米？"},
+  200: {"scenario": "一张百格图有 100 个同样大的格子，涂了 25 格。","stem": "涂色部分占百分之几？","options": ["4%","15%","25%","75%"],"correct": 2,"explanation": "25 格占 100 格的 25/100，也就是 25%。","visual": {"mode": "optional","asset": "y3-guide-q200.svg","alt": "一张百格图有 100 个同样大的格子，涂了 25 格。"}},
+  491: {"scenario": "图书室有 1 265 本中文书、1 438 本英文书和 307 本图画书。","stem": "共有几本书？"},
+  492: {"scenario": "体育馆有 2 460 个座位。关闭 385 个后，重开了 125 个。","stem": "有几个座位可用？"},
+  493: {"scenario": "周一收了 2 325 个鸡蛋，周二少收 486 个。","stem": "周二收了几个？"},
+  495: {"scenario": "把 756 张贴纸平分装入 7 个信封。","stem": "每个信封装几张？"},
+  497: {"scenario": "把 696 件物品平分给 8 组。","stem": "每组分到几件？"},
+  498: {"scenario": "果园上午装了 630 个橙子，下午装了 173 个。","stem": "共装了几个？"},
+  499: {"scenario": "礼堂有 3 125 个座位，来了 1 847 人。","stem": "还有几个空位？"},
+  500: {"scenario": "做风筝要 560 张纸，已有 238 张，又找到 157 张。","stem": "还缺几张？"},
+  501: {"scenario": "两所学校分别种了 1 575 棵和 1 920 棵树。","stem": "相差几棵？"},
+  502: {"scenario": "面包店上午做了 992 个餐包，下午做了 112 个。","stem": "共做了几个？"},
+  504: {"scenario": "动物园上月卖了 3 760 张票，本月多卖 545 张。","stem": "本月卖了几张？"},
+  506: {"scenario": "早上 1 473 人次、下午 1 689 人次、晚上 722 人次。","stem": "到场人数合计有多少人次？"},
+  508: {"scenario": "仓库有 1 350 个纸盒，上午和下午各送出 275 个。","stem": "还剩几个？"},
+  510: {"scenario": "颜料 RM36.80，画笔 RM17.55。","stem": "共花了多少钱？"},
+  511: {"scenario": "球拍售价 RM27.65，付 RM50.00。","stem": "找回多少钱？"},
+  514: {"scenario": "小安有 RM75.50，买书花 RM26.80，买本子花 RM8.90。","stem": "还剩多少钱？"},
+  515: {"scenario": "椅子花了 RM77.00，桌子花了 RM126.90。","stem": "共花了多少钱？"},
+  516: {"scenario": "运动会收入 RM246.75，奖品花了 RM97.85。","stem": "还剩多少钱？"},
+  517: {"scenario": "甲班捐了 RM48.95，乙班多捐 RM13.75。","stem": "乙班捐了多少？"},
+  521: {"scenario": "社团有 RM64.00，收到 RM35.70 后又花了 RM23.45。","stem": "还剩多少钱？"},
+  522: {"scenario": "一套笔卖 RM12.45。","stem": "买 10 套要多少钱？"},
+  523: {"scenario": "三个班各筹得 RM65.60、RM84.45、RM123.25。","stem": "共筹得多少？"},
+  527: {"scenario": "小明没买午餐，手上已有能用的笔。","stem": "钱只够买一样，先买什么？"},
+  528: {"scenario": "小静把一些零用钱留着以后用。","stem": "这叫什么？"},
+  535: {"scenario": "讨论 25 分钟、制作 40 分钟、整理 15 分钟。","stem": "共用了几分钟？"},
+  556: {"scenario": "把 85 cm、135 cm 和 160 cm 的三段绳接起来，不重叠。","stem": "总长多少？"},
+  569: {"visual": {"mode": "required","asset": "q569.svg","stem": "量杯里有多少毫升的水？","alt": "量杯从 0 开始，每格相差 100 mL。水面比零刻度高四格。"}},
+  591: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "球场位于哪个位置？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  592: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "从起点向右 2 格，再向上 1 格，会到哪里？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  593: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "花园位于哪个位置？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  594: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "从起点向右 4 格，再向上 2 格，会到哪里？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  595: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "书屋位于哪个位置？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  596: {"topic": "坐标","visual": {"mode": "required","asset": "y3-guide-campus-map.svg","stem": "从起点向右 6 格，再向上 1 格，会到哪里？","alt": "以左下角为起点，横轴向右、纵轴向上。图中各地点：球场（1，3）；水池（2，1）；花园（3，4）；凉亭（4，2）；书屋（5，3）；沙坑（6，1）。"}},
+  629: {"scenario": "","stem": "4 089、4 098、4 980、4 809，哪个最小？"},
+  632: {"scenario": "","stem": "按规律填数：3 250、3 350、3 450、？"},
+  634: {"scenario": "","stem": "4 786 四舍五入到百位是多少？"},
+  635: {"scenario": "","stem": "6 315 四舍五入到十位是多少？"},
+  636: {"scenario": "","stem": "7 432 四舍五入到千位是多少？"},
+  962: {"scenario": "音乐课在上午开始。","stem": "音乐课在上午几点开始？","visual": {"mode": "required","asset": "y3-guide-q962.svg","stem": "钟面显示几点几分？","alt": "音乐课在上午开始。钟面上的长针指着数字 4，短针在 9 和 10 之间。"}},
+  963: {"scenario": "美术课在下午开始。","stem": "美术课在下午几点开始？","visual": {"mode": "required","asset": "y3-guide-q963.svg","stem": "钟面显示几点几分？","alt": "美术课在下午开始。钟面上的长针指着数字 9，短针在 2 和 3 之间。"}},
+  964: {"scenario": "图书馆活动在上午开始。","stem": "图书馆活动在上午几点开始？","visual": {"mode": "required","asset": "y3-guide-q964.svg","stem": "钟面显示几点几分？","alt": "图书馆活动在上午开始。钟面上的长针指着数字 7，短针在 11 和 12 之间。"}},
+  965: {"scenario": "晨练在早上开始。","stem": "晨练在早上几点开始？","visual": {"mode": "required","asset": "y3-guide-q965.svg","stem": "钟面显示几点几分？","alt": "晨练在早上开始。钟面上的长针指着数字 2，短针在 6 和 7 之间。"}},
+  1002: {"scenario": "两区的座位排列相似，面积也差不多。左区约有 1 200 个座位。","stem": "两区合计约有几个座位？"},
+  1005: {"scenario": "自行车社原有 367 人，新增 128 人，退出 43 人。","stem": "现在有多少人？"},
+  1010: {"scenario": "两条等长纸带，分别用去 3/9 和 5/9。","stem": "第二条多用了全长的几分之几？"},
+  1012: {"scenario": "书包坏了，阿莉也想买钥匙扣。钱只够买一样。","stem": "该先买什么？"},
+  1015: {"scenario": "小组连续六周，每周五见面。","stem": "第一次和第六次相隔几天？","visual": {"mode": "optional","asset": "y3-guide-q1015.svg","alt": "小组连续六周，每周五见面。"}},
+  1016: {"scenario": "洗一次滤网用 375 mL 水。","stem": "洗三次共用多少毫升？"},
+  1018: {"scenario": "这是一个正八边形。","stem": "它有几条对称轴？","visual": {"mode": "required","asset": "y3-guide-q1018.svg","alt": "一个八条边等长、八个角一样大的正八边形。"}},
+  1019: {"scenario": "纸盒有两个相同的三角形面和三个长方形面。","stem": "是什么立体图形？","visual": {"mode": "optional","asset": "y3-guide-q1019.svg","alt": "纸盒有两个相同的三角形面和三个长方形面。"}},
+  1020: {"scenario": "借阅记录：漫画、童话、漫画、科学、科学、童话、漫画。","stem": "漫画借出几次？","visual": {"mode": "required","asset": "y3-guide-q1020.svg","alt": "借阅记录：漫画、童话、漫画、科学、科学、童话、漫画。"}},
+  1021: {"scenario": "同学们写下喜欢的颜色：蓝、绿、蓝、黄、绿、蓝、黄、绿。","stem": "这些颜色能分成几类？","visual": {"mode": "required","asset": "y3-guide-q1021.svg","alt": "同学们写下喜欢的颜色：蓝、绿、蓝、黄、绿、蓝、黄、绿。"}},
+});
+
 function prepareMathQuizQuestion(q, shuffledIdxs = shuffle([0,1,2,3])){
   const display = q.year === 1 ? MATH_QUIZ_YEAR_ONE_DISPLAY[q.id]
-    : q.year === 2 ? MATH_QUIZ_YEAR_TWO_DISPLAY[q.id] : null;
-  const visual = display?.visual || MATH_QUIZ_VISUALS[q.id] || null;
-  const labels = visual?.labels || q.options;
+    : q.year === 2 ? MATH_QUIZ_YEAR_TWO_DISPLAY[q.id]
+    : q.year === 3 ? MATH_QUIZ_YEAR_THREE_DISPLAY[q.id] : null;
+  const visual = display?.visual !== undefined ? display.visual : (MATH_QUIZ_VISUALS[q.id] || null);
+  const labels = display?.options || visual?.labels || q.options;
   return {
-    id:q.id, topic:q.topic, year:q.year, difficulty:q.difficulty,
+    id:q.id, topic:mathQuizTopic(q), year:q.year, difficulty:q.difficulty,
     scenario_zh:display?.scenario ?? q.scenario_zh, question_zh:display?.stem ?? (visual?.stem || q.question_zh),
     options:shuffledIdxs.map(i => labels[i]),
-    correct_index:shuffledIdxs.indexOf(q.correct_index),
+    correct_index:shuffledIdxs.indexOf(display?.correct ?? q.correct_index),
     explanation_zh:display?.explanation ?? q.explanation_zh,
     visual,
     optionImages:visual?.choices ? shuffledIdxs.map(i => visual.choices[i]) : null
   };
+}
+
+function openMathQuizDiagram(img){
+  if(!img.complete || !img.naturalWidth) return;
+  const dialog = document.createElement("dialog");
+  dialog.className = "mathquiz-diagram-dialog";
+  dialog.setAttribute("aria-label", "放大图片");
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "mathquiz-hint-toggle";
+  close.textContent = "关闭图片";
+  close.onclick = () => dialog.close();
+  const hint = document.createElement("p");
+  hint.textContent = "左右滑动查看整张图";
+  const pan = document.createElement("div");
+  pan.className = "mathquiz-diagram-pan";
+  pan.tabIndex = 0;
+  pan.setAttribute("aria-label","可左右滚动的图片");
+  const large = document.createElement("img");
+  large.src = img.src;
+  large.alt = img.alt;
+  pan.appendChild(large);
+  dialog.append(close, hint, pan);
+  dialog.addEventListener("close", () => dialog.remove(), {once:true});
+  document.body.appendChild(dialog);
+  dialog.showModal();
+  close.focus();
 }
 
 function renderMathQuizVisual(q){
@@ -10368,6 +10508,16 @@ function renderMathQuizVisual(q){
     panel.hidden = true;
     scenario.hidden = !(q.visual.alt || q.scenario_zh).trim();
   };
+  let zoom = null;
+  if(q.year === 3){
+    zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "mathquiz-hint-toggle mathquiz-diagram-zoom";
+    zoom.textContent = "放大图片";
+    zoom.hidden = true;
+    zoom.onclick = () => openMathQuizDiagram(img);
+    img.onload = () => { zoom.hidden = img.hidden; };
+  }
   const loadImage = () => {
     if(!img.hasAttribute("src")) img.src = MATH_QUIZ_VISUAL_PATH + q.visual.asset;
   };
@@ -10382,11 +10532,13 @@ function renderMathQuizVisual(q){
       img.hidden = !img.hidden;
       toggle.setAttribute("aria-expanded",String(!img.hidden));
       toggle.textContent = img.hidden ? "💡 图片提示" : "收起图片提示";
+      if(zoom) zoom.hidden = img.hidden || !img.naturalWidth;
       if(!img.hidden) loadImage();
     };
     panel.appendChild(toggle);
   }
   panel.appendChild(img);
+  if(zoom) panel.appendChild(zoom);
   if(q.visual.mode === "required") loadImage();
 }
 
@@ -10422,6 +10574,7 @@ function loadMathQuizQuestion(){
   document.getElementById("mathquiz-speech").textContent = mathQuizMascotPrompt();
   document.getElementById("mathquiz-scenario").textContent = q.scenario_zh;
   document.getElementById("mathquiz-question").textContent = q.question_zh;
+  document.getElementById("screen-mathquiz-game").classList.toggle("mathquiz-year-three", q.year === 3);
   renderMathQuizVisual(q);
   document.getElementById("mathquiz-feedback-line").textContent = "";
   document.getElementById("mathquiz-feedback-line").className = "feedback-line";

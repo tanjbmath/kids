@@ -770,3 +770,19 @@ dialog.modal-overlay::backdrop, dialog.wa-modal-backdrop::backdrop { background:
 }
 .vocab-review-pair > span { min-width: 0; overflow-wrap: anywhere; }
 .vocab-review-link { font-size: 1.05em; line-height: 1; opacity: .72; }
+
+/* Year 3 only: improve the reading layer without changing Years 1–2. */
+.mathquiz-year-three .mathquiz-scenario {font-size:18px;padding:10px 14px}
+.mathquiz-year-three .mathquiz-options .bank-tile {font-size:18px}
+.mathquiz-year-three .mathquiz-explain {font-size:16px;line-height:1.55}
+.mathquiz-year-three .mathquiz-visual-image {width:min(100%,500px);padding:3px;max-height:340px}
+.mathquiz-year-three .mathquiz-choice-image {width:84px;height:84px}
+.mathquiz-diagram-zoom {font-size:15px;min-height:44px}
+dialog.mathquiz-diagram-dialog {
+  position:fixed;inset:0;margin:auto;max-width:min(94vw,52rem);width:50rem;max-height:90dvh;
+  padding:12px;border:2px solid #9ab4a4;border-radius:14px;background:#fffdf7;color:#31574d;
+}
+dialog.mathquiz-diagram-dialog::backdrop {background:#13281dba}
+.mathquiz-diagram-dialog p {font-size:16px;line-height:1.4;margin:6px 0 10px}
+.mathquiz-diagram-pan {overflow:auto;max-height:68dvh;overscroll-behavior:contain;border-radius:10px}
+.mathquiz-diagram-pan img {display:block;width:700px;min-width:100%;max-width:none;height:auto}
