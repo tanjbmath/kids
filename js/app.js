@@ -27,7 +27,7 @@ const UI_TEXT = {
     correctMsgs:["Amazing!","Great job!","You're a star!","Super!","Well done!"],
     wrongMsg:"Try again!", showAnswer:"The correct sentence is:",
     vocabPickBase:"Which language do you know best?", vocabPickTarget:"Which language do you want to match?",
-    vocabInstrTitle:"How to play", vocabInstrBody:"Tap a word on one side, then tap its matching translation on the other side. Match all 10 pairs!",
+    vocabInstrTitle:"How to play", vocabInstrBody:"Tap a word on one side, then tap its matching translation on the other side. Match all 8 pairs!",
     vocabHint:"Tap a word, then tap its match!",
     vocabCorrectMsgs:["Great match!","Nice one!","You got it!","Perfect!","Well matched!"],
     vocabMismatchMsg:"Not quite — try again!", vocabStart:"Let's Play!",
@@ -95,7 +95,7 @@ const UI_TEXT = {
     correctMsgs:["Hebat!","Syabas!","Anda bintang!","Bagus sekali!","Terbaik!"],
     wrongMsg:"Cuba lagi!", showAnswer:"Ayat yang betul ialah:",
     vocabPickBase:"Bahasa apa yang anda paling arif?", vocabPickTarget:"Bahasa apa yang anda mahu padankan?",
-    vocabInstrTitle:"Cara bermain", vocabInstrBody:"Ketik satu perkataan di satu sisi, kemudian ketik terjemahan yang sepadan di sisi lain. Padankan semua 10 pasangan!",
+    vocabInstrTitle:"Cara bermain", vocabInstrBody:"Ketik satu perkataan di satu sisi, kemudian ketik terjemahan yang sepadan di sisi lain. Padankan semua 8 pasangan!",
     vocabHint:"Ketik satu perkataan, kemudian ketik padanannya!",
     vocabCorrectMsgs:["Padanan tepat!","Bagus!","Betul!","Cantik!","Padanan hebat!"],
     vocabMismatchMsg:"Belum tepat — cuba lagi!", vocabStart:"Jom Main!",
@@ -163,7 +163,7 @@ const UI_TEXT = {
     correctMsgs:["太棒了！","做得好！","你是明星！","真厉害！","非常好！"],
     wrongMsg:"再试一次！", showAnswer:"正确的句子是：",
     vocabPickBase:"你最熟悉哪种语言？", vocabPickTarget:"你想配对哪种语言？",
-    vocabInstrTitle:"游戏玩法", vocabInstrBody:"先点击一边的词语，再点击另一边对应的翻译。配对全部10对吧！",
+    vocabInstrTitle:"游戏玩法", vocabInstrBody:"先点击一边的词语，再点击另一边对应的翻译。配对全部8对吧！",
     vocabHint:"先点击一个词，再点击它的配对！",
     vocabCorrectMsgs:["配对成功！","真棒！","太好了！","完美！","配对正确！"],
     vocabMismatchMsg:"不太对，再试一次！", vocabStart:"开始游戏！",
@@ -6978,21 +6978,16 @@ function renderVocabTargetGrid(){
   });
 }
 
-const MINISTEP_VOCAB_PAIRS = 8;
-const LUMVEE_VOCAB_PAIRS = 10;
+const VOCAB_ROUND_PAIRS = 8;
 const MINI_VOCAB_UI = {
   en:{instructions:"Tap a word, then tap its translation. Match 8 pairs. Play well to unlock the no-hint bonus!", start:"Round 1 · With hints", bonus:"Bonus · No hints", matched:"Matched", select:"Select a word to use hints.", listen:"🔊 Listen", translate:"🌐 Translation", close:"Hide translation", hearHint:"🔊 Hear translation"},
   ms:{instructions:"Ketik perkataan, kemudian ketik terjemahannya. Padankan 8 pasangan. Padankan dengan baik untuk membuka bonus tanpa petunjuk!", start:"Pusingan 1 · Dengan petunjuk", bonus:"Bonus · Tanpa petunjuk", matched:"Padanan", select:"Pilih perkataan untuk petunjuk.", listen:"🔊 Dengar", translate:"🌐 Terjemahan", close:"Sembunyikan terjemahan", hearHint:"🔊 Dengar terjemahan"},
   zh:{instructions:"点击一个词，再点击它的翻译。配对 8 对。表现出色即可解锁无提示奖励回合！", start:"第一回合 · 有提示", bonus:"奖励回合 · 无提示", matched:"已配对", select:"先选一个词语，再用提示。", listen:"🔊 听词语", translate:"🌐 看翻译", close:"收起翻译", hearHint:"🔊 听翻译"}
 };
-function vocabIsLumvee(){
-  return document.body?.classList.contains("lumvee-quiz-embed") === true;
-}
-
 function renderVocabInstructions(){
   const t = UI_TEXT[state.baseLang];
   document.getElementById("vocab-instr-title").textContent = t.vocabInstrTitle;
-  document.getElementById("vocab-instr-text").textContent = vocabIsLumvee() ? t.vocabInstrBody : MINI_VOCAB_UI[state.baseLang].instructions;
+  document.getElementById("vocab-instr-text").textContent = MINI_VOCAB_UI[state.baseLang].instructions;
   document.getElementById("btn-start-vocab").textContent = "⭐ " + t.vocabStart;
   const demo = categoryCards(state.targetLang, state.vocabCategory)[0] || WORD_BANK[0];
   const demoRow = document.getElementById("vocab-demo-row");
@@ -7077,7 +7072,7 @@ function speakTileWord(pair){
   speechSynthesis.speak(utterance);
 }
 function startVocabGame(){
-  const pairCount = vocabIsLumvee() ? LUMVEE_VOCAB_PAIRS : MINISTEP_VOCAB_PAIRS;
+  const pairCount = VOCAB_ROUND_PAIRS;
   const usedBase = new Set(), usedTarget = new Set(), pool = [];
   for(const entry of state.vocabCategory && state.vocabCategory !== "mixed"
     ? matchCategoryPairs(state.baseLang, state.targetLang, state.vocabCategory, true) : shuffle(WORD_BANK)){

@@ -17,6 +17,9 @@ for (const handler of ["goTo", "showResults", "showFillBlankResults", "showVocab
     throw new Error("MiniSTEP changed the Lumvee quiz integration contract: " + handler);
   }
 }
+if (!/\bconst VOCAB_ROUND_PAIRS\s*=\s*8\b/.test(app) || !bridge.includes("state.matchedCount === VOCAB_ROUND_PAIRS")) {
+  throw new Error("MiniSTEP and Lumvee must use the same eight-pair Word Match round");
+}
 if (!bridge.includes("lumvee-learning-house")) {
   throw new Error("Missing Lumvee message channel");
 }

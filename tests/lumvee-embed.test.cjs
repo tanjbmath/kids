@@ -18,7 +18,7 @@ function embedded(game, entry, overrides={}) {
     level:2, score:95, questions:Array(10).fill({}), qIndex:10,
     fillBlankCount:1, fillBlankScore:95, fillBlankQuestions:Array(10).fill({}),
     fillBlankIndex:10,
-    vocabScore:95, vocabPairs:Array(10).fill({}), matchedCount:10, vocabBonusDone:true,
+    vocabScore:95, vocabPairs:Array(8).fill({}), matchedCount:8, vocabBonusDone:true,
     detectiveLang:"en", detectiveDifficulty:"hard", detectiveScore:95,
     detectiveQuestions:Array(10).fill({}), detectiveIndex:10,
     arithmeticDifficulty:"easy",arithmeticTotalQuestions:10,arithmeticIndex:10,
@@ -45,7 +45,7 @@ function embedded(game, entry, overrides={}) {
       return {id:"",style:{},setAttribute(){},textContent:""};
     }
   };
-  vm.runInNewContext(bridge, {window:win,document,state,URLSearchParams});
+  vm.runInNewContext(bridge, {window:win,document,state,URLSearchParams,VOCAB_ROUND_PAIRS:8});
   return {win,state,sent,screens,dialog:resultCard.reward,parent,
     receive(data){for(const fn of listeners)fn({source:parent,data});}};
 }
@@ -136,6 +136,16 @@ test("word match only qualifies after full bonus round",()=>{
   p.win.showVocabResults();
   assert.equal(p.sent.at(-1).type,"qualified");
   assert.equal(p.sent.at(-1).tier,"standard");
+});
+
+test("eight-pair Word Match entry requires both rounds and all pairs",()=>{
+  for (const [count, bonus, completed] of [[7,true,false],[8,false,false],[8,true,true],[10,true,false]]) {
+    const p=embedded("word-match",true,{matchedCount:count,vocabBonusDone:bonus,vocabScore:100});
+    p.win.showVocabResults();
+    assert.equal(p.sent.at(-1).type,"entry-result");
+    assert.equal(p.sent.at(-1).completed,completed);
+    assert.match(p.dialog.textContent,completed ? /Check your play time/ : /all 8 pairs in both rounds/);
+  }
 });
 
 test("word detective uses Chinese easy tier; quitting early never qualifies",()=>{

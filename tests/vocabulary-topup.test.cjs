@@ -117,7 +117,7 @@ test("word-type top-up preserves every original card and adds unique trilingual 
   }
 });
 
-test("Word Match uses eight pairs standalone, preserves ten in Lumvee, and scores both rounds exactly",()=>{
+test("Word Match uses eight pairs and scores both rounds exactly in MiniSTEP and Lumvee",()=>{
   for(const embedded of [false,true]){
     const {context,state}=game();
     context.document.body={classList:{contains: name=>embedded && name==="lumvee-quiz-embed"}};
@@ -127,7 +127,7 @@ test("Word Match uses eight pairs standalone, preserves ten in Lumvee, and score
     for(const fn of ["playTapSound","playMatchSound","playWrongSound","launchConfetti","setTimeout"]) context[fn]=()=>{};
     state.baseLang="en";
     state.targetLang="ms";
-    const pairCount=embedded?10:8;
+    const pairCount=8;
     for(const mistakes of [false,true]){
       const match=()=>{
         for(let pair=0;pair<pairCount;pair++){

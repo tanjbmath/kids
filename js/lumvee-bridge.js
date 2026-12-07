@@ -41,16 +41,19 @@
     if (game !== mode) return;
     const validScore = typeof score === "number" && Number.isFinite(score) && score >= 0 && score <= 100;
     const qualified = completed === true && validScore && score >= 90;
+    const instruction = mode === "word-match"
+      ? `Match all ${VOCAB_ROUND_PAIRS} pairs in both rounds`
+      : "Finish all 10 questions";
     if (entryMode) {
       rewardLine.textContent = completed === true && validScore
         ? "Check your play time in Lumvee."
-        : "Finish all 10 questions to earn play time in Lumvee.";
+        : instruction + " to earn play time in Lumvee.";
       report({type:"entry-result",tier,score:validScore ? score : null,completed:completed===true,language});
     } else if (qualified) {
       rewardLine.textContent = "Checking your Lumvee gold reward…";
       report({type:"qualified",tier,score,completed:true});
     } else {
-      rewardLine.textContent = "Finish all 10 questions and score at least 90/100 to earn Lumvee gold.";
+      rewardLine.textContent = instruction + " and score at least 90/100 to earn Lumvee gold.";
     }
   }
 
@@ -96,8 +99,8 @@
     // Word Match teaches the selected target language, not the prompt language.
     language: state.targetLang,
     score: state.vocabScore,
-    completed: state.vocabPairs.length === 10 && state.vocabBonusDone === true &&
-      state.matchedCount === 10
+    completed: state.vocabPairs.length === VOCAB_ROUND_PAIRS && state.vocabBonusDone === true &&
+      state.matchedCount === VOCAB_ROUND_PAIRS
   }));
   wrap("showDetectiveResults", "word-detective", () => ({
     tier: state.detectiveLang === "zh" ? "easy" : state.detectiveDifficulty,
