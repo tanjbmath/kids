@@ -182,3 +182,14 @@ part-of-speech tags. Keep runtime tags aligned to the audit and test every
 entry. A category and difficulty must have at least ten distinct playable
 items; never fill a short category with unrelated words. Keep existing
 scoring, round lengths, quiz access, and the Lumvee reward contract.
+
+### Word Match vocabulary difficulty
+Assign exactly one tier to every existing trilingual card without editing its
+words or translations: Easy for first high-utility words children learn,
+Medium for everyday vocabulary beyond those basics, Hard for specialized or
+abstract words and trickier phrases. Keep tags aligned with the original bank
+and audit changes to its order or membership. Mixed difficulty does not filter
+the selected word type; Mixed word type remains independent. Do not backfill
+a short tier with other levels. Keep at least ten distinct eligible pairs per
+offered option, eight shown in each round, and preserve the Lumvee result and
+separate Word Detective difficulty behavior.
