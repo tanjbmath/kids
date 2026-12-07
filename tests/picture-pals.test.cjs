@@ -55,7 +55,7 @@ test("Five-card rounds reach every question without duplicates in the first deck
  const els=new Map();
  ctx.document={getElementById:id=>{if(!els.has(id))els.set(id,new E());return els.get(id);},createElement:()=>new E(),querySelectorAll:()=>[],documentElement:{}};
  ctx.SpeechSynthesisUtterance=function(){};
- const g=read(dir+"/game.js"),tag="render();\n})();";
+ const g=read(dir+"/game.js"),tag='render();\nsendToLumvee({type:"ready"});\n})();';
  assert.ok(g.includes(tag));
  vm.runInContext(g.replace(tag,"window.test={games,draw,answer,render};render();\n})();"),ctx);
  const {games,draw}=ctx.window.test;
@@ -89,3 +89,32 @@ test("Picture Pal is a Words house card without replacing any existing destinati
  assert.doesNotMatch(game,/firebase|firestore|leaderboard/i);
 });
 
+
+test("Lumvee Picture Pal reports a scored five-picture round without sending account data",()=>{
+ const ctx=setup(),sent=[],els=new Map();
+ const fake=()=>({textContent:"",attrs:{},children:[],classList:{add(){}},replaceChildren(...next){this.children=next;},setAttribute(k,v){this.attrs[k]=v;},getAttribute(k){return this.attrs[k];},addEventListener(){},focus(){}});
+ ctx.window.parent={postMessage(message){sent.push(JSON.parse(JSON.stringify(message)));}};
+ ctx.window.location={search:"?embed=lumvee"};
+ ctx.URLSearchParams=URLSearchParams;
+ ctx.document={body:fake(),documentElement:{},getElementById:id=>{if(!els.has(id))els.set(id,fake());return els.get(id);},createElement:fake,querySelectorAll:()=>[]};
+ const script=read(dir+"/game.js").replace('sendToLumvee({type:"ready"});','window.test={games,answer};sendToLumvee({type:"ready"});');
+ vm.runInContext(script,ctx);
+ assert.deepEqual(sent,[{channel:"lumvee-learning-house",type:"ready"}]);
+ const {games,answer}=ctx.window.test;
+ const next=els.get("next").onclick;
+ for(const [n,q] of games.en.round.entries()){
+  if(n===0){
+   answer(q.choices.findIndex(s=>s!==q.answer));
+   next();
+   assert.equal(games.en.step,0);
+   assert.equal(sent.length,1);
+  }
+  answer(q.choices.indexOf(q.answer));
+  next();
+ }
+ next(); // Duplicate Finish cannot send another result.
+ assert.deepEqual(sent[1],{channel:"lumvee-learning-house",type:"entry-result",activity:"picture-pal",tier:"year-one",score:90,completed:true,answered:5,language:"en"});
+ assert.equal(sent.length,2);
+ els.get("done-home").onclick({preventDefault(){}});
+ assert.equal(sent[2].type,"close");
+});

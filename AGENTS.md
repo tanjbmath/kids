@@ -53,7 +53,10 @@ Lumvee derives difficulty from the existing game/tier identifier and applies its
 50/100 playtime threshold. Learning-house gold messages keep the original
 score/tier/completion contract.
 Lumvee alone validates and awards its own gold; the threshold remains a
-completed 10-question run scoring at least 90/100. Preserve Lumvee's
+completed run scoring at least 90/100. Word Match uses eight pairs in each of
+its two rounds, in both standalone MiniSTEP and Lumvee. Its completion check
+requires both rounds; its 50 + 50 scoring and no-hint bonus are unchanged.
+Other legacy 10-question reward rounds keep their original lengths. Preserve Lumvee's
 once-per-difficulty awards and app-entry gate. The separate MiniSTEP
 standalone game, its Google sign-in and ordinary player progress must
 continue functioning.

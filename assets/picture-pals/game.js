@@ -4,13 +4,19 @@ const bank=window.PICTURE_PALS_BANK;
 const sceneNames=window.PICTURE_PALS_SCENES;
 const prefix="./art/";
 const roundSize=5;
+const embedded = window.parent && window.parent !== window &&
+  new URLSearchParams(window.location.search).get("embed") === "lumvee";
+function sendToLumvee(payload){
+ if(embedded) window.parent.postMessage({channel:"lumvee-learning-house",...payload},"*");
+}
+if(embedded) document.body.classList.add("picture-pal-embed");
 const ui={
- en:{badge:"YEAR 1",subtitle:"Look, listen, then pick a word.",picture:"Picture",listen:"Listen",next:"Next picture",finish:"Finish",again:"Play again",correct:"You found it!",wrong:"Try again. ",pick:"Pick the word that fits.",done:"You did it!",doneCopy:"You explored five pictures!",home:"MiniSTEP home",back:"Back to Home"},
- ms:{badge:"TAHUN 1",subtitle:"Lihat, dengar, kemudian pilih.",picture:"Gambar",listen:"Dengar",next:"Gambar seterusnya",finish:"Tamat",again:"Main semula",correct:"Betul!",wrong:"Cuba lagi. ",pick:"Pilih perkataan yang sesuai.",done:"Syabas!",doneCopy:"Kamu sudah meneroka lima gambar!",home:"Laman utama MiniSTEP",back:"Kembali ke laman utama"},
- zh:{badge:"一年级",subtitle:"看一看，听一听，选一选。",picture:"图片",listen:"听一听",next:"下一张图",finish:"完成",again:"再玩一次",correct:"答对了！",wrong:"再试一试。",pick:"选出合适的词。",done:"你完成了！",doneCopy:"你看完了五张图，真棒！",home:"回到 MiniSTEP 主页",back:"返回主页"}
+ en:{badge:"YEAR 1",subtitle:"Look, listen, then pick a word.",picture:"Picture",listen:"Listen",next:"Next picture",finish:"Finish",again:"Play again",correct:"You found it!",wrong:"Try again. ",pick:"Pick the word that fits.",done:"You did it!",doneCopy:"You explored five pictures!",home:"MiniSTEP home",back:"Back to Home",lumvee:"Back to Lumvee"},
+ ms:{badge:"TAHUN 1",subtitle:"Lihat, dengar, kemudian pilih.",picture:"Gambar",listen:"Dengar",next:"Gambar seterusnya",finish:"Tamat",again:"Main semula",correct:"Betul!",wrong:"Cuba lagi. ",pick:"Pilih perkataan yang sesuai.",done:"Syabas!",doneCopy:"Kamu sudah meneroka lima gambar!",home:"Laman utama MiniSTEP",back:"Kembali ke laman utama",lumvee:"Kembali ke Lumvee"},
+ zh:{badge:"一年级",subtitle:"看一看，听一听，选一选。",picture:"图片",listen:"听一听",next:"下一张图",finish:"完成",again:"再玩一次",correct:"答对了！",wrong:"再试一试。",pick:"选出合适的词。",done:"你完成了！",doneCopy:"你看完了五张图，真棒！",home:"回到 MiniSTEP 主页",back:"返回主页",lumvee:"返回 Lumvee"}
 };
 const get=id=>document.getElementById(id);
-const games=Object.fromEntries(Object.keys(ui).map(k=>[k,{deck:[],round:[],step:0,wrong:-1,solved:false,ending:false}]));
+const games=Object.fromEntries(Object.keys(ui).map(k=>[k,{deck:[],round:[],step:0,wrong:-1,solved:false,ending:false,score:0}]));
 let lang="en";
 function shuffled(a){
  const b=a.slice();
@@ -34,14 +40,14 @@ function draw(k){
   opened.push({...q,choices:shuffled(q.choices)});
   scenes.add(q.group);avoid.add(q.id);
  }
- Object.assign(game,{round:opened,step:0,wrong:-1,solved:false,ending:false});
+ Object.assign(game,{round:opened,step:0,wrong:-1,solved:false,ending:false,score:0});
 }
 function render(){
  const t=ui[lang], g=games[lang];
  if(!g.round.length)draw(lang);
  const q=g.round[g.step];
  document.documentElement.lang=lang==="zh"?"zh-Hans":lang;
- for(const [id,label] of [["badge",t.badge],["subtitle",t.subtitle],["listen-label",t.listen],["done-title",t.done],["done-copy",t.doneCopy],["restart",t.again],["home-link",t.home],["done-home-label",t.back]])get(id).textContent=label;
+ for(const [id,label] of [["badge",t.badge],["subtitle",t.subtitle],["listen-label",t.listen],["done-title",t.done],["done-copy",t.doneCopy],["restart",t.again],["home-link",embedded?t.lumvee:t.home],["done-home-label",embedded?t.lumvee:t.back]])get(id).textContent=label;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
  get("turn").hidden=g.ending;get("done").hidden=!g.ending;get("home-note").hidden=g.ending;
  if(g.ending)return;
@@ -76,7 +82,10 @@ function render(){
 function answer(i){
  const g=games[lang],q=g.round[g.step];
  if(g.solved||g.ending)return;
- if(q.choices[i]===q.answer){g.solved=true;g.wrong=-1;}
+ if(q.choices[i]===q.answer){
+  if(embedded) g.score+=g.wrong<0?20:10;
+  g.solved=true;g.wrong=-1;
+ }
  else g.wrong=i;
  render();
  if(g.solved)get("next").focus({preventScroll:true});
@@ -84,8 +93,13 @@ function answer(i){
 }
 get("next").onclick=()=>{
  const g=games[lang];
- if(!g.solved)return;
- if(g.step===g.round.length-1){g.ending=true;render();get("done-title").focus();return;}
+ if(!g.solved||g.ending)return;
+ if(g.step===g.round.length-1){
+  g.ending=true;render();get("done-title").focus();
+  sendToLumvee({type:"entry-result",activity:"picture-pal",tier:"year-one",score:g.score,
+    completed:true,answered:g.round.length,language:lang});
+  return;
+ }
  g.step++;g.solved=false;g.wrong=-1;render();get("prompt").focus({preventScroll:true});
 };
 get("restart").onclick=()=>{draw(lang);render();get("prompt").focus({preventScroll:true});};
@@ -104,6 +118,12 @@ document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
  lang=b.dataset.lang;
  window.speechSynthesis?.cancel();render();
 });
+if(embedded){
+ for(const id of ["home-link","done-home"]) get(id).onclick=event=>{
+  event.preventDefault();window.speechSynthesis?.cancel();sendToLumvee({type:"close"});
+ };
+}
 render();
+sendToLumvee({type:"ready"});
 })();
 
