@@ -3,6 +3,11 @@
 const bank=window.PICTURE_PALS_BANK;
 const sceneNames=window.PICTURE_PALS_SCENES;
 const prefix="./art/";
+const refreshedArtwork = /^(?:ball|reading|books|[a-f][1-4])-[234]$/;
+function pictureSource(language, scene){
+ if(language==="ms" || language==="zh") return prefix+language+"/"+scene+".webp";
+ return prefix+scene+".webp"+(refreshedArtwork.test(scene)?"?v=picture-scenes-2":"");
+}
 const roundSize=5;
 const embedded = window.parent && window.parent !== window &&
   new URLSearchParams(window.location.search).get("embed") === "lumvee";
@@ -59,7 +64,7 @@ function render(){
  }));
  get("prompt").textContent=q.prompt;
  const img=get("picture");
- const nextSrc=prefix+q.scene+".webp";
+ const nextSrc=pictureSource(lang,q.scene);
  if(img.getAttribute("src")!==nextSrc)img.src=nextSrc;
  img.alt=sceneNames[q.scene][lang];
  const choices=get("choices");
