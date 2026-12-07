@@ -84,7 +84,7 @@ test("Picture Pal is a Words house card without replacing any existing destinati
  const sprite=fs.readFileSync(path.join(root,"assets/forest-town/buildings/picture-pal-home.webp"));
  assert.ok(sprite.length>1000 && sprite.length<80000 && sprite.subarray(8,12).toString()==="WEBP");
  assert.equal((home.match(/class="house-card"/g)||[]).length,7);
- assert.match(game,/<a class="home-button" id="done-home" href="\.\.\/\.\.\/"/);
+ assert.match(game,/<a class="home-button" id="done-home" href="\.\.\/\.\.\/\?picture-pal=return"/);
  assert.match(game,/game\.js\?v=/);
  assert.doesNotMatch(game,/firebase|firestore|leaderboard/i);
 });
