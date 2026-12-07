@@ -51,6 +51,25 @@ html[lang="ms"] .choice{font-size:clamp(14px,4.3vw,18px)}
 .end-actions .next{margin:0}
 .home-button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;padding:8px 12px;border:1px solid #b9985d;border-radius:14px;background:#fff1ce;color:#25473d;box-shadow:0 3px 0 #d8b67c;font-size:17px;font-weight:900;text-decoration:none}
 .acorns{font-size:34px;margin:10px 0}
+.picture-pal-embed .shell{padding-top:8px}
+.picture-pal-embed .top{display:none}
+.picture-pal-embed h1{font-size:clamp(25px,8vw,35px)}
+.picture-pal-embed .subtitle{margin-bottom:7px}
+.picture-pal-embed .intro{margin-bottom:9px}
+.picture-pal-embed .languages button,.picture-pal-embed .note a{min-height:44px}
+.picture-pal-embed .note a{display:inline-flex;align-items:center}
+.picture-pal-embed .scene img{max-height:30dvh}
+.picture-pal-embed .choice{min-height:46px}
+.picture-pal-embed .feedback{min-height:34px}
+@media(max-height:480px) and (min-width:520px){
+ .picture-pal-embed .shell{width:min(100%,760px)}
+ .picture-pal-embed #turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+ .picture-pal-embed :is(.status,.question){grid-column:1/-1}
+ .picture-pal-embed .scene{grid-column:1;grid-row:3/6;align-self:start}
+ .picture-pal-embed .scene img{max-height:43dvh}
+ .picture-pal-embed :is(.choices,.feedback,.next){grid-column:2}
+ .picture-pal-embed .choices{margin-block:0 5px}
+}
 .note a{color:#345c4b;font-weight:750}.note{text-align:center;margin:14px 0 0;font-size:13px;color:#5f6b5d}
 @media(prefers-reduced-motion:no-preference){.choice.hit{animation:pop .22s ease-out}@keyframes pop{50%{transform:scale(1.053)}}}
 @media(max-width:345px){.shell{padding-inline:10px}.board{padding-inline:10px}.choices{gap:7px}.listen{padding-inline:6px}}
@@ -75,5 +94,5 @@ html[lang="ms"] .choice{font-size:clamp(14px,4.3vw,18px)}
 <p class="note" id="home-note"><a href="../../?picture-pal=return" id="home-link">MiniSTEP home</a></p>
 </div>
 <script src="bank.js?v=3" defer></script>
-<script src="game.js?v=3" defer></script>
+<script src="game.js?v=4" defer></script>
 </body></html>

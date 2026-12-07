@@ -127,6 +127,7 @@
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
+.lumvee-quiz-embed .vocab-tile-hint { min-height: 44px; border-radius: 9px; }
 .lumvee-quiz-embed .lang-hint-icon { margin-left: 4px; }
 .lumvee-quiz-embed .lang-tooltip { top: auto; bottom: calc(100% + 3px); z-index: 10; }
 .lumvee-quiz-embed .vocab-tile:first-child .lang-tooltip { top: calc(100% + 3px); bottom: auto; }
@@ -150,7 +151,6 @@
 .lumvee-quiz-embed .arithmetic-key { min-height: 44px; padding: 4px; font-size: 22px; }
 
 @media (min-width: 650px) {
-  .lumvee-quiz-embed .vocab-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lumvee-quiz-embed .vocab-col:nth-child(2) { border-inline-start: 2px solid #c7ceff; padding-inline-start: 8px; }
 }
 
@@ -188,3 +188,8 @@
 /* The compact back button retains its accessible name in the host frame. */
 .lumvee-quiz-embed .nav-label { display:none; }
 .lumvee-quiz-embed .stars-row { letter-spacing:0; overflow-wrap:anywhere; }
+
+.lumvee-quiz-embed #screen-vocab-game .vocab-tile{word-break:normal;text-wrap:balance;hyphens:auto}
+.lumvee-quiz-embed .detective-word .story-blank{min-height:44px}
+.lumvee-quiz-embed .detective-character-item .detective-choice-audio,
+.lumvee-quiz-embed .detective-choice-with-audio .detective-choice-audio{min-width:44px;min-height:44px}

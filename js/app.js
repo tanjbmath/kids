@@ -7111,18 +7111,17 @@ function startVocabGame(){
   document.getElementById("vocab-bonus-banner").style.display = "none";
   renderVocabBoard();
   updateVocabTopBar();
-  document.getElementById("vocab-speech").textContent = vocabIsLumvee() ? UI_TEXT[state.baseLang].vocabHint : MINI_VOCAB_HINT_UI[state.baseLang].how;
+  document.getElementById("vocab-speech").textContent = MINI_VOCAB_HINT_UI[state.baseLang].how;
 }
 
 function updateVocabTopBar(){
-  const embedded = vocabIsLumvee();
   const t = MINI_VOCAB_UI[state.baseLang];
-  document.getElementById("vocab-counter").textContent = `${embedded ? "Matched" : t.matched} ${state.matchedCount}/${state.vocabPairs.length}`;
+  document.getElementById("vocab-counter").textContent = `${t.matched} ${state.matchedCount}/${state.vocabPairs.length}`;
   document.getElementById("vocab-progress-fill").style.width = (state.matchedCount/state.vocabPairs.length*100)+"%";
   const first = !state.vocabHintsDisabled;
-  document.getElementById("vocab-score-pill").textContent = "🏅 " + state.vocabScore + "/" + (!embedded && first ? 50 : 100);
+  document.getElementById("vocab-score-pill").textContent = "🏅 " + state.vocabScore + "/" + (first ? 50 : 100);
   const phase = document.getElementById("vocab-phase");
-  phase.hidden = embedded;
+  phase.hidden = false;
   phase.textContent = first ? t.start : t.bonus;
 }
 
@@ -7175,7 +7174,7 @@ function openMiniVocabHelp(tile, lang){
   box.showModal();
 }
 
-function renderMiniVocabBoard(){
+function renderVocabBoard(){
   for(const [side,tiles] of [["left",state.leftTiles],["right",state.rightTiles]]){
     const col = document.getElementById("vocab-col-"+side);
     const lang = side === "left" ? state.baseLang : state.targetLang;
@@ -7217,75 +7216,6 @@ function renderMiniVocabBoard(){
       return row;
     }));
   }
-}
-
-function renderVocabBoard(){
-  if(!vocabIsLumvee()) return renderMiniVocabBoard();
-  const leftCol = document.getElementById("vocab-col-left");
-  const rightCol = document.getElementById("vocab-col-right");
-  leftCol.innerHTML = "";
-  rightCol.innerHTML = "";
-  state.leftTiles.forEach((tile, idx)=>{
-    const el = document.createElement("button");
-    el.className = "vocab-tile" + (tile.matched ? " matched":"") +
-      (state.selection && state.selection.side==="left" && state.selection.idx===idx ? " selected":"");
-    const tooltipId = "tipL_" + idx;
-    let hintHtml = "";
-    if(!state.vocabHintsDisabled){
-      const hintWord = getHintWord(state.vocabPairs[tile.pairId]);
-      hintHtml = `
-  <span class="lang-hint-icon"
-        onclick="event.stopPropagation();toggleTooltip('${tooltipId}')">
-        🌐
-  </span>
-  <div class="lang-tooltip" id="${tooltipId}">
-    ${hintWord}
-  </div>`;
-    }
-el.innerHTML = `
-  <span>${tile.word}</span>${hintHtml}
-`;
-    el.disabled = tile.matched;
-    el.onclick = ()=> selectVocabTile("left", idx);
-    if(tile.matched){
-      const c = VOCAB_PAIR_COLORS[tile.pairId % VOCAB_PAIR_COLORS.length];
-      el.style.background = c.bg;
-      el.style.borderColor = c.border;
-      el.style.boxShadow = "0 3px 0 " + c.border;
-    }
-    leftCol.appendChild(el);
-  });
-  state.rightTiles.forEach((tile, idx)=>{
-    const el = document.createElement("button");
-    el.className = "vocab-tile" + (tile.matched ? " matched":"") +
-      (state.selection && state.selection.side==="right" && state.selection.idx===idx ? " selected":"");
-    const pair = state.vocabPairs[tile.pairId];
-	el.innerHTML = `
-  <span>${tile.word}</span>${state.vocabHintsDisabled ? "" : '<span class="lang-hint-icon tile-audio-icon" title="Play this word">🔈</span><span class="lang-hint-icon hint-audio-icon" title="Play hint word">🔊</span>'}
-`;
-if(!state.vocabHintsDisabled){
-  el.querySelector('.tile-audio-icon')
-    .addEventListener('click', function(e){
-      e.stopPropagation();
-      speakTileWord(pair);
-    });
-  el.querySelector('.hint-audio-icon')
-    .addEventListener('click', function(e){
-      e.stopPropagation();
-      speakHintWord(pair);
-    });
-}
-	
-    el.disabled = tile.matched;
-    el.onclick = ()=> selectVocabTile("right", idx);
-    if(tile.matched){
-      const c = VOCAB_PAIR_COLORS[tile.pairId % VOCAB_PAIR_COLORS.length];
-      el.style.background = c.bg;
-      el.style.borderColor = c.border;
-      el.style.boxShadow = "0 3px 0 " + c.border;
-    }
-    rightCol.appendChild(el);
-  });
 }
 
 function selectVocabTile(side, idx){
@@ -7417,7 +7347,7 @@ function startVocabBonusRound(){
   document.getElementById("vocab-grid-wrap").style.display = "";
   document.getElementById("vocab-review-wrap").style.display = "none";
   const banner = document.getElementById("vocab-bonus-banner");
-  banner.style.display = vocabIsLumvee() ? "" : "none";
+  banner.style.display = "none";
   banner.textContent = t.vocabBonusBanner;
   renderVocabBoard();
   updateVocabTopBar();

@@ -827,8 +827,8 @@ dialog.mathquiz-diagram-dialog::backdrop {background:#13281dba}
  #story-feedback-line:empty{display:none}
 }
 
-/* Standalone Word Match: keep the whole word tappable; helpers are separate. */
-body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-phase{
+/* Word Match: keep the whole word tappable; helpers are separate. */
+#screen-vocab-game .vocab-phase{
   width:fit-content;margin:0 auto 8px;padding:4px 10px;border-radius:999px;
   background:#e6f2df;border:1px solid #bfd3b9;color:#24493b;font-size:14px;font-weight:850
 }
