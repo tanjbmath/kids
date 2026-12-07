@@ -17,7 +17,7 @@ function element(){
 }
 const document={getElementById(id){return elements[id]??=element();},createElement(){return element();}};
 const api=vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "")+
-  ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,MATH_QUIZ_YEAR_TWO_DISPLAY,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
+  ";({MATH_QUESTION_BANK,MATH_QUIZ_VISUALS,MATH_QUIZ_YEAR_TWO_DISPLAY,MATH_QUIZ_YEAR_THREE_DISPLAY,mathQuizPool,prepareMathQuizQuestion,renderMathQuizVisual})",{document});
 const {MATH_QUESTION_BANK:bank,MATH_QUIZ_VISUALS:visuals,prepareMathQuizQuestion:prepare,renderMathQuizVisual:render}=api;
 const asset=p=>read("assets/math-quiz/"+p).trim();
 const beforeY1=new Set([2,3,4,20,36,37,59,65,89,90,121,122,141,148,154,155,166,202,204,249,321,366,367,375,376]);
@@ -39,8 +39,9 @@ test("every answer stays keyed across every permutation, including illustrated c
   for(const q of bank)for(const order of permutations([0,1,2,3])){
     const p=prepare(q,order);
     const guideLabels={255:["A","B","C","D"],343:["A","B","C","D"]};
-    assert.deepEqual(Array.from(p.options),order.map(i=>(guideLabels[q.id]||visuals[q.id]?.labels||q.options)[i]));
-    assert.equal(p.correct_index,order.indexOf(q.correct_index));
+    const y3=api.MATH_QUIZ_YEAR_THREE_DISPLAY[q.id];
+    assert.deepEqual(Array.from(p.options),order.map(i=>(y3?.options||guideLabels[q.id]||visuals[q.id]?.labels||q.options)[i]));
+    assert.equal(p.correct_index,order.indexOf(y3?.correct ?? q.correct_index));
     if(visuals[q.id]?.choices)for(let i=0;i<4;i++)assert.equal(p.optionImages[i],visuals[q.id].choices[order[i]]);
     else assert.equal(p.optionImages,null);
   }
@@ -99,7 +100,7 @@ test("new required visuals expose equivalent text if unavailable; optional hints
     const item=q(id);scenario.textContent=item.scenario_zh;render(item);
     const img=panel.children[0];
     assert.equal(scenario.hidden,true);
-    assert.equal(img.src,"assets/math-quiz/q"+id+".svg");
+    assert.equal(img.src,"assets/math-quiz/"+(api.MATH_QUIZ_YEAR_THREE_DISPLAY[id]?.visual?.asset||"q"+id+".svg"));
     assert.equal(img.alt,item.visual.alt||item.scenario_zh);
     img.onerror();
     assert.equal(scenario.hidden,false);
@@ -216,11 +217,11 @@ test("all three Standards gain exactly 100 new questions with 80 meaningful pict
    const panel=document.getElementById("mathquiz-visual");
    const scenario=document.getElementById("mathquiz-scenario");
    assert.equal(panel.hidden,false);
-   assert.equal(panel.children[0].src,"assets/math-quiz/"+visual.asset);
+   assert.equal(panel.children[0].src,"assets/math-quiz/"+prepared.visual.asset);
    panel.children[0].onerror();
    assert.equal(panel.hidden,true);
    assert.equal(scenario.hidden,false);
-   assert.equal(scenario.textContent,visual.alt);
+   assert.equal(scenario.textContent,prepared.visual.alt);
   }
  }
  assert.equal(drawings.size,240);
@@ -336,4 +337,40 @@ test("tallies describe five marks per complete 正 and keep their marked answer"
     assert.ok(q.explanation_zh.includes("一共是 "+n+" 个"));
     assert.equal((asset(q.visual.asset).match(/<line /g)||[]).length,n);
   }
+});
+
+test("Year 3 revisions retain IDs, scope corrections and independently checked keys",()=>{
+  const grades=bank.reduce((m,q)=>(m[q.year]=(m[q.year]||0)+1,m),{});
+  assert.deepEqual(grades,{1:300,2:330,3:391});
+  assert.equal(new Set(bank.map(q=>q.id)).size,1021);
+  const answers={18:"258",19:"410",30:"0.60 kg",31:"0.66",34:"1/4",35:"3/6",104:"24",106:"0.47 L",107:"2/3",128:"18",138:"3/10",164:"9 条",190:"35",194:"1/4",200:"25%"};
+  for(const [id,key] of Object.entries(answers)){
+    const p=prepare(bank.find(q=>q.id===+id),[3,2,1,0]);
+    assert.equal(p.options[p.correct_index],key,id);
+  }
+  assert.ok(api.mathQuizPool("3","理财与RM货币").some(q=>q.id===196));
+  const coordinates=api.mathQuizPool("3","坐标").map(q=>q.id);
+  for(let i=591;i<=596;i++)assert.ok(coordinates.includes(i),i);
+  for(const [id,x] of Object.entries(api.MATH_QUIZ_YEAR_THREE_DISPLAY)){
+    assert.ok(bank.some(q=>q.id===Number(id)&&q.year===3),id);
+    if(x.visual){assert.match(asset(x.visual.asset),/^<svg\b[\s\S]*<\/svg>$/);assert.ok(x.visual.alt,id);}
+  }
+  const oct=prepare(bank.find(q=>q.id===1018),[0,1,2,3]);
+  assert.equal(oct.visual.mode,"required");
+  assert.equal(oct.options[oct.correct_index],"8 条");
+  assert.match(asset(oct.visual.asset),/<polygon/);
+  assert.doesNotMatch(asset(oct.visual.asset),/<line\b|<path\b/);
+});
+
+test("Year 3 zoom is offered for loaded diagrams, without loading a hidden hint",()=>{
+  const q=id=>prepare(bank.find(x=>x.id===id),[0,1,2,3]);
+  const panel=document.getElementById("mathquiz-visual");
+  render(q(194));const [hint,img,zoom]=panel.children;
+  assert.equal(img.src,undefined);assert.equal(zoom.hidden,true);
+  hint.onclick();assert.match(img.src,/q194\.svg$/);img.naturalWidth=420;img.onload();
+  assert.equal(zoom.hidden,false);
+  hint.onclick();assert.equal(zoom.hidden,true);
+  render(q(1018));const [required,requiredZoom]=panel.children;
+  assert.match(required.src,/y3-guide-q1018\.svg$/);required.onload();
+  assert.equal(requiredZoom.hidden,false);
 });

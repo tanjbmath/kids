@@ -74,14 +74,17 @@ test("three free stories and nine distinct private stories have evidence and one
   assert.ok(!read("index.html").includes("commerce/passages.json"));
 });
 
-test("every existing topic reaches at least 30 without cutting larger pools",()=>{
+test("legacy pools retain their entries, with approved Year 3 topic corrections",()=>{
  const expected=[{"整数与基本运算":50,"理财与RM货币":30,"时间与时刻":30,"形状与空间":30,"度量衡":30,"数据处理":30},{"整数与基本运算":50,"分数、小数与百分比":30,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30},{"整数与基本运算":30,"分数、小数与百分比":31,"理财与RM货币":30,"时间与时刻":30,"度量衡":30,"形状与空间":30,"数据处理":30,"10,000以内的整数":30,"基本运算":50}];
  for(const [i,topics] of expected.entries()){
   const pool=app.mathQuizPool(i+1);
   assert.equal(new Set(pool.filter(q=>q.id<=721).map(q=>q.topic)).size,Object.keys(topics).length);
   for(const [topic,n] of Object.entries(topics)) {
-   assert.equal(app.mathQuizPool(i+1,topic).filter(q=>q.id<=721).length,n,topic);
+   const correctedLegacyCounts = {"分数、小数与百分比":30,"理财与RM货币":31,"形状与空间":24};
+   assert.equal(app.mathQuizPool(i+1,topic).filter(q=>q.id<=721).length,i===2?(correctedLegacyCounts[topic]??n):n,topic);
    assert.ok(n>=30);
   }
+  assert.equal(app.mathQuizPool(i+1,"坐标").filter(q=>q.id<=721).length, i===2?6:0);
+  assert.equal(pool.filter(q=>q.id<=721).length,[200,230,291][i]);
  }
 });
