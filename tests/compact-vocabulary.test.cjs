@@ -10,7 +10,9 @@ const data=vm.runInContext('WORD_MATCH_COMPACT',c);
 test('interim revision retains 3,000 card slots and excludes the rejected phrase',()=>{
  assert.equal(data.length,3000);
  assert.equal(new Set(data.map(q=>q.id)).size,3000);
- assert.equal(data.filter(q=>q.reviewed).length,622);
+ assert.equal(data.filter(q=>q.reviewed).length,886);
+ const count=s=>[...s.matchAll(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)].length;
+ assert.ok(data.every(q=>count(q.en)<=3&&count(q.ms)<=3));
  assert.ok(data.every(q=>q.en!=='wave someone over'&&q.zh!=='招手叫人过来'));
  for(const tier of ['easy','medium','hard'])assert.equal(data.filter(q=>q.matchTier===tier).length,1000);
  const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
