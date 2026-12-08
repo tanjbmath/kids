@@ -10,7 +10,7 @@ const WORD_MATCH_TIERS = "111111111111111111111111111111111111111111111111112111
 const WORD_MATCH_TIER_BY_CODE = {1:"easy",2:"medium",3:"hard"};
 
 function wordMatchTier(card){
-  return WORD_MATCH_TIER_BY_CODE[WORD_MATCH_TIERS[WORD_BANK.indexOf(card)]];
+  return card.matchTier || WORD_MATCH_TIER_BY_CODE[WORD_MATCH_TIERS[WORD_BANK.indexOf(card)]];
 }
 
 const WORD_CATEGORY_LABELS = {
@@ -45,7 +45,13 @@ function distinctCategoryDetective(lang, hiddenCount, category){
 }
 
 function wordMatchCards(target, category, difficulty = "mixed"){
-  const cards = categoryCards(target, category);
+  const core = categoryCards(target, category);
+  const extra = typeof WORD_MATCH_EXPANSION === "undefined" ? [] : WORD_MATCH_EXPANSION;
+  const matchesCategory = card => {
+    const types = card.matchTags[WORD_CLASS_SLOT[target]].split("+");
+    return !category || category === "mixed" || types.includes(category);
+  };
+  const cards = core.concat(extra.filter(matchesCategory));
   return difficulty === "mixed" ? cards : cards.filter(card => wordMatchTier(card) === difficulty);
 }
 
@@ -96,7 +102,7 @@ function renderWordCategoryGrid(mode){
   back.setAttribute("aria-label",copy.back);
   back.querySelector(".nav-label").textContent = copy.back;
   for (const [category,label] of Object.entries(WORD_CATEGORY_LABELS[lang])){
-    if (category !== "mixed" && !categoryCards(lang,category).length) continue;
+    if (category !== "mixed" && !(match ? wordMatchCards(lang,category) : categoryCards(lang,category)).length) continue;
     const count = match
       ? matchCategoryPairs(state.baseLang,lang,category).length
       : distinctCategoryDetective(lang,1,category).length;

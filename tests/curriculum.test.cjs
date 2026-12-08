@@ -49,7 +49,7 @@ test("Word Match keeps formerly dictation-only vocabulary in the unified bank", 
   assert.ok(!html.includes('screen-vocab-mode'));
   assert.ok(!html.includes('vocab-dictation-banner'));
   assert.ok(!source.includes('vocabDictationMode'));
-  assert.match(source, /category === "mixed" && difficulty === "mixed"\s*\? shuffle\(WORD_BANK\)/);
+  assert.match(source, /category === "mixed" && difficulty === "mixed"\s*\? shuffle\(typeof wordMatchCards === "function" \? wordMatchCards/);
   assert.match(town, /target:'vocab-base',label:'Word Match'/);
   assert.ok(app.WORD_BANK.length >= 871);
   for(const word of app.WORD_BANK) assert.ok(!Object.hasOwn(word, 'dictation'));

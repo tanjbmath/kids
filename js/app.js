@@ -7078,7 +7078,8 @@ function startVocabGame(){
   const difficulty = state.vocabDifficulty || "mixed";
   const category = state.vocabCategory || "mixed";
   for(const entry of category === "mixed" && difficulty === "mixed"
-    ? shuffle(WORD_BANK) : matchCategoryPairs(state.baseLang,state.targetLang,category,true,difficulty)){
+    ? shuffle(typeof wordMatchCards === "function" ? wordMatchCards(state.targetLang,category,difficulty) : WORD_BANK)
+    : matchCategoryPairs(state.baseLang,state.targetLang,category,true,difficulty)){
     const base = entry[state.baseLang], target = entry[state.targetLang];
     if(usedBase.has(base) || usedTarget.has(target)) continue;
     pool.push(entry);
