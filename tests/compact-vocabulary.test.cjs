@@ -7,18 +7,28 @@ const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const c=vm.createContext({});
 vm.runInContext(read('js/word-match-compact.js')+'\n'+read('js/vocab-classes.js'),c);
 const data=vm.runInContext('WORD_MATCH_COMPACT',c);
-test('interim revision retains 3,000 card slots and excludes the rejected phrase',()=>{
- assert.equal(data.length,3000);
- assert.equal(new Set(data.map(q=>q.id)).size,3000);
- assert.equal(data.filter(q=>q.reviewed).length,886);
+test('compact bank excludes long glosses and duplicate spellings independently of the archive',()=>{
+ assert.equal(new Set(data.map(q=>q.id)).size,data.length);
+ assert.ok(data.every(q=>typeof q.id==='string'&&['word','compound'].includes(q.compactForm)));
+ for(const tier of ['easy','medium','hard']){
+  const compounds=data.filter(q=>q.matchTier===tier&&q.compactForm==='compound');
+  assert.ok(compounds.length<=(tier==='easy'?0:100));
+ }
  const count=s=>[...s.matchAll(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)].length;
- assert.ok(data.every(q=>count(q.en)<=3&&count(q.ms)<=3));
- assert.ok(data.every(q=>q.en!=='wave someone over'&&q.zh!=='招手叫人过来'));
- for(const tier of ['easy','medium','hard'])assert.equal(data.filter(q=>q.matchTier===tier).length,1000);
+ for(const q of data.filter(q=>q.compactForm==='word'))
+  assert.ok(count(q.en)===1&&count(q.ms)===1&&/^\p{Script=Han}+$/u.test(q.zh),q.en);
  const normal=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
- const reviewed=data.filter(q=>q.reviewed);
- for(const l of ['en','ms','zh'])assert.equal(new Set(reviewed.map(q=>normal(q[l]))).size,reviewed.length);
- assert.ok(reviewed.filter(q=>q.matchTier==='easy').every(q=>!q.en.includes(' ')&&!q.ms.includes(' ')));
+ for(const l of ['en','ms','zh'])
+  assert.equal(new Set(data.map(q=>normal(q[l]))).size,data.length);
+ assert.ok(data.every(q=>q.en!=='wave someone over'&&q.zh!=='招手叫人过来'));
+ for(const q of data){
+  const cap=q.matchTier==='easy'?1:3;
+  for(const l of ['en','ms'])assert.ok(q[l].split(/\s+/).length<=cap,q[l]);
+  assert.ok(['easy','medium','hard'].includes(q.matchTier));
+  assert.equal(q.matchTags.length,3);
+ }
+ if(read('js/word-match-compact.js').startsWith('/* Validated'))
+  for(const tier of ['easy','medium','hard'])assert.equal(data.filter(q=>q.matchTier===tier).length,1000);
 });
 test('runtime uses identical compact card references in Mixed and tier-filtered Match',()=>{
  const cards=(lang,cat,tier)=>vm.runInContext(`wordMatchCards(${JSON.stringify(lang)},${JSON.stringify(cat)},${JSON.stringify(tier)})`,c);

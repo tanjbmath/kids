@@ -7083,10 +7083,6 @@ function startVocabGame(){
   if(difficulty === "easy" && typeof prioritiseStarterCards === "function"){
     ordered = prioritiseStarterCards(ordered,Math.min(6,pairCount));
   }
-  if(difficulty !== "mixed"){
-    const checked = ordered.filter(card=>card.reviewed);
-    if(checked.length>=pairCount) ordered = checked;
-  }
   for(const entry of ordered){
     const base = entry[state.baseLang], target = entry[state.targetLang];
     if(usedBase.has(base) || usedTarget.has(target)) continue;
@@ -9007,8 +9003,6 @@ function startDetectiveGame(){
   }
   let order = shuffle(pool);
   if(compact && state.detectiveDifficulty === "easy") order = prioritiseStarterCards(order,8);
-  const checked = order.filter(card=>card.reviewed);
-  if(checked.length>=10) order = checked;
   const chosen = order.slice(0, Math.min(10, pool.length));
   state.detectiveQuestions = chosen.map(e => buildDetectiveQuestion(e, lang, hiddenCount));
   state.detectiveIndex = 0;
