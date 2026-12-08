@@ -868,3 +868,5 @@ body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile:focus-visible{outlin
 @media(max-width:420px){
   body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile{font-size:17px} #screen-vocab-game .vocab-tile-row .vocab-tile{padding-inline:4px;font-size:16px}
 }
+
+@media(max-width:540px){body #screen-vocab-game .vocab-tile-row .vocab-tile.vocab-long-word{font-size:14px;hyphens:none;}}

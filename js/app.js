@@ -7077,9 +7077,17 @@ function startVocabGame(){
   const usedBase = new Set(), usedTarget = new Set(), pool = [];
   const difficulty = state.vocabDifficulty || "mixed";
   const category = state.vocabCategory || "mixed";
-  for(const entry of category === "mixed" && difficulty === "mixed"
+  let ordered = category === "mixed" && difficulty === "mixed"
     ? shuffle(typeof wordMatchCards === "function" ? wordMatchCards(state.targetLang,category,difficulty) : WORD_BANK)
-    : matchCategoryPairs(state.baseLang,state.targetLang,category,true,difficulty)){
+    : matchCategoryPairs(state.baseLang,state.targetLang,category,true,difficulty);
+  if(difficulty === "easy" && typeof prioritiseStarterCards === "function"){
+    ordered = prioritiseStarterCards(ordered,Math.min(6,pairCount));
+  }
+  if(difficulty !== "mixed"){
+    const checked = ordered.filter(card=>card.reviewed);
+    if(checked.length>=pairCount) ordered = checked;
+  }
+  for(const entry of ordered){
     const base = entry[state.baseLang], target = entry[state.targetLang];
     if(usedBase.has(base) || usedTarget.has(target)) continue;
     pool.push(entry);
@@ -7183,6 +7191,7 @@ function renderVocabBoard(){
       button.type = "button";
       button.className = "vocab-tile" + (tile.matched ? " matched" : "") + (selected ? " selected" : "");
       button.lang = lang;
+      if(lang !== "zh" && /[A-Za-z]{10}/.test(tile.word)) button.classList.add("vocab-long-word");
       button.textContent = tile.word;
       button.disabled = tile.matched;
       button.setAttribute("aria-pressed",String(selected));
@@ -8904,7 +8913,7 @@ function renderDetectiveDifficultyGrid(){
   document.getElementById("detective-difficulty-heading").textContent = t.detectiveDifficultyHeading;
   const grid = document.getElementById("detective-difficulty-grid");
   grid.innerHTML = `
-    <button type="button" class="choice-card" onclick="pickDetectiveDifficulty('easy')"><span class="emoji">🔍</span>${t.detectiveEasy}<small>${t.detectiveEasySub}</small></button>
+    <button type="button" class="choice-card" ${detectiveDifficultyAllowed("easy") ? "" : "disabled"} onclick="pickDetectiveDifficulty('easy')"><span class="emoji">🔍</span>${t.detectiveEasy}<small>${t.detectiveEasySub}</small></button>
     <button type="button" class="choice-card" ${detectiveDifficultyAllowed("medium") ? "" : "disabled"} onclick="pickDetectiveDifficulty('medium')"><span class="emoji">🕵️</span>${t.detectiveMedium}<small>${t.detectiveMediumSub}</small></button>
     <button type="button" class="choice-card" ${detectiveDifficultyAllowed("hard") ? "" : "disabled"} onclick="pickDetectiveDifficulty('hard')"><span class="emoji">🧩</span>${t.detectiveHard}<small>${t.detectiveHardSub}</small></button>
   `;
@@ -8927,10 +8936,12 @@ function renderDetectiveInstructions(){
 }
 
 function buildDetectivePool(lang, hiddenCount){
+  const bank = typeof compactVocabularyAvailable === "function" && compactVocabularyAvailable()
+    ? WORD_MATCH_COMPACT : WORD_BANK;
   if(lang === "zh"){
-    return WORD_BANK.filter(e => Array.from(e.zh).length >= 2);
+    return bank.filter(e => Array.from(e.zh).length >= 2);
   }
-  return WORD_BANK.filter(e => {
+  return bank.filter(e => {
     const letterCount = e[lang].split("").filter(ch => /[A-Za-z]/.test(ch)).length;
     return letterCount >= hiddenCount + 1;
   });
@@ -8981,7 +8992,11 @@ function startDetectiveGame(){
   const lang = state.detectiveLang;
   const hiddenCount = lang === "zh" ? 1 : DETECTIVE_HIDDEN_COUNT[state.detectiveDifficulty];
   let pool = buildDetectivePool(lang, hiddenCount);
-  if (state.detectiveCategory && state.detectiveCategory !== "mixed") {
+  const compact = typeof compactVocabularyAvailable === "function" && compactVocabularyAvailable();
+  if(compact){
+    pool = distinctCategoryDetective(lang,hiddenCount,state.detectiveCategory,state.detectiveDifficulty || "easy");
+    if(pool.length < 10) { goTo("detective-category"); return; }
+  } else if (state.detectiveCategory && state.detectiveCategory !== "mixed") {
     pool = distinctCategoryDetective(lang, hiddenCount, state.detectiveCategory);
     if(pool.length < 10) { goTo("detective-category"); return; }
   }
@@ -8990,7 +9005,11 @@ function startDetectiveGame(){
       ? WORD_BANK.filter(e => Array.from(e.zh).length >= 2)
       : WORD_BANK.filter(e => e[lang].split("").filter(ch=>/[A-Za-z]/.test(ch)).length >= 2);
   }
-  const chosen = shuffle(pool).slice(0, Math.min(10, pool.length));
+  let order = shuffle(pool);
+  if(compact && state.detectiveDifficulty === "easy") order = prioritiseStarterCards(order,8);
+  const checked = order.filter(card=>card.reviewed);
+  if(checked.length>=10) order = checked;
+  const chosen = order.slice(0, Math.min(10, pool.length));
   state.detectiveQuestions = chosen.map(e => buildDetectiveQuestion(e, lang, hiddenCount));
   state.detectiveIndex = 0;
   state.detectiveCorrectCount = 0;
