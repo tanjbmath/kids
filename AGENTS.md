@@ -193,3 +193,9 @@ the selected word type; Mixed word type remains independent. Do not backfill
 a short tier with other levels. Keep at least ten distinct eligible pairs per
 offered option, eight shown in each round, and preserve the Lumvee result and
 separate Word Detective difficulty behavior.
+New Word Match vocabulary is additive; keep Word Detective and Sentence Builder
+on the original shared bank. Each new card needs distinct English, Bahasa
+Melayu, and Simplified Chinese forms aligned in meaning, a learning tier, and
+accurate per-language word-type tags. Use compounds and expressions only when
+they are naturally useful, not to pad totals. Verify 1,000 cards per tier and
+the existing round and reward flow before requesting release approval.
