@@ -186,8 +186,7 @@ scoring, round lengths, quiz access, and the Lumvee reward contract.
 ### Shared compact vocabulary
 Word Match and Word Detective use one shared playable trilingual bank. Preserve
 the original source cards and do not change Sentence Builder or unrelated banks.
-The interim rollout retains unchanged legacy entries to keep all 3,000 slots. Explicit difficulty rounds prefer a complete reviewed deck when available; Mixed, legacy entries, and sparse categories remain available.
-Each new reviewed card has accurate English, Bahasa Melayu and Simplified Chinese forms
+Each card has accurate English, Bahasa Melayu and Simplified Chinese forms
 for the same sense, with word-type tags for each language. Do not expose legacy
 glosses through Mixed, an empty-category fallback, or a less restrictive query.
 Mixed difficulty means the full eligible compact pool, not an unfiltered archive.
@@ -195,11 +194,13 @@ Mixed difficulty means the full eligible compact pool, not an unfiltered archive
   all three forms must be single lexical words. Prioritize the first-word
   subset in the default Easy pool and keep other valid Easy cards accessible.
 - Medium is familiar vocabulary beyond those basics; Hard is richer vocabulary
-  and useful technical terms. Every further card uses a single lexical word
-  in each language. Preserve the 558 reviewed checkpoint cards unchanged,
-  including its six already reviewed Medium compounds. A multi-character
-  Chinese term may be a single word: record reviewed segmentation exceptions
-  explicitly. Reject new phrases, mechanically joined spellings, and duplicates.
+  and useful technical terms. Preserve the 886 reviewed checkpoint cards.
+  Keep no more than 100 recognized multiword cards per 1,000 in each of
+  Medium and Hard, counting existing exceptions. No visible form may exceed
+  three lexical words; reject descriptions, commands, and invented spellings.
+  Keep correct existing single words rather than unnecessarily rewriting them.
+  Multi-character Chinese terms may be single words: document reviewed
+  exceptions to automated segmentation, and reject duplicate display forms.
 - Keep Word Match at eight pairs in each round; keep Detective's existing tile
   eligibility, hidden-letter difficulty and round length. Do not offer a round
   with fewer than ten distinct eligible cards after language/category/tier

@@ -10,7 +10,7 @@ ev(read("js/vocab-classes.js"));
 const bank=ev("WORD_BANK"), add=ev("WORD_MATCH_EXPANSION");
 const langs=["en","ms","zh"];
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
-test("Word Match additions are distinct in each language; Detective bank remains original",()=>{
+test("Archived Word Match additions are distinct in each language; legacy fallback stays intact",()=>{
  assert.equal(bank.length,1192);
  assert.equal(ev('categoryCards("en","mixed")===WORD_BANK'),true);
  assert.equal(ev('wordMatchCards("en","mixed","mixed").length'),1192+add.length);
