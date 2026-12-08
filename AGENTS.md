@@ -183,19 +183,26 @@ entry. A category and difficulty must have at least ten distinct playable
 items; never fill a short category with unrelated words. Keep existing
 scoring, round lengths, quiz access, and the Lumvee reward contract.
 
-### Word Match vocabulary difficulty
-Assign exactly one tier to every existing trilingual card without editing its
-words or translations: Easy for first high-utility words children learn,
-Medium for everyday vocabulary beyond those basics, Hard for specialized or
-abstract words and trickier phrases. Keep tags aligned with the original bank
-and audit changes to its order or membership. Mixed difficulty does not filter
-the selected word type; Mixed word type remains independent. Do not backfill
-a short tier with other levels. Keep at least ten distinct eligible pairs per
-offered option, eight shown in each round, and preserve the Lumvee result and
-separate Word Detective difficulty behavior.
-New Word Match vocabulary is additive; keep Word Detective and Sentence Builder
-on the original shared bank. Each new card needs distinct English, Bahasa
-Melayu, and Simplified Chinese forms aligned in meaning, a learning tier, and
-accurate per-language word-type tags. Use compounds and expressions only when
-they are naturally useful, not to pad totals. Verify 1,000 cards per tier and
-the existing round and reward flow before requesting release approval.
+### Shared compact vocabulary
+Word Match and Word Detective use one shared playable trilingual bank. Preserve
+the original source cards and do not change Sentence Builder or unrelated banks.
+The interim rollout retains unchanged legacy entries to keep all 3,000 slots. Explicit difficulty rounds prefer a complete reviewed deck when available; Mixed, legacy entries, and sparse categories remain available.
+Each new reviewed card has accurate English, Bahasa Melayu and Simplified Chinese forms
+for the same sense, with word-type tags for each language. Do not expose legacy
+glosses through Mixed, an empty-category fallback, or a less restrictive query.
+Mixed difficulty means the full eligible compact pool, not an unfiltered archive.
+- Review 1,000 cards per tier. Easy is familiar first-learner vocabulary and
+  all three forms must be single lexical words. Prioritize the first-word
+  subset in the default Easy pool and keep other valid Easy cards accessible.
+- Medium is familiar vocabulary beyond those basics; Hard is richer vocabulary
+  and useful technical terms. Every further card uses a single lexical word
+  in each language. Preserve the 558 reviewed checkpoint cards unchanged,
+  including its six already reviewed Medium compounds. A multi-character
+  Chinese term may be a single word: record reviewed segmentation exceptions
+  explicitly. Reject new phrases, mechanically joined spellings, and duplicates.
+- Keep Word Match at eight pairs in each round; keep Detective's existing tile
+  eligibility, hidden-letter difficulty and round length. Do not offer a round
+  with fewer than ten distinct eligible cards after language/category/tier
+  filtering; never fill it with unrelated or harder entries.
+- Verify both modes' hint/scoring behavior, category filters, each supported
+  language, and the Lumvee integration before requesting shipment approval.

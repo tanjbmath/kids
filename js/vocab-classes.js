@@ -35,16 +35,37 @@ function categoryCards(lang, category){
   });
 }
 
-function distinctCategoryDetective(lang, hiddenCount, category){
+function compactVocabularyAvailable(){
+  return typeof WORD_MATCH_COMPACT !== "undefined" && Array.isArray(WORD_MATCH_COMPACT);
+}
+
+function compactVocabularyCards(lang,category,difficulty="mixed"){
+  return WORD_MATCH_COMPACT.filter(card=>{
+    const eligible = !category || category === "mixed" ||
+      card.matchTags[WORD_CLASS_SLOT[lang]].split("+").includes(category);
+    return eligible && (difficulty === "mixed" || card.matchTier === difficulty);
+  });
+}
+
+function prioritiseStarterCards(cards,minimumPreferred){
+  const starters = cards.filter(card=>card.starter);
+  if(starters.length < minimumPreferred) return cards;
+  const first = new Set(starters.slice(0,minimumPreferred));
+  return [...first,...cards.filter(card=>!first.has(card))];
+}
+
+function distinctCategoryDetective(lang, hiddenCount, category, difficulty="mixed"){
+  const compact = compactVocabularyAvailable();
   const fits = new Set(buildDetectivePool(lang, hiddenCount));
   const unique = new Map();
-  for (const card of categoryCards(lang, category)){
+  for (const card of (compact ? compactVocabularyCards(lang,category,difficulty) : categoryCards(lang, category))){
     if (fits.has(card) && !unique.has(card[lang].toLowerCase())) unique.set(card[lang].toLowerCase(),card);
   }
   return [...unique.values()];
 }
 
 function wordMatchCards(target, category, difficulty = "mixed"){
+  if(compactVocabularyAvailable()) return compactVocabularyCards(target,category,difficulty);
   const core = categoryCards(target, category);
   const extra = typeof WORD_MATCH_EXPANSION === "undefined" ? [] : WORD_MATCH_EXPANSION;
   const matchesCategory = card => {
@@ -85,6 +106,8 @@ function matchCategoryPairs(base, target, category, randomOrder = false, difficu
 function detectiveDifficultyAllowed(diff){
   const hidden = DETECTIVE_HIDDEN_COUNT[diff];
   if (!hidden) return false;
+  if(compactVocabularyAvailable())
+    return distinctCategoryDetective(state.detectiveLang,state.detectiveLang==="zh"?1:hidden,state.detectiveCategory,diff).length >= ROUND_WORD_COUNT;
   return !state.detectiveCategory || state.detectiveCategory === "mixed" ||
     distinctCategoryDetective(state.detectiveLang,hidden,state.detectiveCategory).length >= ROUND_WORD_COUNT;
 }
@@ -102,10 +125,12 @@ function renderWordCategoryGrid(mode){
   back.setAttribute("aria-label",copy.back);
   back.querySelector(".nav-label").textContent = copy.back;
   for (const [category,label] of Object.entries(WORD_CATEGORY_LABELS[lang])){
-    if (category !== "mixed" && !(match ? wordMatchCards(lang,category) : categoryCards(lang,category)).length) continue;
+    if (category !== "mixed" && !(match ? wordMatchCards(lang,category) : compactVocabularyAvailable() ? compactVocabularyCards(lang,category) : categoryCards(lang,category)).length) continue;
     const count = match
       ? matchCategoryPairs(state.baseLang,lang,category).length
-      : distinctCategoryDetective(lang,1,category).length;
+      : compactVocabularyAvailable()
+        ? Math.max(...(lang==="zh"?["easy"]:["easy","medium","hard"]).map(t=>distinctCategoryDetective(lang,lang==="zh"?1:DETECTIVE_HIDDEN_COUNT[t],category,t).length))
+        : distinctCategoryDetective(lang,1,category).length;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice-card" + (selected === category ? " selected" : "");
