@@ -6878,6 +6878,7 @@ function goTo(name){
   if(name==="mathquiz-year") renderMathQuizYearGrid();
   if(name==="vocab-base"){ state.mode="vocab"; renderVocabBaseGrid(); }
   if(name==="vocab-target") renderVocabTargetGrid();
+  if(name==="vocab-difficulty") renderVocabDifficultyGrid();
   if(name==="vocab-instructions") renderVocabInstructions();
   if(name==="story-language"){ state.mode="story"; renderStoryLanguageGrid(); }
   if(name==="story-level") renderStoryLevelGrid();
@@ -6973,7 +6974,7 @@ function renderVocabTargetGrid(){
     button.type = "button";
     button.className = "choice-card" + (state.targetLang===code ? " selected":"");
     button.innerHTML = `<span class="emoji">${lt.flag}</span>${lt.langName}`;
-    button.onclick = ()=>{ state.targetLang = code; state.vocabCategory = "mixed"; goTo("vocab-category"); };
+    button.onclick = ()=>{ state.targetLang = code; state.vocabDifficulty = "mixed"; state.vocabCategory = "mixed"; goTo("vocab-category"); };
     grid.appendChild(button);
   });
 }
@@ -6989,7 +6990,7 @@ function renderVocabInstructions(){
   document.getElementById("vocab-instr-title").textContent = t.vocabInstrTitle;
   document.getElementById("vocab-instr-text").textContent = MINI_VOCAB_UI[state.baseLang].instructions;
   document.getElementById("btn-start-vocab").textContent = "⭐ " + t.vocabStart;
-  const demo = categoryCards(state.targetLang, state.vocabCategory)[0] || WORD_BANK[0];
+  const demo = wordMatchCards(state.targetLang, state.vocabCategory, state.vocabDifficulty)[0] || WORD_BANK[0];
   const demoRow = document.getElementById("vocab-demo-row");
   demoRow.innerHTML = `
     <span class="demo-tile">${demo[state.baseLang]}</span>
@@ -7074,8 +7075,10 @@ function speakTileWord(pair){
 function startVocabGame(){
   const pairCount = VOCAB_ROUND_PAIRS;
   const usedBase = new Set(), usedTarget = new Set(), pool = [];
-  for(const entry of state.vocabCategory && state.vocabCategory !== "mixed"
-    ? matchCategoryPairs(state.baseLang, state.targetLang, state.vocabCategory, true) : shuffle(WORD_BANK)){
+  const difficulty = state.vocabDifficulty || "mixed";
+  const category = state.vocabCategory || "mixed";
+  for(const entry of category === "mixed" && difficulty === "mixed"
+    ? shuffle(WORD_BANK) : matchCategoryPairs(state.baseLang,state.targetLang,category,true,difficulty)){
     const base = entry[state.baseLang], target = entry[state.targetLang];
     if(usedBase.has(base) || usedTarget.has(target)) continue;
     pool.push(entry);
@@ -7083,7 +7086,7 @@ function startVocabGame(){
     usedTarget.add(target);
     if(pool.length === pairCount) break;
   }
-  if(pool.length < pairCount) { goTo("vocab-category"); return; }
+  if(pool.length < pairCount) { goTo("vocab-difficulty"); return; }
   state.vocabPairs = pool;
   state.leftTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.baseLang], matched:false})));
   state.rightTiles = shuffle(pool.map((w,i)=>({pairId:i, word:w[state.targetLang], matched:false})));

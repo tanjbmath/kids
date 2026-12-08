@@ -12,6 +12,7 @@
 
 
 <style>
+  #vocab-difficulty-grid .choice-card:first-child { grid-column: auto; }
   body:has(#screen-town.active) > .sound-toggle-btn { display: none; }
   .town-home-controls { display: flex; align-items: center; gap: 4px; }
   .town-home-controls .sound-toggle-btn {
@@ -410,9 +411,17 @@
     </div>
   </section>
 
+  <section class="screen" id="screen-vocab-difficulty" data-house="word-match">
+    <button type="button" class="icon-btn home-btn" onclick="goTo('vocab-category')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <div class="card">
+      <h2 class="word-category-heading" id="vocab-difficulty-heading">Choose a difficulty</h2>
+      <div class="choice-grid word-category-grid" id="vocab-difficulty-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));"></div>
+    </div>
+  </section>
+
   <!-- VOCAB: INSTRUCTIONS -->
   <section class="screen" id="screen-vocab-instructions" data-house="word-match">
-    <button class="icon-btn home-btn" onclick="goTo('vocab-category')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
+    <button class="icon-btn home-btn" onclick="goTo('vocab-difficulty')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
     <div class="card">
       <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
       <h2 style="text-align:center;" id="vocab-instr-title">How to play</h2>
@@ -700,8 +709,8 @@
   </div>
 </dialog>
 
-<script src="js/vocab-classes.js?v=2"></script>
-<script src="js/app.js?v=lumvee-eight-1"></script>
+<script src="js/vocab-classes.js?v=3"></script>
+<script src="js/app.js?v=word-match-levels-1"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>
