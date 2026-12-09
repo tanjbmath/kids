@@ -7551,6 +7551,20 @@ function loadStoryQuestion(){
   document.getElementById("story-counter").textContent = t.storyCounter + " " + (state.storyIndex+1) + "/" + state.storyQuestions.length;
   document.getElementById("story-progress-fill").style.width = ((state.storyIndex)/state.storyQuestions.length*100)+"%";
   document.getElementById("story-title").textContent = q.title;
+  const pageArt = document.getElementById("story-illustration");
+  const artImage = document.getElementById("story-illustration-image");
+  const alt = typeof STORY_BLANKS_ART === "object" && Object.hasOwn(STORY_BLANKS_ART,q.id)
+    ? STORY_BLANKS_ART[q.id] : "";
+  pageArt.hidden = !alt;
+  if(alt){
+    artImage.alt = alt;
+    artImage.onerror = ()=>{ pageArt.hidden = true; };
+    artImage.src = "assets/story-blanks/art/" + q.id.toLowerCase() + ".webp";
+  } else {
+    artImage.onerror = null;
+    artImage.removeAttribute("src");
+    artImage.alt = "";
+  }
   document.getElementById("story-hint-line").textContent = q.hint;
   const feedback = document.getElementById("story-feedback-line");
   feedback.textContent = "";

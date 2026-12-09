@@ -870,3 +870,16 @@ body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile:focus-visible{outlin
 }
 
 @media(max-width:540px){body #screen-vocab-game .vocab-tile-row .vocab-tile.vocab-long-word{font-size:14px;hyphens:none;}}
+
+/* Storybook illustration pilot; the normal layout remains for text-only stories. */
+#screen-story-game .card:has(#story-illustration:not([hidden])) > .mascot-wrap{display:none}
+#screen-story-game .card:has(#story-illustration:not([hidden])) #story-title{
+  margin:.4rem 0 .6rem;font-weight:900;line-height:1.12
+}
+#story-illustration{margin:0 0 .7rem;overflow:hidden;border-radius:12px;border:1px solid #c5ae84;background:#fbecd2}
+#story-illustration[hidden]{display:none}
+#story-illustration-image{width:100%;height:auto;display:block;aspect-ratio:24/11;object-fit:cover;object-position:center 51%}
+@media(max-width:600px){
+  #screen-story-game .card:has(#story-illustration:not([hidden])) #story-title{font-size:25px}
+  #screen-story-game .card:has(#story-illustration:not([hidden])) #story-text{margin-top:.3rem}
+}

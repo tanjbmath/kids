@@ -87,7 +87,7 @@ const makeEl = () => {
   return {style:{},children:[],attrs:{},
     classList:{add(...v){v.forEach(x=>classes.add(x))},remove(...v){v.forEach(x=>classes.delete(x))},contains(x){return classes.has(x)}},
     appendChild(child){this.children.push(child)},replaceChildren(){this.children=[]},
-    focus(){},scrollIntoView(){},setAttribute(k,v){this.attrs[k]=v}};
+    focus(){},scrollIntoView(){},removeAttribute(k){delete this.attrs[k]},setAttribute(k,v){this.attrs[k]=v}};
 };
 const getEl = id => {if(!elements.has(id)) elements.set(id,makeEl());return elements.get(id);};
 const document = {getElementById:getEl,createElement:makeEl,createTextNode:textContent=>({textContent}),
