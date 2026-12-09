@@ -152,6 +152,23 @@ as new questions, and extend relevant regression tests before merging.
   per-blank scoring, retries, single-blank reveal and the zero floor. Automated checks do not replace a language
   review of every revised or added story.
 
+## Story Blanks storybook illustrations
+- Give each story its own original, child-friendly storybook illustration.
+  Read the complete passage with its answers filled in first. Depict a
+  specific action or meaningful object from that passage, not a generic
+  scene or recycled artwork. Reject pictures that contradict story details
+  such as quantities, who did what, or the order of events.
+- Keep the story easy to follow on a small phone. Use one clear moment by
+  default; use two left-to-right moments only when they clarify the action,
+  with recognizably consistent characters and objects. Let visible objects
+  provide context, but do not print answers or turn the picture into an
+  answer sheet. Give each illustration short, localized alt text.
+- Map optimized, lazy-loaded WebP artwork by stable story ID and keep the
+  picture readable without making it harder to answer the blanks. Do not
+  change passages, answer keys, alternatives, scoring or round behavior as
+  part of an art update. Verify all six story-bank JSON files are unchanged,
+  visually inspect each new illustration, and test it in mobile gameplay.
+
 ## Direct repository implementation
 For every requested implementation or change, inspect the relevant repository and instructions, then make the changes directly in the repository using available authorized tools. Do not direct the user to manually edit code or upload assets when direct implementation is possible. Verify changes and report actual commits, test results and deployment status; explicitly disclose any access or tooling blockers.
 
