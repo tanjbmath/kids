@@ -36,6 +36,7 @@ const STORY_BLANKS_ART = {
   "ENX1-035": "Mum and her child wait in the shop with their basket.",
   "ENX1-036": "Vin looks into a box where his glass marble has rolled.",
   "ENX1-037": "Mum sets a hot pan on a stand with an oven mitt.",
+  "ENX1-135": "Sun kneels at the open hutch with a handful of hay as her rabbit hops out, ears up, past a carrot strip and a bowl of water.",
   "ENX2-001": "Asha shines a torch past a wooden block. The block casts a shadow on a white screen.",
   "ENX2-002": "Dina sees a Ferris wheel through the train window. Her backpack is under her seat.",
   "ENX2-003": "Ravi tightens the cap on his leaky bottle. An open book and a cloth sit beside it.",
