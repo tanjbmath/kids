@@ -338,7 +338,8 @@
     else if(ratio >= 0.6) grade = "B";
     else if(ratio >= 0.4) grade = "C";
     else if(ratio > 0) grade = "D";
-    const faces = { "A+": "🏆", "A": "🎉", "B": "👍", "C": "🙂", "D": "🌱", "F": "🌱" };
+    /* Same medals as every other results screen (UI_TEXT.grades). */
+    const faces = { "A+": "🏆", "A": "🥇", "B": "🥈", "C": "🥉", "D": "🙂", "F": "🌱" };
     const messages = {
       "A+": "Five houses, all of them strong!",
       "A": "Five houses done, very good!",
