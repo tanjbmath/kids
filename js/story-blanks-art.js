@@ -579,6 +579,7 @@ const STORY_BLANKS_ART = {
   "MSX1-197": "Seorang ayah berlutut di tepi sebuah basikal biru di halaman rumah sambil menampal bahagian dalam salah satu bulatannya, manakala Arif memerhati dari sebelah dan sebuah pam terletak di atas rumput.",
   "MSX1-198": "Awan kelabu menurunkan titisan ke atas sebuah landskap hijau, dan alirannya mengalir melalui sebuah alur kecil ke dalam sebuah aliran yang lebih lebar, dengan beberapa helaian hijau terapung di permukaan dan tebingnya yang masih lembap.",
   "MSX1-199": "Faiz duduk di meja dapur dan menggunakan sepasang alat penjepit untuk mengangkat sepotong kuih berlapis hijau dan putih dari dalam sebuah tempat simpanan yang terbuka ke arah sebuah dulang kosong di hadapannya.",
+  "MSX1-200": "Maya duduk di meja kraf sambil menekan hujung tangannya yang dicelup warna laut ke atas sehelai helaian putih, meninggalkan lima cap berbentuk bujur, manakala sebuah mangkuk kecil berisi warna itu terletak di sebelahnya.",
   "MSX2-001": "Aina dan ibunya melihat air longkang melimpah ke arah tangga rumah.",
   "MSX2-002": "Vani menekan serbuk biskut ke dalam acuan bulat. Yogurt dan hirisan strawberi menunggu di sebelahnya.",
   "MSX2-003": "Tok menunjukkan timba dan tali di tepi perigi yang bertutup. Kanak-kanak melihat dari belakang pagar.",
