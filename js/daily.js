@@ -9,10 +9,11 @@
   const LANGS = ["en", "ms", "zh"];
   const LANG_NAME = { en: "English", ms: "Bahasa Melayu", zh: "中文" };
   const DIFFICULTY_LABEL = { easy: "Easy", medium: "Medium", hard: "Hard" };
+  /* Each line describes the card across every house, not one house's vocabulary. */
   const DIFFICULTY_COPY = [
-    { key: "easy", label: "Easy", emoji: "🌱", note: "The lighter card in every house" },
-    { key: "medium", label: "Medium", emoji: "🌟", note: "More everyday words" },
-    { key: "hard", label: "Hard", emoji: "🔥", note: "The harder card in every house" }
+    { key: "easy", label: "Easy", emoji: "🌱", note: "Each house at its easiest" },
+    { key: "medium", label: "Medium", emoji: "🌟", note: "One step up in each house" },
+    { key: "hard", label: "Hard", emoji: "🔥", note: "Each house at its hardest" }
   ];
   const SLOTS = 5;
   const SHORT_QUESTIONS = 5;
@@ -349,10 +350,55 @@
     document.getElementById("daily-grade-emoji").textContent = faces[grade];
     document.getElementById("daily-grade-label").textContent = grade;
     document.getElementById("daily-grade-msg").textContent = messages[grade];
-    lastRun = run;
-    run = null;
     previousGoTo("daily-results");
+    /* Fire the celebration while the run is still marked active, so it is drawn
+       inside this screen and behind the card rather than over the rows. */
     if(ratio >= 0.6){ playFanfare(); launchConfetti(40); }
+    /* Keep the run marked active until he leaves this screen: the house's own
+       results handler fires its celebration right after this returns, and that
+       must land inside this screen too. */
+    lastRun = run;
+  }
+
+  /* Celebration confetti belongs behind the card, never over a word. During a
+     run the app's confetti is drawn inside the daily screen itself, under the
+     card; outside a run nothing changes. */
+  let confettiHolder = null;
+
+  function dailyConfetti(count){
+    const screen = document.querySelector(".screen.active");
+    if(!screen) return;
+    if(!confettiHolder || confettiHolder.parentElement !== screen){
+      confettiHolder = document.createElement("div");
+      confettiHolder.className = "daily-confetti";
+      confettiHolder.setAttribute("aria-hidden", "true");
+      screen.prepend(confettiHolder);
+    }
+    const colours = ["#FF6F61", "#FFD23F", "#3FCB86", "#6C7BFF", "#FF9F1C"];
+    const pieces = count || 40;
+    for(let i = 0; i < pieces; i++){
+      const piece = document.createElement("div");
+      piece.className = "confetti";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.background = colours[Math.floor(Math.random() * colours.length)];
+      piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+      const duration = 1.6 + Math.random() * 1.2;
+      piece.style.transition = `transform ${duration}s ease-in, opacity ${duration}s ease-in`;
+      confettiHolder.appendChild(piece);
+      requestAnimationFrame(() => {
+        piece.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 720 - 360}deg)`;
+        piece.style.opacity = "0.15";
+      });
+      setTimeout(() => piece.remove(), duration * 1000 + 100);
+    }
+  }
+
+  const appConfetti = window.launchConfetti;
+  if(typeof appConfetti === "function"){
+    window.launchConfetti = function(count){
+      if(run){ dailyConfetti(count); return; }
+      return appConfetti.apply(this, arguments);
+    };
   }
 
   function showDailyEmbed(){
@@ -370,6 +416,7 @@
 
   window.dailyPlayAgain = function(){
     const diff = (lastRun && lastRun.difficulty) || "medium";
+    run = null;
     startDailyRun(diff);
   };
 
@@ -389,7 +436,7 @@
   /* Catch the shared results screen so a run can move to the next house. */
   window.goTo = function(name){
     if(run && name === "results"){ finishSlot(); return; }
-    if(run && name === "welcome"){ run = null; }
+    if(run && (name === "welcome" || name === "daily")){ run = null; }
     return previousGoTo.apply(this, arguments);
   };
 

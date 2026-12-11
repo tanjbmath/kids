@@ -14,6 +14,12 @@
 <style>
   #vocab-difficulty-grid .choice-card:first-child { grid-column: auto; }
   body:has(#screen-town.active) > .sound-toggle-btn { display: none; }
+  /* Celebration confetti is body-level at z-index 50. The daily screens sit above it,
+     and their cards again, so a falling piece never covers a word. */
+  #screen-daily, #screen-daily-next, #screen-daily-results { position: relative; z-index: 60; }
+  #screen-daily .card, #screen-daily-next .card, #screen-daily-results .card { position: relative; z-index: 61; }
+  .daily-confetti { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .daily-confetti .confetti { position: absolute; }
   .daily-list { display: grid; gap: 8px; margin: 14px 0; }
   .daily-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #d9d2bb; border-radius: 14px; background: #fffdf6; }
   .daily-row strong { display: block; font-size: 16px; }

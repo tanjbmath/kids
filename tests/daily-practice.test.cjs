@@ -119,6 +119,23 @@ test("the Reading nook screen and its code stay in place, unlinked, so it can co
   assert.match(read("js/reading.js"), /window\.openReading\s*=/, "openReading is still defined");
 });
 
+test("celebration confetti cannot cover a daily screen's words", () => {
+  const html = read("index.html");
+  const confetti = read("style.css").match(/\.confetti\{[^}]*z-index:\s*(\d+)/);
+  assert.ok(confetti, "the confetti z-index is pinned");
+  const rule = html.match(/#screen-daily[^{]*\{[^}]*z-index:\s*(\d+)/);
+  assert.ok(rule, "the daily cards sit above the confetti");
+  assert.ok(Number(rule[1]) > Number(confetti[1]), "daily cards must outrank the confetti");
+});
+
+test("the difficulty cards describe every house, not one house's vocabulary", () => {
+  const daily = read("js/daily.js");
+  assert.doesNotMatch(daily, /More everyday words/);
+  assert.match(daily, /Each house at its easiest/);
+  assert.match(daily, /One step up in each house/);
+  assert.match(daily, /Each house at its hardest/);
+});
+
 test("the Lumvee embed never carries Daily Practice", () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "ministep-daily-"));
   execFileSync(process.execPath, [path.join(root, "scripts/build-lumvee-quiz.cjs"), out], {cwd: root});
