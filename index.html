@@ -14,6 +14,13 @@
 <style>
   #vocab-difficulty-grid .choice-card:first-child { grid-column: auto; }
   body:has(#screen-town.active) > .sound-toggle-btn { display: none; }
+  .daily-list { display: grid; gap: 8px; margin: 14px 0; }
+  .daily-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #d9d2bb; border-radius: 14px; background: #fffdf6; }
+  .daily-row strong { display: block; font-size: 16px; }
+  .daily-row small { display: block; color: #6b6552; font-size: 13px; }
+  .daily-row .daily-score { font-weight: 800; white-space: nowrap; }
+  .daily-embed-frame { width: 100%; height: 78vh; min-height: 420px; border: 0; border-radius: 18px; background: #f7f4e8; }
+  #screen-daily-embed .card { padding: 8px; }
   .town-home-controls { display: flex; align-items: center; gap: 4px; }
   .town-home-controls .sound-toggle-btn {
     position: static;
@@ -29,7 +36,7 @@
   <div class="learning-header-inner">
     <img class="ministep-wordmark" src="assets/ministep-wordmark.webp" width="145" height="62" alt="MiniSTEP Adventure">
     <nav class="home-links" aria-label="Village activities">
-      <button type="button" onclick="openReading()">Reading nook · 华文阅读</button>
+      <button type="button" id="header-daily" onclick="goTo('daily')">Daily Practice</button>
       <button type="button" onclick="openLeaderboardPanel()">Leaderboard</button>
     </nav>
     <button type="button" id="wa-home-account" onclick="openStudentPanel()">Parent login</button>
@@ -479,7 +486,6 @@
       <h2 style="text-align:center;">Choose your language</h2>
       <p class="tagline">Pick the language you want to play in.</p>
       <div class="choice-grid" id="story-language-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
-      <div class="btn-row"><button class="btn secondary" onclick="openReading()">华文阅读 · Reading comprehension</button></div>
     </div>
   </section>
 
@@ -698,6 +704,67 @@
     </div>
   </section>
 
+  <!-- DAILY PRACTICE: DIFFICULTY -->
+  <section class="screen" id="screen-daily">
+    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
+    <div class="card">
+      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
+      <h2 style="text-align:center;">Daily Practice</h2>
+      <p class="tagline" id="daily-intro">Pick a difficulty. Five different houses, mixed across English, Bahasa Melayu and 中文, with a short round in each.</p>
+      <div class="choice-grid" id="daily-difficulty-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
+    </div>
+  </section>
+
+  <!-- DAILY PRACTICE: BETWEEN HOUSES -->
+  <section class="screen" id="screen-daily-next">
+    <div class="card">
+      <div class="mascot-wrap"><img class="mascot" id="mascot-daily-next" src="assets/fox/fox-victory.png" data-base-src="assets/fox/fox-victory.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
+      <h2 style="text-align:center;" id="daily-next-title">House 1 of 5 done</h2>
+      <p class="tagline" id="daily-next-line" style="text-align:center;">Sentence Builder · English</p>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="daily-next-score">0</div><div class="lbl">THIS HOUSE</div></div>
+        <div class="stat"><div class="num" id="daily-next-count">0/5</div><div class="lbl">HOUSES</div></div>
+        <div class="stat"><div class="num" id="daily-next-total">0</div><div class="lbl">RUNNING</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-daily-next" onclick="dailyNextHouse()">Next house ▶</button>
+        <button class="btn secondary" onclick="dailyStopRun()">Stop here</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY PRACTICE: SUMMARY -->
+  <section class="screen" id="screen-daily-results">
+    <div class="card">
+      <div class="mascot-wrap"><img class="mascot" id="mascot-daily-results" src="assets/fox/fox-victory.png" data-base-src="assets/fox/fox-victory.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
+      <div class="grade-badge" id="daily-grade-emoji">🏆</div>
+      <div class="grade-label" id="daily-grade-label">A</div>
+      <div class="grade-msg" id="daily-grade-msg">Five houses done!</div>
+      <div class="daily-list" id="daily-results-list"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num" id="daily-total">0</div><div class="lbl">OUT OF 500</div></div>
+        <div class="stat"><div class="num" id="daily-difficulty-used">Medium</div><div class="lbl">DIFFICULTY</div></div>
+        <div class="stat"><div class="num" id="daily-houses-used">5</div><div class="lbl">HOUSES</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn green" id="btn-daily-again" onclick="dailyPlayAgain()">🔁 Another day</button>
+        <button class="btn secondary" onclick="goTo('daily')">🌱 Change difficulty</button>
+        <button class="btn" onclick="goTo('welcome')">🏠 Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY PRACTICE: PICTURE PAL -->
+  <section class="screen" id="screen-daily-embed">
+    <button class="icon-btn home-btn" onclick="dailyStopRun()" aria-label="Leave"><span aria-hidden="true">←</span><span class="nav-label">Leave</span></button>
+    <div class="card">
+      <iframe class="daily-embed-frame" id="daily-frame" title="Picture Pal" src="about:blank"></iframe>
+      <div class="btn-row">
+        <button class="btn secondary" onclick="dailySkipSlot()">Skip this one</button>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <!-- QUIT CONFIRMATION MODAL -->
@@ -716,7 +783,8 @@
 <script src="js/word-match-compact.js?v=reviewed-full-1"></script>
 <script src="js/vocab-classes.js?v=reviewed-886"></script>
 <script src="js/story-blanks-art.js?v=story-book-art-37"></script>
-<script src="js/app.js?v=story-book-art-1"></script>
+<script src="js/app.js?v=daily-practice-1"></script>
+<script src="js/daily.js?v=1"></script>
 <script src="js/forest-town.js?v=foxwood-3d-11"></script>
 
 <script src="js/mascot.js"></script>

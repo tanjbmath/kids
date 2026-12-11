@@ -6770,6 +6770,13 @@ let state = {
   soundOn:true
 };
 
+/* ---------------- DAILY PRACTICE ROUND HOOK ----------------
+   Daily Practice runs a short round in each house. Everything else, including
+   the Lumvee embed, keeps the full round. */
+function dailyRound(normal, short){
+  return (typeof window !== "undefined" && window.DAILY_PRACTICE && window.DAILY_PRACTICE.active) ? short : normal;
+}
+
 /* ---------------- SOUND EFFECTS ---------------- */
 let audioCtx = null;
 function getAudioCtx(){
@@ -7073,7 +7080,7 @@ function speakTileWord(pair){
   speechSynthesis.speak(utterance);
 }
 function startVocabGame(){
-  const pairCount = VOCAB_ROUND_PAIRS;
+  const pairCount = dailyRound(VOCAB_ROUND_PAIRS, 5);
   const usedBase = new Set(), usedTarget = new Set(), pool = [];
   const difficulty = state.vocabDifficulty || "mixed";
   const category = state.vocabCategory || "mixed";
@@ -7468,7 +7475,7 @@ function fetchStoryPack(lang, level){
 function drawStoryRound(rows, key){
   let {remaining, previous} = storyDecks.get(key) || {remaining:[], previous:[]};
   const chosen = [];
-  while(chosen.length < STORY_ROUND_LENGTH){
+  while(chosen.length < dailyRound(STORY_ROUND_LENGTH, 1)){
     if(!remaining.length){
       const avoid = new Set([...previous,...chosen].map(q=>q.id));
       const fresh = shuffle(rows);
@@ -8334,7 +8341,7 @@ function shuffle(arr){
 
 function startGame(){
   const pool = BANK[state.lang][state.level];
-  const chosen = shuffle(pool).slice(0, Math.min(10, pool.length));
+  const chosen = shuffle(pool).slice(0, Math.min(dailyRound(10, 5), pool.length));
   state.questions = chosen;
   state.qIndex = 0;
   state.correctCount = 0;
@@ -9017,7 +9024,7 @@ function startDetectiveGame(){
   }
   let order = shuffle(pool);
   if(compact && state.detectiveDifficulty === "easy") order = prioritiseStarterCards(order,8);
-  const chosen = order.slice(0, Math.min(10, pool.length));
+  const chosen = order.slice(0, Math.min(dailyRound(10, 5), pool.length));
   state.detectiveQuestions = chosen.map(e => buildDetectiveQuestion(e, lang, hiddenCount));
   state.detectiveIndex = 0;
   state.detectiveCorrectCount = 0;
@@ -10636,7 +10643,7 @@ function renderMathQuizVisual(q){
 
 function startMathQuizGame(){
   const pool = mathQuizPool(state.mathQuizYear, document.getElementById("mathquiz-topic").value);
-  const chosen = shuffle(pool).slice(0, 10);
+  const chosen = shuffle(pool).slice(0, dailyRound(10, 5));
   // Keep answer keys and picture choices in the same shuffled order.
   state.mathQuizQuestions = chosen.map(q => prepareMathQuizQuestion(q));
   state.mathQuizIndex = 0;

@@ -34,6 +34,7 @@ const noAccountServices = [
   '<script src="js/reading.js"></script>',
   forestTownScript,
   '<script src="js/learning-houses.js"></script>',
+  '<script src="js/daily.js?v=1"></script>',
   '<script src="js/family-access.js"></script>',
   firebaseScript,
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
@@ -47,6 +48,12 @@ let html = source
   .replace(/  <!-- WELCOME \/ LOGIN -->[\s\S]*?(?=  <!-- FOREST TOWN:)/, "")
   .replace(/  <section class="screen" id="screen-reading">[\s\S]*?<\/section>/, "")
   .replace(/^.*onclick="openReading\(\)".*$/gm, "");
+/* Daily Practice is a MiniSTEP-only entry point; the embed must not carry it. */
+const dailyScreens = /  <!-- DAILY PRACTICE: DIFFICULTY -->[\s\S]*?<!-- DAILY PRACTICE: PICTURE PAL -->[\s\S]*?<\/section>/;
+if (!dailyScreens.test(html)) {
+  throw new Error("MiniSTEP Daily Practice screens location changed");
+}
+html = html.replace(dailyScreens, "");
 for (const tag of noAccountServices) {
   if (!html.includes(tag)) throw new Error("MiniSTEP embed build script contract changed: " + tag);
   html = html.replace(tag, "");

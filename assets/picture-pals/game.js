@@ -9,10 +9,18 @@ function pictureSource(language, scene){
  return prefix+scene+".webp"+(refreshedArtwork.test(scene)?"?v=picture-scenes-2":"");
 }
 const roundSize=5;
+function queryParams(){
+ try { return new URLSearchParams((window.location && window.location.search) || ""); }
+ catch { return {get(){ return null; }}; }
+}
+const params = queryParams();
+const embedMode = params.get("embed");
 const embedded = window.parent && window.parent !== window &&
-  new URLSearchParams(window.location.search).get("embed") === "lumvee";
+  (embedMode === "lumvee" || embedMode === "daily");
+/* Lumvee owns its own channel; Daily Practice listens on its own. */
+const hostChannel = embedMode === "daily" ? "ministep-daily" : "lumvee-learning-house";
 function sendToLumvee(payload){
- if(embedded) window.parent.postMessage({channel:"lumvee-learning-house",...payload},"*");
+ if(embedded) window.parent.postMessage({channel:hostChannel,...payload},"*");
 }
 if(embedded) document.body.classList.add("picture-pal-embed");
 const ui={
@@ -21,8 +29,35 @@ const ui={
  zh:{badge:"一年级",subtitle:"看一看，听一听，选一选。",picture:"图片",listen:"听一听",next:"下一张图",finish:"完成",again:"再玩一次",correct:"答对了！",wrong:"再试一试。",pick:"选出合适的词。",done:"你完成了！",doneCopy:"你看完了五张图，真棒！",home:"回到 MiniSTEP 主页",back:"返回主页",lumvee:"返回 Lumvee"}
 };
 const get=id=>document.getElementById(id);
-const games=Object.fromEntries(Object.keys(ui).map(k=>[k,{deck:[],round:[],step:0,wrong:-1,solved:false,ending:false,score:0}]));
-let lang="en";
+const LANGS=["en","ms","zh"];
+/* Three single-language cards plus Mixed, which draws five pictures across all three. */
+const games=Object.fromEntries([...LANGS,"mixed"].map(k=>[k,{deck:[],round:[],step:0,wrong:-1,solved:false,ending:false,score:0}]));
+/* A host can pin the card (Daily Practice does); otherwise English. */
+let lang=["en","ms","zh","mixed"].includes(params.get("lang")) ? params.get("lang") : "en";
+/* Every five-slot pattern that uses all three languages and never repeats one next door. */
+const MIXED_PATTERNS=(function(){
+ const out=[];
+ (function walk(prefix){
+  if(prefix.length===roundSize){
+   if(new Set(prefix).size===LANGS.length)out.push(prefix.slice());
+   return;
+  }
+  for(const code of LANGS){
+   if(prefix.length&&prefix[prefix.length-1]===code)continue;
+   prefix.push(code);walk(prefix);prefix.pop();
+  }
+ })([]);
+ return out;
+})();
+function mixedPattern(){
+ return MIXED_PATTERNS[Math.floor(Math.random()*MIXED_PATTERNS.length)];
+}
+/* The language of the picture on screen: Mixed follows each picture's own language. */
+function cardLang(){
+ const g=games[lang];
+ const q=g.round[g.step];
+ return lang==="mixed" ? (q&&q.lang)||"en" : lang;
+}
 function shuffled(a){
  const b=a.slice();
  for(let i=b.length-1;i>0;i--){
@@ -32,6 +67,7 @@ function shuffled(a){
  return b;
 }
 function draw(k){
+ if(k==="mixed")return drawMixed();
  const game=games[k], opened=[], scenes=new Set();
  const avoid=new Set(game.round.map(r=>r.id));
  while(opened.length<roundSize){
@@ -47,11 +83,34 @@ function draw(k){
  }
  Object.assign(game,{round:opened,step:0,wrong:-1,solved:false,ending:false,score:0});
 }
+/* Mixed: five pictures across the three languages. Each language keeps its own
+   deck, so a picture only comes back once that language's deck is used up. */
+function drawMixed(){
+ const game=games.mixed, opened=[], scenes=new Set(), groups=new Set();
+ const avoid=new Set(game.round.map(r=>r.id));
+ for(const code of mixedPattern()){
+  const deck=games[code].deck;
+  if(!deck.length){
+   const fresh=shuffled(bank[code]);
+   games[code].deck=fresh.filter(r=>!avoid.has(r.id)).concat(fresh.filter(r=>avoid.has(r.id)));
+  }
+  const pool=games[code].deck;
+  let i=pool.findIndex(r=>!scenes.has(r.scene)&&!groups.has(r.group));
+  if(i<0)i=pool.findIndex(r=>!scenes.has(r.scene));
+  if(i<0)i=0;
+  const [q]=pool.splice(i,1);
+  opened.push({...q,lang:code,choices:shuffled(q.choices)});
+  scenes.add(q.scene);groups.add(q.group);avoid.add(q.id);
+ }
+ Object.assign(game,{round:opened,step:0,wrong:-1,solved:false,ending:false,score:0});
+}
 function render(){
- const t=ui[lang], g=games[lang];
+ const g=games[lang];
  if(!g.round.length)draw(lang);
  const q=g.round[g.step];
- document.documentElement.lang=lang==="zh"?"zh-Hans":lang;
+ const code=cardLang();
+ const t=ui[code];
+ document.documentElement.lang=code==="zh"?"zh-Hans":code;
  for(const [id,label] of [["badge",t.badge],["subtitle",t.subtitle],["listen-label",t.listen],["done-title",t.done],["done-copy",t.doneCopy],["restart",t.again],["home-link",embedded?t.lumvee:t.home],["done-home-label",embedded?t.lumvee:t.back]])get(id).textContent=label;
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
  get("turn").hidden=g.ending;get("done").hidden=!g.ending;get("home-note").hidden=g.ending;
@@ -64,11 +123,11 @@ function render(){
  }));
  get("prompt").textContent=q.prompt;
  const img=get("picture");
- const nextSrc=pictureSource(lang,q.scene);
+ const nextSrc=pictureSource(code,q.scene);
  if(img.getAttribute("src")!==nextSrc)img.src=nextSrc;
- img.alt=sceneNames[q.scene][lang];
+ img.alt=sceneNames[q.scene][code];
  const choices=get("choices");
- choices.className="choices"+(q.choices.some(w=>Array.from(w).length>=(lang==="zh"?6:9))?" long":"");
+ choices.className="choices"+(q.choices.some(w=>Array.from(w).length>=(code==="zh"?6:9))?" long":"");
  choices.replaceChildren(...q.choices.map((word,i)=>{
   const b=document.createElement("button");
   b.type="button";b.className="choice";
@@ -101,8 +160,11 @@ get("next").onclick=()=>{
  if(!g.solved||g.ending)return;
  if(g.step===g.round.length-1){
   g.ending=true;render();get("done-title").focus();
-  sendToLumvee({type:"entry-result",activity:"picture-pal",tier:"year-one",score:g.score,
-    completed:true,answered:g.round.length,language:lang});
+  /* A single-language card keeps its original payload; Mixed adds the list. */
+  const payload={type:"entry-result",activity:"picture-pal",tier:"year-one",score:g.score,
+    completed:true,answered:g.round.length,language:lang==="mixed"?"mixed":lang};
+  if(lang==="mixed")payload.languages=[...new Set(g.round.map(item=>item.lang))];
+  sendToLumvee(payload);
   return;
  }
  g.step++;g.solved=false;g.wrong=-1;render();get("prompt").focus({preventScroll:true});
@@ -111,9 +173,10 @@ get("restart").onclick=()=>{draw(lang);render();get("prompt").focus({preventScro
 get("listen").onclick=()=>{
  if(!("speechSynthesis" in window))return;
  const g=games[lang],q=g.round[g.step];
+ const code=cardLang();
  const speech=new SpeechSynthesisUtterance(g.solved?q.explanation:q.prompt.replace(/_+/g,"…"));
- speech.lang={en:"en-MY",ms:"ms-MY",zh:"zh-CN"}[lang];
- const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(lang));
+ speech.lang={en:"en-MY",ms:"ms-MY",zh:"zh-CN"}[code];
+ const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(code));
  if(voice)speech.voice=voice;
  speech.rate=.88;
  speechSynthesis.cancel();speechSynthesis.speak(speech);
@@ -127,6 +190,15 @@ if(embedded){
  for(const id of ["home-link","done-home"]) get(id).onclick=event=>{
   event.preventDefault();window.speechSynthesis?.cancel();sendToLumvee({type:"close"});
  };
+}
+/* Inside Daily Practice the host picks the card and owns the way out. */
+if(embedMode === "daily"){
+ const nav=document.querySelector(".languages");
+ if(nav)nav.hidden=true;
+ for(const id of ["done-home","home-link"]){
+  const element=get(id);
+  if(element)element.hidden=true;
+ }
 }
 render();
 sendToLumvee({type:"ready"});

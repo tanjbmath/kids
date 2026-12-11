@@ -43,7 +43,7 @@ test('runtime uses identical compact card references in Mixed and tier-filtered 
 });
 test('unrelated legacy game keeps its own deck and starts without compact word flags',()=>{
  const code=/function startGame\(\)\{([\s\S]*?)\n\}/.exec(read('js/app.js'))[0];
- const legacy=vm.createContext({BANK:{en:{easy:['legacy-only']}},state:{lang:'en',level:'easy'},shuffle:a=>a,goTo(){},loadQuestion(){}});
+ const legacy=vm.createContext({BANK:{en:{easy:['legacy-only']}},state:{lang:'en',level:'easy'},shuffle:a=>a,goTo(){},loadQuestion(){},dailyRound:(normal)=>normal});
  vm.runInContext(code+'\nstartGame();',legacy);
  assert.deepEqual(legacy.state.questions,['legacy-only']);
 });

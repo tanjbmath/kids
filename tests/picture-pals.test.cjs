@@ -118,3 +118,57 @@ test("Lumvee Picture Pal reports a scored five-picture round without sending acc
  els.get("done-home").onclick({preventDefault(){}});
  assert.equal(sent[2].type,"close");
 });
+
+test("the Mixed card draws five pictures across all three languages and leaves the single-language cards alone",()=>{
+ const ctx=setup();
+ class E{constructor(){this.children=[];this.attrs={};}
+   addEventListener(){}
+   setAttribute(k,v){this.attrs[k]=v;}
+   getAttribute(k){return this.attrs[k];}
+   replaceChildren(...b){this.children=b;}
+   focus(){}
+ }
+ const els=new Map();
+ ctx.document={getElementById:id=>{if(!els.has(id))els.set(id,new E());return els.get(id);},createElement:()=>new E(),querySelectorAll:()=>[],documentElement:{}};
+ ctx.SpeechSynthesisUtterance=function(){};
+ const g=read(dir+"/game.js"),tag='render();\nsendToLumvee({type:"ready"});\n})();';
+ assert.ok(g.includes(tag));
+ vm.runInContext(g.replace(tag,"window.test={games,draw,cardLang,mixedPattern};render();\n})();"),ctx);
+ const {games,draw,mixedPattern}=ctx.window.test;
+
+ // The card exists on the page and in the game state.
+ assert.match(read(dir+"/index.html"),/data-lang="mixed"[^>]*>Mixed</);
+ assert.ok(games.mixed);
+
+ for(let i=0;i<200;i++){
+  const pattern=mixedPattern();
+  assert.equal(pattern.length,5);
+  assert.equal(new Set(pattern).size,3);
+  for(let j=1;j<pattern.length;j++)assert.notEqual(pattern[j],pattern[j-1]);
+ }
+
+ for(let round=0;round<40;round++){
+  draw("mixed");
+  const mixed=games.mixed.round;
+  assert.equal(mixed.length,5);
+  assert.equal(new Set(mixed.map(q=>q.lang)).size,3,"every mixed round uses all three languages");
+  assert.equal(new Set(mixed.map(q=>q.id)).size,5,"no repeated question in a round");
+  assert.equal(new Set(mixed.map(q=>q.scene)).size,5,"no repeated picture in a round");
+  for(let j=1;j<mixed.length;j++)assert.notEqual(mixed[j].lang,mixed[j-1].lang);
+  for(const q of mixed){
+   const own=ctx.window.PICTURE_PALS_BANK[q.lang].find(row=>row.id===q.id);
+   assert.ok(own,"the question comes from its own language bank");
+   assert.equal(q.prompt,own.prompt);
+   assert.deepEqual([...q.choices].sort(),[...own.choices].sort());
+  }
+ }
+
+ // A single-language card still draws only from its own bank.
+ for(const code of langs){
+  games[code].deck=[];games[code].round=[];
+  draw(code);
+  assert.equal(games[code].round.length,5);
+  assert.ok(games[code].round.every(q=>!q.lang||q.lang===code));
+  assert.ok(games[code].round.every(q=>ctx.window.PICTURE_PALS_BANK[code].some(row=>row.id===q.id)));
+ }
+});

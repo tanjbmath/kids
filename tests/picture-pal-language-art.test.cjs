@@ -7,7 +7,9 @@ test("Picture Pal loads 600 distinct WebPs, one per question across all language
  const ctx=vm.createContext({window:{}});
  vm.runInContext(fs.readFileSync(path.join(dir,"bank.js"),"utf8"),ctx);
  const source=fs.readFileSync(path.join(dir,"game.js"),"utf8");
- assert.ok(source.includes("pictureSource(lang,q.scene)"),"a language-aware artwork lookup is required");
+ /* The lookup must use the picture's own language: a single-language card uses
+    the card language, the Mixed card uses each question's language. */
+ assert.match(source,/pictureSource\((?:lang|code),q\.scene\)/,"a language-aware artwork lookup is required");
  const hook="const roundSize=5;";
  assert.ok(source.includes(hook));
  vm.runInContext(source.replace(hook,"window.lookup=pictureSource;return;"),ctx);
