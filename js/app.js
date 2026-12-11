@@ -6777,6 +6777,51 @@ function dailyRound(normal, short){
   return (typeof window !== "undefined" && window.DAILY_PRACTICE && window.DAILY_PRACTICE.active) ? short : normal;
 }
 
+/* ---------------- ANSWER ROW ----------------
+   Before an answer the row offers Check (and Clear where the house has one).
+   Once the question is answered, Next takes Check's exact place, so the row
+   never shows a dead Check beside a second Next. Scoring, round length and the
+   Lumvee contract are untouched. */
+const ANSWER_ROWS = {
+  sentence: { check: "btn-check", clear: "btn-clear", next: "btn-next" },
+  fillblank: { check: "btn-fillblank-check", next: "btn-fillblank-next" },
+  detective: { check: "btn-detective-check", clear: "btn-detective-clear", next: "btn-detective-next" },
+  arithmetic: { check: "btn-arithmetic-check", next: "btn-arithmetic-next" },
+  math: { check: "btn-math-check", next: "btn-math-next" }
+};
+
+function resetAnswerRow(row){
+  const ids = ANSWER_ROWS[row];
+  const check = document.getElementById(ids.check);
+  const next = document.getElementById(ids.next);
+  if(check){ check.hidden = false; check.style.display = ""; check.disabled = false; }
+  if(ids.clear){
+    const clear = document.getElementById(ids.clear);
+    if(clear){ clear.hidden = false; clear.style.display = ""; clear.disabled = false; }
+  }
+  if(next) next.style.display = "none";
+}
+
+function resolveAnswerRow(row){
+  const ids = ANSWER_ROWS[row];
+  const check = document.getElementById(ids.check);
+  const next = document.getElementById(ids.next);
+  if(!check || !next) return;
+  /* Next takes Check's place in the row. */
+  const buttonRow = check.parentNode;
+  if(buttonRow && next.parentNode === buttonRow && typeof buttonRow.insertBefore === "function" && check.nextSibling !== next){
+    buttonRow.insertBefore(next, check);
+  }
+  check.hidden = true;
+  check.style.display = "none";
+  check.disabled = true;
+  if(ids.clear){
+    const clear = document.getElementById(ids.clear);
+    if(clear){ clear.hidden = true; clear.style.display = "none"; clear.disabled = true; }
+  }
+  next.style.display = "";
+}
+
 /* ---------------- SOUND EFFECTS ---------------- */
 let audioCtx = null;
 function getAudioCtx(){
@@ -7942,10 +7987,7 @@ function loadArithmeticQuestion(){
   document.getElementById("arithmetic-feedback").textContent = "";
   document.getElementById("arithmetic-feedback").className = "feedback-line";
   document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=false);
-  const check = document.getElementById("btn-arithmetic-check");
-  check.disabled = false;
-  check.hidden = false;
-  document.getElementById("btn-arithmetic-next").style.display = "none";
+  resetAnswerRow("arithmetic");
   updateArithmeticProgress();
   document.getElementById("arithmetic-answer").focus({preventScroll:true});
 }
@@ -8024,12 +8066,9 @@ function checkArithmeticAnswer(){
 function resolveArithmeticQuestion(){
   state.arithmeticResolved = true;
   document.querySelectorAll(".arithmetic-key").forEach(button=>button.disabled=true);
-  const check = document.getElementById("btn-arithmetic-check");
-  check.disabled = true;
-  check.hidden = true;
   const next = document.getElementById("btn-arithmetic-next");
   next.textContent = state.arithmeticIndex === state.arithmeticTotalQuestions - 1 ? "See Results ▶" : "Next ▶";
-  next.style.display = "";
+  resolveAnswerRow("arithmetic");
   updateArithmeticProgress();
   next.focus({preventScroll:true});
 }
@@ -8213,11 +8252,10 @@ function requestMathQuestion(){
   document.getElementById("math-score-pill").textContent = "🏅 " + state.mathScore + "/100";
   document.getElementById("math-feedback-line").textContent = "";
   document.getElementById("math-feedback-line").className = "feedback-line";
-  document.getElementById("btn-math-next").style.display = "none";
+  resetAnswerRow("math");
   document.getElementById("math-answer-input").value = "";
   document.getElementById("math-scenario").textContent = q.scenario;
   document.getElementById("math-question").textContent = q.question;
-  document.getElementById("btn-math-check").disabled = false;
   document.getElementById("math-answer-input").disabled = false;
   document.getElementById("math-answer-input").focus();
 }
@@ -8268,9 +8306,8 @@ function checkMathAnswer(){
 
 function resolveMathQuestion(){
   state.mathResolved = true;
-  document.getElementById("btn-math-check").disabled = true;
   document.getElementById("math-answer-input").disabled = true;
-  document.getElementById("btn-math-next").style.display = "";
+  resolveAnswerRow("math");
 }
 
 function nextMathQuestion(){
@@ -8370,9 +8407,7 @@ function loadQuestion(){
   document.getElementById("sentence-translations").style.display = "none";
   document.getElementById("sentence-translations").innerHTML = "";
   document.getElementById("mascot-speech").textContent = mascotPrompt();
-  document.getElementById("btn-check").disabled = false;
-  document.getElementById("btn-clear").disabled = false;
-  document.getElementById("btn-next").style.display = "none";
+  resetAnswerRow("sentence");
   document.getElementById("btn-next").textContent = t.nextBtn;
   renderTiles();
 }
@@ -8568,9 +8603,7 @@ function checkAnswer(){
 
 function resolveQuestion(){
   state.resolved = true;
-  document.getElementById("btn-check").disabled = true;
-  document.getElementById("btn-clear").disabled = true;
-  document.getElementById("btn-next").style.display = "";
+  resolveAnswerRow("sentence");
 }
 
 function nextQuestion(){
@@ -8718,8 +8751,7 @@ function loadFillBlankQuestion(){
   document.getElementById("fillblank-feedback-line").textContent = "";
   document.getElementById("fillblank-feedback-line").className = "feedback-line";
   document.getElementById("fillblank-speech").textContent = fillBlankMascotPrompt();
-  document.getElementById("btn-fillblank-check").disabled = false;
-  document.getElementById("btn-fillblank-next").style.display = "none";
+  resetAnswerRow("fillblank");
   document.getElementById("btn-fillblank-next").textContent = t.nextBtn;
   renderFillBlankSentence();
   renderFillBlankOptions();
@@ -8842,8 +8874,7 @@ function checkFillBlankAnswer(){
 
 function resolveFillBlankQuestion(){
   state.fillBlankResolved = true;
-  document.getElementById("btn-fillblank-check").disabled = true;
-  document.getElementById("btn-fillblank-next").style.display = "";
+  resolveAnswerRow("fillblank");
   renderFillBlankOptions();
 }
 
@@ -9059,9 +9090,7 @@ function loadDetectiveQuestion(){
   document.getElementById("detective-hint-area").style.display = "none";
   document.getElementById("detective-hint-area").textContent = "";
   document.getElementById("btn-detective-hint").disabled = false;
-  document.getElementById("btn-detective-check").disabled = false;
-  document.getElementById("btn-detective-clear").disabled = false;
-  document.getElementById("btn-detective-next").style.display = "none";
+  resetAnswerRow("detective");
   document.getElementById("btn-detective-next").textContent = t.nextBtn;
   document.getElementById("btn-detective-meaning").style.display = "none";
   document.getElementById("btn-detective-meaning").textContent = t.detectiveMeaningBtn;
@@ -9283,10 +9312,8 @@ function checkDetectiveAnswer(){
 
 function resolveDetectiveQuestion(){
   state.detectiveResolved = true;
-  document.getElementById("btn-detective-check").disabled = true;
-  document.getElementById("btn-detective-clear").disabled = true;
   document.getElementById("btn-detective-hint").disabled = true;
-  document.getElementById("btn-detective-next").style.display = "";
+  resolveAnswerRow("detective");
   renderDetectiveBank();
 }
 
