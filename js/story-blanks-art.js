@@ -530,5 +530,15 @@ const STORY_BLANKS_ART = {
   "ENG007": "A girl pours a thick pink smoothie from a blender into a tall glass while her little brother watches, fruit on the counter.",
   "ENG008": "A girl presses a leaf between the pages of a book while a friend photographs clouds with a tablet at a library table.",
   "ENG009": "A boy stands beside a shiny sky-blue bicycle in a quiet park, one hand on its round bell.",
-  "ENG010": "Neighbourhood volunteers in striped gloves carry large bags of litter along a street, one holding up a poster of coloured bins, children helping."
+  "ENG010": "Neighbourhood volunteers in striped gloves carry large bags of litter along a street, one holding up a poster of coloured bins, children helping.",
+  "ENG011": "A boy walks with his father past park gates, his father glancing at the watch on his wrist, a small bridge over water ahead.",
+  "ENG012": "A classroom being cleaned, one girl setting books on a shelf, a boy sweeping dust into a corner, another girl wiping a whiteboard, a mop by the wall and a bin by the door.",
+  "ENG013": "A girl at a school carnival booth holding a small kite, a friend with a basket of snacks, a band playing on a small stage behind.",
+  "ENG014": "A boy mid-swing with a light racket on a school hall court, his sister beside him with her own, a coach holding up a shuttlecock and classmates cheering.",
+  "ENG015": "A girl practising a dance stretch in a school hall, her arms in a smooth arc, her sister filming her with a phone.",
+  "ENG016": "A boy pushes a window shut as heavy rain streaks the glass, thunder clouds outside and wet shoes left by the front door.",
+  "ENG017": "A boy explains a hopscotch grid drawn in chalk to a new classmate on the playground while others wait their turn.",
+  "ENG018": "A boy in a helmet rides his bicycle up to the school gate and waves to the guard, the crossing light green behind him.",
+  "ENG019": "Children in a school garden, one holding an enormous pumpkin, another with a pricked finger, tomato plants staked beside them and a teacher looking on.",
+  "ENG020": "A girl jumps back in surprise as a paper shark pops up from a book at a library table, the librarian holding a finger to her lips."
 };
