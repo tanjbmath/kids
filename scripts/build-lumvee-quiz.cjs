@@ -34,7 +34,7 @@ const noAccountServices = [
   '<script src="js/reading.js"></script>',
   forestTownScript,
   '<script src="js/learning-houses.js"></script>',
-  '<script src="js/daily.js?v=1"></script>',
+  '<script src="js/daily.js?v=2"></script>',
   '<script src="js/family-access.js"></script>',
   firebaseScript,
   '<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>',
