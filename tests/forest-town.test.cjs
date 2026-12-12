@@ -53,7 +53,7 @@ test("the village starts with one modest cottage that reads as the fox's home",(
  assert.match(view,/addBuilding\('starter-home'/);
 });
 
-test("every quiz house has a capstone building that is not part of its twelve pieces",()=>{
+test("every quiz house has a capstone building that is not part of its pieces",()=>{
  assert.equal(Object.keys(village.BUILDINGS).length,6);
  assert.deepEqual(Object.keys(village.BUILDINGS).sort(),village.HOUSES.slice().sort());
  for(const house of village.HOUSES){
@@ -114,7 +114,7 @@ test("placing follows the Lumvee feel: drag the ghost, let go to drop it",()=>{
 
 test("the 3D view owns the legal-spot rules: meadow, river, buildings, other pieces, the fox",()=>{
  assert.match(view,/const MEADOW=\{/);
- assert.match(view,/insidePolygon\(x\+dx,z\+dz,waterPolygon\)/);
+ assert.match(view,/if\(inWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
  assert.match(view,/for\(const entry of buildings\)\{/);
  assert.match(view,/placedModels\)\{/);
  assert.match(view,/walker\.kind==='fox'/);
@@ -131,16 +131,61 @@ test("the fox and the animals move on their own",()=>{
  assert.ok(!view.includes("movement(dx,dy)"),"no movement API");
 });
 
-test("the river and its bridge are still the northern edge of the village",()=>{
- const match=source.match(/const WATER_OUTLINE=(\[[\s\S]*?\]);/);
- assert.ok(match,"the river outline is traced");
- const outline=JSON.parse(match[1]);
- assert.ok(outline.length>30,"the river outline is traced");
- assert.ok(Math.min(...outline.map(point=>point[1]))<20,"it runs along the top of the map");
- assert.ok(Math.min(...outline.map(point=>point[0]))>500&&Math.max(...outline.map(point=>point[0]))<1200,"and stays north of the meadow");
+test("the river runs corner to corner and two bridges cross it",()=>{
+ const river=view.match(/const RIVER=\{([^}]*)\};/);
+ assert.ok(river,"the river is defined in one place");
+ const from=river[1].match(/from:\[(-?[\d.]+),(-?[\d.]+)\]/);
+ const to=river[1].match(/to:\[(-?[\d.]+),(-?[\d.]+)\]/);
+ assert.ok(from&&to,"the river has two ends");
+ const [ax,az]=[Number(from[1]),Number(from[2])],[bx,bz]=[Number(to[1]),Number(to[2])];
+ assert.ok(ax>0&&bx<0&&az<0&&bz>0,"it runs from the upper right to the lower left");
+ assert.ok(Math.abs((bx-ax)+(bz-az))<12,"and it is a clean diagonal, not a bend");
+ const bridges=river[1].match(/bridgeAt:\[([^\]]*)\]/);
+ assert.equal(bridges[1].split(",").length,2,"two bridges");
+ assert.match(view,/for\(const t of RIVER\.bridgeAt\)/,"both are built from that list");
+ assert.match(view,/function buildRiver\(\)/);
+ assert.match(view,/makeWater\(scene,river\)/);
+ // The painted fallback keeps its own traced copy so the picture and the 3D
+ // view agree about where the water is.
+ assert.match(source,/const WATER_OUTLINE=/);
  assert.match(source,/const BRIDGE_DECK=/);
- assert.match(view,/makeWater\(scene,outline\)/);
- assert.match(view,/add\('bridge'/);
+});
+
+test("animals cross at the bridges and never walk into the river",()=>{
+ assert.match(view,/function planRoute\(from,to\)/);
+ assert.match(view,/const startOnPlus=here>0;/);
+ assert.match(view,/return \[startOnPlus\?bridge\.plus:bridge\.minus,startOnPlus\?bridge\.minus:bridge\.plus,to\];/);
+ assert.match(view,/if\(inWater\(nextX,nextZ\)\)\{/,"a walker stops rather than swimming");
+ assert.match(view,/const inWater=\(x,z\)=>Boolean\(river\)&&insidePolygon\(x,z,river\.poly\)&&!onBridge\(x,z\);/,"a bridge deck counts as land");
+});
+
+test("a piece dropped on a tree clears it, and the meadow regrows slowly",()=>{
+ assert.match(view,/const meadowTrees=\[\];/);
+ assert.match(view,/function clearTreesAt\(x,z,radius\)\{/);
+ assert.match(view,/clearTreesAt\(spot\.x,spot\.z,Math\.max\(1\.5,done\.radius\)\);/,"placing a piece clears the trees under it");
+ assert.match(view,/function regrowTrees\(dt\)\{/);
+ const cadence=view.match(/REGROW_EVERY=(\d+)/);
+ assert.ok(cadence,"regrowth has a stated cadence");
+ assert.ok(Number(cadence[1])>=40&&Number(cadence[1])<=90,"one new tree about every minute, not a burst");
+ assert.match(view,/if\(inWater\(x,z\)\|\|nearBridge\(x,z,1\.3\)\)return false;/,"never in the river, and never crowding a bridge");
+ assert.match(view,/for\(const entry of buildings\)if\(insideBox\(x,z,entry\.box,1\.3\)\)return false;/,"never in a building");
+ assert.match(view,/if\(Math\.hypot\(entry\.anchor\.position\.x-x,entry\.anchor\.position\.z-z\)<entry\.radius\+1\.2\)return false;/,"never inside a placed piece");
+ assert.match(view,/const spot of clearedSpots\)if\(clock-spot\.at<CLEAR_MEMORY/,"and a clearing stays clear for a while");
+ assert.match(view,/const MAX_MEADOW_TREES=\d+/,"regrowth stops at a cap");
+});
+
+test("an animal can be picked up and set down, but not in the river or a building",()=>{
+ assert.match(view,/function canPlaceAnimalAt\(x,z,radius,id\)\{/);
+ assert.match(view,/if\(inWater\(x,z\)\)return false;/);
+ assert.match(view,/for\(const entry of buildings\)if\(insideBox\(x,z,entry\.box,radius\)\)return false;/);
+ assert.match(view,/if\(request&&typeof request\.animal==='string'\)\{/);
+ assert.match(view,/onPick&&onPick\(\{animal:walker\.id\}\)/,"tapping an animal picks it up");
+ assert.match(view,/walker\.home=\[spot\.x,spot\.z\];/,"it lives where it was put down");
+ assert.match(source,/moveAnimal\(id\)\{/);
+ assert.match(source,/if\(piece&&piece\.animal\)\{/);
+ const ui=read("js/village-ui.js");
+ assert.match(ui,/pickedAnimal\(id\)\{/);
+ assert.match(ui,/moveAnimal\(state,spot\.animal,\{x:spot\.x,z:spot\.z\}\)/,"the new home is saved with the child's village");
 });
 
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{

@@ -29,9 +29,15 @@ const forestTownScript = source.match(/<script src="js\/forest-town\.js(?:\?[^"]
 if (!forestTownScript) throw new Error("MiniSTEP forest town script location changed");
 const firebaseScript = source.match(/<script src="js\/firebase\.js(?:\?[^"]*)?"><\/script>/)?.[0];
 if (!firebaseScript) throw new Error("MiniSTEP Firebase script location changed");
+// Match the tags by path, so bumping a version query never breaks the embed.
+const scriptTagFor = name => {
+  const found = source.match(new RegExp('<script src="js/' + name.replace(/\./g, "\\.") + '(?:\\?[^"]*)?"></script>'))?.[0];
+  if (!found) throw new Error("MiniSTEP script location changed: " + name);
+  return found;
+};
 const noAccountServices = [
-  '<script src="js/village-collectibles.js?v=village-10"></script>',
-  '<script src="js/village-ui.js?v=village-10"></script>',
+  scriptTagFor("village-collectibles.js"),
+  scriptTagFor("village-ui.js"),
   '<script src="js/reading-samples.js"></script>',
   '<script src="js/reading.js"></script>',
   forestTownScript,

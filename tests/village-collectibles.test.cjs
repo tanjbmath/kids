@@ -158,7 +158,7 @@ test("progress reports every house and the total",()=>{
   assert.equal(summary.rows["word-detective"].roundsToNext,5);
   assert.equal(summary.rows["word-match"].owned,0);
   assert.equal(summary.owned,2);
-  assert.equal(summary.total,village.HOUSES.length*12);
+  assert.equal(summary.total,village.HOUSES.length*village.SET_SIZE);
   assert.equal(summary.placed,1);
   assert.equal(summary.earnedToday,1);
   assert.equal(summary.cap,village.DAILY_CAP);
@@ -168,7 +168,7 @@ test("every bank entry has a real model on disk and a sensible size",()=>{
   const ids=new Set();
   for(const house of village.HOUSES){
     const bank=village.BANKS[house];
-    assert.equal(bank.items.length,12,house+" starts with twelve pieces");
+    assert.equal(bank.items.length,village.SET_SIZE,house+" has the standard set size");
     assert.ok(bank.label&&bank.theme&&bank.emoji,house+" is labelled for the collection sheet");
     const rarities=new Set(bank.items.map(item=>item.rarity));
     for(const rarity of rarities)assert.ok(village.RARITIES.includes(rarity),house+" uses a known rarity");
@@ -184,7 +184,7 @@ test("every bank entry has a real model on disk and a sensible size",()=>{
       assert.ok(bytes.length>4000&&bytes.length<800000,"a phone-sized model for "+item.id);
     }
   }
-  assert.equal(ids.size,village.HOUSES.length*12);
+  assert.equal(ids.size,village.HOUSES.length*village.SET_SIZE);
 });
 
 test("the page loads the rules before the store, and both are kept out of the Lumvee embed",()=>{
@@ -199,8 +199,8 @@ test("the page loads the rules before the store, and both are kept out of the Lu
   assert.match(html,/id="village-sheet"/);
   assert.match(html,/id="village-reward"/);
   const build=read("scripts/build-lumvee-quiz.cjs");
-  assert.match(build,/'<script src="js\/village-collectibles\.js\?v=[^"]+"><\/script>'/);
-  assert.match(build,/'<script src="js\/village-ui\.js\?v=[^"]+"><\/script>'/);
+  assert.match(build,/scriptTagFor\("village-collectibles\.js"\)/,"the embed strips the rules by path, whatever the version");
+  assert.match(build,/scriptTagFor\("village-ui\.js"\)/);
 });
 
 test("the store awards inside the round transaction and never before the round is saved",()=>{
@@ -240,7 +240,7 @@ test("placement only accepts open ground, and the village keeps the child's piec
   assert.match(town,/setVillage/);
   const three=read("js/foxwood-3d.mjs");
   assert.match(three,/function canPlaceAt\(x,z,radius,ignore\)/);
-  assert.match(three,/insidePolygon\(x\+dx,z\+dz,waterPolygon\)/,"the river stays clear");
+  assert.match(three,/if\(inWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
   assert.match(three,/for\(const entry of buildings\)/,"buildings stay clear");
   assert.match(three,/beginPlacement/);
   assert.match(three,/assets\/forest-town\/collectibles\/'\+id\+'\.glb/);
@@ -266,4 +266,40 @@ test("no quiz type is a dead end: every recording house feeds a village house",(
     const house=map.get(mode)||mode;
     assert.ok(village.BANKS[house]||house==="chinese-reading",mode+" feeds "+house);
   }
+});
+
+test("every house hands out a fence, and every set is the same size",()=>{
+  for(const house of village.HOUSES){
+    const bank=village.BANKS[house];
+    assert.equal(bank.items.length,village.SET_SIZE,house+" keeps up with the set size");
+    const fences=bank.items.filter(item=>/fence/i.test(item.id));
+    assert.ok(fences.length>=1,house+" gives fencing");
+    for(const fence of fences)assert.equal(fence.rarity,"common",house+"'s fence is an early piece, not a rare one");
+  }
+  assert.equal(village.SET_SIZE,13);
+  const total=village.HOUSES.reduce((sum,house)=>sum+village.BANKS[house].items.length,0);
+  assert.equal(total,78,"six houses of thirteen");
+});
+
+test("a fence is never the capstone: the building still needs the whole set",()=>{
+  for(const house of village.HOUSES){
+    const bank=village.BANKS[house];
+    const everything=bank.items.map(item=>item.id);
+    const withoutOneFence=everything.filter(id=>!/fence/i.test(id));
+    assert.equal(village.capstoneFor({owned:withoutOneFence},house),null,house+" waits for its fence too");
+    const full=village.capstoneFor({owned:everything},house);
+    assert.ok(full&&full.name===village.BUILDINGS[house].name,house+" raises its building once complete");
+  }
+});
+
+test("a moved animal keeps its new home, and only known animals are kept",()=>{
+  const moved=village.moveAnimal(village.emptyState(),"mq-sheep-1",{x:4.5,z:-2.25});
+  assert.deepEqual(moved.animals["mq-sheep-1"],{x:4.5,z:-2.25});
+  const bad=village.moveAnimal(moved,"not-an-animal",{x:1,z:1});
+  assert.deepEqual(bad.animals,moved.animals,"an unknown animal changes nothing");
+  const refused=village.moveAnimal(moved,"mq-sheep-1",{x:NaN,z:0});
+  assert.deepEqual(refused.animals["mq-sheep-1"],{x:4.5,z:-2.25},"a bad spot is refused");
+  const restored=village.normalise({animals:{"mq-dog-1":{x:2.5,z:3.5},"junk":{x:0,z:0}}});
+  assert.deepEqual(restored.animals,{"mq-dog-1":{x:2.5,z:3.5}},"only the roaming animals survive a reload");
+  assert.ok(village.ROAMING_IDS.includes("fox"),"the fox is one of them");
 });

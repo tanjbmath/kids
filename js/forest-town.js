@@ -6,7 +6,7 @@
 'use strict';
 const viewport=document.getElementById('town-viewport');
 const scriptURL=document.currentScript&&document.currentScript.src;
-const ASSET_TAG='village-10';
+const ASSET_TAG='village-11';
 if(!viewport)return;
 let view=null, started=false, active=false, pendingVillage=null;
 
@@ -20,6 +20,7 @@ function villageForScene(){
  if(!api||!state)return {placed:{},capstones:[]};
  return {
   placed:state.placed||{},
+  animals:state.animals||{},
   capstones:api.HOUSES.filter(house=>api.capstoneFor(state,house))
  };
 }
@@ -41,6 +42,10 @@ function requestVillage3D(){
   .then(next=>{
    view=next;
    next.onPick(piece=>{
+    if(piece&&piece.animal){
+     if(window.WAVillageUI)window.WAVillageUI.pickedAnimal(piece.animal);
+     return;
+    }
     const id=piece&&piece.id;
     if(!id||!window.forestTownDecorate.edit(id))return;
     if(window.WAVillageUI)window.WAVillageUI.picked(id);
@@ -74,6 +79,10 @@ window.forestTownDecorate={
   if(!spot)return false;
   const item=itemById(id);
   return view.beginPlacement({id,height:item?item.height:1,existing:true,r:Number(spot.r)||0});
+ },
+ moveAnimal(id){
+  if(!view||!id||!view.beginPlacement)return false;
+  return view.beginPlacement({animal:id});
  },
  confirm(){return view?view.confirmPlacement():null;},
  rotate(){if(view)view.rotatePlacement(Math.PI/8);},

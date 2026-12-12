@@ -53,6 +53,7 @@ function renderGuide(){
   const api=rules(), state=currentState(), who=owner();
   const rounds=api?api.ROUNDS_PER_AWARD:8;
   const cap=api?api.DAILY_CAP:2;
+  const setSize=api&&api.SET_SIZE?api.SET_SIZE:13;
   const rows=api&&state&&who?api.progress(state):null;
   let progress;
   if(!rows){
@@ -73,7 +74,7 @@ function renderGuide(){
       '<h3>Win pieces</h3>'+
       '<p>Play '+rounds+' rounds in one house. Then you win a piece from that house.</p>'+
       '<p>Each house gives different things.</p>'+
-      '<p>Finish all 12 and that house\'s building appears.</p>'+
+      '<p>Finish all '+setSize+' and that house\'s building appears.</p>'+
     '</section>'+
     '<section class="village-guide-part village-guide-progress">'+progress+'</section>'+
     '<section class="village-guide-part">'+
@@ -89,6 +90,7 @@ function renderGuide(){
       '<p>Tap a piece to pick it up.</p>'+
       '<p>Drag it onto the grass.</p>'+
       '<p>Tap it again to move it or put it away.</p>'+
+      '<p>Tap an animal to move it. It walks on from there.</p>'+
     '</section>'+
     '<section class="village-guide-part">'+
       '<h3>Move around</h3>'+
@@ -196,7 +198,7 @@ function showBar(title,kind){
   const hint=$("village-place-hint");
   if(hint) hint.textContent=title;
   const confirm=$("village-place-confirm");
-  if(confirm) confirm.textContent=bar.dataset.kind==="pick"?"✓ Keep here":"✓ Place here";
+  if(confirm) confirm.textContent=bar.dataset.kind==="place"?"✓ Place here":"✓ Keep here";
 
   const putBack=$("village-place-remove");
   if(putBack){putBack.hidden=bar.dataset.kind!=="pick";putBack.textContent="Put back in storage";}
@@ -207,8 +209,19 @@ function hideBar(){
   placing=null;
   picked=null;
 }
+function animalName(id){
+  const api=rules();
+  const found=api&&api.ROAMING?api.ROAMING.find(animal=>animal.id===id):null;
+  return found?found.name:"animal";
+}
 function commitSpot(spot){
   if(!spot) return;
+  if(spot.animal){
+    saveVillage(state=>rules().moveAnimal(state,spot.animal,{x:spot.x,z:spot.z}));
+    hideBar();
+    flash("The "+animalName(spot.animal).toLowerCase()+" will live here now.");
+    return;
+  }
   if(picked){
     const id=picked.id;
     const item=rules().itemById(id);
@@ -383,6 +396,13 @@ window.WAVillageUI={
   closeReward,
   placeFromReward,
   flash,
+  // Called by the 3D village when the child taps an animal.
+  pickedAnimal(id){
+    if(!window.forestTownDecorate?.moveAnimal?.(id)) return;
+    picked={animal:id};
+    placing=null;
+    showBar("Move the "+animalName(id).toLowerCase()+", then tap the tick","animal");
+  },
   // Called by the 3D village when the child taps a piece that is already placed.
   picked(id){
     const api=rules();
@@ -397,10 +417,11 @@ window.WAVillageUI={
     if(!info) return;
     if(info.error==="load"){hideBar();flash("That piece could not be loaded just now.");return;}
     // Dragging and letting go is the placement, the way Lumvee does it.
-    if(info.placed){commitSpot({x:info.x,z:info.z,r:info.r});return;}
+    if(info.placed){commitSpot({animal:info.animal||null,x:info.x,z:info.z,r:info.r});return;}
     const hint=$("village-place-hint");
     if(!hint) return;
-    if(picked) hint.textContent=info.ok?"Let go to keep it here":"That spot is taken, drag it somewhere open";
+    if(picked&&picked.animal) hint.textContent=info.ok?"Let go to keep it here":"Not in the water or in a building, find an open spot";
+    else if(picked) hint.textContent=info.ok?"Let go to keep it here":"That spot is taken, drag it somewhere open";
     else if(placing) hint.textContent=info.ok?"Drag it, then let go to place it":"Find an open spot on the grass";
   },
   townHint(){
