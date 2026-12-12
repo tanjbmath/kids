@@ -559,6 +559,17 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const width=2.4+rand()*3.1;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
+  // A southern belt so pulling the camera right back still frames woodland
+  // rather than blank grass.
+  for(let i=0;i<30;i++){
+   const x=(rand()-.5)*70,z=28.5+rand()*14;
+   const width=2.6+rand()*3.4;
+   add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
+  }
+  for(let i=0;i<18;i++){
+   const x=(rand()-.5)*62,z=26+rand()*3.4;
+   add(i%2?'bush':'flowers',x,z,.5+rand()*.4,.8,rand()*Math.PI,.02);
+  }
   const edges=[[44,204],[341,73],[553,125],[1198,87],[1422,102],[1510,204],[17,400],[1510,522],[46,969],[510,984],[1032,984],[1454,1009],[1157,990],[81,367],[1409,215],[43,665],[1382,688],[16,829],[1470,778]];
   for(const [index,[x,z]] of edges.entries()){
    const width=3.2+rand()*2.5;
@@ -667,7 +678,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    view.panZ-=(event.clientY-previous.y)*perPixel*.62;
    clampView();
   });
-  const target=new Vector3(STARTER.x,.73,STARTER.z+8.6);
+  const target=new Vector3(STARTER.x,.73,STARTER.z+10.4);
   const cameraOffset=new Vector3(
    Math.sin(FOLLOW_YAW)*Math.cos(FOLLOW_PITCH),
    Math.sin(FOLLOW_PITCH),
@@ -698,7 +709,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    clock+=dt;
    // A slow breathing drift keeps the scene alive without moving the ground.
    const driftX=Math.sin(clock*.12)*.85,driftZ=Math.cos(clock*.09)*.55;
-   target.set(STARTER.x+view.panX+driftX,.73,STARTER.z+8.6+view.panZ+driftZ);
+   target.set(STARTER.x+view.panX+driftX,.73,STARTER.z+10.4+view.panZ+driftZ);
    camera.position.copy(target).add(cameraOffset);
    camera.lookAt(target);
    updateWalkers(dt);

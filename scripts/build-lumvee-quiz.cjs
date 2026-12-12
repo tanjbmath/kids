@@ -30,8 +30,8 @@ if (!forestTownScript) throw new Error("MiniSTEP forest town script location cha
 const firebaseScript = source.match(/<script src="js\/firebase\.js(?:\?[^"]*)?"><\/script>/)?.[0];
 if (!firebaseScript) throw new Error("MiniSTEP Firebase script location changed");
 const noAccountServices = [
-  '<script src="js/village-collectibles.js?v=village-8"></script>',
-  '<script src="js/village-ui.js?v=village-8"></script>',
+  '<script src="js/village-collectibles.js?v=village-9"></script>',
+  '<script src="js/village-ui.js?v=village-9"></script>',
   '<script src="js/reading-samples.js"></script>',
   '<script src="js/reading.js"></script>',
   forestTownScript,
