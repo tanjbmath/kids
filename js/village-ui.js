@@ -341,7 +341,7 @@ window.WAVillageUI={
   },
   townHint(){
     const api=rules(), state=currentState();
-    if(!api||!state||!owner()) return "";
+    if(!api||!state||!owner()) return "Sign in with the 👤 Account button to collect pieces for your village.";
     const summary=api.progress(state);
     const placeable=summary.owned-summary.placed;
     if(placeable>0&&!summary.placed) return "Tap 🎒 Collection to take your first piece out of storage.";
