@@ -566,6 +566,14 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const width=2.6+rand()*3.4;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
+  // The outermost ring only shows when the camera is pulled right back.
+  for(let i=0;i<64;i++){
+   const ring=i%2?-1:1;
+   const x=(rand()-.5)*96;
+   const z=ring>0?40+rand()*22:-40-rand()*20;
+   const width=3.2+rand()*4.2;
+   add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
+  }
   for(let i=0;i<18;i++){
    const x=(rand()-.5)*62,z=26+rand()*3.4;
    add(i%2?'bush':'flowers',x,z,.5+rand()*.4,.8,rand()*Math.PI,.02);
