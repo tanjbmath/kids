@@ -204,7 +204,7 @@ test("a piece dropped on a tree clears it, and the meadow regrows slowly",()=>{
  const cadence=view.match(/REGROW_EVERY=(\d+)/);
  assert.ok(cadence,"regrowth has a stated cadence");
  assert.ok(Number(cadence[1])>=40&&Number(cadence[1])<=90,"one new tree about every minute, not a burst");
- assert.match(view,/if\(onWater\(x,z\)\|\|nearBridge\(x,z,1\.3\)\)return false;/,"never in the river, and never crowding a bridge");
+ assert.match(view,/if\(!clearOfWater\(x,z,1\.2\)\|\|nearBridge\(x,z,1\.3\)\)return false;/,"never in the river, and never crowding a bridge");
  assert.match(view,/for\(const entry of buildings\)if\(insideBox\(x,z,entry\.box,1\.3\)\)return false;/,"never in a building");
  assert.match(view,/if\(Math\.hypot\(entry\.anchor\.position\.x-x,entry\.anchor\.position\.z-z\)<entry\.radius\+1\.2\)return false;/,"never inside a placed piece");
  assert.match(view,/const spot of clearedSpots\)if\(clock-spot\.at<CLEAR_MEMORY/,"and a clearing stays clear for a while");

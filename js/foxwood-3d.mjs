@@ -27,7 +27,8 @@ const MEADOW={minX:-24,maxX:24,minZ:-18,maxZ:26};
 const PLAZA_Z=pz(462);
 // The one building the village starts with: a modest cottage that reads as the
 // fox's home and the seed of everything else.
-const STARTER={id:'starter-home',model:'starter-home',x:-.6,z:PLAZA_Z+.4,r:.10,width:5.4,depth:4.9};
+// Clear of the river: the cottage and its garden stay on dry ground.
+const STARTER={id:'starter-home',model:'starter-home',x:-.6,z:PLAZA_Z-3.4,r:.10,width:5.4,depth:4.9};
 // Each quiz house raises its own building once its twelve pieces are found.
 // Positions are fixed so the village grows the same way for every child.
 // The river splits the map in two, so three houses stand on each bank.
@@ -40,7 +41,7 @@ const CAPSTONES={
  'math-quiz':{model:'mill',x:13.0,z:9.0,r:-.09,width:5.2,depth:4.6}
 };
 // One river, corner to corner: upper right down to lower left. Two bridges cross it.
-const RIVER={from:[42,-35],to:[-42,42],width:4.4,bend:4.2,bridgeAt:[.34,.63]};
+const RIVER={from:[40,-33],to:[-40,40],width:4.4,bend:6.4,bend2:2.6,bridgeAt:[.3,.62]};
 const SCENERY=['bridge','treeLarge','pine','bush','flowers','rock','bench','fence','lily','greenWell','flagYellow'];
 // Animals that live in the village on their own.
 // The roaming animals, with the same ids the child's saved village uses
@@ -156,23 +157,27 @@ function buildRiver(){
  // and leaves the bottom-left corner, so the map is still cut in two.
  for(let i=0;i<=steps;i++){
   const t=i/steps;
-  const wave=Math.sin(t*Math.PI*2)*RIVER.bend;
+  // Two waves make a proper S rather than a single bow.
+  const wave=Math.sin(t*Math.PI*2)*RIVER.bend+Math.sin(t*Math.PI*4+.6)*RIVER.bend2;
   samples.push({t,x:ax+dx*t+nx*wave,z:az+dz*t+nz*wave});
  }
  for(let i=0;i<=steps;i++){
   const a=samples[Math.max(0,i-1)],b=samples[Math.min(steps,i+1)],s=samples[i];
   const tx=b.x-a.x,tz=b.z-a.z,l=Math.hypot(tx,tz)||1;
   s.tx=tx/l;s.tz=tz/l;s.nx=-s.tz;s.nz=s.tx;
-  const taper=Math.min(1,Math.min(s.t,1-s.t)/.12);
-  const narrow=.18+.82*(taper*taper*(3-2*taper));
-  s.half=(RIVER.width/2)*narrow;
+  // A thin spring at the mountain, widening all the way to a sea at the mouth.
+  const spring=.42+.58*Math.min(1,s.t/.16);
+  const sea=1+2.1*Math.pow(Math.max(0,(s.t-.6)/.4),1.7);
+  s.half=(RIVER.width/2)*spring*sea;
+  // The beach grows as the water opens out.
+  s.beach=.42+.5*Math.min(1,s.t/.2)+2.6*Math.pow(Math.max(0,(s.t-.72)/.28),1.5);
  }
  const left=[],right=[],leftBank=[],rightBank=[];
  for(const s of samples){
   left.push([s.x+s.nx*s.half,s.z+s.nz*s.half]);
   right.push([s.x-s.nx*s.half,s.z-s.nz*s.half]);
-  leftBank.push([s.x+s.nx*(s.half+.42),s.z+s.nz*(s.half+.42)]);
-  rightBank.push([s.x-s.nx*(s.half+.42),s.z-s.nz*(s.half+.42)]);
+  leftBank.push([s.x+s.nx*(s.half+s.beach),s.z+s.nz*(s.half+s.beach)]);
+  rightBank.push([s.x-s.nx*(s.half+s.beach),s.z-s.nz*(s.half+s.beach)]);
  }
  return {samples,steps,poly:left.concat(right.reverse()),bankPoly:leftBank.concat(rightBank.reverse()),
   ax,az,dx,dz,len,ux,uz,nx,nz,half:RIVER.width/2};
@@ -189,9 +194,7 @@ function riverAt(river,x,z){
  if(!best)return null;
  const signed=(x-best.x)*best.nx+(z-best.z)*best.nz;
  const along=(x-best.x)*best.tx+(z-best.z)*best.tz;
- if((best.t<=0&&along<-0.4)||(best.t>=1&&along>0.4)){
-  return {signed:Infinity,half:best.half,sample:best};
- }
+ if(best.t<=0&&along<-0.4)return {signed:Infinity,half:best.half,sample:best};
  return {signed,half:best.half,sample:best};
 }
 function riverSampleAt(river,t){
@@ -313,11 +316,22 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
  }
  // Keep the rendered village equal to the child's saved state: the starter
  // cottage always stands, and each house building appears when its set is done.
+ // Every building plot sits on dry ground, worked out once from the river.
+ const lots=new Map();
+ function lotFor(house){
+  if(!lots.has(house)){
+   const entry=CAPSTONES[house];
+   const spot=findDrySpot(entry.x,entry.z,Math.max(entry.width,entry.depth)*.62);
+   lots.set(house,spot);
+  }
+  return lots.get(house);
+ }
  function setVillage(village){
   const state=village||{placed:{},capstones:[]};
   const capstones=new Set(state.capstones||[]);
   for(const [house,entry] of Object.entries(CAPSTONES)){
-   if(capstones.has(house))addBuilding('capstone:'+house,entry.model,entry.x,entry.z,entry.r,entry.width,entry.depth);
+   const lot=lotFor(house);
+   if(capstones.has(house))addBuilding('capstone:'+house,entry.model,lot.x,lot.z,entry.r,entry.width,entry.depth);
    else removeBuilding('capstone:'+house);
   }
   const wanted=new Map();
@@ -332,7 +346,8 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
     const spot=homes[walker.id];
     if(!spot||!Number.isFinite(Number(spot.x))||!Number.isFinite(Number(spot.z)))continue;
     if(placement&&placement.animal===walker.id)continue;
-    const x=Number(spot.x),z=Number(spot.z);
+    const dry=findDrySpot(Number(spot.x),Number(spot.z),1.1);
+    const x=dry.x,z=dry.z;
     walker.home=[x,z];
     walker.path=null;walker.target=null;
     walker.group.position.set(x,walker.group.position.y,z);
@@ -410,7 +425,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   }
  }
  function meadowSpotFree(x,z){
-  if(onWater(x,z)||nearBridge(x,z,1.3))return false;
+  if(!clearOfWater(x,z,1.2)||nearBridge(x,z,1.3))return false;
   for(const entry of buildings)if(insideBox(x,z,entry.box,1.3))return false;
   for(const [,entry] of placedModels){
    if(Math.hypot(entry.anchor.position.x-x,entry.anchor.position.z-z)<entry.radius+1.2)return false;
@@ -451,6 +466,33 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   if(!raycaster.ray.intersectPlane(groundPlane,tapPoint))return null;
   return {x:tapPoint.x,z:tapPoint.z};
  }
+ // Nothing the village ships with is allowed to sit in the water, whatever
+ // shape the river takes. Defaults are nudged to the nearest dry ground.
+ function findDrySpot(x,z,radius){
+  const clear=(px,pz)=>{
+   if(px<MEADOW.minX||px>MEADOW.maxX||pz<MEADOW.minZ||pz>MEADOW.maxZ)return false;
+   for(const [dx,dz] of [[0,0],[-radius,0],[radius,0],[0,-radius],[0,radius]]){
+    if(onWater(px+dx,pz+dz))return false;
+   }
+   return true;
+  };
+  if(clear(x,z))return {x,z};
+  for(let ring=1.5;ring<=18;ring+=1.5){
+   for(let step=0;step<16;step++){
+    const angle=step*Math.PI/8;
+    const px=x+Math.cos(angle)*ring,pz=z+Math.sin(angle)*ring;
+    if(clear(px,pz))return {x:px,z:pz};
+   }
+  }
+  return {x,z};
+ }
+ // A default object is only placed where its whole footprint is dry.
+ const clearOfWater=(x,z,radius)=>{
+  for(const [dx,dz] of [[0,0],[-radius,0],[radius,0],[0,-radius],[0,radius]]){
+   if(onWater(x+dx,z+dz))return false;
+  }
+  return true;
+ };
  function canPlaceAt(x,z,radius,ignore){
   if(!Number.isFinite(x)||!Number.isFinite(z))return false;
   if(x<MEADOW.minX||x>MEADOW.maxX||z<MEADOW.minZ||z>MEADOW.maxZ)return false;
@@ -695,11 +737,34 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const point=placementPoint(event.clientX,event.clientY);
   if(point)movePlacement(point);
  });
+ // What the finger is on: a placed piece or one of the animals.
+ function pickAt(clientX,clientY){
+  const bounds=canvas.getBoundingClientRect();
+  if(!bounds.width||!bounds.height)return null;
+  mouse.set(2*(clientX-bounds.left)/bounds.width-1,1-2*(clientY-bounds.top)/bounds.height);
+  raycaster.setFromCamera(mouse,camera);
+  for(const walker of walkers){
+   if(raycaster.intersectObject(walker.group,true).length)return {animal:walker.id};
+  }
+  for(const [id,entry] of placedModels){
+   if(raycaster.intersectObject(entry.anchor,true).length)return {id};
+  }
+  return null;
+ }
  canvas.addEventListener('pointerdown',event=>{
   pointer.x=event.clientX;pointer.y=event.clientY;
-  if(!placement)return;
-  const point=placementPoint(event.clientX,event.clientY);
-  if(point)movePlacement(point);
+  if(placement){
+   const point=placementPoint(event.clientX,event.clientY);
+   if(point)movePlacement(point);
+   return;
+  }
+  // Dragging starts on the press, so a piece or an animal can be picked up and
+  // moved in one gesture, exactly like the animals.
+  if(event.isPrimary===false)return;
+  const hit=pickAt(event.clientX,event.clientY);
+  if(!hit)return;
+  if(hit.animal)onPick&&onPick({animal:hit.animal});
+  else onPick&&onPick({id:hit.id});
  });
  canvas.addEventListener('click',event=>{
   if(placement){
@@ -770,10 +835,25 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const [hx,hz]=walker.home;
   let x=clamp(hx+(roamRand()-.5)*spread*2,MEADOW.minX+1.4,MEADOW.maxX-1.4);
   let z=clamp(hz+(roamRand()-.5)*spread*2,MEADOW.minZ+1.4,MEADOW.maxZ-1.4);
+  // A stop that lands in the river would leave the animal walking into the
+  // bank for ever, so keep trying until the spot is dry ground.
+  for(let attempt=0;attempt<14&&onWater(x,z);attempt++){
+   x=clamp(hx+(roamRand()-.5)*spread*2,MEADOW.minX+1.4,MEADOW.maxX-1.4);
+   z=clamp(hz+(roamRand()-.5)*spread*2,MEADOW.minZ+1.4,MEADOW.maxZ-1.4);
+  }
+  if(onWater(x,z)){
+   // Nowhere dry nearby: head for the nearest bridge approach instead.
+   const bridge=nearestBridge(walker.group.position.x,walker.group.position.z);
+   if(bridge){
+    const here=sideOf(walker.group.position.x,walker.group.position.z);
+    const spot=here>0?bridge.plus:bridge.minus;
+    x=spot.x;z=spot.z;
+   }
+  }
   if(river&&roamRand()<.4){
    // Every so often, go and see the far bank instead of milling about.
    const other=-Math.sign(sideOf(walker.group.position.x,walker.group.position.z))||1;
-   for(let attempt=0;attempt<10;attempt++){
+   for(let attempt=0;attempt<12;attempt++){
     const tx=clamp(hx+(roamRand()-.5)*spread*2.4,MEADOW.minX+1.4,MEADOW.maxX-1.4);
     const tz=clamp(hz+(roamRand()-.5)*spread*2.4,MEADOW.minZ+1.4,MEADOW.maxZ-1.4);
     if(!onWater(tx,tz)&&Math.sign(sideOf(tx,tz))===other){x=tx;z=tz;break;}
@@ -787,6 +867,16 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    if((!walker.path||!walker.path.length)&&walker.rest<=0)newTarget(walker);
    if(walker.rest>0){walker.rest-=dt;if(walker.mixer)walker.mixer.update(dt);continue;}
    if(!walker.path||!walker.path.length){continue;}
+   // If it has not actually got anywhere in a few seconds, look again.
+   walker.stuckTimer=(walker.stuckTimer||0)+dt;
+   if(walker.stuckTimer>3){
+    const moved=Math.hypot(walker.group.position.x-(walker.lastX??walker.group.position.x),
+     walker.group.position.z-(walker.lastZ??walker.group.position.z));
+    walker.lastX=walker.group.position.x;walker.lastZ=walker.group.position.z;
+    walker.stuckTimer=0;
+    if(moved<.12){walker.path=null;walker.target=null;walker.rest=.2;}
+   }
+   if(!walker.path||!walker.path.length){continue;}
    const next=walker.path[0];
    const dx=next.x-walker.group.position.x,dz=next.z-walker.group.position.z;
    const distance=Math.hypot(dx,dz);
@@ -799,7 +889,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
     walker.path=null;
     walker.target=null;
     walker.rest=.9+roamRand()*3.4;
-    if(walker.walkClip&&walker.idleClip)walker.walkClip.crossFadeTo(walker.idleClip,.25,false),walker.idleClip.play();
+    if(walker.walkClip&&walker.idleClip){walker.walkClip.crossFadeTo(walker.idleClip,.25,false);walker.idleClip.play();walker.action=walker.idleClip;}
     if(walker.mixer)walker.mixer.update(dt);
     continue;
    }
@@ -828,10 +918,11 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
 
  try {
   await loadStyle();
-  const names=[...new Set([...Object.values(CAPSTONES).map(entry=>entry.model),...SCENERY,'starter-home'])];
+  const names=[...new Set([...Object.values(CAPSTONES).map(entry=>entry.model),...SCENERY,'starter-home','mountain'])];
   const [loaded,avatar]=await Promise.all([
    Promise.all(names.map(async name=>{
-    const url=name==='starter-home'?collectibleURL('starter-home'):villageURL(name);
+    const url=name==='starter-home'?collectibleURL('starter-home')
+     :name==='mountain'?collectibleURL('wm-mountain'):villageURL(name);
     return [name,prepareModel((await loader.loadAsync(url)).scene)];
    })),
    loader.loadAsync(new URL('../assets/forest-town/characters/fox-ministep.glb',import.meta.url).href)
@@ -886,6 +977,18 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
     minus:{x:cx-sample.nx*approach,z:cz-sample.nz*approach}});
   }
 
+  // The river comes out of a mountain at the top right and runs to the sea at
+  // the bottom left, so it has somewhere to come from and go to.
+  const source=river.samples[0],mouth=river.samples[river.samples.length-1];
+  add('mountain',source.x-1.5,source.z+1.5,17,17,.35);
+  add('rock',source.x-6,source.z+5,2.6,3.1,.8);
+  add('rock',source.x+4.5,source.z+6,2.1,2.4,1.9);
+  add('rock',source.x-2,source.z+8.5,1.8,2.1,.3);
+  // A couple of sandbars and a jetty rock where the river opens into the sea.
+  add('rock',mouth.x+2,mouth.z-5,3.1,3.4,1.2);
+  add('rock',mouth.x-4,mouth.z-1,2.4,2.7,2.4);
+  for(const [x,z] of [[mouth.x+1,mouth.z-2],[mouth.x-2.5,mouth.z+2],[mouth.x+4,mouth.z-6.5]])add('lily',x,z,.9,.95,0,.06);
+
   const rand=seeded(3319);
   for(const [x,z] of [[-6.4,-9.6],[2.2,-6.0],[10.4,0.6],[-14.0,4.4],[16.2,7.4]])if(!inWater(x,z))add('lily',x,z,.71,.75,x,.06);
   for(const [x,z] of [[-8.4,-16.2],[10.6,-13.4],[-12.4,6.6],[11.4,10.2]])if(!inWater(x,z))lamp(scene,x,z);
@@ -900,13 +1003,13 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   for(let i=0;i<40;i++){
    const x=(i%2?1:-1)*(23.4+rand()*13),z=(rand()-.49)*74;
    const width=2.7+rand()*3.6;
-   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(!clearOfWater(x,z,width*.45)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   for(let i=0;i<24;i++){
    const x=(rand()-.5)*52,z=-27.5-rand()*11.2;
    const width=2.4+rand()*3.1;
-   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(!clearOfWater(x,z,width*.45)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   // A southern belt so pulling the camera right back still frames woodland
@@ -914,7 +1017,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   for(let i=0;i<30;i++){
    const x=(rand()-.5)*70,z=28.5+rand()*14;
    const width=2.6+rand()*3.4;
-   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(!clearOfWater(x,z,width*.45)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   // The outermost ring only shows when the camera is pulled right back.
@@ -923,7 +1026,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const x=(rand()-.5)*96;
    const z=ring>0?40+rand()*22:-40-rand()*20;
    const width=3.2+rand()*4.2;
-   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(!clearOfWater(x,z,width*.45)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   for(let i=0;i<18;i++){
@@ -933,7 +1036,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const edges=[[44,204],[341,73],[553,125],[1198,87],[1422,102],[1510,204],[17,400],[1510,522],[46,969],[510,984],[1032,984],[1454,1009],[1157,990],[81,367],[1409,215],[43,665],[1382,688],[16,829],[1470,778]];
   for(const [index,[x,z]] of edges.entries()){
    const width=3.2+rand()*2.5;
-   if(onWater(px(x),pz(z))||nearBridge(px(x),pz(z),2.6))continue;
+   if(!clearOfWater(px(x),pz(z),width*.45)||nearBridge(px(x),pz(z),2.6))continue;
    add(index%3?'treeLarge':'pine',px(x),pz(z),width,width,rand()*Math.PI);
    shadow(scene,px(x),pz(z),1.6,1.15);
   }
@@ -950,8 +1053,8 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    add(i%5?'flowers':'bush',x,z,.3+rand()*.3,.7,rand()*Math.PI,.02);
   }
   for(const [x,z] of [[-9.4,13.6],[9.6,13.9],[-10.4,4.2],[10.6,3.4],[-2.6,15.6],[5.4,16.2],[-16.5,19.5],[15.8,20.4],[-18.2,8.4],[17.4,9.2],[0,22.6],[-14.6,-4.6],[-4.4,-4.6],[7.6,-9.4],[-2.6,-16.4],[12.4,-4.6]]){
-   if(onWater(x,z)||nearBridge(x,z,3.6))continue;
    const width=1.9+rand()*1.1;
+   if(!clearOfWater(x,z,width*.45)||nearBridge(x,z,3.6))continue;
    addMeadowTree(x,z,width);
    shadow(scene,x,z,width*.3,width*.24);
   }
@@ -975,11 +1078,12 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const find=clipFinder(avatar.animations||[]);
    const mixer=new AnimationMixer(mesh.template);
    const idle=find('idle'),walk=find('walk');
-   const foxWalker={id:'fox',kind:'fox',size:3.35,speed:1.15,home:[STARTER.x,STARTER.z],target:null,path:null,rest:0,
+   const foxHome=findDrySpot(STARTER.x+2.4,STARTER.z+2.6,1.6);
+   const foxWalker={id:'fox',kind:'fox',size:3.35,speed:1.15,home:[foxHome.x,foxHome.z],target:null,path:null,rest:0,
     group:foxGroup,mixer,idleClip:idle?mixer.clipAction(idle):null,walkClip:walk?mixer.clipAction(walk):null};
    foxWalker.action=foxWalker.idleClip||foxWalker.walkClip;
    foxWalker.action&&foxWalker.action.play();
-   foxGroup.position.set(STARTER.x+2.4,0,STARTER.z+2.6);
+   foxGroup.position.set(foxHome.x,0,foxHome.z);
    shadow(scene,foxGroup.position.x,foxGroup.position.z,.69,.44).position.y=.119;
    scene.add(foxGroup);
    walkers.push(foxWalker);
@@ -987,9 +1091,10 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   for(const animal of ANIMALS){
    for(let i=0;i<animal.count;i++){
     const offset=(i-(animal.count-1)/2)*1.7;
+    const home=findDrySpot(animal.home[0]+offset,animal.home[1]+1.2,1.2);
     const walker=addWalker({model:animal.id,size:animal.size,speed:animal.speed,id:animal.id+'-'+(i+1),
-     home:[animal.home[0]+offset,animal.home[1]],kind:'animal'});
-    walker.group.position.set(animal.home[0]+offset,0,animal.home[1]+1.2);
+     home:[home.x,home.z],kind:'animal'});
+    walker.group.position.set(home.x,0,home.z);
    }
   }
 
