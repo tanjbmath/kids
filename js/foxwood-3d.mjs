@@ -41,7 +41,11 @@ const CAPSTONES={
  'math-quiz':{model:'mill',x:13.0,z:9.0,r:-.09,width:5.2,depth:4.6}
 };
 // One river, corner to corner: upper right down to lower left. Two bridges cross it.
-const RIVER={from:[40,-33],to:[-40,40],width:4.4,bend:6.4,bend2:2.6,bridgeAt:[.3,.62]};
+// The river runs from a mountain at the top right to a sea at the bottom left,
+// and both ends are inside the default camera frame, so a child on a phone sees
+// where the water comes from and where it goes.
+const RIVER={from:[11,-19],to:[-13,26],width:4.4,bend:3.4,bend2:1.2,bridgeAt:[.34,.68]};
+const RIVER_FRAME={z:46,min:18};
 const SCENERY=['bridge','treeLarge','pine','bush','flowers','rock','bench','fence','lily','greenWell','flagYellow'];
 // Animals that live in the village on their own.
 // The roaming animals, with the same ids the child's saved village uses
@@ -167,7 +171,7 @@ function buildRiver(){
   s.tx=tx/l;s.tz=tz/l;s.nx=-s.tz;s.nz=s.tx;
   // A thin spring at the mountain, widening all the way to a sea at the mouth.
   const spring=.42+.58*Math.min(1,s.t/.16);
-  const sea=1+2.1*Math.pow(Math.max(0,(s.t-.6)/.4),1.7);
+  const sea=1+3.4*Math.pow(Math.max(0,(s.t-.58)/.42),1.6);
   s.half=(RIVER.width/2)*spring*sea;
   // The beach grows as the water opens out.
   s.beach=.42+.5*Math.min(1,s.t/.2)+2.6*Math.pow(Math.max(0,(s.t-.72)/.28),1.5);
@@ -980,14 +984,19 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   // The river comes out of a mountain at the top right and runs to the sea at
   // the bottom left, so it has somewhere to come from and go to.
   const source=river.samples[0],mouth=river.samples[river.samples.length-1];
-  add('mountain',source.x-1.5,source.z+1.5,17,17,.35);
-  add('rock',source.x-6,source.z+5,2.6,3.1,.8);
-  add('rock',source.x+4.5,source.z+6,2.1,2.4,1.9);
-  add('rock',source.x-2,source.z+8.5,1.8,2.1,.3);
-  // A couple of sandbars and a jetty rock where the river opens into the sea.
-  add('rock',mouth.x+2,mouth.z-5,3.1,3.4,1.2);
-  add('rock',mouth.x-4,mouth.z-1,2.4,2.7,2.4);
-  for(const [x,z] of [[mouth.x+1,mouth.z-2],[mouth.x-2.5,mouth.z+2],[mouth.x+4,mouth.z-6.5]])add('lily',x,z,.9,.95,0,.06);
+  // The mountain stands at the head of the river, so the water comes out of its
+  // foot: the spring is pushed up against the mountain's downhill side.
+  const mountainX=source.x-source.tx*5.6, mountainZ=source.z-source.tz*5.6;
+  add('mountain',mountainX,mountainZ,15,15,Math.atan2(source.tx,source.tz));
+  // Nothing is built on the mountain.
+  buildings.push({id:'mountain',x:mountainX,z:mountainZ,width:15,depth:15,
+   box:{minX:mountainX-6.2,maxX:mountainX+6.2,minZ:mountainZ-6.2,maxZ:mountainZ+6.2}});
+  add('rock',source.x+3.2,source.z+1.4,2.2,2.6,.8);
+  add('rock',source.x-1.6,source.z+3.6,1.8,2.1,1.9);
+  // Sandbars and rocks where the river opens out into the sea.
+  add('rock',mouth.x-3,mouth.z-6,3.1,3.4,1.2);
+  add('rock',mouth.x+5,mouth.z-3,2.4,2.7,2.4);
+  for(const [x,z] of [[mouth.x-1,mouth.z-3],[mouth.x+3,mouth.z+2],[mouth.x-6,mouth.z+1]])add('lily',x,z,.9,.95,0,.06);
 
   const rand=seeded(3319);
   for(const [x,z] of [[-6.4,-9.6],[2.2,-6.0],[10.4,0.6],[-14.0,4.4],[16.2,7.4]])if(!inWater(x,z))add('lily',x,z,.71,.75,x,.06);
@@ -1145,7 +1154,9 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    view.panZ-=(event.clientY-previous.y)*perPixel*.62;
    clampView();
   });
-  const target=new Vector3(STARTER.x,.73,STARTER.z+10.4);
+  // Centred on the river's middle, so both ends sit near opposite corners.
+  const frameX=(RIVER.from[0]+RIVER.to[0])/2,frameZ=(RIVER.from[1]+RIVER.to[1])/2+5;
+  const target=new Vector3(frameX,.73,frameZ);
   const cameraOffset=new Vector3(
    Math.sin(FOLLOW_YAW)*Math.cos(FOLLOW_PITCH),
    Math.sin(FOLLOW_PITCH),
@@ -1158,7 +1169,13 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    }
    const aspect=width/height,portrait=width<=650&&aspect<.87;
    // Show the whole village: the cottage, its six building plots and the river.
-   const baseWidth=portrait?10.8:Math.max(13.5,15.9*aspect);
+   // Fit the river's whole length in frame at the default zoom, on any screen:
+   // the mountain at the top right and the sea at the bottom left both show.
+   // The camera looks down at an angle, so a length of ground along the river
+   // takes less screen height than it measures. Fit the river's whole run at the
+   // default zoom: the mountain sits on the top-right edge, the sea on the
+   // bottom-left edge, and both are in frame on a phone without zooming out.
+   const baseWidth=Math.max(RIVER_FRAME.min,RIVER_FRAME.z*Math.sin(FOLLOW_PITCH)*aspect);
    const halfWidth=baseWidth/view.zoom;
    const halfHeight=halfWidth/aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;
@@ -1175,7 +1192,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    clock+=dt;
    // A slow breathing drift keeps the scene alive without moving the ground.
    const driftX=Math.sin(clock*.12)*.85,driftZ=Math.cos(clock*.09)*.55;
-   target.set(STARTER.x+view.panX+driftX,.73,STARTER.z+10.4+view.panZ+driftZ);
+   target.set(frameX+view.panX+driftX,.73,frameZ+view.panZ+driftZ);
    camera.position.copy(target).add(cameraOffset);
    camera.lookAt(target);
    updateWalkers(dt);

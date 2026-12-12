@@ -139,7 +139,8 @@ test("the river runs corner to corner and two bridges cross it",()=>{
  assert.ok(from&&to,"the river has two ends");
  const [ax,az]=[Number(from[1]),Number(from[2])],[bx,bz]=[Number(to[1]),Number(to[2])];
  assert.ok(ax>0&&bx<0&&az<0&&bz>0,"it runs from the upper right to the lower left");
- assert.ok(Math.abs((bx-ax)+(bz-az))<12,"and it is a clean diagonal, not a bend");
+ assert.ok(Math.hypot(bx-ax,bz-az)>30,"it crosses the whole village, corner to corner");
+ assert.ok(bx<ax&&bz>az,"and it runs down and to the left");
  const bridges=river[1].match(/bridgeAt:\[([^\]]*)\]/);
  assert.equal(bridges[1].split(",").length,2,"two bridges");
  assert.match(view,/for\(const t of RIVER\.bridgeAt\)/,"both are built from that list");
