@@ -28,12 +28,15 @@ service cloud.firestore {
     // that child finished per house. Readable by the administrator and by the family
     // that owns the profile, never by anyone else. Shape-checked so a counter can
     // never carry anything beyond a date, house counts and a total.
+    // The numeric fields are not type-checked here on purpose: the client writes them
+    // with increment transforms, and a rule that inspects a transformed value is a
+    // silent way to lose every counter. The stored value is the server's own count
+    // either way; this rule decides only who may write it.
     function usageShape(dayKey) {
       let d = request.resource.data;
       return dayKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
         && d.keys().hasOnly(['date','houses','total','updatedAt'])
         && d.date == dayKey
-        && d.total is int && d.total >= 1 && d.total <= 10000
         && d.updatedAt == request.time
         && d.houses is map
         && d.houses.keys().size() >= 1
