@@ -69,10 +69,9 @@ function renderSheet(){
       const owned=state.owned.includes(item.id);
       const placed=owned&&state.placed[item.id];
       const cls="village-card"+(owned?" village-card--owned":" village-card--locked")+(placed?" village-card--placed":"");
-      const action=!owned?null:(placed?{label:"Placed ✓",mode:"placed"}:{label:"Place",mode:"place"});
-      const hint=owned?(placed?"In your village":"Tap to place"):RARITY_LABEL[item.rarity];
+      const hint=owned?(placed?"Tap to move":"Tap to place"):RARITY_LABEL[item.rarity];
       return '<button type="button" class="'+cls+'" data-item="'+escapeHtml(item.id)+'"'+
-        (action&&action.mode==="place"?"":" disabled")+' aria-label="'+escapeHtml(item.name+(owned?(placed?", in your village":", tap to place"):", not found yet"))+'">'+
+        (owned?"":" disabled")+' aria-label="'+escapeHtml(item.name+(owned?(placed?", in your village, tap to move":", tap to place"):", not found yet"))+'">'+
         '<span class="village-card-art">'+(owned?thumb(item):'<span class="village-thumb-emoji village-thumb-emoji--locked" aria-hidden="true">?</span>')+'</span>'+
         '<span class="village-card-name">'+escapeHtml(owned?item.name:"???")+'</span>'+
         '<span class="village-card-meta"><span class="village-rarity village-rarity--'+item.rarity+'"></span>'+escapeHtml(hint)+'</span>'+
