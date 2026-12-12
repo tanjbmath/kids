@@ -626,7 +626,8 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const pointers=new Map();
   let pinch=null;
   function clampView(){
-   view.zoom=clamp(view.zoom,.62,1.85);
+   // Far enough out to see the whole village in one frame on a phone.
+   view.zoom=clamp(view.zoom,.4,1.85);
    view.panX=clamp(view.panX,-15,15);
    view.panZ=clamp(view.panZ,-9,15);
   }

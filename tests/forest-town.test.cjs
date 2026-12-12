@@ -184,7 +184,7 @@ test("the map is bigger than the screen and moves with two fingers",()=>{
  assert.match(view,/pointers\.size>=2&&pinch/);
  assert.match(view,/view\.zoom\*=distance\/pinch\.distance/,"pinch zooms");
  assert.match(view,/view\.panX-=/,"two fingers pan");
- assert.match(view,/view\.zoom=clamp\(view\.zoom,\.62,1\.85\)/);
+ assert.match(view,/view\.zoom=clamp\(view\.zoom,\.4,1\.85\)/,"zooming right out shows the whole map");
  assert.match(view,/view\.panX=clamp\(view\.panX,-15,15\)/);
  assert.match(view,/if\(placement\)return;\n   view\.panX/,"dragging places a piece instead of panning while decorating");
  assert.match(view,/const halfWidth=baseWidth\/view\.zoom/);
