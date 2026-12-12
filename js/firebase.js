@@ -75,6 +75,28 @@
   function scoreRef(uid, number){
     return db.collection("leaderboard").doc(number === "1" ? uid : uid + "~" + number);
   }
+  // The houses a usage counter may record. Kept in step with usageShape() in
+  // firestore.rules; anything else is skipped rather than written and refused.
+  const USAGE_MODES = ["sentence-builder","fill-in-the-blank","word-detective","word-match","story-blanks","arithmetic-practice","math-word-problems","math-quiz","chinese-reading"];
+  // Usage counters live beside the profile, one document per day, holding how many
+  // rounds that profile finished in each house. No name, no new identifier: the
+  // document is keyed by the profile that already exists and the date.
+  function usageRef(uid, number, dayKey){
+    return childRef(uid, number).collection("usage").doc(dayKey);
+  }
+  // Deliberately outside the attempt transaction and deliberately silent: a counter
+  // that fails must never cost a child the round they just finished.
+  async function bumpUsage(uid, number, dayKey, mode){
+    if(!USAGE_MODES.includes(mode)) return;
+    try{
+      await usageRef(uid, number, dayKey).set({
+        date: dayKey,
+        houses: {[mode]: firebase.firestore.FieldValue.increment(1)},
+        total: firebase.firestore.FieldValue.increment(1),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, {merge:true});
+    }catch(e){ /* usage counters are best-effort only */ }
+  }
   const panelTitles = {
     signin:"Parent login", leaderboard:"Village leaderboard", family:"Family profiles",
     nickname:"Create a child profile", dashboard:"My backpack", access:"Family access", admin:"Profile administration"
@@ -327,6 +349,9 @@
       tx.set(scoreRef(run.uid,run.number),{displayName:d.displayName,...totals});
       return {duplicate:false,xpAwarded:xp};
     }).then(async result=>{
+      // Fire and forget: the round is already saved, and a slow counter must not
+      // hold up the "Progress saved" message.
+      if(!result.duplicate) bumpUsage(run.uid, run.number, utcDate, mode);
       if(user?.uid===run.uid && slot===run.number){
         status("Progress saved for "+profile.displayName+".");
         if($("wa-profile-modal").classList.contains("open") && $("wa-dashboard-view").style.display!=="none") await refreshDashboard();
