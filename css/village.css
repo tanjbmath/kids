@@ -125,3 +125,16 @@
 @media (prefers-reduced-motion: reduce){
   .village-sheet,.village-sheet-panel,.village-reward,.village-reward-card {transition:none;}
 }
+
+/* ---------- the village itself: starter cottage and house capstones ---------- */
+.village-village {border-block-end:2px dashed #e3dbc4;padding-block-end:14px;}
+.village-buildings {display:flex;flex-wrap:wrap;gap:6px;}
+.village-building {
+  display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:12px;
+  border:2px solid #e3dbc4;background:#fff;color:#6b6552;
+  font:700 12px/1.2 Nunito,sans-serif;
+}
+.village-building em {font-style:normal;font-weight:800;color:#9a9179;}
+.village-building--standing {border-color:#bfe4c8;background:#f4fbf6;color:#2f5d41;}
+.village-building--standing em {color:#3f7d54;}
+.village-building--standing:first-child {border-color:#d9c9a3;background:#fff8e6;color:#6a5327;}

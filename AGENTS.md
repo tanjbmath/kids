@@ -226,11 +226,21 @@ Mixed difficulty means the full eligible compact pool, not an unfiltered archive
   language, and the Lumvee integration before requesting shipment approval.
 
 ## Foxwood Village collectibles
-The village is the reward loop for the six quiz houses, not a seventh game.
+The village is the reward loop for the six quiz houses, not a seventh game and
+not a place to walk around.
+- The village opens as empty grass with one modest cottage (`STARTER`, the
+  fox's home) and the fox already roaming. There is no player-driven avatar, no
+  joystick, no Interact button and no walking collision: the fox and the village
+  animals move on their own. Quizzes are entered from the home screen only, so
+  never route a quiz through the village again.
 - Each house owns a bank of twelve pieces in `js/village-collectibles.js`
   (`BANKS`). Every `ROUNDS_PER_AWARD` (8) finished rounds of one house awards one
   random piece from that house's bank, so finishing a village means playing every
   house. Higher difficulty raises the chance of a rarer piece.
+- A house's building is its capstone and is never in the bank: `BUILDINGS` names
+  one model per house and `capstoneFor()` raises it when all twelve pieces are
+  owned, after the set rather than instead of it. The capstone is derived from
+  ownership, so there is no second flag that can drift.
 - No duplicates until that house's set is complete; after that a duplicate pays
   `DUPLICATE_XP` bonus XP instead. `DAILY_CAP` (2) pieces can be earned per local
   day; a finished milestone waits for tomorrow rather than being spent.
@@ -240,12 +250,16 @@ The village is the reward loop for the six quiz houses, not a seventh game.
   outside that transaction: two tabs must not hand out the same piece twice.
 - The reward card is queued and shown at the end of the round or the next screen
   change (`js/village-ui.js`). It must never open over a question screen.
-- Placements are saved per child profile. `js/forest-town.js` decides whether a
-  spot is legal (meadow only, off the river, clear of houses, trees, the fox and
-  other pieces); `js/foxwood-3d.mjs` draws the ghost and the placed pieces.
+- The collection sheet is storage. Taking a piece out puts it on the map; putting
+  it back returns it to storage and keeps ownership, so it can go out again.
+  Dragging the ghost and letting go is the placement, the way Lumvee does it.
+- `js/foxwood-3d.mjs` owns the legal-spot rules (meadow only, off the river,
+  clear of the cottage, the raised buildings, other pieces and the fox) and draws
+  the ghost, the placed pieces and the roaming animals.
 - Models live in `assets/forest-town/collectibles/` with their attribution, and
   the reward card and collection sheet use the offline PNG renders in `thumbs/`
-  rather than starting a second 3D scene.
-- Bump the `?v=` tag on `js/forest-town.js`, `css/village.css`, `js/firebase.js`
-  and `js/village-ui.js` when village art or behaviour changes, and keep
-  `tests/village-collectibles.test.cjs` green.
+  rather than starting a second 3D scene. Thumbnails are rendered from four sides
+  and the fullest silhouette wins, so animals read side-on.
+- Bump the `?v=` tag in `index.html` (and `ASSET_TAG` in `js/forest-town.js`) when
+  village art or behaviour changes, and keep `tests/village-collectibles.test.cjs`
+  and `tests/forest-town.test.cjs` green.

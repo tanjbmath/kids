@@ -45,12 +45,12 @@ test("sentence, vocabulary and cloze bank integrity in all three languages", () 
 test("Word Match keeps formerly dictation-only vocabulary in the unified bank", () => {
   const html=read("index.html");
   const source=read("js/app.js");
-  const town=read("js/forest-town.js");
+  const directory=read("js/learning-houses.js");
   assert.ok(!html.includes('screen-vocab-mode'));
   assert.ok(!html.includes('vocab-dictation-banner'));
   assert.ok(!source.includes('vocabDictationMode'));
   assert.match(source, /category === "mixed" && difficulty === "mixed"\s*\? shuffle\(typeof wordMatchCards === "function" \? wordMatchCards/);
-  assert.match(town, /target:'vocab-base',label:'Word Match'/);
+  assert.match(html, /data-target="vocab-base"|data-house="word-match"/,"the home directory still opens Word Match");
   assert.ok(app.WORD_BANK.length >= 871);
   for(const word of app.WORD_BANK) assert.ok(!Object.hasOwn(word, 'dictation'));
   for(const chinese of ['鸡冠花', '草绳', '分秒必争', '珍惜']) {

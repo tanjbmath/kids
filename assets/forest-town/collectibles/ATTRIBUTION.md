@@ -10,7 +10,7 @@ No model, texture or material was modified.
 | Source pack | Licence | Pieces |
 | --- | --- | --- |
 | [KayKit Forest Nature 1.0 FREE](https://kaylousberg.itch.io/kaykit-forest) | CC0 1.0 | `wd-grass`, `wd-rock`, `wd-deadtree`, `wm-crate`, `wm-wood`, `wm-flint`, `wm-tree`, `wm-chest`, `wm-waystone`, `wm-beacon`, `wm-pillar`, `wm-mountain`, `ap-barricade`, `sb-inn`, `sn-banner` |
-| [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | CC0 1.0 | `wd-crop`, `wd-soil`, `wd-stump`, `wd-gate`, `wm-barrel`, `wm-sack`, `ap-shovel`, `ap-bucket`, `ap-wheelbarrow`, `ap-weigh`, `sb-tent`, `sb-flagred`, `sb-flagblue`, `sb-flaggreen`, `sb-market`, `sb-guesthouse`, `sn-pointy`, `sn-square`, `sn-wall`, `sn-flaggold`, `sn-well`, `sn-mapmaker`, `sn-study`, `sn-sawmill`, `sn-granary` |
+| [KayKit Medieval Hexagon Pack 1.0](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | CC0 1.0 | `starter-home` (the fox cottage the village starts with), `wd-crop`, `wd-soil`, `wd-stump`, `wd-gate`, `wm-barrel`, `wm-sack`, `ap-shovel`, `ap-bucket`, `ap-wheelbarrow`, `ap-weigh`, `sb-tent`, `sb-flagred`, `sb-flagblue`, `sb-flaggreen`, `sb-market`, `sb-guesthouse`, `sn-pointy`, `sn-square`, `sn-wall`, `sn-flaggold`, `sn-well`, `sn-mapmaker`, `sn-study`, `sn-sawmill`, `sn-granary` |
 | [KayKit Dungeon Remastered 1.0](https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0) | CC0 1.0 | `sb-bench` |
 | [KayKit Adventurers 1.0](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 1.0 | `ap-mug` |
 | [KayKit RPG Tools Bits 1.0 archive](https://github.com/GeorgeQLe/assets-kaykit-3d-props) | CC0 1.0 | `ap-mallet` |

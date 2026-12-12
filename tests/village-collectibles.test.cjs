@@ -234,16 +234,15 @@ test("the reward card waits for the results screen and never covers a question",
   assert.match(ui,/new MutationObserver/);
 });
 
-test("placement only accepts open ground and keeps the fox out of placed pieces",()=>{
+test("placement only accepts open ground, and the village keeps the child's pieces",()=>{
   const town=read("js/forest-town.js");
-  assert.match(town,/function canPlacePiece\(x,z,radius\)/);
-  assert.match(town,/if\(collide\(worldX,worldY\)\)return false/);
-  assert.match(town,/waterCollision\(worldX\+dx,worldY\+dy\)/);
-  assert.match(town,/if\(placedCollision\(cx,foot\)\)return true/,"placed pieces are solid for the fox");
-  assert.match(town,/window\.forestTownDecorate=/);
+  assert.match(town,/window\.forestTownDecorate=/,"the sheet talks to the village through one bridge");
+  assert.match(town,/setVillage/);
   const three=read("js/foxwood-3d.mjs");
-  assert.match(three,/setPlacementGuard/);
+  assert.match(three,/function canPlaceAt\(x,z,radius,ignore\)/);
+  assert.match(three,/insidePolygon\(x\+dx,z\+dz,waterPolygon\)/,"the river stays clear");
+  assert.match(three,/for\(const entry of buildings\)/,"buildings stay clear");
   assert.match(three,/beginPlacement/);
   assert.match(three,/assets\/forest-town\/collectibles\/'\+id\+'\.glb/);
-  assert.match(three,/setPlaced/);
+  assert.match(three,/function setVillage/);
 });

@@ -153,6 +153,44 @@ const BANKS = {
 
 const HOUSES = Object.keys(BANKS);
 
+// The village starts with one modest cottage: the fox's home, and the seed the
+// rest of the village grows from.
+const STARTER = {
+  id:"starter-home",
+  name:"Fox Cottage",
+  emoji:"🏡",
+  model:"starter-home",
+  note:"Where the fox lives"
+};
+
+// Each quiz house raises its own building as the capstone of its twelve-piece
+// set. The building is never in the bank and never in the collection: it
+// appears on the map when that house's set is complete, after the last piece,
+// and it stays. Change the model or the position here only.
+const BUILDINGS = {
+  "word-detective":      {name:"Owl Archive",       model:"owlArchive"},
+  "word-match":          {name:"Word Cottage",      model:"cottageRed"},
+  "arithmetic-practice": {name:"Forge",             model:"forge"},
+  "story-blanks":        {name:"Hearth Hall",       model:"hearthHall"},
+  "sentence-builder":    {name:"Schoolhouse",       model:"schoolhouse"},
+  "math-quiz":           {name:"Mill",              model:"mill"}
+};
+
+// A house building is raised exactly when every piece in its bank is owned.
+// Derived from ownership on purpose: there is no second flag that can drift.
+function capstoneFor(rawState, house){
+  const bank=BANKS[house];
+  if(!bank)return null;
+  const state=normalise(rawState);
+  const complete=bank.items.every(item=>state.owned.includes(item.id));
+  return complete?{...BUILDINGS[house],house}:null;
+}
+
+function capstones(rawState){
+  return HOUSES.map(house=>capstoneFor(rawState,house)).filter(Boolean);
+}
+
+
 function emptyState(){
   return {v:STATE_VERSION, rounds:{}, owned:[], placed:{}, daily:{date:"",earned:0}};
 }
@@ -283,12 +321,20 @@ function progress(rawState){
       complete:owned>=bank.items.length
     };
   }
+  for(const house of HOUSES){
+    const building=capstoneFor(state,house);
+    rows[house].capstone=building;
+    rows[house].raised=Boolean(building);
+  }
   const total=Object.values(rows).reduce((sum,row)=>sum+row.total,0);
   const owned=Object.values(rows).reduce((sum,row)=>sum+row.owned,0);
+  const raised=Object.values(rows).filter(row=>row.raised).length;
   return {
     rows, total, owned, complete:owned>=total,
     earnedToday:state.daily.date?state.daily.earned:0, cap:DAILY_CAP,
-    placed:Object.keys(state.placed).length
+    placed:Object.keys(state.placed).length,
+    inStorage:owned-Object.keys(state.placed).length,
+    raised, starter:STARTER
   };
 }
 
@@ -323,8 +369,9 @@ function removeItem(rawState, id){
 
 const api={
   ROUNDS_PER_AWARD, DAILY_CAP, DUPLICATE_XP, STATE_VERSION, RARITIES, RARITY_CHANCE,
-  BANKS, HOUSES, emptyState, normalise, itemById, houseOf, missingFor, rollRarity,
-  pickItem, applyRound, progress, canPlace, placeItem, moveItem, removeItem
+  BANKS, HOUSES, STARTER, BUILDINGS, emptyState, normalise, itemById, houseOf, missingFor,
+  rollRarity, pickItem, applyRound, progress, canPlace, placeItem, moveItem, removeItem,
+  capstoneFor, capstones
 };
 global.WAVillage=api;
 if(typeof module!=="undefined"&&module.exports)module.exports=api;

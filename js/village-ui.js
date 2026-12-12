@@ -58,20 +58,33 @@ function renderSheet(){
   }
   const summary=api.progress(state);
   if(note){
-    note.textContent=summary.owned+" of "+summary.total+" pieces · "+
+    note.textContent=summary.owned+" of "+summary.total+" pieces · "+summary.inStorage+" in storage · "+
       (summary.earnedToday>=summary.cap
         ? "today's "+summary.cap+" pieces are earned, more tomorrow"
         : summary.earnedToday+" of "+summary.cap+" earned today");
   }
-  body.innerHTML=api.HOUSES.map(house=>{
+  const villageBlock='<section class="village-house village-village">'+
+    '<header class="village-house-head"><span class="village-house-emoji" aria-hidden="true">🏡</span>'+
+    '<span class="village-house-titles"><strong>The village</strong><small>One cottage to start, one building for every house you finish</small></span>'+
+    '<span class="village-house-count">'+summary.raised+"/6</span></header>"+
+    '<div class="village-buildings">'+
+    '<span class="village-building village-building--standing"><span aria-hidden="true">🏡</span>'+escapeHtml(api.STARTER.name)+'</span>'+
+    api.HOUSES.map(house=>{
+      const row=summary.rows[house];
+      return '<span class="village-building'+(row.raised?" village-building--standing":"")+'">'+
+        '<span aria-hidden="true">'+(row.raised?"🏠":"🔒")+'</span>'+escapeHtml(api.BUILDINGS[house].name)+
+        (row.raised?'<em>raised</em>':'<em>'+row.owned+"/"+row.total+' pieces</em>')+'</span>';
+    }).join("")+
+    '</div></section>';
+  body.innerHTML=villageBlock+api.HOUSES.map(house=>{
     const bank=api.BANKS[house], row=summary.rows[house];
     const cards=bank.items.map(item=>{
       const owned=state.owned.includes(item.id);
       const placed=owned&&state.placed[item.id];
       const cls="village-card"+(owned?" village-card--owned":" village-card--locked")+(placed?" village-card--placed":"");
-      const hint=owned?(placed?"Tap to move":"Tap to place"):RARITY_LABEL[item.rarity];
+      const hint=owned?(placed?"On the map · tap to move or put back":"In storage · tap to take out"):RARITY_LABEL[item.rarity];
       return '<button type="button" class="'+cls+'" data-item="'+escapeHtml(item.id)+'"'+
-        (owned?"":" disabled")+' aria-label="'+escapeHtml(item.name+(owned?(placed?", in your village, tap to move":", tap to place"):", not found yet"))+'">'+
+        (owned?"":" disabled")+' aria-label="'+escapeHtml(item.name+(owned?(placed?", on the map, tap to move or put back":", in storage, tap to take out"):", not found yet"))+'">'+
         '<span class="village-card-art">'+(owned?thumb(item):'<span class="village-thumb-emoji village-thumb-emoji--locked" aria-hidden="true">?</span>')+'</span>'+
         '<span class="village-card-name">'+escapeHtml(owned?item.name:"???")+'</span>'+
         '<span class="village-card-meta"><span class="village-rarity village-rarity--'+item.rarity+'"></span>'+escapeHtml(hint)+'</span>'+
@@ -120,8 +133,9 @@ function showBar(title,kind){
   if(hint) hint.textContent=title;
   const confirm=$("village-place-confirm");
   if(confirm) confirm.textContent=bar.dataset.kind==="pick"?"✓ Keep here":"✓ Place here";
-  const remove=$("village-place-remove");
-  if(remove) remove.hidden=bar.dataset.kind!=="pick";
+
+  const putBack=$("village-place-remove");
+  if(putBack){putBack.hidden=bar.dataset.kind!=="pick";putBack.textContent="Put back in storage";}
 }
 function hideBar(){
   const bar=$("village-place-bar");
@@ -129,23 +143,28 @@ function hideBar(){
   placing=null;
   picked=null;
 }
-function confirmPlacement(){
-  const decorate=window.forestTownDecorate;
-  if(!decorate) return;
-  const spot=decorate.confirm();
-  if(!spot){flash("Move it a little away from the houses, the river and other pieces.");return;}
+function commitSpot(spot){
+  if(!spot) return;
   if(picked){
     const id=picked.id;
+    const item=rules().itemById(id);
     saveVillage(state=>rules().moveItem(state,id,spot));
     hideBar();
-    flash("Saved in your village.");
+    flash((item?item.name:"That piece")+" is on the map.");
     return;
   }
   if(!placing) return;
   const item=placing;
   saveVillage(state=>rules().placeItem(state,item.id,spot));
   hideBar();
-  flash(item.name+" is in your village!");
+  flash(item.name+" is out of storage and on the map.");
+}
+function confirmPlacement(){
+  const decorate=window.forestTownDecorate;
+  if(!decorate) return;
+  const spot=decorate.confirm();
+  if(!spot){flash("Move it a little away from the buildings, the river and other pieces.");return;}
+  commitSpot(spot);
 }
 function cancelPlacement(){
   window.forestTownDecorate?.cancel();
@@ -160,7 +179,7 @@ function putAway(){
   saveVillage(state=>rules().removeItem(state,picked.id));
   window.forestTownDecorate?.cancel();
   hideBar();
-  flash((item?item.name:"That piece")+" is back in your collection.");
+  flash((item?item.name:"That piece")+" is back in storage. It is still yours.");
 }
 function saveVillage(mutator){
   const api=window.WAStudent;
@@ -307,23 +326,26 @@ window.WAVillageUI={
     if(!item) return;
     picked={id};
     placing=null;
-    showBar("Move "+item.name+" or put it away","pick");
+    showBar("Move "+item.name+", or put it back in storage","pick");
   },
   placementEnded(){hideBar();},
   placementChange(info){
-    const hint=$("village-place-hint");
-    if(!hint||!info) return;
+    if(!info) return;
     if(info.error==="load"){hideBar();flash("That piece could not be loaded just now.");return;}
-    if(picked) hint.textContent=info.ok?"Tap Keep here when it looks right":"That spot is taken, move it a little";
-    else if(placing) hint.textContent=info.ok?"Tap Place here when it looks right":"Find an open spot on the grass";
+    // Dragging and letting go is the placement, the way Lumvee does it.
+    if(info.placed){commitSpot({x:info.x,z:info.z,r:info.r});return;}
+    const hint=$("village-place-hint");
+    if(!hint) return;
+    if(picked) hint.textContent=info.ok?"Let go to keep it here":"That spot is taken, drag it somewhere open";
+    else if(placing) hint.textContent=info.ok?"Drag it, then let go to place it":"Find an open spot on the grass";
   },
   townHint(){
     const api=rules(), state=currentState();
     if(!api||!state||!owner()) return "";
     const summary=api.progress(state);
     const placeable=summary.owned-summary.placed;
-    if(placeable>0&&!summary.placed) return "Tap 🎒 Collection to place your first piece.";
-    if(placeable>0) return "You have "+placeable+" piece"+(placeable===1?"":"s")+" to place. Tap 🎒 Collection.";
+    if(placeable>0&&!summary.placed) return "Tap 🎒 Collection to take your first piece out of storage.";
+    if(placeable>0) return "You have "+placeable+" piece"+(placeable===1?"":"s")+" in storage. Tap 🎒 Collection.";
     const next=api.HOUSES.map(house=>summary.rows[house]).filter(row=>!row.complete).sort((a,b)=>a.roundsToNext-b.roundsToNext)[0];
     if(next) return next.roundsToNext+" more "+(next.roundsToNext===1?"round":"rounds")+" in "+next.label+" for a piece.";
     return "Every house set is complete. Well done!";
@@ -360,7 +382,7 @@ document.getElementById("village-sheet-body")?.addEventListener("click",event=>{
     picked={id};
     placing=null;
     closeSheet();
-    showBar("Move "+item.name+" or put it away","pick");
+    showBar("Move "+item.name+", or put it back in storage","pick");
     return;
   }
   beginPlacement(id);
