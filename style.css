@@ -895,3 +895,5 @@ body:not(.lumvee-quiz-embed) #screen-vocab-game .vocab-tile:focus-visible{outlin
 .wa-usage-day{font-weight:800}
 .wa-usage-count{text-align:right;color:#4a4368}
 .wa-usage-houses{grid-column:1 / -1;color:#6d678c;font-size:13px}
+.wa-usage-returned{margin:-6px 0 10px;font-size:13px;color:#4a4368}
+.wa-usage-warn{margin:0 0 10px;font-size:13px;font-weight:700;color:#b53a31}

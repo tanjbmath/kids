@@ -106,7 +106,7 @@ test("A day key is the local calendar date, padded",()=>{
 
 test("Empty days read as empty, not broken",()=>{
   const api=week(), days=["2026-12-12","2026-12-11"];
-  const rows=api.summariseUsageWeek(days,[]);
+  const rows=api.summariseUsageWeek(days,[]).rows;
   assert.deepEqual(rows.map(r=>r.total),[0,0]);
   const html=api.usageWeekHtml(days,[]);
   assert.match(html,/No rounds recorded yet\./);
@@ -118,7 +118,7 @@ test("Rounds add up per house and per day, and players are counted once each",()
   const api=week(), days=["2026-12-12","2026-12-11"];
   const jacelyn=new Map([["2026-12-12",{total:2,houses:{"sentence-builder":1,"word-match":1}}]]);
   const jaice=new Map([["2026-12-12",{total:1,houses:{"sentence-builder":1}}]]);
-  const rows=api.summariseUsageWeek(days,[jacelyn,jaice]);
+  const rows=api.summariseUsageWeek(days,[jacelyn,jaice]).rows;
   assert.equal(rows[0].total,3);
   assert.equal(rows[0].profiles,2);
   assert.deepEqual(Object.entries(rows[0].houses).sort(),[["sentence-builder",2],["word-match",1]]);
@@ -131,7 +131,7 @@ test("Rounds add up per house and per day, and players are counted once each",()
 test("A profile with nothing that day is not counted as a player",()=>{
   const api=week(), days=["2026-12-12"];
   const idle=new Map([["2026-12-12",{total:0,houses:{}}]]);
-  const rows=api.summariseUsageWeek(days,[idle]);
+  const rows=api.summariseUsageWeek(days,[idle]).rows;
   assert.equal(rows[0].profiles,0);
   assert.equal(rows[0].total,0);
 });
@@ -171,4 +171,65 @@ test("A leaderboard id maps to the profile whose usage it counts",()=>{
   assert.equal(sibling.uid,"TIxR5sWmywNUgG5Q6xXtSwK79VI3");
   assert.equal(sibling.slot,"2");
   assert.equal(f(""),null);
+});
+
+
+test("Children are counted once each across the week, not by the busiest day",()=>{
+  const api=week(), days=["2026-12-12","2026-12-11"];
+  // one child on each day: no day has two, but two children played this week
+  const a=new Map([["2026-12-12",{total:1,houses:{"word-match":1}}]]);
+  const b=new Map([["2026-12-11",{total:1,houses:{"math-quiz":1}}]]);
+  const week1=api.summariseUsageWeek(days,[a,b]);
+  assert.equal(week1.children,2);
+  assert.equal(week1.returned,0);
+  const html1=api.usageWeekHtml(days,[a,b]);
+  assert.match(html1,/2 rounds · 2 children played/);
+  assert.match(html1,/no child has come back on a second day yet/);
+  // one of them returns on a second day
+  a.set("2026-12-11",{total:1,houses:{"word-match":1}});
+  const week2=api.summariseUsageWeek(days,[a,b]);
+  assert.equal(week2.children,2);
+  assert.equal(week2.returned,1);
+  assert.match(api.usageWeekHtml(days,[a,b]),/1 child came back on two or more days/);
+});
+
+test("A failed read is counted, never quietly turned into zero",()=>{
+  const vm=require("node:vm");
+  const code=firebaseCode.slice(firebaseCode.indexOf("  // Reads one profile's daily counters"), firebaseCode.indexOf("  async function renderUsageWeek"));
+  const stub=(failDays)=>{
+    const node=path=>({
+      get:()=>failDays.includes(path.split("/").pop())
+        ? Promise.reject(new Error("denied"))
+        : Promise.resolve({exists:path.endsWith("2026-12-11"), data:()=>({total:2,houses:{"word-match":2}})}),
+      collection:name=>({doc:id=>node(path+"/"+name+"/"+id)})
+    });
+    return {collection:name=>({doc:id=>node(name+"/"+id)})};
+  };
+  const load=(failDays)=>{
+    const ctx=vm.createContext({db:stub(failDays)});
+    vm.runInContext(code+"\nthis.api={readUsageDays,usageProfileTarget};",ctx);
+    return ctx.api;
+  };
+  const days=["2026-12-12","2026-12-11"];
+  const ok=load([]);
+  return ok.readUsageDays(ok.usageProfileTarget("uidA"),days).then(res=>{
+    assert.equal(res.failed,0);
+    assert.equal(res.map.size,1);
+    const bad=load(["2026-12-12"]);
+    return bad.readUsageDays(bad.usageProfileTarget("uidA"),days);
+  }).then(res=>{
+    assert.equal(res.failed,1,"the refused day is reported, not swallowed");
+  });
+});
+
+test("A failed read says so instead of reading as no activity",()=>{
+  const api=week(), days=["2026-12-12"];
+  const html=api.usageWeekHtml(days,[],2);
+  assert.match(html,/Could not read 2 daily counters/);
+  assert.match(html,/incomplete/);
+  assert.doesNotMatch(html,/Nothing recorded in the last 7 days/);
+  assert.doesNotMatch(html,/No rounds recorded yet\./);
+  const clean=api.usageWeekHtml(days,[],0);
+  assert.match(clean,/No rounds recorded yet\./);
+  assert.doesNotMatch(clean,/Could not read/);
 });

@@ -293,17 +293,22 @@
     return out;
   }
   // Folds per-profile usage maps into one row per day: total rounds, how many
-  // profiles played, and the count per house. Pure, so it can be tested.
+  // profiles played, and the count per house. Also counts the week's distinct
+  // children and how many of them came back on a second day, which a per-day
+  // maximum cannot tell you. Pure, so it can be tested.
   function summariseUsageWeek(days, profileUsages){
     const rows = days.map(day => ({day, total:0, profiles:0, houses:{}}));
     const byDay = new Map(rows.map(row => [row.day, row]));
+    let children = 0, returned = 0;
     (profileUsages || []).forEach(map => {
       if(!map || !map.forEach) return;
+      let activeDays = 0;
       map.forEach((usage, day) => {
         const row = byDay.get(day);
         if(!row || !usage) return;
         const total = Number(usage.total) || 0;
         if(total <= 0) return;
+        activeDays += 1;
         row.total += total;
         row.profiles += 1;
         Object.keys(usage.houses || {}).forEach(house => {
@@ -311,18 +316,26 @@
           if(count > 0) row.houses[house] = (row.houses[house] || 0) + count;
         });
       });
+      if(activeDays > 0) children += 1;
+      if(activeDays >= 2) returned += 1;
     });
-    return rows;
+    return {rows, children, returned};
   }
-  function usageWeekHtml(days, profileUsages){
-    const rows = summariseUsageWeek(days, profileUsages);
+  function usageWeekHtml(days, profileUsages, readFailures){
+    const {rows, children, returned} = summariseUsageWeek(days, profileUsages);
+    const failures = Number(readFailures) || 0;
     const today = localDayKey();
     const weekRounds = rows.reduce((sum, row) => sum + row.total, 0);
-    const children = Math.max(0, ...rows.map(row => row.profiles));
     const head = '<div class="wa-usage-head"><b>This week</b><span class="wa-muted">last 7 days, your time</span></div>';
     const summary = weekRounds
       ? '<p class="wa-usage-summary">' + weekRounds + (weekRounds === 1 ? ' round' : ' rounds') + ' · ' + children + (children === 1 ? ' child played' : ' children played') + '</p>'
-      : '<p class="wa-usage-summary">No rounds recorded yet.</p>';
+        + '<p class="wa-usage-returned">' + (returned
+            ? returned + (returned === 1 ? ' child came back on two or more days' : ' children came back on two or more days')
+            : 'no child has come back on a second day yet') + '</p>'
+      : '<p class="wa-usage-summary">' + (failures ? 'No rounds in the counters that could be read.' : 'No rounds recorded yet.') + '</p>';
+    const warn = failures
+      ? '<p class="wa-usage-warn">Could not read ' + failures + (failures === 1 ? ' daily counter' : ' daily counters') + ', so these numbers are incomplete.</p>'
+      : '';
     const body = rows.map(row => {
       const date = new Date(row.day + 'T00:00:00');
       const label = row.day === today ? 'Today' : date.toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
@@ -335,14 +348,20 @@
         .join(' · ');
       return '<div class="wa-usage-row"><span class="wa-usage-day">' + escapeHtml(label) + '</span><span class="wa-usage-count">' + escapeHtml(right) + '</span>' + (houses ? '<span class="wa-usage-houses">' + escapeHtml(houses) + '</span>' : '') + '</div>';
     }).join('');
-    const empty = weekRounds ? '' : '<p class="wa-muted">Nothing recorded in the last 7 days. Each finished round adds to its house and day, so this fills in as the children play.</p>';
-    return head + summary + '<div class="wa-usage-days">' + body + '</div>' + empty;
+    const empty = (weekRounds || failures) ? '' : '<p class="wa-muted">Nothing recorded in the last 7 days. Each finished round adds to its house and day, so this fills in as the children play.</p>';
+    return head + summary + warn + '<div class="wa-usage-days">' + body + '</div>' + empty;
   }
-  async function readUsageDays(ref, days){
+  // Reads one profile's daily counters. A read that fails is counted, never
+  // turned into a quiet zero, so a broken read cannot read as no activity.
+  async function readUsageDays(target, days){
     const map = new Map();
-    const snaps = await Promise.all(days.map(day => ref.collection("usage").doc(day).get().catch(() => null)));
-    snaps.forEach((snap, i) => { if(snap && snap.exists) map.set(days[i], snap.data() || {}); });
-    return map;
+    let failed = 0;
+    const snaps = await Promise.all(days.map(day => usageDocRef(target, day).get().then(snap => snap, () => null)));
+    snaps.forEach((snap, i) => {
+      if(snap === null){ failed += 1; return; }
+      if(snap.exists) map.set(days[i], snap.data() || {});
+    });
+    return {map, failed};
   }
   function usageProfileTarget(leaderboardId){
     const parts = String(leaderboardId || "").split("~");
@@ -355,12 +374,6 @@
     const profile = target.slot === "1" ? base : base.collection("children").doc(target.slot);
     return profile.collection("usage").doc(day);
   }
-  async function readUsageDays(target, days){
-    const map = new Map();
-    const snaps = await Promise.all(days.map(day => usageDocRef(target, day).get().catch(() => null)));
-    snaps.forEach((snap, i) => { if(snap && snap.exists) map.set(days[i], snap.data() || {}); });
-    return map;
-  }
   async function renderUsageWeek(){
     const box = $("wa-admin-usage");
     if(!box) return;
@@ -369,11 +382,15 @@
     try{
       const profiles = await db.collection("leaderboard").limit(500).get();
       const perProfile = [];
+      let failures = 0;
       for(const doc of profiles.docs){
         const target = usageProfileTarget(doc.id);
-        if(target) perProfile.push(await readUsageDays(target, days));
+        if(!target) continue;
+        const read = await readUsageDays(target, days);
+        failures += read.failed;
+        perProfile.push(read.map);
       }
-      box.innerHTML = usageWeekHtml(days, perProfile);
+      box.innerHTML = usageWeekHtml(days, perProfile, failures);
     }catch(e){
       box.innerHTML = '<p class="wa-muted">Could not read usage: ' + escapeHtml(e.message || "try again") + '</p>';
     }
