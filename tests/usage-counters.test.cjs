@@ -64,7 +64,7 @@ test("The rules keep counters private to the family and the administrator",()=>{
   const blocks=rules.match(/match \/usage\/\{dayKey\} \{[\s\S]*?\n\s*\}/g)||[];
   assert.equal(blocks.length,2,"one usage block for the first profile and one for siblings");
   for(const block of blocks){
-    assert.match(block,/allow read: if isAdmin\(\) \|\| isOwner\(studentId\);/);
+    assert.match(block,/allow read: if isUsageReader\(\) \|\| isOwner\(studentId\);/);
     assert.doesNotMatch(block,/allow read: if true/);
     assert.doesNotMatch(block,/allow read, write/);
   }
@@ -142,4 +142,31 @@ test("Today is labelled Today, and one round reads in the singular",()=>{
   assert.match(html,/Today/);
   assert.match(html,/1 round · 1 child played/);
   assert.match(html,/Math Quiz 1/);
+});
+
+
+test("Both the owner and the testing account may read usage, and only the admin keeps the controls",()=>{
+  const firebaseText=fs.readFileSync(path.join(__dirname,"../js/firebase.js"),"utf8");
+  assert.match(firebaseText,/const USAGE_EMAILS = \["jansencastella2@gmail\.com", "junbin89@gmail\.com"\];/);
+  assert.match(firebaseText,/const ADMIN_EMAIL = "jansencastella2@gmail\.com";/);
+  assert.match(rules,/request\.auth\.token\.email in \['jansencastella2@gmail\.com', 'junbin89@gmail\.com'\]/);
+  assert.match(rules,/function isAdmin\(\) \{[\s\S]{0,220}?jansencastella2@gmail\.com[\s\S]{0,40}?\n    \}/,"isAdmin still names one address");
+  const usageReads=rules.match(/match \/usage\/\{dayKey\} \{[\s\S]*?\n\s*\}/g)||[];
+  assert.equal(usageReads.length,2);
+  usageReads.forEach(block=>assert.doesNotMatch(block,/isAdmin\(\) \|\| isOwner/,"usage no longer rides on isAdmin"));
+});
+
+test("A leaderboard id maps to the profile whose usage it counts",()=>{
+  const api=week();
+  const code=firebaseCode.slice(firebaseCode.indexOf("  function usageProfileTarget"), firebaseCode.indexOf("  function usageDocRef"));
+  const vm=require("node:vm"), ctx=vm.createContext({});
+  vm.runInContext(code+"\nthis.f=usageProfileTarget;",ctx);
+  const f=ctx.f;
+  const first=f("TIxR5sWmywNUgG5Q6xXtSwK79VI3");
+  assert.equal(first.uid,"TIxR5sWmywNUgG5Q6xXtSwK79VI3");
+  assert.equal(first.slot,"1");
+  const sibling=f("TIxR5sWmywNUgG5Q6xXtSwK79VI3~2");
+  assert.equal(sibling.uid,"TIxR5sWmywNUgG5Q6xXtSwK79VI3");
+  assert.equal(sibling.slot,"2");
+  assert.equal(f(""),null);
 });

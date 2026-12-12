@@ -10,10 +10,14 @@
     measurementId: "G-BXMV8H6ZS3"
   };
   const ADMIN_EMAIL = "jansencastella2@gmail.com";
+  // The owner account reads the usage numbers; only ADMIN_EMAIL keeps the
+  // destructive profile controls.
+  const USAGE_EMAILS = ["jansencastella2@gmail.com", "junbin89@gmail.com"];
   let auth, db, user=null, profile=null;
   const $=id=>document.getElementById(id);
   const status=(message,error=false)=>{const el=$("wa-profile-status");el.textContent=message||"";el.classList.toggle("error",!!error);};
   const isAdmin=()=>user&&String(user.email||"").toLowerCase()===ADMIN_EMAIL;
+  const canReadUsage=()=>user&&user.emailVerified!==false&&USAGE_EMAILS.includes(String(user.email||"").toLowerCase());
   const prettyMode=k=>String(k||"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
   const escapeHtml=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const levelForXp=xp=>Math.floor(Math.max(0,Number(xp)||0)/100)+1;
@@ -154,7 +158,7 @@
     }
     $("wa-child-count").textContent=roster.size+" of 4 child profiles";
     $("wa-add-child").disabled=roster.size>=slots.length;
-    $("wa-open-admin").hidden=!isAdmin();
+    $("wa-open-admin").hidden=!isAdmin()&&!canReadUsage();
   }
   function selectChild(number){
     if(!roster.has(number)) return;
@@ -179,7 +183,7 @@
     $("wa-children").replaceChildren();
     $("wa-child-count").textContent="Loading child profiles…";
     $("wa-add-child").disabled=true;
-    $("wa-open-admin").hidden=!isAdmin();
+    $("wa-open-admin").hidden=!isAdmin()&&!canReadUsage();
     status("");
     try{
       const [first,extra]=await Promise.all([root.get(),root.collection("children").get()]);
@@ -337,25 +341,54 @@
     snaps.forEach((snap, i) => { if(snap && snap.exists) map.set(days[i], snap.data() || {}); });
     return map;
   }
+  function usageProfileTarget(leaderboardId){
+    const parts = String(leaderboardId || "").split("~");
+    const uid = parts[0];
+    if(!uid) return null;
+    return {uid, slot: parts[1] || "1"};
+  }
+  function usageDocRef(target, day){
+    const base = db.collection("students").doc(target.uid);
+    const profile = target.slot === "1" ? base : base.collection("children").doc(target.slot);
+    return profile.collection("usage").doc(day);
+  }
+  async function readUsageDays(target, days){
+    const map = new Map();
+    const snaps = await Promise.all(days.map(day => usageDocRef(target, day).get().catch(() => null)));
+    snaps.forEach((snap, i) => { if(snap && snap.exists) map.set(days[i], snap.data() || {}); });
+    return map;
+  }
   async function renderUsageWeek(){
     const box = $("wa-admin-usage");
     if(!box) return;
     box.innerHTML = '<p class="wa-muted">Reading this week…</p>';
     const days = lastDays(7);
     try{
-      const students = await db.collection("students").limit(200).get();
+      const profiles = await db.collection("leaderboard").limit(500).get();
       const perProfile = [];
-      for(const doc of students.docs){
-        perProfile.push(await readUsageDays(doc.ref, days));
-        const children = await doc.ref.collection("children").limit(4).get();
-        for(const child of children.docs) perProfile.push(await readUsageDays(child.ref, days));
+      for(const doc of profiles.docs){
+        const target = usageProfileTarget(doc.id);
+        if(target) perProfile.push(await readUsageDays(target, days));
       }
       box.innerHTML = usageWeekHtml(days, perProfile);
     }catch(e){
       box.innerHTML = '<p class="wa-muted">Could not read usage: ' + escapeHtml(e.message || "try again") + '</p>';
     }
   }
-  async function refreshAdmin(){if(!isAdmin())return;try{const snap=await db.collection("students").orderBy("displayName").limit(500).get();if(!isAdmin())return;const box=$("wa-admin-profiles");box.innerHTML=snap.empty?'<p class="wa-muted">No student profiles yet.</p>':snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");}catch(e){status("Could not load profiles: "+(e.message||"try again"),true);}renderUsageWeek();}
+  async function refreshAdmin(){
+    const admin = isAdmin(), usage = canReadUsage();
+    if(!admin && !usage) return;
+    const box = $("wa-admin-profiles");
+    if(box) box.hidden = !admin;
+    if(admin){
+      try{
+        const snap = await db.collection("students").orderBy("displayName").limit(500).get();
+        if(!isAdmin()) return;
+        box.innerHTML = snap.empty ? '<p class="wa-muted">No student profiles yet.</p>' : snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");
+      }catch(e){ status("Could not load profiles: "+(e.message||"try again"),true); }
+    }
+    if(usage) renderUsageWeek();
+  }
   async function adminRename(id){
     if(!isAdmin()) return;
     const actor = user, request = revision;
@@ -487,7 +520,7 @@
   $("wa-family-access").onclick=manageAccess;
   $("wa-dashboard-access").onclick=manageAccess;
   $("wa-access-back").onclick=()=>loadFamily();
-  $("wa-open-admin").onclick=()=>{if(isAdmin()){++revision;show("admin");refreshAdmin();}};
+  $("wa-open-admin").onclick=()=>{if(isAdmin()||canReadUsage()){++revision;show("admin");refreshAdmin();}};
   $("wa-admin-family").onclick=()=>loadFamily();
   $("wa-admin-refresh").onclick=refreshAdmin;
   $("wa-admin-logout").onclick=logout;
