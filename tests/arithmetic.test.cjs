@@ -335,7 +335,7 @@ test('screen routes, inline function handlers and local image references resolve
   const g=game();
   for(const route of html.matchAll(/\bgoTo\(["']([a-z-]+)["']\)/g)) g.el('screen-'+route[1]);
   const markup=html.replace(/<script(?:\s[^>]*)?>[\s\S]*?<\/script>/g,'');
-  const arithmeticMarkup=markup.slice(markup.indexOf('<!-- ARITHMETIC: OPERATION SELECT -->'),markup.indexOf('<!-- MATH: LANGUAGE SELECT -->'));
+  const arithmeticMarkup=markup.slice(markup.indexOf('<!-- ARITHMETIC: OPERATION SELECT -->'),markup.indexOf('<!-- RESULTS -->'));
   for(const handler of arithmeticMarkup.matchAll(/\bon(?:click|keydown)="([^"]+)"/g)){
     for(const call of handler[1].matchAll(/\b([a-zA-Z_$][\w$]*)\(/g)){
       if(call[1]==='if') continue;
@@ -431,7 +431,7 @@ test('multiplication keeps every allowed fact, but counts reversed operands as o
 });
 
 test('one action stays by the keypad and a retry coaches without giving away the current equation',()=>{
-  const markup=html.slice(html.indexOf('class="arithmetic-numpad"'),html.indexOf('<!-- MATH: LANGUAGE SELECT -->'));
+  const markup=html.slice(html.indexOf('class="arithmetic-numpad"'),html.indexOf('<!-- RESULTS -->'));
   assert.ok(markup.indexOf('arithmetic-actions') < markup.indexOf('id="arithmetic-feedback"'));
   const g=game();
   for(const [operation,tip] of [['addition',/count on/],['subtraction',/count back/],['multiplication',/equal groups/],['division',/groups fit/]]){

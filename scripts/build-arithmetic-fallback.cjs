@@ -12,7 +12,7 @@ function section(text,start,end){
 }
 const arithmetic=section(app,"/* ---------------- ARITHMETIC PRACTICE ---------------- */","/* Curated Chinese word problems");
 const ranges=section(app,"/* Arithmetic ranges describe generation rules","/* ---------------- STATE ---------------- */");
-const state=section(app,"  // arithmetic practice state","  // math word problems state");
+const state=section(app,"  // arithmetic practice state","  // sound settings");
 const quit=section(app,"let pendingQuitAction = null;","function quitSentenceGame()");
 const shuffle=app.match(/function shuffle\(arr\)\{[\s\S]*?\n\}/)?.[0];
 if(!shuffle)throw Error("Missing shared shuffle");
@@ -39,7 +39,7 @@ ${arithmetic}
 ${quit}
 ${bridge}
 `;
-let screens=section(html,"  <!-- ARITHMETIC: OPERATION SELECT -->","  <!-- MATH: LANGUAGE SELECT -->")+
+let screens=section(html,"  <!-- ARITHMETIC: OPERATION SELECT -->","  <!-- RESULTS -->")+
  section(html,"  <!-- RESULTS -->","\n</div>\n\n<!-- QUIT CONFIRMATION MODAL -->")+"</div>\n"+
  section(html,"<!-- QUIT CONFIRMATION MODAL -->",appTag);
 screens=screens.replaceAll("fox-math-quiz.png","fox-neutral.png").replace('onclick="startGame()"','onclick="startArithmeticGame()"').replace("goTo('level')","goTo('arithmetic-operation')");

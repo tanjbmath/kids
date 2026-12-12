@@ -39,7 +39,7 @@ function makeRow(ids){
 test("every answer row points at buttons that exist in the page", () => {
   const context = game();
   const rows = vm.runInContext("ANSWER_ROWS", context);
-  assert.deepEqual(Object.keys(rows).sort(), ["arithmetic", "detective", "fillblank", "math", "sentence"]);
+  assert.deepEqual(Object.keys(rows).sort(), ["arithmetic", "detective", "fillblank", "sentence"]);
   for(const [name, ids] of Object.entries(rows)){
     for(const id of Object.values(ids)){
       assert.ok(html.includes('id="' + id + '"'), name + " is missing " + id);

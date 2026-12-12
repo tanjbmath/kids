@@ -218,7 +218,7 @@ test("the store awards inside the round transaction and never before the round i
 test("every house that records a round also says how hard it was",()=>{
   const app=read("js/app.js");
   const calls=app.match(/recordAttempt\(\{.*\}\);/g)||[];
-  assert.ok(calls.length>=8,"all eight recording houses are present");
+  assert.ok(calls.length>=7,"every recording house is present");
   for(const call of calls) assert.match(call,/difficulty:/,"each recorded round carries a difficulty: "+call.slice(0,70));
   assert.match(app,/function villageTier\(/);
   assert.match(app,/difficulty:villageTier\(state\.vocabDifficulty\)/);
@@ -252,7 +252,7 @@ test("no quiz type is a dead end: every recording house feeds a village house",(
   const aliases=(store.match(/const VILLAGE_HOUSE = \{([\s\S]*?)\};/)||[])[1];
   assert.ok(aliases,"the alias table exists");
   const pairs=[...aliases.matchAll(/"([a-z-]+)":"([a-z-]+)"/g)].map(match=>[match[1],match[2]]);
-  assert.deepEqual(pairs,[["fill-in-the-blank","sentence-builder"],["math-word-problems","math-quiz"]]);
+  assert.deepEqual(pairs,[["fill-in-the-blank","sentence-builder"]]);
   for(const [mode,house] of pairs){
     assert.ok(village.BANKS[house],house+" has a bank");
     assert.ok(!village.BANKS[mode],mode+" has no bank of its own");

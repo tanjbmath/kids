@@ -41,7 +41,7 @@ service cloud.firestore {
         && d.updatedAt == request.time
         && d.houses is map
         && d.houses.keys().size() >= 1
-        && d.houses.keys().hasOnly(['sentence-builder','fill-in-the-blank','word-detective','word-match','story-blanks','arithmetic-practice','math-word-problems','math-quiz','chinese-reading']);
+        && d.houses.keys().hasOnly(['sentence-builder','fill-in-the-blank','word-detective','word-match','story-blanks','arithmetic-practice','math-quiz','chinese-reading']);
     }
 
     function publicScore() {

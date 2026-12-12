@@ -7,7 +7,7 @@ const path = require("node:path");
 const root = path.join(__dirname,"..");
 const read = p => fs.readFileSync(path.join(root,p),"utf8");
 const app = vm.runInNewContext(read("js/app.js").replace(/makeClouds\(\);\s*$/, "") +
-  ";({MATH_QUESTION_BANK,makeWordProblemRound,WORD_BANK,BANK,mathQuizPool})");
+  ";({MATH_QUESTION_BANK,MATH_ZH_Y2_Y3_BANK,WORD_BANK,BANK,mathQuizPool})");
 test("quiz choices, rounding and year filters", () => {
   const bank = app.MATH_QUESTION_BANK;
   assert.equal(new Set(bank.map(x=>x.id)).size,bank.length);
@@ -25,11 +25,17 @@ test("quiz choices, rounding and year filters", () => {
   for(const id of [66,67,68,69,70,71,72,73,74,115])assert.equal(bank.find(q=>q.id===id).year,3);
 
 });
-test("both word-problem languages give ten local numeric questions in each year", () => {
-  for(const lang of ["en","zh"])for(let year=1;year<=6;year++){
-    const round=app.makeWordProblemRound(year,lang);
-    assert.equal(round.length,10);
-    for(const q of round)assert.ok(q.question && q.scenario && q.explanation && Number.isFinite(q.answer));
+test("the retired word-problem quiz is gone from the app and its questions are kept", () => {
+  // The quiz was removed on the owner's instruction. Its curated questions stay
+  // in the bank, untouched, until he authorises deleting the content itself.
+  assert.equal(app.MATH_ZH_Y2_Y3_BANK.length,10);
+  for(const q of app.MATH_ZH_Y2_Y3_BANK){
+    assert.ok(q.scenario && q.question && q.explanation && Number.isFinite(q.answer));
+  }
+  const html=read("index.html"), code=read("js/app.js");
+  for(const gone of ["screen-math-language","screen-math-year","screen-math-instructions","screen-math-game","math-language","startMathGame","math-word-problems"]){
+    assert.ok(!html.includes(gone),"index.html still mentions "+gone);
+    assert.ok(!code.includes(gone),"app.js still mentions "+gone);
   }
 });
 test("sentence, vocabulary and cloze bank integrity in all three languages", () => {

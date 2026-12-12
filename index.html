@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=usage-week-1">
-<link rel="stylesheet" href="css/forest-town.css?v=village-4">
+<link rel="stylesheet" href="css/forest-town.css?v=village-5">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=picture-pal-house-2">
-<link rel="stylesheet" href="css/village.css?v=village-4">
+<link rel="stylesheet" href="css/village.css?v=village-5">
 
 
 <style>
@@ -379,7 +379,6 @@
       <h2 style="text-align:center;">选择年级</h2>
       <p class="tagline">挑选你想挑战的数学题目！</p>
       <div class="choice-grid" id="mathquiz-year-grid" style="grid-template-columns:1fr 1fr;"></div>
-      <div class="btn-row"><button class="btn secondary" onclick="goTo('math-language')">Word problems · 数学应用题</button></div>
     </div>
   </section>
 
@@ -651,69 +650,6 @@
     </div>
   </section>
 
-  <!-- MATH: LANGUAGE SELECT -->
-  <section class="screen" id="screen-math-language" data-house="math-quiz">
-    <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;">Choose your language</h2>
-      <p class="tagline">Pick the language you want to play in.</p>
-      <div class="choice-grid" style="grid-template-columns:1fr 1fr;">
-        <button type="button" class="choice-card" onclick="pickMathLang('en')"><span class="emoji">🇬🇧</span>English</button>
-        <button type="button" class="choice-card" onclick="pickMathLang('zh')"><span class="emoji">🇨🇳</span>简体中文</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- MATH: YEAR SELECT -->
-  <section class="screen" id="screen-math-year" data-house="math-quiz">
-    <button class="icon-btn home-btn" onclick="goTo('math-language')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;" id="math-year-heading">Choose your year</h2>
-      <div class="choice-grid" id="math-year-grid" style="grid-template-columns:1fr 1fr 1fr;"></div>
-    </div>
-  </section>
-
-  <!-- MATH: INSTRUCTIONS -->
-  <section class="screen" id="screen-math-instructions" data-house="math-quiz">
-    <button class="icon-btn home-btn" onclick="goTo('math-year')" aria-label="Back"><span aria-hidden="true">←</span><span class="nav-label">Back</span></button>
-    <div class="card">
-      <div class="mascot-wrap"><img class="mascot" src="assets/fox/fox-neutral.png" data-base-src="assets/fox/fox-neutral.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-      <h2 style="text-align:center;" id="math-instr-title">How to play</h2>
-      <p class="tagline" id="math-instr-text"></p>
-      <div class="btn-row">
-        <button class="btn green" id="btn-start-math" onclick="startMathGame()">⭐ Let's Play!</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- MATH: GAMEPLAY -->
-  <section class="screen" id="screen-math-game" data-house="math-quiz">
-    <button class="icon-btn home-btn" onclick="quitMathGame()" aria-label="Leave game"><span aria-hidden="true">←</span><span class="nav-label">Leave game</span></button>
-    <div class="card">
-      <div class="top-bar">
-        <span class="pill" id="math-counter">Q 1/10</span>
-        <div class="progress-track"><div class="progress-fill" id="math-progress-fill" style="width:0%"></div></div>
-        <span class="pill stars-earned" id="math-score-pill">🏅 0/100</span>
-      </div>
-      <div class="mascot-wrap"><img class="mascot" id="mascot-math" src="assets/fox/fox-math-quiz.png" data-base-src="assets/fox/fox-math-quiz.png" alt="Friendly fox mascot" loading="eager" decoding="async"></div>
-
-      <div id="math-question-wrap">
-        <div class="science-scenario" id="math-scenario"></div>
-        <div class="science-question" id="math-question"></div>
-        <div style="text-align:center; margin:14px 0;">
-          <input type="number" id="math-answer-input" class="math-answer-input" placeholder="?" inputmode="decimal" onkeydown="if(event.key==='Enter') checkMathAnswer();">
-        </div>
-        <div class="feedback-line" id="math-feedback-line"></div>
-        <div class="btn-row">
-          <button class="btn sun" id="btn-math-check" onclick="checkMathAnswer()">Check ✓</button>
-          <button class="btn green" id="btn-math-next" onclick="nextMathQuestion()" style="display:none;">Next ▶</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- RESULTS -->
   <section class="screen" id="screen-results">
     <div class="card">
@@ -814,10 +750,10 @@
 <script src="js/word-match-compact.js?v=reviewed-full-1"></script>
 <script src="js/vocab-classes.js?v=reviewed-886"></script>
 <script src="js/story-blanks-art.js?v=story-book-art-49"></script>
-<script src="js/app.js?v=village-4"></script>
-<script src="js/village-collectibles.js?v=village-4"></script>
+<script src="js/app.js?v=village-5"></script>
+<script src="js/village-collectibles.js?v=village-5"></script>
 <script src="js/daily.js?v=2"></script>
-<script src="js/forest-town.js?v=village-4"></script>
+<script src="js/forest-town.js?v=village-5"></script>
 
 <script src="js/mascot.js"></script>
 <script src="js/learning-houses.js"></script>
@@ -917,8 +853,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="js/family-access.js"></script>
-<script src="js/firebase.js?v=village-4"></script>
-<script src="js/village-ui.js?v=village-4"></script>
+<script src="js/firebase.js?v=village-5"></script>
+<script src="js/village-ui.js?v=village-5"></script>
 <script src="js/reading-samples.js"></script>
 <script src="js/reading.js"></script>
 </body>

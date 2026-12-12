@@ -25,7 +25,6 @@
     "ringgit-shop":"💰 Ringgit Ranger",
     "arithmetic-practice":"🧮 Arithmetic Ace",
     "word-detective":"🕵️ Word Detective",
-    "math-word-problems":"🔢 Problem Solver",
     "fill-in-the-blank":"🧩 Blank Builder",
     "math-quiz":"🧮 Quiz Whiz"
   };
@@ -78,12 +77,11 @@
   }
   // The houses a usage counter may record. Kept in step with usageShape() in
   // firestore.rules; anything else is skipped rather than written and refused.
-  const USAGE_MODES = ["sentence-builder","fill-in-the-blank","word-detective","word-match","story-blanks","arithmetic-practice","math-word-problems","math-quiz","chinese-reading"];
-  // Two quizzes have no village house of their own. Their rounds feed the house
-  // they belong to, so no quiz type is a dead end for collectibles.
+  const USAGE_MODES = ["sentence-builder","fill-in-the-blank","word-detective","word-match","story-blanks","arithmetic-practice","math-quiz","chinese-reading"];
+  // Fill-in-the-Blank is a mode inside Sentence Builder: its rounds feed that
+  // house, so no quiz type is a dead end for collectibles.
   const VILLAGE_HOUSE = {
-    "fill-in-the-blank":"sentence-builder",
-    "math-word-problems":"math-quiz"
+    "fill-in-the-blank":"sentence-builder"
   };
   // Usage counters live beside the profile, one document per day, holding how many
   // rounds that profile finished in each house. No name, no new identifier: the

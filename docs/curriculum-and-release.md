@@ -4,7 +4,7 @@
 
 ## Product scope
 
-MiniSTEP is supplementary practice for families. Its strongest fit is Years 1–3. Its English and Chinese word-problem route also offers short arithmetic rounds through Year 6. Scores count success in a particular game. They cannot establish a pupil’s CEFR level, classroom PBD mastery level, or overall readiness for the next school year.
+MiniSTEP is supplementary practice for families. Its strongest fit is Years 1–3. Its Math Quiz offers short arithmetic rounds through Year 6; the separate word-problem route was retired on the owner's instruction and its questions are kept in the bank. Scores count success in a particular game. They cannot establish a pupil’s CEFR level, classroom PBD mastery level, or overall readiness for the next school year.
 
 For pupils in 2026, the baseline is KSSR (Semakan 2017), including KPM’s Tahap I Edisi 3 adjustments in Mathematics, BM and English. Chinese reading uses the SJKC Chinese standards. KPM schedules primary entry into Kurikulum Persekolahan 2027 with Year 1 in 2027. A 2027 Year 1 product claim needs a fresh mapping of the actual activities against the subject documents for that cohort. SK, SJKC and SJKT language pathways also differ. This review uses the SJK versions where applicable. [KPM alignment documents](https://sites.google.com/moe-dl.edu.my/dokumenpenjajarankurikulum/home) · [KPM 2027 framework](https://www.moe.gov.my/kurikulum-persekolahan-2027)
 

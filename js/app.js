@@ -8279,10 +8279,6 @@ let state = {
   arithmeticQuestion:null, arithmeticAttempts:0, arithmeticResolved:false,
   arithmeticCorrectCount:0, arithmeticWrongCount:0, arithmeticScore:0, arithmeticFinished:false,
 
-  // math word problems state
-  mathLang:"en", mathYear:1, mathIndex:0, mathTotalQuestions:10,
-  mathCurrentQuestion:null, mathAttempts:0, mathResolved:false,
-  mathCorrectCount:0, mathWrongCount:0, mathScore:0, mathTotalStars:0,
   // sound settings
   soundOn:true
 };
@@ -8316,7 +8312,6 @@ const ANSWER_ROWS = {
   fillblank: { check: "btn-fillblank-check", next: "btn-fillblank-next" },
   detective: { check: "btn-detective-check", clear: "btn-detective-clear", next: "btn-detective-next" },
   arithmetic: { check: "btn-arithmetic-check", next: "btn-arithmetic-next" },
-  math: { check: "btn-math-check", next: "btn-math-next" }
 };
 
 function resetAnswerRow(row){
@@ -8467,9 +8462,6 @@ function goTo(name){
   if(name==="arithmetic-operation"){ state.mode="arithmetic"; }
   if(name==="arithmetic-difficulty") renderArithmeticDifficulty();
   if(name==="arithmetic-instructions") renderArithmeticInstructions();
-  if(name==="math-language"){ state.mode="math"; }
-  if(name==="math-year") renderMathYearGrid();
-  if(name==="math-instructions") renderMathInstructions();
   window.updateLearningHouse?.(name);
 }
 
@@ -9672,228 +9664,6 @@ const MATH_ZH_Y2_Y3_BANK = [
   {scenario:"一条彩带长5米。手工课用了185厘米，之后又用了120厘米。",question:"彩带还剩下多少厘米？",answer:195,explanation:"5米 = 500厘米；500 − 185 − 120 = 195厘米。"},
   {scenario:"学校准备了7箱矿泉水，每箱有24瓶。运动会后还剩下58瓶。",question:"运动会期间一共喝了多少瓶矿泉水？",answer:110,explanation:"7 × 24 = 168；168 − 58 = 110瓶。"}
 ];
-
-/* ---------------- MATH WORD PROBLEMS ---------------- */
-function pickMathLang(lang){
-  state.mathLang = lang;
-  goTo("math-year");
-}
-
-function renderMathYearGrid(){
-  const isZh = state.mathLang === "zh";
-  document.getElementById("math-year-heading").textContent = isZh ? "选择你的年级" : "Choose your year";
-  const grid = document.getElementById("math-year-grid");
-  grid.innerHTML = "";
-  const yearLabels = isZh
-    ? ["一年级","二年级","三年级","四年级","五年级","六年级"]
-    : ["Year 1","Year 2","Year 3","Year 4","Year 5","Year 6"];
-  for(let y=1; y<=6; y++){
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "choice-card";
-    button.innerHTML = '<span class="emoji">🧮</span>' + yearLabels[y-1];
-    button.onclick = ()=> pickMathYear(y);
-    grid.appendChild(button);
-  }
-}
-
-function pickMathYear(year){
-  state.mathYear = year;
-  goTo("math-instructions");
-}
-
-function renderMathInstructions(){
-  const isZh = state.mathLang === "zh";
-  document.getElementById("math-instr-title").textContent = isZh ? "游戏玩法" : "How to play";
-  document.getElementById("math-instr-text").textContent = isZh
-    ? "阅读十道应用题，输入数字作答。每题有两次机会。"
-    : "Solve ten word problems. Enter a number for each answer. You have two tries per question.";
-  document.getElementById("btn-start-math").textContent = isZh ? "⭐ 开始游戏！" : "⭐ Let's Play!";
-}
-
-function startMathGame(){
-  state.mathIndex = 0;
-  state.mathCorrectCount = 0;
-  state.mathWrongCount = 0;
-  state.mathScore = 0;
-  state.mathTotalStars = 0;
-  state.mathQuestionQueue = makeWordProblemRound(state.mathYear, state.mathLang);
-  goTo("math-game");
-  requestMathQuestion();
-}
-
-// Each bilingual template shares one calculation. A round varies both the context and the numbers.
-function makeWordProblemRound(year, lang){
-  const zh = lang === "zh";
-  const scale = [0, 1, 5, 25, 100, 250, 500][year];
-  const rand = max => 1 + Math.floor(Math.random() * max);
-  const units = shuffle(Array.from({length: 10}, (_, i) => i + 1));
-  const questions = units.map((offset, i) => {
-    const a = (10 + offset) * scale, b = rand(8) * scale;
-    const problem = (en, cn, ask, askZh, answer, explanation) =>
-      ({scenario:zh ? cn : en, question:zh ? askZh : ask, answer, explanation});
-    if(year >= 4 && i % 5 === 2){
-      if(year === 4){
-        const parts = [1,2,3][offset % 3];
-        return problem(`A garden is divided into four equal beds. Vegetables grow in ${parts} of them.`,
-          `菜园平均分成四块，其中${parts}块种了蔬菜。`, "What percentage of the garden grows vegetables? Enter the number.",
-          "种蔬菜的部分占菜园的百分之几？只输入数字。", parts*25, `${parts}/4 × 100% = ${parts*25}%`);
-      }
-      if(year === 5){
-        const hours = offset/4;
-        return problem(`A group spends ${hours} hours preparing a class exhibition.`, `一组同学用了${hours}小时准备班级展览。`,
-          "How many minutes is that?", "这段时间是多少分钟？", hours*60, `${hours} × 60 = ${hours*60}`);
-      }
-      return problem(`A drink has 2 parts juice to 3 parts water. A jug contains ${offset*250} mL of the mixture.`,
-        `果汁和水按 2 比 3 调配。一壶调好的饮料共有${offset*250}毫升。`, "How many millilitres of juice are in the jug?",
-        "壶里有多少毫升果汁？", offset*100, `${offset*250} ÷ (2 + 3) × 2 = ${offset*100}`);
-    }
-    switch(i % 5){
-      case 0: return problem(`The library has ${a} storybooks. A family donates ${b} more.`, `图书馆有${a}本故事书。一个家庭捐了${b}本。`,
-        "How many storybooks are there now?", "现在共有多少本故事书？", a+b, `${a} + ${b} = ${a+b}`);
-      case 1: return problem(`Mei has ${a} seeds. She plants ${b}.`, `美美有${a}颗种子，种下了${b}颗。`,
-        "How many seeds are left?", "还剩下多少颗种子？", a-b, `${a} − ${b} = ${a-b}`);
-      case 2: return problem(`The red team collects ${a} cans. The blue team collects ${b}.`, `红队收集了${a}个空罐，蓝队收集了${b}个。`,
-        "How many more cans does the red team collect?", "红队比蓝队多收集多少个空罐？", a-b, `${a} − ${b} = ${a-b}`);
-      case 3: {
-        const groups = year === 1 ? 2 : rand(4)+1, each = year === 2 ? Math.min(10,offset) : a;
-        return problem(`There are ${groups} trays with ${each} buns on each tray.`, `桌上有${groups}盘面包，每盘有${each}个。`,
-          "How many buns are there altogether?", "一共有多少个面包？", groups*each, year===1 ? `${each} + ${each} = ${2*each}` : `${groups} × ${each} = ${groups*each}`);
-      }
-      default: return problem(`A bus has ${a} passengers. At the stop, ${b} get off and 3 get on.`, `巴士上有${a}人。到站后，${b}人下车，3人上车。`,
-        "How many passengers are on the bus now?", "现在车上有多少名乘客？", a-b+3, `${a} − ${b} + 3 = ${a-b+3}`);
-    }
-  });
-  if(zh && (year === 2 || year === 3)){
-    const curated = MATH_ZH_Y2_Y3_BANK.filter((_, i) => ([0,2,4,7].includes(i) ? 2 : 3) === year);
-    questions.splice(0, curated.length, ...curated);
-  }
-  return shuffle(questions);
-}
-
-function requestMathQuestion(){
-  const q = state.mathQuestionQueue[state.mathIndex];
-  state.mathAttempts = 0;
-  state.mathResolved = false;
-  state.mathCurrentQuestion = q;
-  document.getElementById("math-counter").textContent = "Q " + (state.mathIndex+1) + "/" + state.mathTotalQuestions;
-  document.getElementById("math-progress-fill").style.width = ((state.mathIndex)/state.mathTotalQuestions*100)+"%";
-  document.getElementById("math-score-pill").textContent = "🏅 " + state.mathScore + "/100";
-  document.getElementById("math-feedback-line").textContent = "";
-  document.getElementById("math-feedback-line").className = "feedback-line";
-  resetAnswerRow("math");
-  document.getElementById("math-answer-input").value = "";
-  document.getElementById("math-scenario").textContent = q.scenario;
-  document.getElementById("math-question").textContent = q.question;
-  document.getElementById("math-answer-input").disabled = false;
-  document.getElementById("math-answer-input").focus();
-}
-
-function checkMathAnswer(){
-  if(state.mathResolved || !state.mathCurrentQuestion) return;
-  const t = UI_TEXT[state.mathLang];
-  const q = state.mathCurrentQuestion;
-  const feedback = document.getElementById("math-feedback-line");
-  const inputEl = document.getElementById("math-answer-input");
-  const userVal = parseFloat(inputEl.value);
-
-  if(inputEl.value.trim() === "" || isNaN(userVal)){
-    feedback.className = "feedback-line no";
-    feedback.textContent = state.mathLang === "zh" ? "请先输入你的答案！" : "Type your answer first!";
-    return;
-  }
-
-  const isCorrect = Math.abs(userVal - q.answer) < 0.001;
-
-  if(isCorrect){
-    const marksEarned = state.mathAttempts === 0 ? 10 : 5;
-    state.mathCorrectCount++;
-    state.mathScore += marksEarned;
-    document.getElementById("math-score-pill").textContent = "🏅 " + state.mathScore + "/100";
-    feedback.className = "feedback-line ok";
-    feedback.innerHTML = "✅ " + t.correctMsgs[Math.floor(Math.random()*t.correctMsgs.length)] + " +" + marksEarned + " " + t.marksWord + "<br><span class=\"science-explain\">" + q.explanation + "</span>";
-    document.getElementById("mascot-math").classList.add("happy");
-    playCorrectSound();
-    launchConfetti();
-    resolveMathQuestion();
-  } else {
-    state.mathAttempts++;
-    document.getElementById("mascot-math").classList.add("sad");
-    playWrongSound();
-    setTimeout(()=>document.getElementById("mascot-math").classList.remove("sad"), 500);
-    if(state.mathAttempts >= 2){
-      feedback.className = "feedback-line no";
-      feedback.innerHTML = "💡 " + (state.mathLang==="zh" ? "正确答案是 " : "The correct answer is ") + q.answer + " (0 " + t.marksWord + ")<br><span class=\"science-explain\">" + q.explanation + "</span>";
-      state.mathWrongCount++;
-      resolveMathQuestion();
-    } else {
-      feedback.className = "feedback-line no";
-      feedback.textContent = "❌ " + t.wrongMsg + " (1 " + (state.mathLang==="zh" ? "次机会" : "try left") + ")";
-    }
-  }
-}
-
-function resolveMathQuestion(){
-  state.mathResolved = true;
-  document.getElementById("math-answer-input").disabled = true;
-  resolveAnswerRow("math");
-}
-
-function nextMathQuestion(){
-  document.getElementById("mascot-math").classList.remove("happy","sad");
-  state.mathIndex++;
-  if(state.mathIndex >= state.mathTotalQuestions){
-    showMathResults();
-  } else {
-    requestMathQuestion();
-  }
-}
-
-function showMathResults(){
-  const t = UI_TEXT[state.mathLang];
-  const score = state.mathScore;
-  const attempted = state.mathCorrectCount + state.mathWrongCount;
-  const maxPossible = attempted * 10;
-  const ratio = maxPossible ? score/maxPossible : 0;
-  const starsEarned = Math.round(ratio * 10);
-  let gradeKey;
-  if(attempted===0) gradeKey="F";
-  else if(ratio>=0.9) gradeKey="A+";
-  else if(ratio>=0.75) gradeKey="A";
-  else if(ratio>=0.6) gradeKey="B";
-  else if(ratio>=0.4) gradeKey="C";
-  else if(ratio>0) gradeKey="D";
-  else gradeKey="F";
-  const g = t.grades[gradeKey];
-  document.getElementById("grade-emoji").textContent = g.emoji;
-  document.getElementById("grade-label").textContent = g.label;
-  document.getElementById("grade-msg").textContent = g.msg;
-  document.getElementById("stat-score").textContent = score + "/" + maxPossible;
-  document.getElementById("stat-correct").textContent = state.mathCorrectCount;
-  document.getElementById("stat-wrong").textContent = state.mathWrongCount;
-  document.getElementById("stat-correct-label").textContent = "CORRECT";
-  document.getElementById("stat-wrong-label").textContent = "INCORRECT";
-  document.getElementById("stars-row").textContent = "⭐".repeat(starsEarned) + "☆".repeat(Math.max(0,10-starsEarned));
-
-  const btn1 = document.getElementById("btn-result-1");
-  const btn2 = document.getElementById("btn-result-2");
-  const btn3 = document.getElementById("btn-result-3");
-  btn1.textContent = "🔁 Play Again";
-  btn1.onclick = startMathGame;
-  btn2.textContent = "🌐 Change Year";
-  btn2.onclick = ()=>goTo("math-year");
-  btn3.onclick = ()=>goTo("welcome");
-
-  window.WAStudent.recordAttempt({gameMode:"math-word-problems",score:score,maxScore:maxPossible||100,correct:state.mathCorrectCount,incorrect:state.mathWrongCount,difficulty:villageTier(state.mathYear),hintsUsed:0});
-  goTo("results");
-  if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
-}
-
-function quitMathGame(){
-  openQuitModal(state.mathLang, ()=>{
-    showMathResults();
-  });
-}
 
 /* ---------------- GAME LOGIC ---------------- */
 function shuffle(arr){
