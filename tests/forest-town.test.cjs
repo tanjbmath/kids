@@ -114,7 +114,7 @@ test("placing follows the Lumvee feel: drag the ghost, let go to drop it",()=>{
 
 test("the 3D view owns the legal-spot rules: meadow, river, buildings, other pieces, the fox",()=>{
  assert.match(view,/const MEADOW=\{/);
- assert.match(view,/if\(inWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
+ assert.match(view,/if\(onWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
  assert.match(view,/for\(const entry of buildings\)\{/);
  assert.match(view,/placedModels\)\{/);
  assert.match(view,/walker\.kind==='fox'/);
@@ -151,12 +151,48 @@ test("the river runs corner to corner and two bridges cross it",()=>{
  assert.match(source,/const BRIDGE_DECK=/);
 });
 
-test("animals cross at the bridges and never walk into the river",()=>{
+test("animals cross at the bridges and never walk on the water",()=>{
  assert.match(view,/function planRoute\(from,to\)/);
  assert.match(view,/const startOnPlus=here>0;/);
  assert.match(view,/return \[startOnPlus\?bridge\.plus:bridge\.minus,startOnPlus\?bridge\.minus:bridge\.plus,to\];/);
- assert.match(view,/if\(inWater\(nextX,nextZ\)\)\{/,"a walker stops rather than swimming");
- assert.match(view,/const inWater=\(x,z\)=>Boolean\(river\)&&insidePolygon\(x,z,river\.poly\)&&!onBridge\(x,z\);/,"a bridge deck counts as land");
+ assert.match(view,/const onWater=\(x,z\)=>inWater\(x,z\)&&!onBridge\(x,z\);/,"a deck is dry land for a walker");
+ assert.match(view,/if\(onWater\(nextX,nextZ\)\)\{/,"a walker stops rather than swimming");
+});
+
+test("the river is one S shape, and its water, bridges and crossings all come from it",()=>{
+ const river=view.match(/const RIVER=\{([^}]*)\};/);
+ assert.ok(river,"the river is defined in one place");
+ assert.match(river[1],/bend:/,"it bends instead of running straight");
+ assert.match(view,/function buildRiver\(\)/);
+ assert.match(view,/const wave=Math\.sin\(t\*Math\.PI\*2\)\*RIVER\.bend/,"one smooth S");
+ assert.match(view,/function riverAt\(river,x,z\)/,"one function answers where the water is");
+ assert.match(view,/const inWater=\(x,z\)=>\{/);
+ assert.match(view,/const at=riverAt\(river,x,z\);\n  return Boolean\(at\)&&Math\.abs\(at\.signed\)<at\.half;/);
+ assert.match(view,/const sample=riverSampleAt\(river,t\);/,"bridges are placed on the same curve");
+ assert.match(view,/const span=sample\.half\*2\+2/);
+ assert.match(view,/const rotation=longOnZ\?Math\.atan2\(sample\.nx,sample\.nz\)/);
+ assert.match(view,/poly:left\.concat\(right\.reverse\(\)\)/,"the water surface is the same samples");
+ assert.match(view,/if\(!onWater\(tx,tz\)&&Math\.sign\(sideOf\(tx,tz\)\)===other\)/);
+});
+
+test("nothing sits on the open water, and a bridge deck still takes a piece",()=>{
+ assert.match(view,/const inWater=\(x,z\)=>\{/,"the water has one geometric test");
+ assert.match(view,/const onWater=\(x,z\)=>inWater\(x,z\)&&!onBridge\(x,z\);/,"and one answer for what blocks building");
+ assert.match(view,/if\(onWater\(x\+dx,z\+dz\)\)return false;/,"placement refuses water on every side of the piece");
+ assert.match(view,/if\(onWater\(x,z\)\)return false;/,"an animal cannot be dropped on it either");
+ const block=view.match(/const onWater=\(x,z\)=>inWater\(x,z\)&&!onBridge\(x,z\);/);
+ assert.ok(block,"a bridge deck is explicitly not water");
+});
+
+test("fence panels snap into a continuous run",()=>{
+ assert.match(view,/const isFenceId=id=>\/fence\/i\.test/);
+ assert.match(view,/function snapFence\(target\)/);
+ assert.match(view,/if\(isFenceId\(placement\.id\)\)snapFence\(placement\);/,"a dragged panel snaps as it moves");
+ assert.match(view,/const FENCE_ALIGN=[\d.]+, FENCE_SNAP=[\d.]+;/);
+ assert.match(view,/for\(const step of \[-3,-2,-1,1,2,3\]\)/,"it offers the free slots along the run");
+ assert.match(view,/target\.r=chosen\.rotation;/,"a joined panel lines up with the run");
+ assert.match(view,/const longOnZ=template\.dimensions\.z>=template\.dimensions\.x;/,"a panel knows its own length");
+ assert.match(view,/if\(!canPlaceAt\(x,z,target\.radius,target\.id\)\)continue;/,"and never snaps into a taken slot");
 });
 
 test("a piece dropped on a tree clears it, and the meadow regrows slowly",()=>{
@@ -167,7 +203,7 @@ test("a piece dropped on a tree clears it, and the meadow regrows slowly",()=>{
  const cadence=view.match(/REGROW_EVERY=(\d+)/);
  assert.ok(cadence,"regrowth has a stated cadence");
  assert.ok(Number(cadence[1])>=40&&Number(cadence[1])<=90,"one new tree about every minute, not a burst");
- assert.match(view,/if\(inWater\(x,z\)\|\|nearBridge\(x,z,1\.3\)\)return false;/,"never in the river, and never crowding a bridge");
+ assert.match(view,/if\(onWater\(x,z\)\|\|nearBridge\(x,z,1\.3\)\)return false;/,"never in the river, and never crowding a bridge");
  assert.match(view,/for\(const entry of buildings\)if\(insideBox\(x,z,entry\.box,1\.3\)\)return false;/,"never in a building");
  assert.match(view,/if\(Math\.hypot\(entry\.anchor\.position\.x-x,entry\.anchor\.position\.z-z\)<entry\.radius\+1\.2\)return false;/,"never inside a placed piece");
  assert.match(view,/const spot of clearedSpots\)if\(clock-spot\.at<CLEAR_MEMORY/,"and a clearing stays clear for a while");
@@ -176,7 +212,7 @@ test("a piece dropped on a tree clears it, and the meadow regrows slowly",()=>{
 
 test("an animal can be picked up and set down, but not in the river or a building",()=>{
  assert.match(view,/function canPlaceAnimalAt\(x,z,radius,id\)\{/);
- assert.match(view,/if\(inWater\(x,z\)\)return false;/);
+ assert.match(view,/if\(onWater\(x,z\)\)return false;/);
  assert.match(view,/for\(const entry of buildings\)if\(insideBox\(x,z,entry\.box,radius\)\)return false;/);
  assert.match(view,/if\(request&&typeof request\.animal==='string'\)\{/);
  assert.match(view,/onPick&&onPick\(\{animal:walker\.id\}\)/,"tapping an animal picks it up");

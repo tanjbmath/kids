@@ -40,7 +40,7 @@ const CAPSTONES={
  'math-quiz':{model:'mill',x:13.0,z:9.0,r:-.09,width:5.2,depth:4.6}
 };
 // One river, corner to corner: upper right down to lower left. Two bridges cross it.
-const RIVER={from:[42,-35],to:[-42,42],width:4.4,bridgeAt:[.333,.571]};
+const RIVER={from:[42,-35],to:[-42,42],width:4.4,bend:4.2,bridgeAt:[.34,.63]};
 const SCENERY=['bridge','treeLarge','pine','bush','flowers','rock','bench','fence','lily','greenWell','flagYellow'];
 // Animals that live in the village on their own.
 // The roaming animals, with the same ids the child's saved village uses
@@ -100,11 +100,11 @@ function makeWater(scene,river){
  water.position.y=.04;
  scene.add(water);
  const ripples=new LineBasicMaterial({color:'#dff5cb',transparent:true,opacity:.5});
- for(let i=1;i<=9;i++){
-  const t=.26+i*.06, cx=river.ax+river.dx*t, cz=river.az+river.dz*t;
+ for(let i=0;i<9;i++){
+  const s=riverSampleAt(river,.3+i*.05);
   const line=Array.from({length:9},(_,k)=>{
    const along=(k-4)*.26;
-   return new Vector3(cx+river.ux*along+Math.sin(k*.6)*.05,.067,cz+river.uz*along+Math.cos(k*.6)*.05);
+   return new Vector3(s.x+s.tx*along+Math.sin(k*.6)*.05,.067,s.z+s.tz*along+Math.cos(k*.6)*.05);
   });
   scene.add(new Line(new BufferGeometry().setFromPoints(line),ripples));
  }
@@ -151,21 +151,52 @@ function buildRiver(){
  const [ax,az]=RIVER.from,[bx,bz]=RIVER.to;
  const dx=bx-ax,dz=bz-az,len=Math.hypot(dx,dz);
  const ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
- const half=RIVER.width/2,left=[],right=[],leftBank=[],rightBank=[];
- for(let i=0;i<=34;i++){
-  const t=i/34,cx=ax+dx*t,cz=az+dz*t;
-  // The river narrows to a sliver where it slips into the woodland at each end.
-  const taper=Math.min(1,Math.min(t,1-t)/.12);
-  const scale=.16+.84*(taper*taper*(3-2*taper));
-  const wiggle=(Math.sin(t*Math.PI*2.1)*.55+Math.sin(t*Math.PI*5.3)*.22)*scale;
-  const wide=(half+wiggle)*scale;
-  left.push([cx+nx*wide,cz+nz*wide]);
-  right.push([cx-nx*wide,cz-nz*wide]);
-  leftBank.push([cx+nx*(wide+.42),cz+nz*(wide+.42)]);
-  rightBank.push([cx-nx*(wide+.42),cz-nz*(wide+.42)]);
+ const steps=120,samples=[];
+ // One smooth S: the river leaves the top-right corner, bows out, bows back,
+ // and leaves the bottom-left corner, so the map is still cut in two.
+ for(let i=0;i<=steps;i++){
+  const t=i/steps;
+  const wave=Math.sin(t*Math.PI*2)*RIVER.bend;
+  samples.push({t,x:ax+dx*t+nx*wave,z:az+dz*t+nz*wave});
  }
- return {poly:left.concat(right.reverse()),bankPoly:leftBank.concat(rightBank.reverse()),
-  ax,az,dx,dz,len,ux,uz,nx,nz,half};
+ for(let i=0;i<=steps;i++){
+  const a=samples[Math.max(0,i-1)],b=samples[Math.min(steps,i+1)],s=samples[i];
+  const tx=b.x-a.x,tz=b.z-a.z,l=Math.hypot(tx,tz)||1;
+  s.tx=tx/l;s.tz=tz/l;s.nx=-s.tz;s.nz=s.tx;
+  const taper=Math.min(1,Math.min(s.t,1-s.t)/.12);
+  const narrow=.18+.82*(taper*taper*(3-2*taper));
+  s.half=(RIVER.width/2)*narrow;
+ }
+ const left=[],right=[],leftBank=[],rightBank=[];
+ for(const s of samples){
+  left.push([s.x+s.nx*s.half,s.z+s.nz*s.half]);
+  right.push([s.x-s.nx*s.half,s.z-s.nz*s.half]);
+  leftBank.push([s.x+s.nx*(s.half+.42),s.z+s.nz*(s.half+.42)]);
+  rightBank.push([s.x-s.nx*(s.half+.42),s.z-s.nz*(s.half+.42)]);
+ }
+ return {samples,steps,poly:left.concat(right.reverse()),bankPoly:leftBank.concat(rightBank.reverse()),
+  ax,az,dx,dz,len,ux,uz,nx,nz,half:RIVER.width/2};
+}
+// Where a point sits against the river: its distance along the local normal
+// (the sign is the bank) and how wide the water is right there. The water
+// surface, the placement rules, the bridges and the animals all read this.
+function riverAt(river,x,z){
+ let best=null,bestDistance=Infinity;
+ for(const s of river.samples){
+  const d=(x-s.x)*(x-s.x)+(z-s.z)*(z-s.z);
+  if(d<bestDistance){bestDistance=d;best=s;}
+ }
+ if(!best)return null;
+ const signed=(x-best.x)*best.nx+(z-best.z)*best.nz;
+ const along=(x-best.x)*best.tx+(z-best.z)*best.tz;
+ if((best.t<=0&&along<-0.4)||(best.t>=1&&along>0.4)){
+  return {signed:Infinity,half:best.half,sample:best};
+ }
+ return {signed,half:best.half,sample:best};
+}
+function riverSampleAt(river,t){
+ const index=Math.max(0,Math.min(river.steps,Math.round(t*river.steps)));
+ return river.samples[index];
 }
 function clipFinder(animations){
  return name=>animations.find(item=>String(item.name||'').toLowerCase().split('|').pop()===name);
@@ -201,9 +232,19 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   return null;
  };
  const onBridge=(x,z)=>nearBridge(x,z,.5);
- // Water stops everything: pieces, walkers, and new trees. A bridge deck is dry.
- const inWater=(x,z)=>Boolean(river)&&insidePolygon(x,z,river.poly)&&!onBridge(x,z);
- const sideOf=(x,z)=>river?(x-river.ax)*river.nx+(z-river.az)*river.nz:0;
+ // Where the river actually is, in one place. A bridge deck is not water: it
+ // carries a piece and an animal exactly like grass does.
+ const inWater=(x,z)=>{
+  if(!river)return false;
+  const at=riverAt(river,x,z);
+  return Boolean(at)&&Math.abs(at.signed)<at.half;
+ };
+ const onWater=(x,z)=>inWater(x,z)&&!onBridge(x,z);
+ const sideOf=(x,z)=>{
+  if(!river)return 0;
+  const at=riverAt(river,x,z);
+  return at?at.signed:0;
+ };
  const nearestBridge=(x,z)=>{
   let best=null,bestDistance=Infinity;
   for(const bridge of bridges){
@@ -315,7 +356,10 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   model.position.set(-template.center.x,-template.ground,-template.center.z);
   fitted.add(model);fitted.scale.setScalar(scale);anchor.add(fitted);
   const radius=Math.max(.2,Math.max(template.dimensions.x,template.dimensions.z)*scale/2);
-  return {anchor,fitted,radius};
+  // For fencing: how long one panel is, and which local axis it runs along.
+  const longOnZ=template.dimensions.z>=template.dimensions.x;
+  const length=Math.max(template.dimensions.x,template.dimensions.z)*scale;
+  return {anchor,fitted,radius,length,longOnZ};
  }
  const collectibleTemplates=new Map();
  function collectibleTemplate(id){
@@ -366,7 +410,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   }
  }
  function meadowSpotFree(x,z){
-  if(inWater(x,z)||nearBridge(x,z,1.3))return false;
+  if(onWater(x,z)||nearBridge(x,z,1.3))return false;
   for(const entry of buildings)if(insideBox(x,z,entry.box,1.3))return false;
   for(const [,entry] of placedModels){
    if(Math.hypot(entry.anchor.position.x-x,entry.anchor.position.z-z)<entry.radius+1.2)return false;
@@ -413,7 +457,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   // The river and its banks stay clear, on every side of the piece. Both banks
   // are fine to build on, and a bridge deck counts as land.
   for(const [dx,dz] of [[0,0],[-radius*.8,0],[radius*.8,0],[0,-radius*.8],[0,radius*.8]]){
-   if(inWater(x+dx,z+dz))return false;
+   if(onWater(x+dx,z+dz))return false;
   }
   for(const entry of buildings){
    const box=entry.box;
@@ -433,7 +477,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
  function canPlaceAnimalAt(x,z,radius,id){
   if(!Number.isFinite(x)||!Number.isFinite(z))return false;
   if(x<MEADOW.minX+.8||x>MEADOW.maxX-.8||z<MEADOW.minZ+.8||z>MEADOW.maxZ-.8)return false;
-  if(inWater(x,z))return false;
+  if(onWater(x,z))return false;
   for(const entry of buildings)if(insideBox(x,z,entry.box,radius))return false;
   for(const [,entry] of placedModels){
    if(Math.hypot(entry.anchor.position.x-x,entry.anchor.position.z-z)<entry.radius*.7+radius*.3)return false;
@@ -443,6 +487,46 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    if(Math.hypot(walker.group.position.x-x,walker.group.position.z-z)<radius+walker.size*.3)return false;
   }
   return true;
+ }
+ // Fencing runs: a panel set beside another snaps to the run and lines up with
+ // it, so panels join instead of leaning against each other.
+ const isFenceId=id=>/fence/i.test(String(id||""));
+ const FENCE_ALIGN=5.2, FENCE_SNAP=2.6;
+ function fenceRun(entry){
+  const rotation=entry.anchor.rotation.y;
+  const along=entry.longOnZ
+   ?{x:Math.sin(rotation),z:Math.cos(rotation)}
+   :{x:Math.cos(rotation),z:-Math.sin(rotation)};
+  return {rotation,along,length:Math.max(.5,entry.length||1.4)};
+ }
+ function snapFence(target){
+  let chosen=null,chosenDistance=Infinity,aligned=null,alignedDistance=Infinity;
+  for(const [id,entry] of placedModels){
+   if(!isFenceId(id)||id===target.id)continue;
+   const run=fenceRun(entry);
+   const ax=entry.anchor.position.x,az=entry.anchor.position.z;
+   const distance=Math.hypot(ax-target.x,az-target.z);
+   if(distance<alignedDistance){alignedDistance=distance;aligned={run};}
+   if(distance>FENCE_ALIGN+run.length*2)continue;
+   for(const step of [-3,-2,-1,1,2,3]){
+    const x=ax+run.along.x*run.length*step,z=az+run.along.z*run.length*step;
+    const gap=Math.hypot(x-target.x,z-target.z);
+    if(gap>FENCE_SNAP||gap>=chosenDistance)continue;
+    if(!canPlaceAt(x,z,target.radius,target.id))continue;
+    chosen={x,z,rotation:run.rotation};
+    chosenDistance=gap;
+   }
+  }
+  if(chosen){
+   target.x=Math.round(chosen.x*100)/100;
+   target.z=Math.round(chosen.z*100)/100;
+   target.r=chosen.rotation;
+   target.snapped=true;
+   return;
+  }
+  target.snapped=false;
+  // Close to a run but no free slot: at least line the panel up with it.
+  if(aligned&&alignedDistance<=FENCE_ALIGN)target.r=aligned.run.rotation;
  }
  function placementRing(){
   const ring=new Mesh(new RingGeometry(1,1.16,44).rotateX(-Math.PI/2),
@@ -471,6 +555,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    return;
   }
   placement.x=point.x;placement.z=point.z;
+  if(isFenceId(placement.id))snapFence(placement);
   // The ghost model loads a moment after the tap; keep tracking the finger
   // while it does, instead of failing on a target that is not there yet.
   if(placement.target){
@@ -593,6 +678,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
  }
  function rotatePlacement(delta){
   if(!placement||placement.animal)return;
+  placement.snapped=false;
   placement.r+=Number(delta)||Math.PI/8;
   if(placement.target)placement.target.rotation.y=placement.r;
   onPlacementChange&&onPlacementChange({ok:placement.ok,x:placement.x,z:placement.z,r:placement.r});
@@ -684,7 +770,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    for(let attempt=0;attempt<10;attempt++){
     const tx=clamp(hx+(roamRand()-.5)*spread*2.4,MEADOW.minX+1.4,MEADOW.maxX-1.4);
     const tz=clamp(hz+(roamRand()-.5)*spread*2.4,MEADOW.minZ+1.4,MEADOW.maxZ-1.4);
-    if(!inWater(tx,tz)&&Math.sign(sideOf(tx,tz))===other){x=tx;z=tz;break;}
+    if(!onWater(tx,tz)&&Math.sign(sideOf(tx,tz))===other){x=tx;z=tz;break;}
    }
   }
   walker.target={x,z};
@@ -714,7 +800,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const step=Math.min(distance,walker.speed*dt);
    const nextX=walker.group.position.x+dx/distance*step;
    const nextZ=walker.group.position.z+dz/distance*step;
-   if(inWater(nextX,nextZ)){
+   if(onWater(nextX,nextZ)){
     // Something is in the way (a bridge moved, a piece blocked the deck):
     // stop, look again, and take the long way round.
     walker.path=null;
@@ -767,13 +853,14 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const bridgeModel=bridgeTemplate.dimensions;
   const longOnZ=bridgeModel.z>bridgeModel.x;
   for(const t of RIVER.bridgeAt){
-   const cx=river.ax+river.dx*t, cz=river.az+river.dz*t;
-   const span=RIVER.width+2, deckWidth=3.2;
+   const sample=riverSampleAt(river,t);
+   const cx=sample.x, cz=sample.z;
+   const span=sample.half*2+2, deckWidth=3.2;
    const longSide=Math.max(bridgeModel.x,bridgeModel.z), shortSide=Math.min(bridgeModel.x,bridgeModel.z);
    const factor=Math.min(deckWidth/shortSide,span/longSide);
    // A stone arch reads fine stretched a little along its length.
    const along=Math.max(1,span/(longSide*factor));
-   const rotation=longOnZ?Math.atan2(river.nx,river.nz):Math.atan2(-river.nz,river.nx);
+   const rotation=longOnZ?Math.atan2(sample.nx,sample.nz):Math.atan2(-sample.nz,sample.nx);
    const model=bridgeTemplate.template.clone(true);
    const fitted=new Group();
    model.position.set(-bridgeTemplate.center.x,-bridgeTemplate.ground,-bridgeTemplate.center.z);
@@ -788,9 +875,9 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    anchor.position.set(cx,.62-factor*bridgeModel.y,cz);
    scene.add(anchor);
    const approach=span/2+.6;
-   bridges.push({anchor,x:cx,z:cz,nx:river.nx,nz:river.nz,span,deck:deckWidth,factor,rotation,
-    plus:{x:cx+river.nx*approach,z:cz+river.nz*approach},
-    minus:{x:cx-river.nx*approach,z:cz-river.nz*approach}});
+   bridges.push({anchor,x:cx,z:cz,nx:sample.nx,nz:sample.nz,span,deck:deckWidth,factor,rotation,
+    plus:{x:cx+sample.nx*approach,z:cz+sample.nz*approach},
+    minus:{x:cx-sample.nx*approach,z:cz-sample.nz*approach}});
   }
 
   const rand=seeded(3319);
@@ -807,13 +894,13 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   for(let i=0;i<40;i++){
    const x=(i%2?1:-1)*(23.4+rand()*13),z=(rand()-.49)*74;
    const width=2.7+rand()*3.6;
-   if(inWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   for(let i=0;i<24;i++){
    const x=(rand()-.5)*52,z=-27.5-rand()*11.2;
    const width=2.4+rand()*3.1;
-   if(inWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   // A southern belt so pulling the camera right back still frames woodland
@@ -821,7 +908,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   for(let i=0;i<30;i++){
    const x=(rand()-.5)*70,z=28.5+rand()*14;
    const width=2.6+rand()*3.4;
-   if(inWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   // The outermost ring only shows when the camera is pulled right back.
@@ -830,7 +917,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    const x=(rand()-.5)*96;
    const z=ring>0?40+rand()*22:-40-rand()*20;
    const width=3.2+rand()*4.2;
-   if(inWater(x,z)||nearBridge(x,z,2.6))continue;
+   if(onWater(x,z)||nearBridge(x,z,2.6))continue;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   for(let i=0;i<18;i++){
@@ -840,7 +927,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   const edges=[[44,204],[341,73],[553,125],[1198,87],[1422,102],[1510,204],[17,400],[1510,522],[46,969],[510,984],[1032,984],[1454,1009],[1157,990],[81,367],[1409,215],[43,665],[1382,688],[16,829],[1470,778]];
   for(const [index,[x,z]] of edges.entries()){
    const width=3.2+rand()*2.5;
-   if(inWater(px(x),pz(z))||nearBridge(px(x),pz(z),2.6))continue;
+   if(onWater(px(x),pz(z))||nearBridge(px(x),pz(z),2.6))continue;
    add(index%3?'treeLarge':'pine',px(x),pz(z),width,width,rand()*Math.PI);
    shadow(scene,px(x),pz(z),1.6,1.15);
   }
@@ -857,7 +944,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    add(i%5?'flowers':'bush',x,z,.3+rand()*.3,.7,rand()*Math.PI,.02);
   }
   for(const [x,z] of [[-9.4,13.6],[9.6,13.9],[-10.4,4.2],[10.6,3.4],[-2.6,15.6],[5.4,16.2],[-16.5,19.5],[15.8,20.4],[-18.2,8.4],[17.4,9.2],[0,22.6],[-14.6,-4.6],[-4.4,-4.6],[7.6,-9.4],[-2.6,-16.4],[12.4,-4.6]]){
-   if(inWater(x,z)||nearBridge(x,z,3.6))continue;
+   if(onWater(x,z)||nearBridge(x,z,3.6))continue;
    const width=1.9+rand()*1.1;
    addMeadowTree(x,z,width);
    shadow(scene,x,z,width*.3,width*.24);

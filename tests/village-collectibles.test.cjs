@@ -240,7 +240,7 @@ test("placement only accepts open ground, and the village keeps the child's piec
   assert.match(town,/setVillage/);
   const three=read("js/foxwood-3d.mjs");
   assert.match(three,/function canPlaceAt\(x,z,radius,ignore\)/);
-  assert.match(three,/if\(inWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
+  assert.match(three,/if\(onWater\(x\+dx,z\+dz\)\)return false/,"the river stays clear");
   assert.match(three,/for\(const entry of buildings\)/,"buildings stay clear");
   assert.match(three,/beginPlacement/);
   assert.match(three,/assets\/forest-town\/collectibles\/'\+id\+'\.glb/);
