@@ -53,7 +53,7 @@ function renderSheet(){
   const api=rules(), state=currentState(), who=owner();
   if(!api||!state||!who){
     if(note) note.textContent="Sign in and pick a child profile, and this is where your village pieces live.";
-    body.innerHTML='<p class="village-empty">A grown-up can sign in from the 👤 Account button. Everything you earn is kept with your profile.</p>';
+    body.innerHTML='<p class="village-empty">A grown-up can sign in from the Account button. Everything you earn is kept with your profile.</p>';
     return;
   }
   const summary=api.progress(state);
@@ -341,11 +341,11 @@ window.WAVillageUI={
   },
   townHint(){
     const api=rules(), state=currentState();
-    if(!api||!state||!owner()) return "Sign in with the 👤 Account button to collect pieces for your village.";
+    if(!api||!state||!owner()) return "Sign in with the Account button to collect pieces for your village.";
     const summary=api.progress(state);
     const placeable=summary.owned-summary.placed;
-    if(placeable>0&&!summary.placed) return "Tap 🎒 Collection to take your first piece out of storage.";
-    if(placeable>0) return "You have "+placeable+" piece"+(placeable===1?"":"s")+" in storage. Tap 🎒 Collection.";
+    if(placeable>0&&!summary.placed) return "Tap Collection to take your first piece out of storage.";
+    if(placeable>0) return "You have "+placeable+" piece"+(placeable===1?"":"s")+" in storage. Tap Collection.";
     const next=api.HOUSES.map(house=>summary.rows[house]).filter(row=>!row.complete).sort((a,b)=>a.roundsToNext-b.roundsToNext)[0];
     if(next) return next.roundsToNext+" more "+(next.roundsToNext===1?"round":"rounds")+" in "+next.label+" for a piece.";
     return "Every house set is complete. Well done!";

@@ -246,3 +246,24 @@ test("placement only accepts open ground, and the village keeps the child's piec
   assert.match(three,/assets\/forest-town\/collectibles\/'\+id\+'\.glb/);
   assert.match(three,/function setVillage/);
 });
+
+test("no quiz type is a dead end: every recording house feeds a village house",()=>{
+  const store=read("js/firebase.js");
+  const aliases=(store.match(/const VILLAGE_HOUSE = \{([\s\S]*?)\};/)||[])[1];
+  assert.ok(aliases,"the alias table exists");
+  const pairs=[...aliases.matchAll(/"([a-z-]+)":"([a-z-]+)"/g)].map(match=>[match[1],match[2]]);
+  assert.deepEqual(pairs,[["fill-in-the-blank","sentence-builder"],["math-word-problems","math-quiz"]]);
+  for(const [mode,house] of pairs){
+    assert.ok(village.BANKS[house],house+" has a bank");
+    assert.ok(!village.BANKS[mode],mode+" has no bank of its own");
+  }
+  assert.match(store,/const house=VILLAGE_HOUSE\[mode\]\|\|mode;/,"the award uses the aliased house");
+  assert.match(store,/village\.applyRound\(village\.normalise\(d\.village\),house,/);
+  // Every mode the app records lands in a bank once the aliases are applied.
+  const recorded=(store.match(/const USAGE_MODES = \[([^\]]+)\]/)||[])[1].split(",").map(value=>value.trim().replace(/"/g,""));
+  const map=new Map(pairs);
+  for(const mode of recorded){
+    const house=map.get(mode)||mode;
+    assert.ok(village.BANKS[house]||house==="chinese-reading",mode+" feeds "+house);
+  }
+});

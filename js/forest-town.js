@@ -7,7 +7,7 @@
 const viewport=document.getElementById('town-viewport');
 const status=document.getElementById('town-status');
 const scriptURL=document.currentScript&&document.currentScript.src;
-const ASSET_TAG='village-3';
+const ASSET_TAG='village-4';
 if(!viewport)return;
 let view=null, started=false, active=false, pendingVillage=null;
 
