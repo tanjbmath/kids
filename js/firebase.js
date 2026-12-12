@@ -472,11 +472,17 @@
         gameStats:{...stats,[mode]:{attempts:(old.attempts||0)+1,bestScore:Math.max(old.bestScore||0,score),lastScore:score,lastPlayedAt:stamp}},
         ...(earned?{village:earned.state}:{})});
       tx.set(scoreRef(run.uid,run.number),{displayName:d.displayName,...totals});
-      return {duplicate:false,xpAwarded:xp+bonusXp,award};
+      return {duplicate:false,xpAwarded:xp+bonusXp,award,village:earned?earned.state:null};
     }).then(async result=>{
       // Fire and forget: the round is already saved, and a slow counter must not
       // hold up the "Progress saved" message.
       if(!result.duplicate) bumpUsage(run.uid, run.number, localDayKey(), mode);
+      // The round just wrote the village too. Keep the loaded profile in step so
+      // the collection badge and the sheet show the piece the child just earned.
+      if(!result.duplicate && result.village && user?.uid===run.uid && slot===run.number && profile){
+        profile={...profile,village:result.village};
+        roster.set(slot,profile);
+      }
       // The reward is queued, never thrown over a question: the panel waits for
       // the end of the round or the next screen change.
       if(!result.duplicate && result.award && result.award.kind!=="round"){

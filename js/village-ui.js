@@ -32,6 +32,67 @@ function dayKey(date){
   return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 }
 
+/* ---------- how the village works ---------- */
+function openGuide(){
+  const sheet=$("village-guide");
+  if(!sheet) return;
+  renderGuide();
+  sheet.hidden=false;
+  requestAnimationFrame(()=>sheet.classList.add("open"));
+  sheet.querySelector(".village-sheet-close")?.focus({preventScroll:true});
+}
+function closeGuide(){
+  const sheet=$("village-guide");
+  if(!sheet||sheet.hidden) return;
+  sheet.classList.remove("open");
+  sheet.hidden=true;
+}
+function renderGuide(){
+  const body=$("village-guide-body");
+  if(!body) return;
+  const api=rules(), state=currentState(), who=owner();
+  const chance=api?api.RARITY_CHANCE[2]:{common:50,uncommon:35,rare:15};
+  const rows=api&&state&&who?api.progress(state):null;
+  const nextLine=rows
+    ? api.HOUSES.map(house=>{
+        const row=rows.rows[house];
+        if(row.complete) return '<li><strong>'+escapeHtml(api.BANKS[house].label)+'</strong> is complete, and its building stands in the village.</li>';
+        return '<li><strong>'+escapeHtml(api.BANKS[house].label)+'</strong> '+row.owned+' of '+row.total+
+          ' · '+row.roundsToNext+(row.roundsToNext===1?' more round':' more rounds')+' for the next piece</li>';
+      }).join("")
+    : "";
+  body.innerHTML=
+    '<section class="village-guide-part">'+
+      '<h3>Earning pieces</h3>'+
+      '<p>Every <strong>'+(api?api.ROUNDS_PER_AWARD:8)+' finished rounds</strong> in one quiz house earns one piece from that house. '+
+      'Each house gives its own kind: flowers from Word Detective, woodland finds from Word Match, tools from Arithmetic, camp things from Story Blanks, towers from Sentence Builder and animals from Math Quiz.</p>'+
+      "<p>When a house set is complete, that house's building rises in the village. Fox Cottage is always there: it is where the fox lives.</p>"+
+      (nextLine?'<ul class="village-guide-list">'+nextLine+'</ul>':'<p class="village-muted">Sign in and pick a child to see the progress of each house here.</p>')+
+    '</section>'+
+    '<section class="village-guide-part">'+
+      '<h3>Rarity</h3>'+
+      '<p>Each piece is common, uncommon or rare. A harder round is more likely to give a rare one: about '+
+      chance.rare+' in 100 at the hardest setting, against 5 in 100 at the easiest.</p>'+
+      '<p>A piece never repeats until that house set is complete. After that, a duplicate turns into '+
+      (api?api.DUPLICATE_XP:10)+' bonus XP instead.</p>'+
+    '</section>'+
+    '<section class="village-guide-part">'+
+      '<h3>How many a day</h3>'+
+      '<p>You can earn <strong>'+(api?api.DAILY_CAP:2)+' pieces a day</strong>. If a set finishes after that, the piece is not lost: it waits and arrives the next day.</p>'+
+      (rows?'<p class="village-muted">Earned today: '+rows.earnedToday+' of '+rows.cap+'.</p>':'<p class="village-muted">Sign in and pick a child to see today\'s count here.</p>')+
+    '</section>'+
+    '<section class="village-guide-part">'+
+      '<h3>Storage and placing</h3>'+
+      '<p>The collection is storage. Tap a piece to take it out, drag it where you want it, and let go to place it. '+
+      'Tap a placed piece to move it, or put it back in storage: it stays yours and can come out again any time.</p>'+
+      '<p>Pieces go on the open grass. They cannot stand in the river, on a building, or on top of another piece.</p>'+
+    '</section>'+
+    '<section class="village-guide-part">'+
+      '<h3>Moving around</h3>'+
+      '<p>Drag the map with two fingers to look around, and pinch to zoom in and out.</p>'+
+    '</section>';
+}
+
 /* ---------- the collection sheet ---------- */
 function openSheet(){
   const sheet=$("village-sheet");
@@ -390,6 +451,8 @@ document.getElementById("village-sheet-body")?.addEventListener("click",event=>{
 
 // The town screen's buttons call these by name.
 window.openVillageCollection=openSheet;
+window.openVillageGuide=openGuide;
+window.closeVillageGuide=closeGuide;
 window.closeVillageCollection=closeSheet;
 window.villageConfirmPlacement=confirmPlacement;
 window.villageCancelPlacement=cancelPlacement;
@@ -401,10 +464,14 @@ window.villagePlaceFromReward=placeFromReward;
 $("village-sheet")?.addEventListener("click",event=>{
   if(event.target===$("village-sheet")) closeSheet();
 });
+$("village-guide")?.addEventListener("click",event=>{
+  if(event.target===$("village-guide")) closeGuide();
+});
 document.addEventListener("keydown",event=>{
   if(event.key!=="Escape") return;
   if($("village-reward")&&!$("village-reward").hidden){closeReward();return;}
   if(placing||picked){cancelPlacement();return;}
+  if($("village-guide")&&!$("village-guide").hidden){closeGuide();return;}
   if($("village-sheet")&&!$("village-sheet").hidden) closeSheet();
 });
 })();

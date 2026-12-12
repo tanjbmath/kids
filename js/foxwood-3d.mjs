@@ -23,7 +23,7 @@ const collectibleURL=id=>new URL('../assets/forest-town/collectibles/'+id+'.glb'
 const stylesheet=new URL('../css/foxwood-3d.css?v=9',import.meta.url);
 
 // Where the village may be decorated, in world units.
-const MEADOW={minX:-19.2,maxX:19.2,minZ:-16.4,maxZ:20.2};
+const MEADOW={minX:-24,maxX:24,minZ:-18,maxZ:26};
 const PLAZA_Z=pz(462);
 // The one building the village starts with: a modest cottage that reads as the
 // fox's home and the seed of everything else.
@@ -60,7 +60,7 @@ function shapeMesh(scene,geo,color,x,y,z){
  return mesh;
 }
 function makeGround(scene){
- const geo=new PlaneGeometry(158,155,72,72).rotateX(-Math.PI/2);
+ const geo=new PlaneGeometry(196,188,84,84).rotateX(-Math.PI/2);
  const positions=geo.attributes.position,colors=[];
  const meadow=new Color('#86ab48'), woodland=new Color('#416f42');
  const rand=seeded(72014);
@@ -549,13 +549,13 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    add('fence',x,z,length,.91,-Math.atan2(pz(bz)-pz(az),px(bx)-px(ax)));
   }
   // Ring the whole meadow with woodland so the diorama has no empty backdrop.
-  for(let i=0;i<28;i++){
-   const x=(i%2?1:-1)*(18.2+rand()*12),z=(rand()-.49)*64;
+  for(let i=0;i<40;i++){
+   const x=(i%2?1:-1)*(23.4+rand()*13),z=(rand()-.49)*74;
    const width=2.7+rand()*3.6;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
   for(let i=0;i<24;i++){
-   const x=(rand()-.5)*43,z=-26.7-rand()*11.2;
+   const x=(rand()-.5)*52,z=-27.5-rand()*11.2;
    const width=2.4+rand()*3.1;
    add(i%3?'pine':'treeLarge',x,z,width,width,rand()*Math.PI);
   }
@@ -574,10 +574,10 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   // Sparse meadow dressing: enough to feel alive, thin enough to leave room
   // for the child's own pieces. None of it is solid.
   for(let i=0;i<34;i++){
-   const x=(rand()-.5)*36,z=-9+rand()*27;
+   const x=(rand()-.5)*44,z=-11+rand()*34;
    add(i%5?'flowers':'bush',x,z,.3+rand()*.3,.7,rand()*Math.PI,.02);
   }
-  for(const [x,z] of [[-9.4,13.6],[9.6,13.9],[-10.4,4.2],[10.6,3.4],[-2.6,15.6],[5.4,16.2]]){
+  for(const [x,z] of [[-9.4,13.6],[9.6,13.9],[-10.4,4.2],[10.6,3.4],[-2.6,15.6],[5.4,16.2],[-16.5,19.5],[15.8,20.4],[-18.2,8.4],[17.4,9.2],[0,22.6]]){
    const width=1.9+rand()*1.1;
    add('treeLarge',x,z,width,width,rand()*Math.PI);
    shadow(scene,x,z,width*.3,width*.24);
@@ -621,6 +621,51 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   }
 
   // A slow, gentle camera: the village is something to watch, not to drive.
+  // The map is bigger than the screen, so two fingers pan it and pinch to zoom.
+  const view={zoom:1,panX:0,panZ:0};
+  const pointers=new Map();
+  let pinch=null;
+  function clampView(){
+   view.zoom=clamp(view.zoom,.62,1.85);
+   view.panX=clamp(view.panX,-15,15);
+   view.panZ=clamp(view.panZ,-9,15);
+  }
+  canvas.addEventListener('pointerdown',event=>{
+   pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+   if(pointers.size===2){
+    const [a,b]=[...pointers.values()];
+    pinch={x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(12,Math.hypot(b.x-a.x,b.y-a.y))};
+   }
+  });
+  const endPointer=event=>{
+   pointers.delete(event.pointerId);
+   if(pointers.size<2)pinch=null;
+  };
+  canvas.addEventListener('pointerup',endPointer);
+  canvas.addEventListener('pointercancel',endPointer);
+  canvas.addEventListener('lostpointercapture',endPointer);
+  canvas.addEventListener('pointermove',event=>{
+   if(!pointers.has(event.pointerId))return;
+   const previous=pointers.get(event.pointerId);
+   pointers.set(event.pointerId,{x:event.clientX,y:event.clientY});
+   const perPixel=(camera.right-camera.left)/Math.max(1,canvas.clientWidth);
+   if(pointers.size>=2&&pinch){
+    const [a,b]=[...pointers.values()];
+    const middle={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    const distance=Math.max(12,Math.hypot(b.x-a.x,b.y-a.y));
+    view.panX-=(middle.x-pinch.x)*perPixel;
+    view.panZ-=(middle.y-pinch.y)*perPixel*.62;
+    view.zoom*=distance/pinch.distance;
+    pinch={x:middle.x,y:middle.y,distance};
+    clampView();
+    return;
+   }
+   // One finger or the mouse drags the map, unless a piece is being placed.
+   if(placement)return;
+   view.panX-=(event.clientX-previous.x)*perPixel;
+   view.panZ-=(event.clientY-previous.y)*perPixel*.62;
+   clampView();
+  });
   const target=new Vector3(STARTER.x,.73,STARTER.z+8.6);
   const cameraOffset=new Vector3(
    Math.sin(FOLLOW_YAW)*Math.cos(FOLLOW_PITCH),
@@ -635,7 +680,8 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    }
    const aspect=width/height,portrait=width<=650&&aspect<.87;
    // Show the whole village: the cottage, its six building plots and the river.
-   const halfWidth=portrait?10.8:Math.max(13.5,15.9*aspect);
+   const baseWidth=portrait?10.8:Math.max(13.5,15.9*aspect);
+   const halfWidth=baseWidth/view.zoom;
    const halfHeight=halfWidth/aspect;
    camera.left=-halfWidth;camera.right=halfWidth;camera.top=halfHeight;camera.bottom=-halfHeight;
    camera.near=.1;camera.far=180;
@@ -651,7 +697,7 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
    clock+=dt;
    // A slow breathing drift keeps the scene alive without moving the ground.
    const driftX=Math.sin(clock*.12)*.85,driftZ=Math.cos(clock*.09)*.55;
-   target.set(STARTER.x+driftX,.73,STARTER.z+8.6+driftZ);
+   target.set(STARTER.x+view.panX+driftX,.73,STARTER.z+8.6+view.panZ+driftZ);
    camera.position.copy(target).add(cameraOffset);
    camera.lookAt(target);
    updateWalkers(dt);

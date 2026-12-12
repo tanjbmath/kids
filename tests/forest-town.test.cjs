@@ -25,8 +25,10 @@ test("the village is watched, not driven: no joystick, no Interact button, no pl
  assert.ok(!/addEventListener\('keydown'/.test(source),"no keyboard movement");
  assert.ok(!source.includes("collide("),"the walking collision is gone with the avatar");
  assert.match(html,/id="town-viewport"/);
- assert.match(html,/id="town-status"/);
+ assert.ok(!html.includes('id="town-status"'),"no persistent hint strip on the map");
  assert.match(html,/village-collection-btn/);
+ assert.match(html,/id="village-info-btn"/,"an info button carries the guidance instead");
+ assert.match(html,/id="village-guide"/);
 });
 
 test("quizzes are entered from the home screen, never by walking to a building",()=>{
@@ -173,4 +175,29 @@ test("the painted terrain stays as the fallback and has no baked-in buildings",(
  assert.match(read("css/forest-town.css"),/foxwood-village-painted-terrain\.webp/);
  assert.match(source,/onFallback:restorePaintedVillage/);
  assert.match(html,/id="town-world"/);
+});
+
+test("the map is bigger than the screen and moves with two fingers",()=>{
+ assert.match(view,/const MEADOW=\{minX:-24,maxX:24,minZ:-18,maxZ:26\}/,"the meadow grew");
+ assert.match(view,/new PlaneGeometry\(196,188/);
+ assert.match(view,/const pointers=new Map\(\)/);
+ assert.match(view,/pointers\.size>=2&&pinch/);
+ assert.match(view,/view\.zoom\*=distance\/pinch\.distance/,"pinch zooms");
+ assert.match(view,/view\.panX-=/,"two fingers pan");
+ assert.match(view,/view\.zoom=clamp\(view\.zoom,\.62,1\.85\)/);
+ assert.match(view,/view\.panX=clamp\(view\.panX,-15,15\)/);
+ assert.match(view,/if\(placement\)return;\n   view\.panX/,"dragging places a piece instead of panning while decorating");
+ assert.match(view,/const halfWidth=baseWidth\/view\.zoom/);
+});
+
+test("the guide explains earning, rarity, the daily cap and storage",()=>{
+ const ui=read("js/village-ui.js");
+ for(const part of ["Earning pieces","Rarity","How many a day","Storage and placing","Moving around"]){
+  assert.ok(ui.includes(part),"the guide covers "+part);
+ }
+ assert.match(ui,/api\.ROUNDS_PER_AWARD/);
+ assert.match(ui,/api\.DAILY_CAP/);
+ assert.match(ui,/api\.DUPLICATE_XP/);
+ assert.match(ui,/RARITY_CHANCE\[2\]/);
+ assert.match(html,/onclick="openVillageGuide\(\)"/);
 });

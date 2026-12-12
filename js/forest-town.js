@@ -5,9 +5,8 @@
 (function(){
 'use strict';
 const viewport=document.getElementById('town-viewport');
-const status=document.getElementById('town-status');
 const scriptURL=document.currentScript&&document.currentScript.src;
-const ASSET_TAG='village-5';
+const ASSET_TAG='village-6';
 if(!viewport)return;
 let view=null, started=false, active=false, pendingVillage=null;
 
@@ -27,15 +26,6 @@ function villageForScene(){
 function sync(){
  if(!view)return;
  view.setVillage(villageForScene());
-}
-function showNotice(text,until){
- if(!status)return;
- status.textContent=text;
- if(until)setTimeout(()=>{if(status.textContent===text)status.textContent=hint();},until);
-}
-function hint(){
- const ui=window.WAVillageUI;
- return ui&&ui.townHint?ui.townHint():"A quiet village. Your pieces live in the collection.";
 }
 
 function requestVillage3D(){
@@ -112,7 +102,6 @@ function start(){
  active=true;
  if(view){sync();view.show();}
  else requestVillage3D();
- showNotice(hint());
 }
 function stop(){
  active=false;
@@ -121,7 +110,6 @@ function stop(){
 }
 window.forestTownStart=function(){window.goTo('town');};
 window.forestTownHome=function(){stop();started=false;nativeGoTo('welcome');};
-window.forestTownRefresh=function(){showNotice(hint());};
 
 // Collision geometry, traced in the 1536 x 1024 painted terrain's pixel space.
 // The 3D view owns the river shape; this copy keeps the painted fallback honest.

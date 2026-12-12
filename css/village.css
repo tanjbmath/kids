@@ -138,3 +138,16 @@
 .village-building--standing {border-color:#bfe4c8;background:#f4fbf6;color:#2f5d41;}
 .village-building--standing em {color:#3f7d54;}
 .village-building--standing:first-child {border-color:#d9c9a3;background:#fff8e6;color:#6a5327;}
+
+/* ---------- the info button and its guide ---------- */
+.village-info-btn {
+  inline-size:38px;block-size:38px;padding:0;border-radius:50%;
+  font:800 18px/1 'Baloo 2',cursive;font-style:italic;
+  display:inline-grid;place-items:center;
+}
+.village-guide-part {margin-block-end:16px;}
+.village-guide-part h3 {font:800 16px/1.2 'Baloo 2',cursive;color:#2B2250;margin:0 0 5px;}
+.village-guide-part p {margin:0 0 8px;color:#4c4636;font:700 14px/1.45 Nunito,sans-serif;}
+.village-guide-list {margin:4px 0 0;padding-inline-start:18px;color:#4c4636;font:700 13px/1.5 Nunito,sans-serif;}
+.village-guide-list li {margin-block-end:3px;}
+.village-muted {color:#8b846f;font-weight:700;}
