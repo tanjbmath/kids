@@ -8290,6 +8290,18 @@ let state = {
 /* ---------------- DAILY PRACTICE ROUND HOOK ----------------
    Daily Practice runs a short round in each house. Everything else, including
    the Lumvee embed, keeps the full round. */
+/* Foxwood Village reads a round's difficulty as 1 (easy) to 3 (hard) when it
+   rolls for a collectible. Houses without a difficulty pick stay at the middle. */
+function villageTier(value){
+  const text=String(value==null?"":value).trim().toLowerCase();
+  if(text==="easy")return 1;
+  if(text==="hard")return 3;
+  if(text==="medium")return 2;
+  const number=Number(text);
+  if(text!==""&&Number.isFinite(number))return Math.max(1,Math.min(3,Math.round(number)));
+  return 2;
+}
+
 function dailyRound(normal, short){
   return (typeof window !== "undefined" && window.DAILY_PRACTICE && window.DAILY_PRACTICE.active) ? short : normal;
 }
@@ -8964,7 +8976,7 @@ function showVocabResults(){
   btn2.onclick = ()=>goTo("vocab-base");
   btn3.onclick = ()=>goTo("welcome");
 
-  window.WAStudent.recordAttempt({gameMode:"word-match",score:state.vocabScore,maxScore:100,correct:state.matchedCount,incorrect:state.vocabWrong,hintsUsed:state.vocabHintsDisabled?0:1});
+  window.WAStudent.recordAttempt({gameMode:"word-match",score:state.vocabScore,maxScore:100,correct:state.matchedCount,incorrect:state.vocabWrong,difficulty:villageTier(state.vocabDifficulty),hintsUsed:state.vocabHintsDisabled?0:1});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -9360,7 +9372,7 @@ function showStoryResults(){
   btn2.onclick = ()=>goTo("story-level");
   btn3.onclick = ()=>goTo("welcome");
 
-  window.WAStudent.recordAttempt({gameMode:"story-blanks",score:state.storyScore,maxScore:total||state.storyMarksPerStory * STORY_ROUND_LENGTH,correct:state.storyCorrectCount,incorrect:state.storyWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"story-blanks",score:state.storyScore,maxScore:total||state.storyMarksPerStory * STORY_ROUND_LENGTH,correct:state.storyCorrectCount,incorrect:state.storyWrongCount,difficulty:villageTier(state.storyLevel),hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -9622,7 +9634,7 @@ function showArithmeticResults(){
   settings.textContent = "🧮 Change Practice";
   settings.onclick = ()=>goTo("arithmetic-operation");
   document.getElementById("btn-result-3").onclick = ()=>goTo("welcome");
-  if(window.WAStudent) window.WAStudent.recordAttempt({gameMode:"arithmetic-practice",score,maxScore,correct:state.arithmeticCorrectCount,incorrect:state.arithmeticWrongCount,hintsUsed:0});
+  if(window.WAStudent) window.WAStudent.recordAttempt({gameMode:"arithmetic-practice",score,maxScore,correct:state.arithmeticCorrectCount,incorrect:state.arithmeticWrongCount,difficulty:villageTier(state.arithmeticDifficulty),hintsUsed:0});
   goTo("results");
   if(ratio >= .6){ playFanfare(); launchConfetti(40); }
 }
@@ -9872,7 +9884,7 @@ function showMathResults(){
   btn2.onclick = ()=>goTo("math-year");
   btn3.onclick = ()=>goTo("welcome");
 
-  window.WAStudent.recordAttempt({gameMode:"math-word-problems",score:score,maxScore:maxPossible||100,correct:state.mathCorrectCount,incorrect:state.mathWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"math-word-problems",score:score,maxScore:maxPossible||100,correct:state.mathCorrectCount,incorrect:state.mathWrongCount,difficulty:villageTier(state.mathYear),hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -10167,7 +10179,7 @@ function showResults(){
   btn2.textContent = "🌐 Change Level";
   btn2.onclick = ()=>goTo("level");
   btn3.onclick = ()=>goTo("welcome");
-  window.WAStudent.recordAttempt({gameMode:"sentence-builder",score:score,maxScore:maxPossible||100,correct:state.correctCount,incorrect:state.wrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"sentence-builder",score:score,maxScore:maxPossible||100,correct:state.correctCount,incorrect:state.wrongCount,difficulty:villageTier(state.level),hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -10439,7 +10451,7 @@ function showFillBlankResults(){
   btn2.textContent = "🌐 Change Mode";
   btn2.onclick = ()=>goTo("fillblank-mode");
   btn3.onclick = ()=>goTo("welcome");
-  window.WAStudent.recordAttempt({gameMode:"fill-in-the-blank",score:score,maxScore:maxPossible||100,correct:state.fillBlankCorrectCount,incorrect:state.fillBlankWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"fill-in-the-blank",score:score,maxScore:maxPossible||100,correct:state.fillBlankCorrectCount,incorrect:state.fillBlankWrongCount,difficulty:2,hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -10878,7 +10890,7 @@ function showDetectiveResults(){
   btn2.textContent = WORD_CATEGORY_COPY[state.detectiveLang].title;
   btn2.onclick = ()=> goTo("detective-category");
   btn3.onclick = ()=>goTo("welcome");
-  window.WAStudent.recordAttempt({gameMode:"word-detective",score:score,maxScore:maxPossible||100,correct:state.detectiveCorrectCount,incorrect:state.detectiveWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"word-detective",score:score,maxScore:maxPossible||100,correct:state.detectiveCorrectCount,incorrect:state.detectiveWrongCount,difficulty:villageTier(state.detectiveDifficulty),hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }
@@ -12348,7 +12360,7 @@ function showMathQuizResults(){
   btn2.textContent = "🌐 Change Year";
   btn2.onclick = ()=> goTo("mathquiz-year");
   btn3.onclick = ()=>goTo("welcome");
-  window.WAStudent.recordAttempt({gameMode:"math-quiz",score:score,maxScore:maxPossible||100,correct:state.mathQuizCorrectCount,incorrect:state.mathQuizWrongCount,hintsUsed:0});
+  window.WAStudent.recordAttempt({gameMode:"math-quiz",score:score,maxScore:maxPossible||100,correct:state.mathQuizCorrectCount,incorrect:state.mathQuizWrongCount,difficulty:villageTier(state.mathQuizYear),hintsUsed:0});
   goTo("results");
   if(ratio>=0.6){ playFanfare(); launchConfetti(40); }
 }

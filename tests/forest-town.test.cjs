@@ -145,9 +145,11 @@ test("portrait camera reserves space for controls and still supports all plots",
 test("Foxwood art updates invalidate cached files without disabling all site caching",()=>{
  const html=read("index.html");
  const firebase=JSON.parse(read("firebase.json"));
- assert.match(html,/css\/forest-town\.css\?v=foxwood-3d-11/);
- assert.match(html,/js\/forest-town\.js\?v=foxwood-3d-11/);
- assert.match(source,/item\.asset\.replace\(\/\\\.png\$\/,'-complete\.webp'\)\+'\?v=foxwood-3d-11'/);
+ assert.match(html,/css\/forest-town\.css\?v=[\w.-]+/);
+ const tag=(html.match(/js\/forest-town\.js\?v=([\w.-]+)/)||[])[1];
+ assert.ok(tag,"forest-town.js carries a cache tag");
+ assert.ok(source.includes("'-complete.webp')+'?v="+tag+"'"),"building art shares the town's cache tag");
+ assert.ok(source.includes("foxwood-3d.bundle.mjs?v="+tag),"the 3D bundle shares the same tag");
  assert.ok(firebase.hosting.headers.some(h=>h.source==="**/*.html"&&h.headers.some(v=>v.key==="Cache-Control"&&v.value.includes("must-revalidate"))));
  assert.ok(!firebase.hosting.headers.some(h=>h.source==="**"));
 });

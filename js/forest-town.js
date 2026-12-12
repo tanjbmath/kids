@@ -58,7 +58,7 @@ function requestVillage3D(){
  village3DStarted=true;
  let timedOut=false;
  const timeout=setTimeout(()=>{timedOut=true;},18000);
- import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-11',scriptURL).href)
+ import(new URL('./foxwood-3d.bundle.mjs?v=foxwood-3d-12',scriptURL).href)
   .then(({mountFoxwood})=>mountFoxwood({
    viewport,plots:PLOTS_3D,groves:GROVE_3D,outline:WATER_OUTLINE,bridgeDeck:BRIDGE_DECK,enter,
    onFallback:restorePaintedVillage
@@ -66,6 +66,16 @@ function requestVillage3D(){
   .then(view=>{
    if(timedOut){view.dispose();return;}
    village3D=view;
+   view.setPlacementGuard(canPlacePiece);
+   view.onPick(piece=>{
+    const id=piece&&piece.id;
+    if(!id||!window.forestTownDecorate.edit(id))return;
+    if(window.WAVillageUI)window.WAVillageUI.picked(id);
+   });
+   view.onPlacementChange(info=>{
+    if(window.WAVillageUI&&window.WAVillageUI.placementChange)window.WAVillageUI.placementChange(info);
+   });
+   window.forestTownDecorate.sync();
    // On a fresh start, put the fox in the clearing near the quiz houses.
    if(position.x===1066&&position.y===1436)position={x:856,y:1020};
    keepFoxOnOpenGround();
@@ -110,10 +120,10 @@ for(const item of PLOTS){
   picture.alt='';
   picture.draggable=false;
   picture.src=item.kind==='future'
-    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-11'
+    ? 'assets/forest-town/props/wooden-sign-flowered.svg?v=foxwood-3d-12'
     // Display complete independently generated and optimized illustrations.
     // Keep original PNG files untouched as rollback assets.
-    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-11';
+    : 'assets/forest-town/buildings/'+item.asset.replace(/\.png$/,'-complete.webp')+'?v=foxwood-3d-12';
   if(item.kind==='future'){
     // The sign has two separate wooden planks. Anchor one word to each plank,
     // instead of positioning a single label relative to the entire plot.
@@ -156,9 +166,10 @@ function render(){
  const x=frame*80,y=(frame===0&&!hold.size&&!joystick.x&&!joystick.y?0:ROW[direction])*80;
  player.style.backgroundPosition='-'+x+'px -'+y+'px';
  refreshNearby();
- const prompt=village3D?'':nearby
+ const villageHint=village3D&&window.WAVillageUI&&window.WAVillageUI.townHint?window.WAVillageUI.townHint():'';
+ const prompt=nearby
   ? (nearby.kind==='future'?'Coming Soon — new adventures will open here!':'Press Enter / Interact: '+nearby.label)
-  : 'Explore Foxwood Village! Follow the paths to a building.';
+  : (villageHint||'Explore Foxwood Village! Follow the paths to a building.');
  const text=notice && Date.now()<noticeUntil?notice:prompt;
  if(status.textContent!==text)status.textContent=text;
 }
@@ -254,6 +265,7 @@ function collide(x,y){
  if(x<0||x>WORLD_WIDTH-PLAYER_SIZE||y<0||y>WORLD_HEIGHT-PLAYER_SIZE)return true;
  if(waterCollision(cx,foot))return true;
  if(sceneryCollision(cx,foot))return true;
+ if(placedCollision(cx,foot))return true;
  if(village3D && GROVE_3D.some(([tx,tz,width])=>{
   const px=cx*1536/WORLD_WIDTH, pz=foot*1024/WORLD_HEIGHT;
   return ((px-tx)/(11+width*2.1))**2+((pz-tz)/(7+width*1.6))**2<=1;
@@ -349,6 +361,7 @@ function tick(now){
 function start(){
  visited=true;active=true;hold.clear();resetJoystick();last=0;
  viewport.focus({preventScroll:true});updateCamera();
+ if(window.forestTownDecorate&&window.forestTownDecorate.sync)window.forestTownDecorate.sync();
  if(village3D){
   try{village3D.show(village3DState());}
   catch{village3D.dispose();restorePaintedVillage();}
@@ -368,6 +381,80 @@ function enter(item){
  stop();
  window.goTo(item.target);
 }
+/* ---------------- FOXWOOD COLLECTIBLES ----------------
+   The pieces a child has earned are drawn in the 3D village. A new piece may
+   only go down on open ground: inside the meadow, off the river, clear of the
+   houses, the trees, the fox and the pieces already placed. Nothing here
+   changes movement, building destinations or any quiz. */
+const VILLAGE_UNIT_X=38/2200, VILLAGE_UNIT_Z=54/1600;
+const to3DX=value=>(value-1100)*VILLAGE_UNIT_X, to3DZ=value=>(value-800)*VILLAGE_UNIT_Z;
+const from3DX=value=>value/VILLAGE_UNIT_X+1100, from3DZ=value=>value/VILLAGE_UNIT_Z+800;
+let decorating=null;
+function villageData(){
+ const student=window.WAStudent;
+ if(!student||typeof student.village!=='function')return null;
+ return student.village();
+}
+function pieceHeight(id){
+ const api=window.WAVillage, item=api&&api.itemById(id);
+ return item?item.height:1;
+}
+function pieceRadius(id){return Math.max(.22,pieceHeight(id)*.52);}
+function placedPieces(){
+ const state=villageData();
+ if(!state)return [];
+ return Object.entries(state.placed||{}).map(([id,spot])=>({
+  id, height:pieceHeight(id), x:Number(spot.x)||0, z:Number(spot.z)||0, r:Number(spot.r)||0
+ }));
+}
+function canPlacePiece(x,z,radius){
+ if(!Number.isFinite(x)||!Number.isFinite(z))return false;
+ // Keep every piece on the meadow the fox can actually walk.
+ if(x<-19.2||x>19.2||z<-16.4||z>20.2)return false;
+ const worldX=from3DX(x), worldY=from3DZ(z);
+ if(collide(worldX,worldY))return false;
+ const reachX=Math.abs(radius/VILLAGE_UNIT_X)*.8, reachY=Math.abs(radius/VILLAGE_UNIT_Z)*.8;
+ for(const [dx,dy] of [[0,0],[-reachX,0],[reachX,0],[0,-reachY],[0,reachY]]){
+  if(waterCollision(worldX+dx,worldY+dy))return false;
+ }
+ const foxX=to3DX(position.x+FOOT_X), foxZ=to3DZ(position.y+FOOT_Y);
+ if(Math.hypot(foxX-x,foxZ-z)<radius+.55)return false;
+ for(const piece of placedPieces()){
+  if(decorating&&piece.id===decorating)continue;
+  if(Math.hypot(piece.x-x,piece.z-z)<(radius+pieceRadius(piece.id))*.72)return false;
+ }
+ return true;
+}
+function placedCollision(cx,foot){
+ const state=villageData();
+ if(!state)return false;
+ const x=to3DX(cx), z=to3DZ(foot);
+ for(const [id,spot] of Object.entries(state.placed||{})){
+  if(id===decorating)continue;
+  if(Math.hypot((Number(spot.x)||0)-x,(Number(spot.z)||0)-z)<pieceRadius(id)*.55)return true;
+ }
+ return false;
+}
+window.forestTownDecorate={
+ available(){return Boolean(village3D&&village3D.beginPlacement);},
+ begin(item){
+  if(!village3D||!item||!item.id)return false;
+  decorating=item.id;
+  return village3D.beginPlacement({id:item.id,height:Number(item.height)||1});
+ },
+ edit(id){
+  if(!village3D||!id)return false;
+  const state=villageData(), spot=state&&state.placed?state.placed[id]:null;
+  if(!spot)return false;
+  decorating=id;
+  return village3D.beginPlacement({id,height:pieceHeight(id),existing:true,r:Number(spot.r)||0});
+ },
+ confirm(){return village3D?village3D.confirmPlacement():null;},
+ rotate(){if(village3D)village3D.rotatePlacement(Math.PI/8);},
+ cancel(){if(village3D)village3D.cancelPlacement();decorating=null;},
+ sync(){if(village3D)village3D.setPlaced(placedPieces());}
+};
+
 window.forestTownInteract=function(){
  if(!isTown())return;
  refreshNearby();

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css?v=usage-week-1">
 <link rel="stylesheet" href="css/forest-town.css?v=foxwood-3d-11">
 <link rel="stylesheet" href="css/foxwood-workshop.css?v=picture-pal-house-2">
+<link rel="stylesheet" href="css/village.css?v=village-1">
 
 
 <style>
@@ -117,6 +118,7 @@
         </div>
         <strong>🌲 Foxwood Village</strong>
         <div>
+          <button id="village-collection-btn" type="button" onclick="openVillageCollection()" aria-label="My village pieces">🎒 <span class="village-btn-label">Collection</span><span class="village-badge" hidden>0</span></button>
           <button id="wa-town-account" type="button" onclick="openStudentPanel()">👤 Account</button>
           <button type="button" onclick="openLeaderboardPanel()">🏆</button>
         </div>
@@ -135,6 +137,37 @@
       <button type="button" class="town-interact" onclick="forestTownInteract()">✨ Interact</button>
     </div>
   </section>
+
+  <!-- FOXWOOD COLLECTIBLES: the child's pieces, the reward card and the placement bar -->
+  <div class="village-sheet" id="village-sheet" hidden>
+    <div class="village-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="village-sheet-title">
+      <header class="village-sheet-head">
+        <h2 id="village-sheet-title">My village pieces</h2>
+        <button type="button" id="village-sheet-close" class="village-sheet-close" onclick="closeVillageCollection()" aria-label="Close">✕</button>
+      </header>
+      <p class="village-sheet-note" id="village-sheet-note"></p>
+      <div class="village-sheet-body" id="village-sheet-body"></div>
+    </div>
+  </div>
+  <div class="village-place-bar" id="village-place-bar" hidden>
+    <span class="village-place-hint" id="village-place-hint">Find an open spot on the grass</span>
+    <button type="button" id="village-place-rotate" onclick="villageRotatePlacement()" aria-label="Turn the piece">↻ Turn</button>
+    <button type="button" id="village-place-remove" onclick="villagePutAway()" hidden>Put away</button>
+    <button type="button" id="village-place-confirm" onclick="villageConfirmPlacement()">✓ Place here</button>
+    <button type="button" id="village-place-cancel" onclick="villageCancelPlacement()" aria-label="Cancel placing">✕</button>
+  </div>
+  <div class="village-reward" id="village-reward" hidden>
+    <div class="village-reward-card" role="dialog" aria-modal="true" aria-labelledby="village-reward-title">
+      <div class="village-reward-art"></div>
+      <h2 class="village-reward-title" id="village-reward-title">New village piece!</h2>
+      <p class="village-reward-text"></p>
+      <div class="village-reward-actions">
+        <button type="button" class="btn green village-reward-place" onclick="villagePlaceFromReward()">🏡 Place it now</button>
+        <button type="button" class="btn secondary" onclick="villageCloseReward()">Later</button>
+      </div>
+    </div>
+  </div>
+  <div class="village-toast" id="village-toast" role="status" aria-live="polite" hidden></div>
 
   <section class="screen" id="screen-reading">
     <button class="icon-btn home-btn" onclick="goTo('welcome')" aria-label="Home"><span aria-hidden="true">←</span><span class="nav-label">Home</span></button>
@@ -789,9 +822,10 @@
 <script src="js/word-match-compact.js?v=reviewed-full-1"></script>
 <script src="js/vocab-classes.js?v=reviewed-886"></script>
 <script src="js/story-blanks-art.js?v=story-book-art-49"></script>
-<script src="js/app.js?v=hints-1"></script>
+<script src="js/app.js?v=village-1"></script>
+<script src="js/village-collectibles.js?v=village-1"></script>
 <script src="js/daily.js?v=2"></script>
-<script src="js/forest-town.js?v=foxwood-3d-11"></script>
+<script src="js/forest-town.js?v=foxwood-3d-12"></script>
 
 <script src="js/mascot.js"></script>
 <script src="js/learning-houses.js"></script>
@@ -891,7 +925,8 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="js/family-access.js"></script>
-<script src="js/firebase.js?v=usage-week-3"></script>
+<script src="js/firebase.js?v=village-1"></script>
+<script src="js/village-ui.js?v=village-1"></script>
 <script src="js/reading-samples.js"></script>
 <script src="js/reading.js"></script>
 </body>

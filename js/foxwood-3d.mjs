@@ -26,7 +26,7 @@ const camTilt=Math.cos(FOLLOW_PITCH);
 const clamp=(x,a,b)=>Math.min(Math.max(x,a),b);
 const textureURL=new URL('../assets/forest-town/characters/fox%20sprite.png',import.meta.url);
 const assetURL=name=>new URL('../assets/forest-town/3d/'+name+'.glb',import.meta.url).href;
-const stylesheet=new URL('../css/foxwood-3d.css?v=7',import.meta.url);
+const stylesheet=new URL('../css/foxwood-3d.css?v=8',import.meta.url);
 function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
 function polygon(points){
  const shape=new Shape();
@@ -366,10 +366,210 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
     tree.faded=fades;
    }
   }
+  /* ---- collectibles: the pieces a child has earned and put down ---- */
+  const collectibleURL=id=>new URL('../assets/forest-town/collectibles/'+id+'.glb',import.meta.url).href;
+  const collectibleTemplates=new Map();
+  const placedModels=new Map();
+  let placement=null,onPick=null,onPlacementChange=null,placementReady=()=>true;
+  const canPlace=(x,z,r)=>placementReady(x,z,r);
+  function setPlacementGuard(fn){
+   placementReady=typeof fn==='function'?fn:()=>true;
+  }
+  function collectibleTemplate(id){
+   if(collectibleTemplates.has(id))return collectibleTemplates.get(id);
+   const promise=loader.loadAsync(collectibleURL(id)).then(model=>prepareModel(model.scene));
+   promise.catch(()=>collectibleTemplates.delete(id));
+   collectibleTemplates.set(id,promise);
+   return promise;
+  }
+  function fitCollectible(template,height){
+   const model=template.template.clone(true),anchor=new Group(),fitted=new Group();
+   const scale=height>0?height/Math.max(template.dimensions.y,.001):1;
+   model.position.set(-template.center.x,-template.ground,-template.center.z);
+   fitted.add(model);fitted.scale.setScalar(scale);anchor.add(fitted);
+   const radius=Math.max(.2,Math.max(template.dimensions.x,template.dimensions.z)*scale/2);
+   return {anchor,fitted,radius};
+  }
+  function addCollectible(piece){
+   return collectibleTemplate(piece.id).then(template=>{
+    if(disposed)return null;
+    const fitted=fitCollectible(template,Number(piece.height)||1);
+    fitted.anchor.position.set(Number(piece.x)||0,0,Number(piece.z)||0);
+    fitted.anchor.rotation.y=Number(piece.r)||0;
+    fitted.anchor.userData.collectible=piece.id;
+    scene.add(fitted.anchor);
+    const entry={...fitted,piece};
+    placedModels.set(piece.id,entry);
+    return entry;
+   });
+  }
+  function removeCollectible(id){
+   const entry=placedModels.get(id);
+   if(!entry)return;
+   scene.remove(entry.anchor);
+   placedModels.delete(id);
+  }
+  // Keep the rendered pieces equal to the child's saved village. Idempotent:
+  // a piece that is already on the ground only moves.
+  const pendingModels=new Set();
+  function setPlaced(list){
+   const wanted=new Map();
+   for(const piece of list||[]){
+    if(piece&&typeof piece.id==='string'&&Number.isFinite(Number(piece.x))&&Number.isFinite(Number(piece.z)))wanted.set(piece.id,piece);
+   }
+   for(const id of [...placedModels.keys()])if(!wanted.has(id))removeCollectible(id);
+   for(const [id,piece] of wanted){
+    const entry=placedModels.get(id);
+    if(entry){
+     entry.anchor.position.set(Number(piece.x),0,Number(piece.z));
+     entry.anchor.rotation.y=Number(piece.r)||0;
+     entry.piece=piece;
+     continue;
+    }
+    if(pendingModels.has(id))continue;
+    pendingModels.add(id);
+    addCollectible(piece).catch(()=>{/* one missing model must not empty the village */})
+     .finally(()=>pendingModels.delete(id));
+   }
+  }
+  function placementPoint(clientX,clientY){
+   const b=canvas.getBoundingClientRect();
+   if(!b.width||!b.height)return null;
+   mouse.set(2*(clientX-b.left)/b.width-1,1-2*(clientY-b.top)/b.height);
+   raycaster.setFromCamera(mouse,camera);
+   if(!raycaster.ray.intersectPlane(groundPlane,tapPoint))return null;
+   return {x:tapPoint.x,z:tapPoint.z};
+  }
+  function placementRing(color){
+   const ring=new Mesh(new RingGeometry(1,1.16,44).rotateX(-Math.PI/2),
+    new MeshStandardMaterial({color,transparent:true,opacity:.85,depthWrite:false,roughness:1}));
+   ring.position.y=.05;
+   ring.renderOrder=3;
+   scene.add(ring);
+   return ring;
+  }
+  function movePlacement(point){
+   if(!placement||!point)return;
+   placement.x=point.x;placement.z=point.z;
+   placement.target.position.set(placement.x,0,placement.z);
+   placement.target.rotation.y=placement.r;
+   const ok=canPlace(placement.x,placement.z,placement.radius);
+   placement.ok=ok;
+   if(placement.ring){
+    placement.ring.position.set(placement.x,.05,placement.z);
+    placement.ring.scale.setScalar(Math.max(.6,placement.radius*1.05));
+    placement.ring.material.color.set(ok?'#8ce08a':'#ff8f7a');
+   }
+   onPlacementChange&&onPlacementChange({ok,x:placement.x,z:placement.z,r:placement.r});
+  }
+  function clearPlacement(){
+   if(!placement)return;
+   if(placement.ring)scene.remove(placement.ring);
+   if(placement.ghost&&placement.target)scene.remove(placement.target);
+   if(placement.existing&&placement.target&&placement.original){
+    placement.target.position.set(placement.original.x,0,placement.original.z);
+    placement.target.rotation.y=placement.original.r;
+   }
+   placement=null;
+  }
+  function beginPlacement(request){
+   if(!request||typeof request.id!=='string')return false;
+   clearPlacement();
+   const height=Number(request.height)||1;
+   const existing=request.existing?placedModels.get(request.id):null;
+   placement={id:request.id,r:Number(request.r)||0,ok:false,x:0,z:0,target:null,ghost:false,existing:Boolean(existing),
+    original:null,radius:.5,ring:null,height};
+   if(existing){
+    placement.target=existing.anchor;
+    placement.radius=existing.radius;
+    placement.x=existing.anchor.position.x;
+    placement.z=existing.anchor.position.z;
+    placement.r=existing.anchor.rotation.y;
+    placement.original={x:placement.x,z:placement.z,r:placement.r};
+   }else{
+    // Show the piece where the child is standing, then let them drag it.
+    placement.x=fox.position.x;
+    placement.z=fox.position.z+2.1;
+    placement.ghost=true;
+   }
+   placement.ring=placementRing('#8ce08a');
+   if(placement.ghost){
+    const start=placement;
+    collectibleTemplate(request.id).then(template=>{
+     if(disposed||placement!==start)return;
+     const fitted=fitCollectible(template,height);
+     fitted.anchor.traverse(node=>{
+      if(!node.isMesh)return;
+      const soften=material=>{
+       const copy=material.clone();
+       copy.transparent=true;copy.opacity=.72;copy.depthWrite=false;
+       return copy;
+      };
+      node.material=Array.isArray(node.material)?node.material.map(soften):soften(node.material);
+     });
+     start.target=fitted.anchor;
+     start.radius=fitted.radius;
+     scene.add(fitted.anchor);
+     movePlacement({x:start.x,z:start.z});
+    }).catch(()=>{
+     if(placement===start){clearPlacement();onPlacementChange&&onPlacementChange({ok:false,error:'load'});}
+    });
+    // Move the ring to the child's spot straight away.
+    placement.ring.position.set(placement.x,.05,placement.z);
+   }else{
+    movePlacement({x:placement.x,z:placement.z});
+   }
+   return true;
+  }
+  function confirmPlacement(){
+   if(!placement||!placement.ok)return null;
+   const spot={x:Math.round(placement.x*100)/100,z:Math.round(placement.z*100)/100,r:Math.round(placement.r*100)/100};
+   const done=placement;
+   if(done.ring)scene.remove(done.ring);
+   placement=null;
+   if(done.ghost){
+    if(done.target)scene.remove(done.target);
+    addCollectible({id:done.id,x:spot.x,z:spot.z,r:spot.r,height:done.height}).catch(()=>{});
+   }
+   return spot;
+  }
+  function rotatePlacement(delta){
+   if(!placement)return;
+   placement.r+=Number(delta)||Math.PI/8;
+   if(placement.target)placement.target.rotation.y=placement.r;
+   if(placement.ring)placement.ring.position.set(placement.x,.05,placement.z);
+   onPlacementChange&&onPlacementChange({ok:placement.ok,x:placement.x,z:placement.z,r:placement.r});
+  }
+  canvas.addEventListener('pointermove',event=>{
+   if(!placement)return;
+   const point=placementPoint(event.clientX,event.clientY);
+   if(point)movePlacement(point);
+  });
+  canvas.addEventListener('pointerdown',event=>{
+   if(!placement)return;
+   const point=placementPoint(event.clientX,event.clientY);
+   if(point)movePlacement(point);
+  });
   canvas.addEventListener('click',event=>{
    const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return;
    mouse.set(2*(event.clientX-b.left)/b.width-1,1-2*(event.clientY-b.top)/b.height);
    raycaster.setFromCamera(mouse,camera);
+   if(placement){
+    // A mouse click drops the piece; a finger drags and then uses the button.
+    const point=placementPoint(event.clientX,event.clientY);
+    if(point)movePlacement(point);
+    if(event.pointerType!=='touch'&&placement.ok){
+     const spot=confirmPlacement();
+     if(spot)onPlacementChange&&onPlacementChange({ok:true,placed:true,x:spot.x,z:spot.z,r:spot.r});
+    }
+    return;
+   }
+   for(const entry of placedModels.values()){
+    for(const hit of raycaster.intersectObject(entry.anchor,true)){
+     onPick&&onPick(entry.piece||{id:[...placedModels.entries()].find(([,value])=>value===entry)?.[0]});
+     return;
+    }
+   }
    for(const hit of raycaster.intersectObjects(clickables,true)){
     let node=hit.object;
     while(node&&!node.userData.plot)node=node.parent;
@@ -486,6 +686,15 @@ export async function mountFoxwood({viewport,plots,groves,outline,bridgeDeck,ent
    show(state){viewport.classList.add('has-foxwood-3d');draw(state,true);},
    draw,
    nearbyAt(x,y,previous){return pickFoxwoodInteraction(wx(x),wz(y),interactionLots,previous);},
+   setPlaced,
+   setPlacementGuard,
+   beginPlacement,
+   confirmPlacement,
+   rotatePlacement,
+   cancelPlacement(){clearPlacement();},
+   placementState(){return placement?{id:placement.id,ok:placement.ok,x:placement.x,z:placement.z,r:placement.r}:null;},
+   onPick(fn){onPick=typeof fn==='function'?fn:null;},
+   onPlacementChange(fn){onPlacementChange=typeof fn==='function'?fn:null;},
    movement(dx,dy){
     // Convert screen-relative joystick input to the rotated world axes.
     return [(.023/SCALE_X)*(dx*camCos+dy*camSin),(.023/SCALE_Z)*(-dx*camSin+dy*camCos)];

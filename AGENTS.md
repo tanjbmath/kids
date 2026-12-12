@@ -224,3 +224,28 @@ Mixed difficulty means the full eligible compact pool, not an unfiltered archive
   filtering; never fill it with unrelated or harder entries.
 - Verify both modes' hint/scoring behavior, category filters, each supported
   language, and the Lumvee integration before requesting shipment approval.
+
+## Foxwood Village collectibles
+The village is the reward loop for the six quiz houses, not a seventh game.
+- Each house owns a bank of twelve pieces in `js/village-collectibles.js`
+  (`BANKS`). Every `ROUNDS_PER_AWARD` (8) finished rounds of one house awards one
+  random piece from that house's bank, so finishing a village means playing every
+  house. Higher difficulty raises the chance of a rarer piece.
+- No duplicates until that house's set is complete; after that a duplicate pays
+  `DUPLICATE_XP` bonus XP instead. `DAILY_CAP` (2) pieces can be earned per local
+  day; a finished milestone waits for tomorrow rather than being spent.
+- The award is decided inside the same Firestore transaction that records the
+  round (`js/firebase.js`), and the village lives on the child's own profile
+  document, so the existing family rules already cover it. Never move the award
+  outside that transaction: two tabs must not hand out the same piece twice.
+- The reward card is queued and shown at the end of the round or the next screen
+  change (`js/village-ui.js`). It must never open over a question screen.
+- Placements are saved per child profile. `js/forest-town.js` decides whether a
+  spot is legal (meadow only, off the river, clear of houses, trees, the fox and
+  other pieces); `js/foxwood-3d.mjs` draws the ghost and the placed pieces.
+- Models live in `assets/forest-town/collectibles/` with their attribution, and
+  the reward card and collection sheet use the offline PNG renders in `thumbs/`
+  rather than starting a second 3D scene.
+- Bump the `?v=` tag on `js/forest-town.js`, `css/village.css`, `js/firebase.js`
+  and `js/village-ui.js` when village art or behaviour changes, and keep
+  `tests/village-collectibles.test.cjs` green.

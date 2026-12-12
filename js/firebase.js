@@ -163,6 +163,7 @@
     slot=number; profile=roster.get(number);
     updateProfileButton();
     status("");
+    window.WAVillageUI?.stateChanged();
     window.closeStudentPanel();
   }
   function openDashboard(){
@@ -197,6 +198,7 @@
       if(!roster.has(slot)) slot=null;
       profile=roster.get(slot)||null;
       updateProfileButton();
+      window.WAVillageUI?.stateChanged();
       renderFamily();
       if(initial){
         if(profile) window.closeStudentPanel();
@@ -447,18 +449,35 @@
       const xp=Math.max(5,Math.min(50,Math.round(score/maxScore*50)));
       const stats=d.gameStats||{}, mode=data.gameMode||"other", old=stats[mode]||{};
       const stamp=firebase.firestore.FieldValue.serverTimestamp();
-      const totals={totalAttempts:(d.totalAttempts||0)+1,totalXp:(d.totalXp||0)+xp,updatedAt:stamp};
+      // Foxwood Village: a finished round also counts toward that house's next
+      // collectible. Deciding it inside this transaction means two open tabs can
+      // never hand out the same piece twice, and a refused village write can
+      // never cost the child the round they just finished.
+      const village=window.WAVillage;
+      const earned=village && village.BANKS[mode]
+        ? village.applyRound(village.normalise(d.village),mode,{tier:data.difficulty,day:localDayKey(),random:Math.random})
+        : null;
+      const award=earned ? earned.award : {kind:"round"};
+      const bonusXp=award.kind==="duplicate" ? Math.max(0,Number(award.xp)||0) : 0;
+      const totals={totalAttempts:(d.totalAttempts||0)+1,totalXp:(d.totalXp||0)+xp+bonusXp,updatedAt:stamp};
       tx.set(resultRef,{attemptId:run.id,gameMode:mode,score,maxScore,correct:safe(data.correct),
         incorrect:safe(data.incorrect),hintsUsed:safe(data.hintsUsed),
-        durationSeconds:Math.max(0,Math.round((Date.now()-run.started)/1000)),xpAwarded:xp,completedAt:stamp});
-      tx.update(ref,{...totals,dailyXpDate:utcDate,dailyXp:daily+Math.min(xp,Math.max(0,100-daily)),
-        gameStats:{...stats,[mode]:{attempts:(old.attempts||0)+1,bestScore:Math.max(old.bestScore||0,score),lastScore:score,lastPlayedAt:stamp}}});
+        durationSeconds:Math.max(0,Math.round((Date.now()-run.started)/1000)),xpAwarded:xp+bonusXp,completedAt:stamp});
+      tx.update(ref,{...totals,dailyXpDate:utcDate,dailyXp:daily+Math.min(xp+bonusXp,Math.max(0,100-daily)),
+        gameStats:{...stats,[mode]:{attempts:(old.attempts||0)+1,bestScore:Math.max(old.bestScore||0,score),lastScore:score,lastPlayedAt:stamp}},
+        ...(earned?{village:earned.state}:{})});
       tx.set(scoreRef(run.uid,run.number),{displayName:d.displayName,...totals});
-      return {duplicate:false,xpAwarded:xp};
+      return {duplicate:false,xpAwarded:xp+bonusXp,award};
     }).then(async result=>{
       // Fire and forget: the round is already saved, and a slow counter must not
       // hold up the "Progress saved" message.
       if(!result.duplicate) bumpUsage(run.uid, run.number, localDayKey(), mode);
+      // The reward is queued, never thrown over a question: the panel waits for
+      // the end of the round or the next screen change.
+      if(!result.duplicate && result.award && result.award.kind!=="round"){
+        window.WAVillageUI?.announce(result.award,{uid:run.uid,number:run.number});
+        window.WAVillageUI?.stateChanged();
+      }
       if(user?.uid===run.uid && slot===run.number){
         status("Progress saved for "+profile.displayName+".");
         if($("wa-profile-modal").classList.contains("open") && $("wa-dashboard-view").style.display!=="none") await refreshDashboard();
@@ -471,7 +490,44 @@
     });
     return run.saving;
   }
-  window.WAStudent={beginAttempt,recordAttempt};
+  // ---- Foxwood Village state, read and saved beside the child's own profile ----
+  function villageOwner(){
+    if(!user || !profile || !slots.includes(slot)) return null;
+    return {uid:user.uid, number:slot, name:profile.displayName||""};
+  }
+  // Collision checks ask for this every frame, so the cleaned copy is cached
+  // until the saved profile actually changes.
+  let villageCache={raw:undefined,state:null};
+  function villageState(){
+    if(!window.WAVillage) return null;
+    const raw=profile ? profile.village : null;
+    if(villageCache.raw===raw && villageCache.state) return villageCache.state;
+    const state=window.WAVillage.normalise(raw);
+    villageCache={raw,state};
+    return state;
+  }
+  // One writer for placements: read the saved village, apply the change, write it
+  // back. The rules keep it with the family that owns the profile.
+  async function saveVillage(mutator){
+    const owner=villageOwner();
+    if(!owner || typeof mutator!=="function" || !window.WAVillage) return null;
+    const ref=childRef(owner.uid,owner.number);
+    const next=await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists) throw new Error("Child profile not found.");
+      const current=window.WAVillage.normalise(snap.get("village"));
+      const updated=window.WAVillage.normalise(mutator(current)||current);
+      tx.update(ref,{village:updated,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      return updated;
+    });
+    if(user?.uid===owner.uid && slot===owner.number && profile){
+      profile={...profile,village:next};
+      roster.set(slot,profile);
+    }
+    window.WAVillageUI?.stateChanged(next);
+    return next;
+  }
+  window.WAStudent={beginAttempt,recordAttempt,village:villageState,villageOwner,saveVillage};
   window.openStudentPanel=()=>{
     openPanel();
     if(profile) return openDashboard();
