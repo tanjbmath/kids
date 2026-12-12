@@ -192,12 +192,20 @@ test("the map is bigger than the screen and moves with two fingers",()=>{
 
 test("the guide explains earning, rarity, the daily cap and storage",()=>{
  const ui=read("js/village-ui.js");
- for(const part of ["Earning pieces","Rarity","How many a day","Storage and placing","Moving around"]){
+ for(const part of ["Win pieces","Better pieces","Two a day","Put them out","Move around"]){
   assert.ok(ui.includes(part),"the guide covers "+part);
  }
  assert.match(ui,/api\.ROUNDS_PER_AWARD/);
  assert.match(ui,/api\.DAILY_CAP/);
- assert.match(ui,/api\.DUPLICATE_XP/);
- assert.match(ui,/RARITY_CHANCE\[2\]/);
+ assert.match(ui,/roundsToNext/,"each house gets one plain line of progress");
+ const guide=ui.slice(ui.indexOf("function renderGuide"),ui.indexOf("/* ---------- the collection sheet"));
+ for(const line of ["rounds in one house","Each house gives different things",
+   "Harder quizzes give better pieces","pieces a day","Anything extra comes tomorrow",
+   "Tap a piece to pick it up","Drag it onto the grass","Tap it again to move it or put it away",
+   "Drag to move. Pinch to zoom"]){
+  assert.ok(guide.includes(line),"the guide says: "+line);
+ }
+ assert.ok(!/%/.test(guide),"no percentages");
+ assert.ok(!/rarity|uncommon|duplicate/i.test(guide),"no jargon in the copy");
  assert.match(html,/onclick="openVillageGuide\(\)"/);
 });

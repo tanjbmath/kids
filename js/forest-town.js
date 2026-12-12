@@ -6,7 +6,7 @@
 'use strict';
 const viewport=document.getElementById('town-viewport');
 const scriptURL=document.currentScript&&document.currentScript.src;
-const ASSET_TAG='village-6';
+const ASSET_TAG='village-7';
 if(!viewport)return;
 let view=null, started=false, active=false, pendingVillage=null;
 
