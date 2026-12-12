@@ -64,7 +64,7 @@ test("The rules keep counters private to the family and the administrator",()=>{
   const blocks=rules.match(/match \/usage\/\{dayKey\} \{[\s\S]*?\n\s*\}/g)||[];
   assert.equal(blocks.length,2,"one usage block for the first profile and one for siblings");
   for(const block of blocks){
-    assert.match(block,/allow read: if isUsageReader\(\) \|\| isOwner\(studentId\);/);
+    assert.match(block,/allow read: if isAdmin\(\) \|\| isOwner\(studentId\);/);
     assert.doesNotMatch(block,/allow read: if true/);
     assert.doesNotMatch(block,/allow read, write/);
   }
@@ -145,15 +145,17 @@ test("Today is labelled Today, and one round reads in the singular",()=>{
 });
 
 
-test("Both the owner and the testing account may read usage, and only the admin keeps the controls",()=>{
+test("Both the owner and the testing account hold the admin powers",()=>{
   const firebaseText=fs.readFileSync(path.join(__dirname,"../js/firebase.js"),"utf8");
-  assert.match(firebaseText,/const USAGE_EMAILS = \["jansencastella2@gmail\.com", "junbin89@gmail\.com"\];/);
-  assert.match(firebaseText,/const ADMIN_EMAIL = "jansencastella2@gmail\.com";/);
+  assert.match(firebaseText,/const ADMIN_EMAILS = \["jansencastella2@gmail\.com", "junbin89@gmail\.com"\];/);
+  assert.match(firebaseText,/const isAdmin=\(\)=>user&&ADMIN_EMAILS\.includes\(String\(user\.email\|\|""\)\.toLowerCase\(\)\);/);
+  assert.doesNotMatch(firebaseText,/USAGE_EMAILS|canReadUsage/,"one gate, not two");
   assert.match(rules,/request\.auth\.token\.email in \['jansencastella2@gmail\.com', 'junbin89@gmail\.com'\]/);
-  assert.match(rules,/function isAdmin\(\) \{[\s\S]{0,220}?jansencastella2@gmail\.com[\s\S]{0,40}?\n    \}/,"isAdmin still names one address");
+  assert.doesNotMatch(rules,/isUsageReader/,"the separate usage gate is gone");
   const usageReads=rules.match(/match \/usage\/\{dayKey\} \{[\s\S]*?\n\s*\}/g)||[];
   assert.equal(usageReads.length,2);
-  usageReads.forEach(block=>assert.doesNotMatch(block,/isAdmin\(\) \|\| isOwner/,"usage no longer rides on isAdmin"));
+  usageReads.forEach(block=>assert.match(block,/allow read: if isAdmin\(\) \|\| isOwner\(studentId\);/));
+  assert.match(rules,/match \/blockedStudents\/\{studentId\} \{\s*\n\s*allow read, write: if isAdmin\(\);/,"blocked students stay admin-only, now both admins");
 });
 
 test("A leaderboard id maps to the profile whose usage it counts",()=>{

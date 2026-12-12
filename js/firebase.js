@@ -9,15 +9,12 @@
     appId: "1:229129841190:web:6936c4171514749683d4e7",
     measurementId: "G-BXMV8H6ZS3"
   };
-  const ADMIN_EMAIL = "jansencastella2@gmail.com";
-  // The owner account reads the usage numbers; only ADMIN_EMAIL keeps the
-  // destructive profile controls.
-  const USAGE_EMAILS = ["jansencastella2@gmail.com", "junbin89@gmail.com"];
+  // The owner's account and the testing account both hold the admin powers.
+  const ADMIN_EMAILS = ["jansencastella2@gmail.com", "junbin89@gmail.com"];
   let auth, db, user=null, profile=null;
   const $=id=>document.getElementById(id);
   const status=(message,error=false)=>{const el=$("wa-profile-status");el.textContent=message||"";el.classList.toggle("error",!!error);};
-  const isAdmin=()=>user&&String(user.email||"").toLowerCase()===ADMIN_EMAIL;
-  const canReadUsage=()=>user&&user.emailVerified!==false&&USAGE_EMAILS.includes(String(user.email||"").toLowerCase());
+  const isAdmin=()=>user&&ADMIN_EMAILS.includes(String(user.email||"").toLowerCase());
   const prettyMode=k=>String(k||"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase());
   const escapeHtml=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const levelForXp=xp=>Math.floor(Math.max(0,Number(xp)||0)/100)+1;
@@ -158,7 +155,7 @@
     }
     $("wa-child-count").textContent=roster.size+" of 4 child profiles";
     $("wa-add-child").disabled=roster.size>=slots.length;
-    $("wa-open-admin").hidden=!isAdmin()&&!canReadUsage();
+    $("wa-open-admin").hidden=!isAdmin();
   }
   function selectChild(number){
     if(!roster.has(number)) return;
@@ -183,7 +180,7 @@
     $("wa-children").replaceChildren();
     $("wa-child-count").textContent="Loading child profiles…";
     $("wa-add-child").disabled=true;
-    $("wa-open-admin").hidden=!isAdmin()&&!canReadUsage();
+    $("wa-open-admin").hidden=!isAdmin();
     status("");
     try{
       const [first,extra]=await Promise.all([root.get(),root.collection("children").get()]);
@@ -376,18 +373,15 @@
     }
   }
   async function refreshAdmin(){
-    const admin = isAdmin(), usage = canReadUsage();
-    if(!admin && !usage) return;
+    if(!isAdmin()) return;
     const box = $("wa-admin-profiles");
-    if(box) box.hidden = !admin;
-    if(admin){
-      try{
-        const snap = await db.collection("students").orderBy("displayName").limit(500).get();
-        if(!isAdmin()) return;
-        box.innerHTML = snap.empty ? '<p class="wa-muted">No student profiles yet.</p>' : snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");
-      }catch(e){ status("Could not load profiles: "+(e.message||"try again"),true); }
-    }
-    if(usage) renderUsageWeek();
+    if(box) box.hidden = false;
+    try{
+      const snap = await db.collection("students").orderBy("displayName").limit(500).get();
+      if(!isAdmin()) return;
+      box.innerHTML = snap.empty ? '<p class="wa-muted">No student profiles yet.</p>' : snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");
+    }catch(e){ status("Could not load profiles: "+(e.message||"try again"),true); }
+    renderUsageWeek();
   }
   async function adminRename(id){
     if(!isAdmin()) return;
@@ -520,7 +514,7 @@
   $("wa-family-access").onclick=manageAccess;
   $("wa-dashboard-access").onclick=manageAccess;
   $("wa-access-back").onclick=()=>loadFamily();
-  $("wa-open-admin").onclick=()=>{if(isAdmin()||canReadUsage()){++revision;show("admin");refreshAdmin();}};
+  $("wa-open-admin").onclick=()=>{if(isAdmin()){++revision;show("admin");refreshAdmin();}};
   $("wa-admin-family").onclick=()=>loadFamily();
   $("wa-admin-refresh").onclick=refreshAdmin;
   $("wa-admin-logout").onclick=logout;

@@ -4,14 +4,8 @@ service cloud.firestore {
     function signedIn() {
       return request.auth != null;
     }
+    // The owner's account and the testing account both hold the admin powers.
     function isAdmin() {
-      return signedIn() && request.auth.token.email_verified == true
-        && request.auth.token.firebase.sign_in_provider == "google.com"
-        && request.auth.token.email == "jansencastella2@gmail.com";
-    }
-    // The usage numbers are read by the owner's account and by the testing admin
-    // account. Destructive profile controls stay with the admin account alone.
-    function isUsageReader() {
       return signedIn() && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == "google.com"
         && request.auth.token.email in ['jansencastella2@gmail.com', 'junbin89@gmail.com'];
@@ -78,7 +72,7 @@ service cloud.firestore {
         }
 
         match /usage/{dayKey} {
-          allow read: if isUsageReader() || isOwner(studentId);
+          allow read: if isAdmin() || isOwner(studentId);
           allow create, update: if siblingSlot(slot) && activeOwner(studentId)
             && usageShape(dayKey);
         }
@@ -90,7 +84,7 @@ service cloud.firestore {
       }
 
       match /usage/{dayKey} {
-        allow read: if isUsageReader() || isOwner(studentId);
+        allow read: if isAdmin() || isOwner(studentId);
         allow create, update: if activeOwner(studentId) && usageShape(dayKey);
       }
     }
