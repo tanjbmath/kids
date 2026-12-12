@@ -189,8 +189,9 @@ test("fence panels snap into a continuous run",()=>{
  assert.match(view,/function snapFence\(target\)/);
  assert.match(view,/if\(isFenceId\(placement\.id\)\)snapFence\(placement\);/,"a dragged panel snaps as it moves");
  assert.match(view,/const FENCE_ALIGN=[\d.]+, FENCE_SNAP=[\d.]+;/);
- assert.match(view,/for\(const step of \[-3,-2,-1,1,2,3\]\)/,"it offers the free slots along the run");
- assert.match(view,/target\.r=chosen\.rotation;/,"a joined panel lines up with the run");
+ assert.match(view,/for\(const dir of reach>=0\?\[1,-1\]:\[-1,1\]\)/,"it reaches the way the child is dragging");
+ assert.match(view,/for\(let step=1;step<=6;step\+\+\)/,"and takes the first free slot, so a run has no holes");
+ assert.match(view,/target\.r=run\.rotation;/,"a joined panel lines up with the run");
  assert.match(view,/const longOnZ=template\.dimensions\.z>=template\.dimensions\.x;/,"a panel knows its own length");
  assert.match(view,/if\(!canPlaceAt\(x,z,target\.radius,target\.id\)\)continue;/,"and never snaps into a taken slot");
 });

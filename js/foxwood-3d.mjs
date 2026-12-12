@@ -500,33 +500,39 @@ export async function mountFoxwood({viewport,outline,bridgeDeck,onFallback}){
   return {rotation,along,length:Math.max(.5,entry.length||1.4)};
  }
  function snapFence(target){
-  let chosen=null,chosenDistance=Infinity,aligned=null,alignedDistance=Infinity;
+  let nearest=null,nearestDistance=Infinity;
   for(const [id,entry] of placedModels){
    if(!isFenceId(id)||id===target.id)continue;
    const run=fenceRun(entry);
-   const ax=entry.anchor.position.x,az=entry.anchor.position.z;
-   const distance=Math.hypot(ax-target.x,az-target.z);
-   if(distance<alignedDistance){alignedDistance=distance;aligned={run};}
-   if(distance>FENCE_ALIGN+run.length*2)continue;
-   for(const step of [-3,-2,-1,1,2,3]){
-    const x=ax+run.along.x*run.length*step,z=az+run.along.z*run.length*step;
-    const gap=Math.hypot(x-target.x,z-target.z);
-    if(gap>FENCE_SNAP||gap>=chosenDistance)continue;
-    if(!canPlaceAt(x,z,target.radius,target.id))continue;
-    chosen={x,z,rotation:run.rotation};
-    chosenDistance=gap;
-   }
+   const distance=Math.hypot(entry.anchor.position.x-target.x,entry.anchor.position.z-target.z);
+   if(distance>FENCE_ALIGN+run.length*3)continue;
+   if(distance<nearestDistance){nearestDistance=distance;nearest={run,entry};}
   }
-  if(chosen){
-   target.x=Math.round(chosen.x*100)/100;
-   target.z=Math.round(chosen.z*100)/100;
-   target.r=chosen.rotation;
-   target.snapped=true;
+  if(!nearest){
+   target.snapped=false;
    return;
+  }
+  const {run,entry}=nearest;
+  const ax=entry.anchor.position.x,az=entry.anchor.position.z;
+  // Which way along the run the child is reaching, then the first free slot
+  // that way: a panel joins the end of the run instead of leaving a hole.
+  const reach=(target.x-ax)*run.along.x+(target.z-az)*run.along.z;
+  const reachLimit=FENCE_SNAP+run.length*2;
+  for(const dir of reach>=0?[1,-1]:[-1,1]){
+   for(let step=1;step<=6;step++){
+    const x=ax+run.along.x*run.length*step*dir,z=az+run.along.z*run.length*step*dir;
+    if(Math.hypot(x-target.x,z-target.z)>reachLimit)break;
+    if(!canPlaceAt(x,z,target.radius,target.id))continue;
+    target.x=Math.round(x*100)/100;
+    target.z=Math.round(z*100)/100;
+    target.r=run.rotation;
+    target.snapped=true;
+    return;
+   }
   }
   target.snapped=false;
   // Close to a run but no free slot: at least line the panel up with it.
-  if(aligned&&alignedDistance<=FENCE_ALIGN)target.r=aligned.run.rotation;
+  if(nearestDistance<=FENCE_ALIGN)target.r=run.rotation;
  }
  function placementRing(){
   const ring=new Mesh(new RingGeometry(1,1.16,44).rotateX(-Math.PI/2),
