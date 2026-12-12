@@ -275,7 +275,87 @@
     }catch(e){if(request===revision)status("Could not load progress: "+(e.message||"try again"),true);}
   }
   async function refreshLeaderboard(){try{const snap=await db.collection("leaderboard").orderBy("totalXp","desc").limit(10).get(),players=snap.docs.map(doc=>{const d=doc.data(),totalXp=Math.max(0,Number(d.totalXp)||0);return {displayName:d.displayName||"Player",totalXp,level:levelForXp(totalXp)};}).sort((a,b)=>b.level-a.level||b.totalXp-a.totalXp||a.displayName.localeCompare(b.displayName)).slice(0,10),box=$("wa-leaderboard"),full=$("wa-leaderboard-full");const markup=players.length?players.map((player,i)=>'<div class="wa-leaderboard-row"><span class="wa-leaderboard-rank">'+(i+1)+'</span><span class="wa-leaderboard-name">'+escapeHtml(player.displayName)+'</span><span>Level '+player.level+" · "+player.totalXp+' XP</span></div>').join(""):'<p class="wa-muted">Be the first to play!</p>';if(box)box.innerHTML=markup;if(full)full.innerHTML=markup;}catch(e){const fallback='<p class="wa-muted">Leaderboard is unavailable right now.</p>';const box=$("wa-leaderboard"),full=$("wa-leaderboard-full");if(box)box.innerHTML=fallback;if(full)full.innerHTML=fallback;}}
-  async function refreshAdmin(){if(!isAdmin())return;try{const snap=await db.collection("students").orderBy("displayName").limit(500).get();if(!isAdmin())return;const box=$("wa-admin-profiles");box.innerHTML=snap.empty?'<p class="wa-muted">No student profiles yet.</p>':snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");}catch(e){status("Could not load profiles: "+(e.message||"try again"),true);}}
+  function localDayKey(date){
+    const d = date || new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function lastDays(count){
+    const now = new Date(), out = [];
+    for(let i = 0; i < count; i++) out.push(localDayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - i)));
+    return out;
+  }
+  // Folds per-profile usage maps into one row per day: total rounds, how many
+  // profiles played, and the count per house. Pure, so it can be tested.
+  function summariseUsageWeek(days, profileUsages){
+    const rows = days.map(day => ({day, total:0, profiles:0, houses:{}}));
+    const byDay = new Map(rows.map(row => [row.day, row]));
+    (profileUsages || []).forEach(map => {
+      if(!map || !map.forEach) return;
+      map.forEach((usage, day) => {
+        const row = byDay.get(day);
+        if(!row || !usage) return;
+        const total = Number(usage.total) || 0;
+        if(total <= 0) return;
+        row.total += total;
+        row.profiles += 1;
+        Object.keys(usage.houses || {}).forEach(house => {
+          const count = Number(usage.houses[house]) || 0;
+          if(count > 0) row.houses[house] = (row.houses[house] || 0) + count;
+        });
+      });
+    });
+    return rows;
+  }
+  function usageWeekHtml(days, profileUsages){
+    const rows = summariseUsageWeek(days, profileUsages);
+    const today = localDayKey();
+    const weekRounds = rows.reduce((sum, row) => sum + row.total, 0);
+    const children = Math.max(0, ...rows.map(row => row.profiles));
+    const head = '<div class="wa-usage-head"><b>This week</b><span class="wa-muted">last 7 days, your time</span></div>';
+    const summary = weekRounds
+      ? '<p class="wa-usage-summary">' + weekRounds + (weekRounds === 1 ? ' round' : ' rounds') + ' · ' + children + (children === 1 ? ' child played' : ' children played') + '</p>'
+      : '<p class="wa-usage-summary">No rounds recorded yet.</p>';
+    const body = rows.map(row => {
+      const date = new Date(row.day + 'T00:00:00');
+      const label = row.day === today ? 'Today' : date.toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
+      const right = row.total
+        ? row.total + (row.total === 1 ? ' round' : ' rounds') + ' · ' + row.profiles + (row.profiles === 1 ? ' child' : ' children')
+        : 'no rounds';
+      const houses = Object.keys(row.houses)
+        .sort((a, b) => row.houses[b] - row.houses[a] || prettyMode(a).localeCompare(prettyMode(b)))
+        .map(house => prettyMode(house) + ' ' + row.houses[house])
+        .join(' · ');
+      return '<div class="wa-usage-row"><span class="wa-usage-day">' + escapeHtml(label) + '</span><span class="wa-usage-count">' + escapeHtml(right) + '</span>' + (houses ? '<span class="wa-usage-houses">' + escapeHtml(houses) + '</span>' : '') + '</div>';
+    }).join('');
+    const empty = weekRounds ? '' : '<p class="wa-muted">Nothing recorded in the last 7 days. Each finished round adds to its house and day, so this fills in as the children play.</p>';
+    return head + summary + '<div class="wa-usage-days">' + body + '</div>' + empty;
+  }
+  async function readUsageDays(ref, days){
+    const map = new Map();
+    const snaps = await Promise.all(days.map(day => ref.collection("usage").doc(day).get().catch(() => null)));
+    snaps.forEach((snap, i) => { if(snap && snap.exists) map.set(days[i], snap.data() || {}); });
+    return map;
+  }
+  async function renderUsageWeek(){
+    const box = $("wa-admin-usage");
+    if(!box) return;
+    box.innerHTML = '<p class="wa-muted">Reading this week…</p>';
+    const days = lastDays(7);
+    try{
+      const students = await db.collection("students").limit(200).get();
+      const perProfile = [];
+      for(const doc of students.docs){
+        perProfile.push(await readUsageDays(doc.ref, days));
+        const children = await doc.ref.collection("children").limit(4).get();
+        for(const child of children.docs) perProfile.push(await readUsageDays(child.ref, days));
+      }
+      box.innerHTML = usageWeekHtml(days, perProfile);
+    }catch(e){
+      box.innerHTML = '<p class="wa-muted">Could not read usage: ' + escapeHtml(e.message || "try again") + '</p>';
+    }
+  }
+  async function refreshAdmin(){if(!isAdmin())return;try{const snap=await db.collection("students").orderBy("displayName").limit(500).get();if(!isAdmin())return;const box=$("wa-admin-profiles");box.innerHTML=snap.empty?'<p class="wa-muted">No student profiles yet.</p>':snap.docs.map(doc=>{const s=doc.data();return '<div class="wa-admin-row"><span><b>'+escapeHtml(s.displayName)+"</b><br><small>"+(Number(s.totalAttempts)||0)+" plays · "+(Number(s.totalXp)||0)+' XP</small></span><span><button type="button" data-rename="'+escapeHtml(doc.id)+'">Rename</button><button type="button" data-delete="'+escapeHtml(doc.id)+'">Remove</button></span></div>';}).join("");}catch(e){status("Could not load profiles: "+(e.message||"try again"),true);}renderUsageWeek();}
   async function adminRename(id){
     if(!isAdmin()) return;
     const actor = user, request = revision;
@@ -351,7 +431,7 @@
     }).then(async result=>{
       // Fire and forget: the round is already saved, and a slow counter must not
       // hold up the "Progress saved" message.
-      if(!result.duplicate) bumpUsage(run.uid, run.number, utcDate, mode);
+      if(!result.duplicate) bumpUsage(run.uid, run.number, localDayKey(), mode);
       if(user?.uid===run.uid && slot===run.number){
         status("Progress saved for "+profile.displayName+".");
         if($("wa-profile-modal").classList.contains("open") && $("wa-dashboard-view").style.display!=="none") await refreshDashboard();

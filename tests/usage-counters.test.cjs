@@ -80,3 +80,66 @@ test("The rule's allowed houses match the ones the app counts",()=>{
   const inRules=ruleList.split(",").map(s=>s.trim().replace(/^'|'$/g,"")).sort();
   assert.deepEqual(inRules,[...api.USAGE_MODES].sort());
 });
+
+// ---- the "This week" read-out on the admin screen ----
+const weekCode=firebaseCode.slice(
+  firebaseCode.indexOf("  function localDayKey"),
+  firebaseCode.indexOf("  async function refreshAdmin")
+);
+function week(){
+  const vm=require("node:vm");
+  const ctx=vm.createContext({
+    prettyMode:k=>String(k||"").replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
+    escapeHtml:s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+  });
+  vm.runInContext(`${weekCode}\nthis.api={localDayKey,lastDays,summariseUsageWeek,usageWeekHtml};`,ctx);
+  return ctx.api;
+}
+
+test("A day key is the local calendar date, padded",()=>{
+  const api=week();
+  assert.equal(api.localDayKey(new Date(2026,0,5)),"2026-01-05");
+  assert.equal(api.localDayKey(new Date(2026,11,12)),"2026-12-12");
+  assert.equal(api.lastDays(7).length,7);
+  assert.equal(api.lastDays(1)[0],api.localDayKey());
+});
+
+test("Empty days read as empty, not broken",()=>{
+  const api=week(), days=["2026-12-12","2026-12-11"];
+  const rows=api.summariseUsageWeek(days,[]);
+  assert.deepEqual(rows.map(r=>r.total),[0,0]);
+  const html=api.usageWeekHtml(days,[]);
+  assert.match(html,/No rounds recorded yet\./);
+  assert.equal((html.match(/no rounds/g)||[]).length,2);
+  assert.match(html,/Nothing recorded in the last 7 days/);
+});
+
+test("Rounds add up per house and per day, and players are counted once each",()=>{
+  const api=week(), days=["2026-12-12","2026-12-11"];
+  const jacelyn=new Map([["2026-12-12",{total:2,houses:{"sentence-builder":1,"word-match":1}}]]);
+  const jaice=new Map([["2026-12-12",{total:1,houses:{"sentence-builder":1}}]]);
+  const rows=api.summariseUsageWeek(days,[jacelyn,jaice]);
+  assert.equal(rows[0].total,3);
+  assert.equal(rows[0].profiles,2);
+  assert.deepEqual(Object.entries(rows[0].houses).sort(),[["sentence-builder",2],["word-match",1]]);
+  assert.equal(rows[1].total,0);
+  const html=api.usageWeekHtml(days,[jacelyn,jaice]);
+  assert.match(html,/3 rounds · 2 children played/);
+  assert.match(html,/Sentence Builder 2 · Word Match 1/);
+});
+
+test("A profile with nothing that day is not counted as a player",()=>{
+  const api=week(), days=["2026-12-12"];
+  const idle=new Map([["2026-12-12",{total:0,houses:{}}]]);
+  const rows=api.summariseUsageWeek(days,[idle]);
+  assert.equal(rows[0].profiles,0);
+  assert.equal(rows[0].total,0);
+});
+
+test("Today is labelled Today, and one round reads in the singular",()=>{
+  const api=week(), today=api.localDayKey();
+  const html=api.usageWeekHtml([today],[new Map([[today,{total:1,houses:{"math-quiz":1}}]])]);
+  assert.match(html,/Today/);
+  assert.match(html,/1 round · 1 child played/);
+  assert.match(html,/Math Quiz 1/);
+});
